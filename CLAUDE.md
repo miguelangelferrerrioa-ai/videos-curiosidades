@@ -18,8 +18,8 @@ Referencia aprobada: `videos/05-bostezo` → `anim/src/BostezoSVG.tsx`. Estilo @
    Reglas visuales: `canal/biblia_estilo.md` (sin contornos negros, paleta nocturna, sombras de contacto, grano).
 3. Movimiento: `anim/src/lib/motion.tsx` (nada quieto, easing, transiciones whip/fade/zoomThrough, punch en palabras clave).
    Subtítulos: `anim/src/lib/captions.tsx` (grupos de 2–3 palabras arriba, clave en color al pronunciarse).
-4. Colab: solo la **música** (`python3 motor/celdas.py videos/NN fase1` con `"imagenes": []`; ¡GPU T4 activada!). Voz: **su voz diseñada "Videos"**
-   (ElevenLabs, desde 2026-11-30; Dan descartada) a **Speed 1.0** (a 1.2 el 09 dio solo 53 s con 180 palabras), sin acelerar.
+4. Colab: solo la **música** (`python3 motor/celdas.py videos/NN fase1` con `"imagenes": []`; ¡GPU T4 activada!). Voz: **Dan a Speed 1.0** (él lo eligió el 2026-11-30;
+   ~180 palabras → ~70 s), sin acelerar.
    Monetizar con ElevenLabs exige plan de pago (Starter o superior), sea cual sea la voz.
 5. `partir_narracion.py` → `.venv/bin/python motor/anim_datos.py videos/NN 0.42` (tiempos en `anim/src/<nombre>.json`) →
    componente `anim/src/<Nombre>SVG.tsx` registrado en `anim/src/Root.tsx` → fotogramas de prueba con `npx remotion still`

@@ -92,11 +92,114 @@
  "musica": {
   "prompt": "eerie medieval folk underscore, slow hurdy-gurdy and frame drum, haunting dark strings, hypnotic repetitive rhythm, building unease, instrumental",
   "bpm": 96,
-  "seed": 51
+  "seed": 51,
+  "elegida": "m_1"
  },
  "fuentes": [
   "John Waller, 'A Time to Dance, a Time to Die' (2008) y 'A forgotten plague' (The Lancet, 2009)",
   "Estrasburgo, julio–septiembre 1518; Frau Troffea; escenario y músicos contratados; santuario de San Vito en Saverne con zapatos rojos",
   "Cifra de muertos: incierta en las fuentes"
- ]
+ ],
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "dias"
+   ],
+   [
+    2,
+    "sangraban"
+   ],
+   [
+    3,
+    "30"
+   ],
+   [
+    4,
+    "cientos"
+   ],
+   [
+    5,
+    "baile"
+   ],
+   [
+    7,
+    "reves"
+   ],
+   [
+    8,
+    "muertos"
+   ],
+   [
+    10,
+    "rojos"
+   ],
+   [
+    11,
+    "psicogenica"
+   ],
+   [
+    12,
+    "contagiaron"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "estrasburgo"
+   ],
+   [
+    1,
+    "troffea"
+   ],
+   [
+    2,
+    "musica"
+   ],
+   [
+    4,
+    "agosto"
+   ],
+   [
+    5,
+    "caliente"
+   ],
+   [
+    9,
+    "prohibieron"
+   ],
+   [
+    9,
+    "santuario"
+   ],
+   [
+    10,
+    "septiembre"
+   ],
+   [
+    12,
+    "hambre"
+   ],
+   [
+    12,
+    "frio"
+   ],
+   [
+    12,
+    "epidemias"
+   ],
+   [
+    13,
+    "dimelo"
+   ]
+  ],
+  "ticks": [
+   [
+    3,
+    "30",
+    8,
+    0.8
+   ]
+  ]
+ }
 }

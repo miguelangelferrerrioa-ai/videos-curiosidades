@@ -15,6 +15,16 @@ for i, f in enumerate(P['frases']):
     sh = f['show'].split()  # si cuadra palabra a palabra, los subtítulos usan el guion (Whisper oye "tumbido" por "zumbido")
     if len(sh) == len(m):
         for w, g in zip(m, sh): w['w'] = g
+    else:  # Whisper junta o parte palabras ("frautrofea"): emparejar por letras acumuladas
+        import re, unicodedata
+        N = lambda x: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', x.lower()).encode('ascii', 'ignore').decode())
+        j = 0
+        for w in m:
+            if j >= len(sh): break
+            g, k = sh[j], j + 1
+            while len(N(g)) < len(N(w['w'])) - 1 and k < len(sh): g += ' ' + sh[k]; k += 1
+            if abs(len(N(g)) - len(N(w['w']))) <= 2: w['w'] = g; j = k
+            else: j += 1
     fr[-1]['words'] = m
     out.append((t, x)); t += len(x) / sr + GAP
 total = t + 1.6
