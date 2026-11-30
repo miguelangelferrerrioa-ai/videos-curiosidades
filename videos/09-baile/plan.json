@@ -1,0 +1,102 @@
+{
+ "nombre": "baile",
+ "titulo": "La epidemia de baile de 1518",
+ "modo": "anim",
+ "frases": [
+  {
+   "say": "En mil quinientos dieciocho, una mujer salió a la calle y empezó a bailar. Y no paró en días.",
+   "show": "En 1518, una mujer salió a la calle y empezó a bailar. Y no paró en días.",
+   "clave": "días",
+   "color": "rosa"
+  },
+  {
+   "say": "Pasó en Estrasburgo, en julio. Se llamaba Frau Troffea.",
+   "show": "Pasó en Estrasburgo, en julio. Se llamaba Frau Troffea.",
+   "clave": "Troffea",
+   "color": "amarillo"
+  },
+  {
+   "say": "No había música. No sonreía. Bailaba hasta que los pies le sangraban.",
+   "show": "No había música. No sonreía. Bailaba hasta que los pies le sangraban.",
+   "clave": "sangraban",
+   "color": "rosa"
+  },
+  {
+   "say": "Y lo más raro: al cabo de una semana, otras treinta personas se unieron a ella.",
+   "show": "Y lo más raro: al cabo de una semana, otras 30 personas se unieron a ella.",
+   "clave": "30|treinta",
+   "color": "amarillo"
+  },
+  {
+   "say": "En agosto, según las crónicas, ya eran cientos bailando por las calles.",
+   "show": "En agosto, según las crónicas, ya eran cientos bailando por las calles.",
+   "clave": "cientos",
+   "color": "naranja"
+  },
+  {
+   "say": "Los médicos de la época dijeron que era sangre caliente. Y su solución fue… más baile.",
+   "show": "Los médicos de la época dijeron que era sangre caliente. Y su solución fue… más baile.",
+   "clave": "baile",
+   "color": "naranja"
+  },
+  {
+   "say": "Construyeron un escenario y contrataron músicos para que bailaran hasta curarse.",
+   "show": "Construyeron un escenario y contrataron músicos para que bailaran hasta curarse.",
+   "clave": "músicos",
+   "color": "amarillo"
+  },
+  {
+   "say": "Funcionó al revés: cada vez se unía más gente.",
+   "show": "Funcionó al revés: cada vez se unía más gente.",
+   "clave": "revés",
+   "color": "rosa"
+  },
+  {
+   "say": "Algunos cayeron agotados. Y varias crónicas hablan de muertos.",
+   "show": "Algunos cayeron agotados. Y varias crónicas hablan de muertos.",
+   "clave": "muertos",
+   "color": "rosa"
+  },
+  {
+   "say": "Al final, prohibieron la música y llevaron a los bailarines a un santuario en las montañas.",
+   "show": "Al final, prohibieron la música y llevaron a los bailarines a un santuario en las montañas.",
+   "clave": "santuario",
+   "color": "verde"
+  },
+  {
+   "say": "Allí les pusieron zapatos rojos y rezaron por ellos. En septiembre, el baile se apagó.",
+   "show": "Allí les pusieron zapatos rojos y rezaron por ellos. En septiembre, el baile se apagó.",
+   "clave": "rojos",
+   "color": "rosa"
+  },
+  {
+   "say": "¿Qué pasó de verdad? Muchos historiadores creen que fue una enfermedad psicogénica masiva.",
+   "show": "¿Qué pasó de verdad? Muchos historiadores creen que fue una enfermedad psicogénica masiva.",
+   "clave": "psicogénica",
+   "color": "verde"
+  },
+  {
+   "say": "La ciudad venía de hambre, frío y epidemias. El miedo y el estrés se contagiaron… como un baile.",
+   "show": "La ciudad venía de hambre, frío y epidemias. El miedo y el estrés se contagiaron… como un baile.",
+   "clave": "contagiaron",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Tú habrías bailado? Dímelo abajo.",
+   "show": "¿Tú habrías bailado? Dímelo abajo.",
+   "clave": "abajo",
+   "color": "amarillo"
+  }
+ ],
+ "imagenes": [],
+ "musica": {
+  "prompt": "eerie medieval folk underscore, slow hurdy-gurdy and frame drum, haunting dark strings, hypnotic repetitive rhythm, building unease, instrumental",
+  "bpm": 96,
+  "seed": 51
+ },
+ "fuentes": [
+  "John Waller, 'A Time to Dance, a Time to Die' (2008) y 'A forgotten plague' (The Lancet, 2009)",
+  "Estrasburgo, julio–septiembre 1518; Frau Troffea; escenario y músicos contratados; santuario de San Vito en Saverne con zapatos rojos",
+  "Cifra de muertos: incierta en las fuentes"
+ ]
+}
