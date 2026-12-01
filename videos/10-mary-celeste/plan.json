@@ -92,12 +92,111 @@
  "musica": {
   "prompt": "dark mysterious maritime underscore, deep cello drones, creaking ship ambience, distant ocean swells, slow tension building, haunting and suspenseful, instrumental",
   "bpm": 80,
-  "seed": 61
+  "seed": 61,
+  "elegida": "m_1"
  },
  "fuentes": [
   "Salió de Nueva York el 7-nov-1872 hacia Génova con 1.701 barriles de alcohol; 10 personas a bordo (cap. Benjamin Briggs, su mujer Sarah, su hija Sophia de 2 años y 7 tripulantes)",
   "Hallado el 4/5-dic-1872 por el Dei Gratia entre las Azores y Portugal; faltaba el bote; comida para ~6 meses",
   "Última anotación del diario: 25-nov-1872 (cerca de Santa María, Azores)",
   "9 barriles vacíos al descargar en Génova; hipótesis de vapores de alcohol (experimento de Andrea Sella, UCL, 2006)"
- ]
+ ],
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "nadie"
+   ],
+   [
+    1,
+    "celeste"
+   ],
+   [
+    2,
+    "alcohol"
+   ],
+   [
+    3,
+    "10"
+   ],
+   [
+    6,
+    "salvavidas"
+   ],
+   [
+    7,
+    "nunca"
+   ],
+   [
+    8,
+    "sangre"
+   ],
+   [
+    9,
+    "vacios"
+   ],
+   [
+    10,
+    "explotara"
+   ],
+   [
+    11,
+    "desaparecio"
+   ]
+  ],
+  "etiquetas": [
+   [
+    2,
+    "nueva"
+   ],
+   [
+    2,
+    "genova"
+   ],
+   [
+    4,
+    "azores"
+   ],
+   [
+    5,
+    "comida"
+   ],
+   [
+    5,
+    "ropa"
+   ],
+   [
+    7,
+    "ultima"
+   ],
+   [
+    8,
+    "piratas"
+   ],
+   [
+    8,
+    "motin"
+   ],
+   [
+    8,
+    "monstruos"
+   ],
+   [
+    10,
+    "vapores"
+   ],
+   [
+    13,
+    "dimelo"
+   ]
+  ],
+  "ticks": [
+   [
+    3,
+    "marineros",
+    7,
+    0.5
+   ]
+  ]
+ }
 }
