@@ -92,12 +92,103 @@
  "musica": {
   "prompt": "calm lo-fi night underscore, soft electric piano, gentle vinyl crackle, slow dreamy pads, light hypnotic beat, cozy late night mood, instrumental",
   "bpm": 78,
-  "seed": 71
+  "seed": 71,
+  "elegida": "m_0"
  },
  "fuentes": [
   "Chang et al. 2015, PNAS (Harvard/Brigham and Women's): lectores en pantalla tardaron más en dormirse, menos melatonina, menos sueño REM y más cansancio por la mañana",
   "Luz azul y supresión de melatonina (Harvard Health)",
   "'Revenge bedtime procrastination' (término popularizado en 2020)",
   "Sistema glinfático (limpieza cerebral durante el sueño) y consolidación de memoria"
- ]
+ ],
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "ahora"
+   ],
+   [
+    2,
+    "dia"
+   ],
+   [
+    3,
+    "retrasa"
+   ],
+   [
+    5,
+    "cansados"
+   ],
+   [
+    6,
+    "ves"
+   ],
+   [
+    8,
+    "hora"
+   ],
+   [
+    9,
+    "venganza"
+   ],
+   [
+    11,
+    "media"
+   ],
+   [
+    12,
+    "toca"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "melatonina"
+   ],
+   [
+    4,
+    "harvard"
+   ],
+   [
+    4,
+    "tardaron"
+   ],
+   [
+    7,
+    "video"
+   ],
+   [
+    7,
+    "mensaje"
+   ],
+   [
+    7,
+    "notificacion"
+   ],
+   [
+    10,
+    "limpia"
+   ],
+   [
+    11,
+    "brillo"
+   ],
+   [
+    11,
+    "noche"
+   ],
+   [
+    13,
+    "dimelo"
+   ]
+  ],
+  "ticks": [
+   [
+    8,
+    "nunca",
+    10,
+    1.2
+   ]
+  ]
+ }
 }
