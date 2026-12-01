@@ -1,0 +1,103 @@
+{
+ "nombre": "movilnoche",
+ "titulo": "¿Qué pasa si miras el móvil antes de dormir?",
+ "modo": "anim",
+ "frases": [
+  {
+   "say": "¿Qué le pasa a tu cerebro si miras el móvil justo antes de dormir? Probablemente lo estás haciendo ahora.",
+   "show": "¿Qué le pasa a tu cerebro si miras el móvil justo antes de dormir? Probablemente lo estás haciendo ahora.",
+   "clave": "ahora",
+   "color": "rosa"
+  },
+  {
+   "say": "Cuando se hace de noche, tu cerebro fabrica melatonina: la hormona que le dice a tu cuerpo que toca dormir.",
+   "show": "Cuando se hace de noche, tu cerebro fabrica melatonina: la hormona que le dice a tu cuerpo que toca dormir.",
+   "clave": "melatonina",
+   "color": "verde"
+  },
+  {
+   "say": "Pero la pantalla emite mucha luz azul. Y para tu cerebro, la luz azul significa una cosa: es de día.",
+   "show": "Pero la pantalla emite mucha luz azul. Y para tu cerebro, la luz azul significa una cosa: es de día.",
+   "clave": "día",
+   "color": "amarillo"
+  },
+  {
+   "say": "Así que frena la melatonina. Y el sueño se retrasa.",
+   "show": "Así que frena la melatonina. Y el sueño se retrasa.",
+   "clave": "retrasa",
+   "color": "rosa"
+  },
+  {
+   "say": "En un experimento de Harvard, quienes leyeron en una pantalla antes de dormir tardaron más en dormirse.",
+   "show": "En un experimento de Harvard, quienes leyeron en una pantalla antes de dormir tardaron más en dormirse.",
+   "clave": "Harvard",
+   "color": "amarillo"
+  },
+  {
+   "say": "Tuvieron menos sueño REM, la fase en la que sueñas. Y por la mañana estaban más cansados.",
+   "show": "Tuvieron menos sueño REM, la fase en la que sueñas. Y por la mañana estaban más cansados.",
+   "clave": "cansados",
+   "color": "rosa"
+  },
+  {
+   "say": "Pero la luz no es lo peor. Lo peor es lo que ves.",
+   "show": "Pero la luz no es lo peor. Lo peor es lo que ves.",
+   "clave": "ves",
+   "color": "naranja"
+  },
+  {
+   "say": "Cada vídeo, cada mensaje, cada notificación, mantiene tu cerebro en alerta.",
+   "show": "Cada vídeo, cada mensaje, cada notificación, mantiene tu cerebro en alerta.",
+   "clave": "alerta",
+   "color": "naranja"
+  },
+  {
+   "say": "Y como nunca se acaba, un vídeo más se convierte en una hora más.",
+   "show": "Y como nunca se acaba, un vídeo más se convierte en una hora más.",
+   "clave": "hora",
+   "color": "rosa"
+  },
+  {
+   "say": "Hasta tiene nombre: la procrastinación de venganza a la hora de dormir. Te robas horas de sueño para tener tiempo para ti.",
+   "show": "Hasta tiene nombre: la procrastinación de venganza a la hora de dormir. Te robas horas de sueño para tener tiempo para ti.",
+   "clave": "venganza",
+   "color": "amarillo"
+  },
+  {
+   "say": "El problema es que mientras duermes, tu cerebro se limpia y guarda lo que has aprendido. Y si duermes menos, hace menos.",
+   "show": "El problema es que mientras duermes, tu cerebro se limpia y guarda lo que has aprendido. Y si duermes menos, hace menos.",
+   "clave": "limpia",
+   "color": "verde"
+  },
+  {
+   "say": "El truco: deja el móvil media hora antes de dormir. O al menos, baja el brillo y activa el modo noche.",
+   "show": "El truco: deja el móvil media hora antes de dormir. O al menos, baja el brillo y activa el modo noche.",
+   "clave": "media|hora",
+   "color": "verde"
+  },
+  {
+   "say": "Y si estás viendo esto en la cama… ya sabes lo que toca.",
+   "show": "Y si estás viendo esto en la cama… ya sabes lo que toca.",
+   "clave": "cama",
+   "color": "rosa"
+  },
+  {
+   "say": "¿A qué hora sueltas el móvil tú? Dímelo abajo.",
+   "show": "¿A qué hora sueltas el móvil tú? Dímelo abajo.",
+   "clave": "abajo",
+   "color": "amarillo"
+  }
+ ],
+ "imagenes": [],
+ "musica": {
+  "prompt": "calm lo-fi night underscore, soft electric piano, gentle vinyl crackle, slow dreamy pads, light hypnotic beat, cozy late night mood, instrumental",
+  "bpm": 78,
+  "seed": 71
+ },
+ "fuentes": [
+  "Chang et al. 2015, PNAS (Harvard/Brigham and Women's): lectores en pantalla tardaron más en dormirse, menos melatonina, menos sueño REM y más cansancio por la mañana",
+  "Luz azul y supresión de melatonina (Harvard Health)",
+  "'Revenge bedtime procrastination' (término popularizado en 2020)",
+  "Sistema glinfático (limpieza cerebral durante el sueño) y consolidación de memoria"
+ ]
+}
