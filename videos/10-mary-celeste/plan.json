@@ -1,0 +1,103 @@
+{
+ "nombre": "celeste",
+ "titulo": "El misterio del Mary Celeste",
+ "modo": "anim",
+ "frases": [
+  {
+   "say": "En mil ochocientos setenta y dos encontraron un barco navegando solo en mitad del océano. Sin nadie a bordo.",
+   "show": "En 1872 encontraron un barco navegando solo en mitad del océano. Sin nadie a bordo.",
+   "clave": "nadie",
+   "color": "rosa"
+  },
+  {
+   "say": "Se llamaba Mary Celeste.",
+   "show": "Se llamaba Mary Celeste.",
+   "clave": "Celeste",
+   "color": "amarillo"
+  },
+  {
+   "say": "Había salido de Nueva York rumbo a Génova con mil setecientos barriles de alcohol.",
+   "show": "Había salido de Nueva York rumbo a Génova con 1.700 barriles de alcohol.",
+   "clave": "alcohol",
+   "color": "naranja"
+  },
+  {
+   "say": "A bordo iban diez personas: el capitán, su mujer, su hija de dos años y siete marineros.",
+   "show": "A bordo iban 10 personas: el capitán, su mujer, su hija de 2 años y 7 marineros.",
+   "clave": "10|diez",
+   "color": "amarillo"
+  },
+  {
+   "say": "Un mes después, otro barco lo encontró cerca de las Azores, con las velas puestas.",
+   "show": "Un mes después, otro barco lo encontró cerca de las Azores, con las velas puestas.",
+   "clave": "Azores",
+   "color": "verde"
+  },
+  {
+   "say": "Subieron a bordo. Comida para seis meses, agua, ropa, objetos personales… todo seguía allí.",
+   "show": "Subieron a bordo. Comida para 6 meses, agua, ropa, objetos personales… todo seguía allí.",
+   "clave": "allí",
+   "color": "rosa"
+  },
+  {
+   "say": "Solo faltaba una cosa: el bote salvavidas.",
+   "show": "Solo faltaba una cosa: el bote salvavidas.",
+   "clave": "salvavidas",
+   "color": "naranja"
+  },
+  {
+   "say": "La última nota del diario de a bordo era de diez días antes. Y nunca más se supo de ellos.",
+   "show": "La última nota del diario de a bordo era de 10 días antes. Y nunca más se supo de ellos.",
+   "clave": "nunca",
+   "color": "rosa"
+  },
+  {
+   "say": "Se habló de piratas, de un motín, hasta de monstruos marinos. Pero no había ni una gota de sangre.",
+   "show": "Se habló de piratas, de un motín, hasta de monstruos marinos. Pero no había ni una gota de sangre.",
+   "clave": "sangre",
+   "color": "rosa"
+  },
+  {
+   "say": "La pista más fuerte está en la bodega: nueve barriles de alcohol estaban vacíos.",
+   "show": "La pista más fuerte está en la bodega: 9 barriles de alcohol estaban vacíos.",
+   "clave": "vacíos",
+   "color": "amarillo"
+  },
+  {
+   "say": "Si el capitán olió vapores, pudo temer que el barco explotara… y huir al bote.",
+   "show": "Si el capitán olió vapores, pudo temer que el barco explotara… y huir al bote.",
+   "clave": "explotara",
+   "color": "naranja"
+  },
+  {
+   "say": "Pero el barco nunca explotó. Y el bote, con diez personas, desapareció en el océano.",
+   "show": "Pero el barco nunca explotó. Y el bote, con 10 personas, desapareció en el océano.",
+   "clave": "desapareció",
+   "color": "rosa"
+  },
+  {
+   "say": "Huyeron de un peligro que quizás nunca existió.",
+   "show": "Huyeron de un peligro que quizás nunca existió.",
+   "clave": "existió",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Tú qué crees que pasó? Dímelo abajo.",
+   "show": "¿Tú qué crees que pasó? Dímelo abajo.",
+   "clave": "abajo",
+   "color": "amarillo"
+  }
+ ],
+ "imagenes": [],
+ "musica": {
+  "prompt": "dark mysterious maritime underscore, deep cello drones, creaking ship ambience, distant ocean swells, slow tension building, haunting and suspenseful, instrumental",
+  "bpm": 80,
+  "seed": 61
+ },
+ "fuentes": [
+  "Salió de Nueva York el 7-nov-1872 hacia Génova con 1.701 barriles de alcohol; 10 personas a bordo (cap. Benjamin Briggs, su mujer Sarah, su hija Sophia de 2 años y 7 tripulantes)",
+  "Hallado el 4/5-dic-1872 por el Dei Gratia entre las Azores y Portugal; faltaba el bote; comida para ~6 meses",
+  "Última anotación del diario: 25-nov-1872 (cerca de Santa María, Azores)",
+  "9 barriles vacíos al descargar en Génova; hipótesis de vapores de alcohol (experimento de Andrea Sella, UCL, 2006)"
+ ]
+}
