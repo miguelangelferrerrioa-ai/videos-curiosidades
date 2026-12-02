@@ -17,3 +17,13 @@ Y gira AL REVÉS: allí el Sol sale por el OESTE. / Un día más largo que un A�
 atmosférico aditivo; el Sol como única luz puntual (terminador marcado). Cámara: órbita lenta cerca de Venus por el lado iluminado
 → se eleva para ver el Sol y la órbita cian que se dibuja mientras Venus avanza → vuelve a Venus (bucle). Contadores futuristas
 que suben (225 / 243 días) y un punto rosa en la superficie para ver el giro retrógrado. Subtítulos limpios, claves en cian.
+
+## 3 · ¿Qué pasaría si…? — What If (`Demo3QuePasaria`, 24 s)
+**Tema:** «¿Y si la Luna desapareciera ahora?»
+**Guion:** ¿Y si la LUNA desapareciera AHORA? / Las MAREAS caerían a UN TERCIO. / Media vida marina, SIN HOGAR. /
+El eje de la Tierra empezaría a TAMBALEARSE… / …GLACIACIONES y DESIERTOS extremos. / Y las noches serían TOTALMENTE NEGRAS.
+**Animación:** playa nocturna tranquila (azules cotidianos, olas que respiran, reflejo de la Luna) → la Luna estalla en luz:
+flash, 3 ondas expansivas, 40 partículas y camera shake → el mar baja bajo la línea «marea de hoy» (−⅔) dejando peces en la
+arena mientras el cielo vira a morado → la Tierra desde el espacio con el eje tambaleándose (contador de grados), casquetes de
+hielo que crecen y continentes que se vuelven desierto; fondo a rojo y segundo shake → noche negra total con silueta; la Luna
+vuelve a asomar (bucle). Claves en amarillo y luego en naranja de alerta.
