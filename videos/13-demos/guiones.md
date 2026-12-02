@@ -48,3 +48,13 @@ Silueta de perfil sin contornos con una red neuronal violeta por la que viajan p
 zoom a la cabeza: el cerebelo (espiral giratoria) se transforma en un ojo que «predice» y emite una onda cian → la onda real
 (coral) llega en contrafase y la suma se aplana: «SEÑAL: 0» → espejo: dos siluetas enfrentadas, la mano de OTRO dispara una
 onda coral enorme: «¡COSQUILLAS!». Cada cambio de escena entra con desenfoque que se aclara (transición hipnótica).
+
+## 6 · Tecnología e internet — UI dark mode (`Demo6Tecno`, 24 s)
+**Tema:** «Cada minuto se suben 500 horas de vídeo a YouTube».
+**Guion:** Cada MINUTO se suben 500 HORAS de vídeo. / Desde todo el planeta, SIN PARAR. / Son 30.000 horas cada hora. /
+Para ver lo de UN SOLO DÍA… / …necesitarías 82 AÑOS. / Por eso decide un ALGORITMO. (500 × 1.440 = 720.000 h/día ÷ 8.760 = 82 años.)
+**Animación:** cuadrícula que se desplaza sobre negro carbón; ventana flotante «upload_queue» con 5 subidas y barras verde
+ciber/azul eléctrico, contador gigante con glow que sube a 500 (bezier enérgica 0.16,1,0.3,1) → red de 34 nodos que se encienden
+en cadena desde el centro con paquetes de datos viajando y tarjeta «30.000 h» → terminal «calc.sh» escribiendo el cálculo con
+cursor parpadeante, «82 AÑOS SIN DORMIR» y barra de vida → lluvia de código y embudo del algoritmo: cientos de vídeos entran, casi
+ninguno sale a «TU FEED». Sin logos de marcas.
