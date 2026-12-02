@@ -1,5 +1,6 @@
 import React from 'react';import {Composition} from 'remotion';
 import {SinDormir} from './SinDormir';import D from './sin-dormir.json';
+import {Demo4Animales} from './demos/Demo4Animales';
 import {Demo3QuePasaria} from './demos/Demo3QuePasaria';
 import {Demo2Espacio} from './demos/Demo2Espacio';
 import {Demo1Historia} from './demos/Demo1Historia';
@@ -19,6 +20,7 @@ export const Root:React.FC=()=><>
 <Composition id="AbejasPapel" component={AbejasPapel} durationInFrames={Math.ceil(AB.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="AbejasTres" component={AbejasTres} durationInFrames={Math.ceil(AB.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="Demo1Historia" component={Demo1Historia} durationInFrames={750} fps={30} width={1080} height={1920}/>
+<Composition id="Demo4Animales" component={Demo4Animales} durationInFrames={720} fps={30} width={1080} height={1920}/>
 <Composition id="Demo3QuePasaria" component={Demo3QuePasaria} durationInFrames={720} fps={30} width={1080} height={1920}/>
 <Composition id="Demo2Espacio" component={Demo2Espacio} durationInFrames={720} fps={30} width={1080} height={1920}/>
 </>;

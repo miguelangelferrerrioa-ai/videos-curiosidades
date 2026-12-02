@@ -27,3 +27,14 @@ flash, 3 ondas expansivas, 40 partículas y camera shake → el mar baja bajo la
 arena mientras el cielo vira a morado → la Tierra desde el espacio con el eje tambaleándose (contador de grados), casquetes de
 hielo que crecen y continentes que se vuelven desierto; fondo a rojo y segundo shake → noche negra total con silueta; la Luna
 vuelve a asomar (bucle). Claves en amarillo y luego en naranja de alerta.
+
+## 4 · Animales y naturaleza — flat orgánico (`Demo4Animales`, 24 s)
+**Tema:** «El pulpo tiene tres corazones y sangre azul».
+**Guion:** El PULPO tiene TRES CORAZONES. / Dos bombean a las BRANQUIAS… / …y uno, al RESTO del CUERPO. / Su sangre es AZUL: lleva
+COBRE, no hierro. / Y al nadar, su corazón principal se PARA. / Tres CORAZONES. (hemocianina con cobre; el corazón sistémico se
+detiene al nadar.)
+**Animación:** fondo marino que respira: rayos de luz filtrada que oscilan, burbujas que suben, algas que se mecen, rocas y
+sombra de contacto bajo el pulpo. Pulpo vectorial sin contornos (degradado radial, brillo, manchas), 8 tentáculos afilados que
+ondulan, respiración del manto y parpadeo. Zoom suave a «rayos X»: los 3 corazones laten (los 2 branquiales desfasados) y el
+flujo azul corre por los vasos → partículas de sangre azul hasta el símbolo Cu → nada hacia arriba (tentáculos juntos) y el
+corazón principal se apaga en gris → vuelve a latir y a su sitio (bucle). Claves en verde agua.
