@@ -25,7 +25,7 @@ export const Subs: React.FC<{ms: number; ws: W[]; top?: number; color?: string; 
   const dichas = ws.filter(w => w.t <= ms);
   if (!dichas.length) return null;
   const ult = dichas[dichas.length - 1];
-  if (ms - ult.t > 1600) return null;
+  if (ms - ult.t > 3200) return null;
   const grupo = dichas.filter(w => w.g === ult.g);
   return <div style={{position: 'absolute', top, left: 60, right: 60, textAlign: 'center', fontFamily: font, fontWeight: 900, fontSize: size, lineHeight: 1.05, letterSpacing: -2}}>
     {grupo.map((w, i) => {const p = tw(ms, w.t, rebote ? 220 : 90);

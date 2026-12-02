@@ -38,3 +38,13 @@ sombra de contacto bajo el pulpo. Pulpo vectorial sin contornos (degradado radia
 ondulan, respiración del manto y parpadeo. Zoom suave a «rayos X»: los 3 corazones laten (los 2 branquiales desfasados) y el
 flujo azul corre por los vasos → partículas de sangre azul hasta el símbolo Cu → nada hacia arriba (tentáculos juntos) y el
 corazón principal se apaga en gris → vuelve a latir y a su sitio (bucle). Claves en verde agua.
+
+## 5 · Psicología y mente — minimalismo surrealista (`Demo5Mente`, 24 s)
+**Tema:** «¿Por qué no puedes hacerte cosquillas a ti mismo?»
+**Guion:** ¿Por qué no puedes hacerte COSQUILLAS a ti mismo? / Tu CEREBELO PREDICE cada movimiento tuyo… / …y CANCELA la sensación
+antes de que llegue. / Solo funcionan si vienen de OTRO. / Inténtalo: IMPOSIBLE.
+**Animación:** fondo índigo con anillos concéntricos infinitos y formas geométricas desenfocadas flotando (profundidad).
+Silueta de perfil sin contornos con una red neuronal violeta por la que viajan pulsos cian; la mano propia (coral) se acerca →
+zoom a la cabeza: el cerebelo (espiral giratoria) se transforma en un ojo que «predice» y emite una onda cian → la onda real
+(coral) llega en contrafase y la suma se aplana: «SEÑAL: 0» → espejo: dos siluetas enfrentadas, la mano de OTRO dispara una
+onda coral enorme: «¡COSQUILLAS!». Cada cambio de escena entra con desenfoque que se aclara (transición hipnótica).
