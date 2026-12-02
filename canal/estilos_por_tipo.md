@@ -75,3 +75,13 @@ Actúa como un divulgador científico y diseñador gráfico especializado en qu�
   sin contornos negros.
 - MOVIMIENTO: efervescencia, vapor que sube suave, moléculas que rebotan con elasticidad y zooms fluidos del objeto entero al
   nivel molecular.
+
+## 9. Récords y escalas (lo más grande, pequeño o rápido) — infografía comparativa
+Base técnica: formato SVG del canal (zoom de `Lienzo` en negativo para el zoom-out, `blur` de `Shot` para las estelas).
+Actúa como un experto en infografías animadas y visualización comparativa de escalas y récords extremos. Reglas:
+- ESTILO VISUAL: infografía de alto impacto centrada en la proporción: siluetas de referencia (humano, autobús, la Tierra) junto
+  al objeto gigante o diminuto, reglas métricas, líneas de medición dinámicas y marcadores de velocidad.
+- PALETA: fondos neutros o degradados limpios que no distraigan + UN acento muy llamativo (naranja neón o amarillo brillante)
+  para el elemento que rompe el récord. Sin contornos negros.
+- MOVIMIENTO: zoom out continuo ("infinito") para revelar tamaños colosales, o barridos horizontales rapidísimos con estelas
+  (motion blur) para mostrar velocidad.
