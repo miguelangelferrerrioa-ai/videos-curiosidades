@@ -29,7 +29,7 @@ const groups = (ws: Wd[]) => {
   return out;
 };
 
-export const Captions: React.FC<{frases: Fr[]; fps?: number; y?: number; size?: number}> = ({frases, fps = 30, y = 360, size = 84}) => {
+export const Captions: React.FC<{frases: Fr[]; fps?: number; y?: number; size?: number; claro?: boolean; font?: string}> = ({frases, fps = 30, y = 360, size = 84, claro, font}) => {
   const t = useCurrentFrame() / fps;
   const fr = frases.find((f, i) => t >= f.words[0]?.a - 0.05 && t < (frases[i + 1]?.words[0]?.a ?? f.b + 0.6) - 0.05);
   if (!fr) return null;
@@ -40,13 +40,13 @@ export const Captions: React.FC<{frases: Fr[]; fps?: number; y?: number; size?: 
   const sc = interpolate(t, [g0, g0 + 0.22], [0.9, 1], {...cl, easing: BACK}), op = interpolate(t, [g0, g0 + 0.12], [0, 1], cl);
   const claves = (fr.clave || '').split('|').map(nz).filter(Boolean), emph = COL[fr.color || 'amarillo'];
   return <div style={{position: 'absolute', top: y, left: 60, right: 60, textAlign: 'center', transform: `scale(${sc})`, opacity: op,
-    fontFamily: '"Inter Display", Inter, sans-serif', fontWeight: 900, fontSize: size, lineHeight: 1.15, letterSpacing: -1}}>
+    fontFamily: font || '"Inter Display", Inter, sans-serif', fontWeight: 900, fontSize: size, lineHeight: 1.15, letterSpacing: -1}}>
     {g.map(i => {
       const w = fr.words[i], said = t >= w.a, key = claves.some(c => nz(w.w).includes(c));
       const k = key ? interpolate(t, [w.a, w.a + 0.12], [0, 1], cl) : 0;
       const pop = key ? interpolate(t, [w.a, w.a + 0.1, w.a + 0.25], [1, 1.12, 1.04], cl) : 1;
-      return <span key={i} style={{display: 'inline-block', margin: '0 .16em', color: k > 0.5 ? emph : '#FFFFFF', opacity: said ? 1 : 0.55,
-        transform: `scale(${pop})`, textShadow: '0 4px 18px rgba(8,6,30,.75), 0 1px 3px rgba(8,6,30,.6)'}}>{w.w.toUpperCase()}</span>;
+      return <span key={i} style={{display: 'inline-block', margin: '0 .16em', color: k > 0.5 ? emph : claro ? '#1F1B2E' : '#FFFFFF', opacity: said ? 1 : 0.55,
+        transform: `scale(${pop})`, textShadow: claro ? '0 2px 0 rgba(255,255,255,.8)' : '0 4px 18px rgba(8,6,30,.75), 0 1px 3px rgba(8,6,30,.6)'}}>{w.w.toUpperCase()}</span>;
     })}
   </div>;
 };
