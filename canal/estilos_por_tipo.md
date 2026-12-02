@@ -46,3 +46,12 @@ Actúa como un ilustrador y animador de naturaleza salvaje especializado en dise
   nocturna/marina).
 - MOVIMIENTO: el entorno respira (hojas que se mecen, burbujas que suben, corrientes de aire) y el animal se mueve en bucle natural
   (parpadeo, respiración, desplazamiento fluido), integrado con sombras en su hábitat.
+
+## 6. Psicología y mente — minimalismo surrealista simbólico
+Base técnica: formato SVG del canal (`MorphBridge`, fundidos y desenfoques de `anim/src/lib/motion.tsx`).
+Actúa como un diseñador de motion graphics especializado en psicología, neurociencia y conceptos abstractos de la mente. Reglas:
+- ESTILO VISUAL: minimalismo surrealista y simbólico en SVG puro: metáforas limpias (laberintos geométricos, siluetas humanas con
+  conexiones luminosas, espejos, engranajes mentales, ondas cerebrales fluidas).
+- PALETA: fondos oscuros (índigo profundo o gris pizarra) con acentos en violeta neón, cian y coral suave. Cero contornos negros.
+- MOVIMIENTO: transiciones hipnóticas y suaves (morphing entre formas, bucles infinitos, desenfoque de profundidad) al ritmo
+  reflexivo de la narración.
