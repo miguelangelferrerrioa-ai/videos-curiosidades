@@ -1,5 +1,8 @@
 import React from 'react';import {Composition} from 'remotion';
 import {SinDormir} from './SinDormir';import D from './sin-dormir.json';
+import {PruebaFlamencos} from './pruebas/PruebaFlamencos';
+import {PruebaNeutrones} from './pruebas/PruebaNeutrones';
+import {PruebaCleopatra} from './pruebas/PruebaCleopatra';
 import {Demo10Cuerpo} from './demos/Demo10Cuerpo';
 import {Demo9Miedo} from './demos/Demo9Miedo';
 import {Demo8Records} from './demos/Demo8Records';
@@ -26,6 +29,9 @@ export const Root:React.FC=()=><>
 <Composition id="AbejasPapel" component={AbejasPapel} durationInFrames={Math.ceil(AB.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="AbejasTres" component={AbejasTres} durationInFrames={Math.ceil(AB.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="Demo1Historia" component={Demo1Historia} durationInFrames={750} fps={30} width={1080} height={1920}/>
+<Composition id="PruebaFlamencos" component={PruebaFlamencos} durationInFrames={1188} fps={30} width={1080} height={1920}/>
+<Composition id="PruebaNeutrones" component={PruebaNeutrones} durationInFrames={1188} fps={30} width={1080} height={1920}/>
+<Composition id="PruebaCleopatra" component={PruebaCleopatra} durationInFrames={1188} fps={30} width={1080} height={1920}/>
 <Composition id="Demo10Cuerpo" component={Demo10Cuerpo} durationInFrames={720} fps={30} width={1080} height={1920}/>
 <Composition id="Demo9Miedo" component={Demo9Miedo} durationInFrames={720} fps={30} width={1080} height={1920}/>
 <Composition id="Demo8Records" component={Demo8Records} durationInFrames={720} fps={30} width={1080} height={1920}/>

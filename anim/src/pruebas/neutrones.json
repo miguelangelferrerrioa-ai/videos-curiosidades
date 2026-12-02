@@ -1,0 +1,13 @@
+{"planos": [0,1800,3600,5400,7200,9000,10800,12600,14400,16200,18000,19800,21600,23400,25200,27000,28800,30600,32400,34200,36000,37800,39600],
+ "subs": [[0,"Una *cucharadita* de esto pesa más que toda la *humanidad*."],[3600,"Es una *estrella* de *neutrones*."],
+  [5400,"Lo que queda cuando una estrella gigante *explota*."],[9000,"Más masa que el *Sol*…"],[10800,"…aplastada en una bola de solo *20* *km*."],
+  [14400,"Del tamaño de una *ciudad*."],[16200,"Una cucharadita pesaría *1.000* *millones* de toneladas."],[19800,"Más que *8.000* *millones* de personas juntas."],
+  [23400,"Y gira hasta *700* veces por *segundo*."],[27000,"Si cayeras, llegarías a *100.000* *km* por segundo."],
+  [30600,"Y su magnetismo es *billones* de veces el de la Tierra."],[34200,"Una cucharadita… más que toda la *humanidad*."]],
+ "sfx": [[200,"shimmers/shimmer-medium-bright",0.5],[1900,"booms-and-bass/bass-808-short",0.55],[3700,"booms-and-bass/boom-hit-medium",0.6],
+  [5500,"risers-and-fallers/riser-1s-strong",0.45],[7250,"cinematic-hits/cinematic-thunder-massive",0.7],[9100,"shimmers/shimmer-short-bright",0.45],
+  [10900,"shape-changes/transform-shrink",0.55],[12700,"data/data-bar-grow",0.45],[13500,"data/data-number-land",0.5],[14500,"impacts/impact-medium-soft",0.5],
+  [16300,"pops/pop-medium-in",0.45],[18100,"data/data-countup-medium",0.45],[19300,"data/data-number-land",0.55],[19900,"cinematic-hits/cinematic-slam-big",0.55],
+  [21700,"data/data-countup-short",0.45],[22500,"data/data-number-land",0.5],[23500,"bounce-spin-zoom/move-spin",0.5],[25300,"time/time-clock-fast",0.4],
+  [27100,"whooshes/whoosh-slow-hard",0.55],[28900,"data/data-countup-short",0.45],[29700,"booms-and-bass/boom-drop-medium",0.55],
+  [30700,"digital/digital-interference",0.4],[32500,"digital/digital-power-down",0.4],[34300,"shimmers/shimmer-medium-bright",0.5],[36100,"booms-and-bass/bass-808-short",0.55],[37900,"booms-and-bass/boom-hit-medium",0.6]]}

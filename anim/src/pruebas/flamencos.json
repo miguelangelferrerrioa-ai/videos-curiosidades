@@ -1,0 +1,11 @@
+{"planos": [0,1800,3600,5400,7200,9000,10800,12600,14400,16200,18000,19800,21600,23400,25200,27000,28800,30600,32400,34200,36000,37800,39600],
+ "subs": [[0,"Los *flamencos* no nacen *rosas*."],[3600,"Nacen *grises*."],[5400,"Su color sale de lo que *comen*."],
+  [9000,"Algas y gambitas llenas de *carotenoides*…"],[12600,"…el mismo pigmento que tiñe la *zanahoria*."],[16200,"Su *hígado* lo transforma…"],
+  [18000,"…y lo lleva a las *plumas*."],[21600,"Si dejan de comerlo, se vuelven *blancos*."],[25200,"Por eso en los zoos les dan *pigmento* extra."],
+  [28800,"Cuanto más *rosa*, más sano…"],[30600,"…y más *atractivo* para la pareja."],[34200,"Eres lo que comes… *literalmente*."],[37800,"Los flamencos no nacen *rosas*."]],
+ "sfx": [[200,"notifications/notification-success-pluck",0.45],[1900,"pops/pop-small-in",0.45],[3700,"pops/pop-large-in",0.5],[5500,"everyday-props/props-splash",0.45],
+  [7300,"pops/pop-small-bubble",0.4],[7800,"pops/pop-small-bubble",0.35],[8300,"pops/pop-medium-bubble",0.4],[9100,"appear-and-vanish/appear-materialise",0.45],
+  [10900,"shape-changes/transform-morph",0.45],[12700,"pops/pop-medium-in",0.45],[14500,"shape-changes/transform-fill",0.45],[16300,"digital/digital-process-subtle",0.4],
+  [18100,"shimmers/shimmer-medium-sparkle",0.45],[19900,"shape-changes/transform-fill",0.45],[21700,"risers-and-fallers/faller-1s-soft",0.5],[23500,"notifications/notification-failure-deflate",0.45],
+  [25300,"money/money-coin-drop",0.4],[27100,"shimmers/shimmer-short-bright",0.45],[28900,"data/data-bar-grow",0.45],[30700,"notifications/notification-success-sparkle",0.45],
+  [32500,"celebration/celebration-popper",0.4],[34300,"booms-and-bass/boom-hit-soft",0.55],[36100,"everyday-props/props-splash",0.4],[37900,"notifications/notification-success-pluck",0.45]]}
