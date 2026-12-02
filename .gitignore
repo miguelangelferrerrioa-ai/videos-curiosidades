@@ -31,3 +31,5 @@ videos/*/final_anim.mp4
 videos/*/prueba_*.mp4
 videos/13-demos/*.mp4
 videos/14-pruebas/*.mp4
+.venv-kokoro/
+videos/*/voz_kokoro/
