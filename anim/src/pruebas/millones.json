@@ -1,0 +1,13 @@
+{"planos": [0,39600],
+ "subs": [[0,"¿Cuánto es *mil* *millones*?"],[1800,"Cuenta un número por *segundo*."],[3600,"*Mil* segundos: *17* minutos."],[7200,"Un *millón*: *11* *días*."],
+  [10800,"*Mil* *millones*: *31* *años*."],[14400,"Media vida contando sin *dormir*."],[18000,"¿Y un *billón*?"],[19800,"*31.700* *años*."],
+  [23400,"Más que toda la historia *escrita*."],[27000,"Cuando empezaste a contar… había *mamuts*."],[30600,"Un *millón* y un *billón*… no se parecen en *nada*."],
+  [34200,"Los números grandes *engañan*."],[37800,"¿Cuánto es *mil* *millones*?"]],
+ "sfx": [[100,"digital/digital-power-up",0.4],[1900,"time/time-clock-fast",0.35],[3650,"data/data-bar-grow",0.5],[4700,"data/data-number-land",0.45],
+  [5450,"bounce-spin-zoom/move-zoom-out",0.4],[7250,"whooshes/whoosh-slow-medium",0.45],[7600,"data/data-bar-grow",0.5],[8900,"data/data-number-land",0.5],
+  [10850,"whooshes/whoosh-slow-hard",0.5],[11200,"risers-and-fallers/riser-2s-soft",0.4],[13200,"booms-and-bass/boom-hit-medium",0.55],
+  [14450,"data/data-bar-grow",0.45],[16250,"bounce-spin-zoom/move-spin",0.4],[18050,"risers-and-fallers/riser-2s-strong",0.45],
+  [19850,"cinematic-hits/cinematic-slam-massive",0.6],[20300,"booms-and-bass/bass-rumble-medium",0.45],[21650,"bounce-spin-zoom/move-zoom-out",0.4],
+  [23450,"data/data-bar-grow",0.45],[25250,"interface/click-latch-medium",0.35],[27050,"booms-and-bass/boom-drop-soft",0.5],[28850,"whooshes/whoosh-medium-soft",0.4],
+  [30650,"bounce-spin-zoom/move-zoom-in",0.45],[32450,"whooshes/whoosh-slow-medium",0.45],[34250,"digital/digital-glitch-subtle",0.4],[36050,"bounce-spin-zoom/move-spin",0.4],
+  [37850,"reverse-whooshes/reverse-whoosh-medium-soft",0.45]]}

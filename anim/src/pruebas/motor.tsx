@@ -40,18 +40,28 @@ export const Video: React.FC<{datos: Datos; planos: Plano[]; acento: string; fon
   </AbsoluteFill>;
 };
 
-// subtítulos: 2–3 palabras grandes; la clave entra con escala 1.45→1 y en color de acento
-const Subs: React.FC<{ms: number; subs: [number, string][]; acento: string; sombra: string}> = ({ms, subs, acento, sombra}) => {
+// subtítulos: 2–3 palabras grandes. Modos: 'pop' (clave escala 1.45→1 en color), 'caja' (clave sobre bloque de color que se
+// despliega), 'maquina' (letra a letra con cursor), 'corte' (palabras que entran cortadas desde abajo con máscara).
+export const Subs: React.FC<{ms: number; subs: [number, string][]; acento: string; sombra?: string; modo?: 'pop' | 'caja' | 'maquina' | 'corte'; top?: number; size?: number; tintaCaja?: string}> =
+  ({ms, subs, acento, sombra = 'rgba(0,0,0,.85)', modo = 'pop', top = 1300, size = 96, tintaCaja = '#0B0B12'}) => {
   const ws: {t: number; w: string; k: boolean; g: number}[] = []; let g = 0;
   subs.forEach(([t0, s], n) => {const p = s.split(' '), fin = subs[n + 1]?.[0] ?? t0 + p.length * 330, paso = Math.min(330, (fin - t0 - 150) / p.length);
     p.forEach((w, j) => {if (j && j % 3 === 0) g++; ws.push({t: t0 + j * paso, w: w.replace(/\*/g, ''), k: w.includes('*'), g});}); g++;});
   const dichas = ws.filter(w => w.t <= ms); if (!dichas.length) return null;
   const ult = dichas[dichas.length - 1]; if (ms - ult.t > 2500) return null;
-  return <div style={{position: 'absolute', top: 1300, left: 50, right: 50, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 96, lineHeight: 1.08, letterSpacing: -1}}>
-    {dichas.filter(w => w.g === ult.g).map((w, j) => {const p = tw(ms, w.t, w.k ? 320 : 200);
+  return <div style={{position: 'absolute', top, left: 50, right: 50, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.12, letterSpacing: -1}}>
+    {dichas.filter(w => w.g === ult.g).map((w, j) => {
+      const p = tw(ms, w.t, w.k ? 320 : 200), txt = w.k ? w.w.toUpperCase() : w.w, sh = `0 6px 0 ${sombra}, 0 10px 30px ${sombra}`;
+      if (modo === 'caja') return <span key={j} style={{display: 'inline-block', margin: '0 .12em', position: 'relative', padding: w.k ? '0 .18em' : 0, opacity: Math.min(1, p * 3),
+        color: w.k ? tintaCaja : '#FFFFFF', textShadow: w.k ? 'none' : sh, transform: w.k ? `rotate(${-2 * p}deg)` : `translateY(${(1 - p) * 20}px)`}}>
+        {w.k && <span style={{position: 'absolute', inset: '.08em 0', background: acento, borderRadius: 10, transform: `scaleX(${p})`, transformOrigin: 'left', zIndex: -1}} />}{txt}</span>;
+      if (modo === 'maquina') {const n = Math.floor(txt.length * tw(ms, w.t, Math.min(300, txt.length * 45), (x: number) => x));
+        return <span key={j} style={{display: 'inline-block', margin: '0 .14em', color: w.k ? acento : '#FFFFFF', textShadow: w.k ? `${sh}, 0 0 30px ${acento}` : sh}}>{txt.slice(0, n)}{n < txt.length && <span style={{opacity: 0.6}}>▌</span>}</span>;}
+      if (modo === 'corte') return <span key={j} style={{display: 'inline-block', margin: '0 .14em', overflow: 'hidden', verticalAlign: 'bottom', paddingBottom: '.06em'}}>
+        <span style={{display: 'inline-block', transform: `translateY(${(1 - p) * 110}%) skewY(${(1 - p) * 8}deg)`, color: w.k ? acento : '#FFFFFF', textShadow: w.k ? `0 0 40px ${acento}aa` : 'none'}}>{txt}</span></span>;
       return <span key={j} style={{display: 'inline-block', margin: '0 .14em', color: w.k ? acento : '#FFFFFF', opacity: Math.min(1, p * 2),
         transform: w.k ? `scale(${1.45 - 0.45 * p}) rotate(${(1 - p) * -6}deg)` : `translateY(${(1 - p) * 26}px)`,
-        textShadow: `0 6px 0 ${sombra}, 0 10px 30px ${sombra}${w.k ? `, 0 0 40px ${acento}99` : ''}`}}>{w.k ? w.w.toUpperCase() : w.w}</span>;})}
+        textShadow: `${sh}${w.k ? `, 0 0 40px ${acento}99` : ''}`}}>{txt}</span>;})}
   </div>;
 };
 

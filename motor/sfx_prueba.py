@@ -10,7 +10,8 @@ def at(n, ms, g, pico=True):
     x = load(n); x = x / (np.abs(x).max() + 1e-9) * g
     s = max(0, int((ms / 1000 - (np.argmax(np.abs(x)) / SR if pico else 0)) * SR)); mix[s:s + len(x)] += x[:len(mix) - s]
 W = ['whooshes/whoosh-fast-soft', 'swipes/swipe-fast-soft', 'whooshes/whoosh-fast-medium', 'swishes-and-zips/swish-soft']
-for i, p in enumerate(D['planos'][1:-1]): at(W[i % 4], p, .28)
+W = D.get('corte', W)
+for i, p in enumerate(D['planos'][1:-1]): at(W[i % len(W)], p, .28)
 for ms, n, g in D['sfx']: at(n, ms, g, pico=False)
 mix = mix[:int(D['planos'][-1] / 1000 * SR)]; mix *= .9 / max(.9, np.abs(mix).max())
 sf.write(sys.argv[2], mix, SR); print('ok', round(len(mix) / SR, 1), 's')
