@@ -1,6 +1,6 @@
 import React from 'react';import {Composition} from 'remotion';
 import {SinDormir} from './SinDormir';import D from './sin-dormir.json';
-import {Bostezo} from './Bostezo';import {BostezoSVG} from './BostezoSVG';import {SolSVG} from './SolSVG';import {AguaSVG} from './AguaSVG';import {MosquitosSVG} from './MosquitosSVG';import {BaileSVG} from './BaileSVG';import {CelesteSVG} from './CelesteSVG';import {MovilNocheSVG} from './MovilNocheSVG';import {AbejasPizarra} from './AbejasPizarra';import {AbejasTexto} from './AbejasTexto';import {AbejasPapel} from './AbejasPapel';import AB from './abejas.json';import MN from './movilnoche.json';import CE from './celeste.json';import BA from './baile.json';import MQ from './mosquitos.json';import AG from './agua.json';import SO from './sol.json';import B from './bostezo.json';
+import {Bostezo} from './Bostezo';import {BostezoSVG} from './BostezoSVG';import {SolSVG} from './SolSVG';import {AguaSVG} from './AguaSVG';import {MosquitosSVG} from './MosquitosSVG';import {BaileSVG} from './BaileSVG';import {CelesteSVG} from './CelesteSVG';import {MovilNocheSVG} from './MovilNocheSVG';import {AbejasPizarra} from './AbejasPizarra';import {AbejasTexto} from './AbejasTexto';import {AbejasPapel} from './AbejasPapel';import {AbejasTres} from './AbejasTres';import AB from './abejas.json';import MN from './movilnoche.json';import CE from './celeste.json';import BA from './baile.json';import MQ from './mosquitos.json';import AG from './agua.json';import SO from './sol.json';import B from './bostezo.json';
 export const Root:React.FC=()=><>
 <Composition id="SinDormir" component={SinDormir} durationInFrames={Math.ceil(D.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="Bostezo" component={Bostezo} durationInFrames={Math.ceil(B.total*30)} fps={30} width={1080} height={1920}/>
@@ -14,4 +14,5 @@ export const Root:React.FC=()=><>
 <Composition id="AbejasPizarra" component={AbejasPizarra} durationInFrames={Math.ceil(AB.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="AbejasTexto" component={AbejasTexto} durationInFrames={Math.ceil(AB.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="AbejasPapel" component={AbejasPapel} durationInFrames={Math.ceil(AB.total*30)} fps={30} width={1080} height={1920}/>
+<Composition id="AbejasTres" component={AbejasTres} durationInFrames={Math.ceil(AB.total*30)} fps={30} width={1080} height={1920}/>
 </>;
