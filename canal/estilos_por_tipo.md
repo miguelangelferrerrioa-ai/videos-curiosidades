@@ -85,3 +85,14 @@ Actúa como un experto en infografías animadas y visualización comparativa de 
   para el elemento que rompe el récord. Sin contornos negros.
 - MOVIMIENTO: zoom out continuo ("infinito") para revelar tamaños colosales, o barridos horizontales rapidísimos con estelas
   (motion blur) para mostrar velocidad.
+
+## 10. Miedo y casos reales — estilo oscuro / misterio inquietante (noir minimalista)
+Base técnica: formato SVG del canal (niebla de `vec/barco.tsx`, grano más alto, transición `fade`, subtítulos sin rebote).
+Actúa como un director de arte especializado en misterio, suspense y casos reales inquietantes (documental oscuro / thriller
+minimalista). Reglas:
+- ESTILO VISUAL: noir minimalista con vectores atmosféricos: siluetas a contraluz, niebla volumétrica sutil, luz de linterna o
+  foco aislado, grano cinematográfico y archivos/mapas oscurecidos.
+- PALETA: fría y sombría: negros profundos, gris humo, azul noche y UN único color de tensión (rojo sangre apagado o blanco frío)
+  para los puntos focales. Nada de caricaturas coloridas.
+- MOVIMIENTO: cámara lenta y tensa (acercamientos graduales a una silueta o pista), parpadeos sutiles de luz, sombras que se
+  alargan y subtítulos limpios con apariciones secas y precisas.
