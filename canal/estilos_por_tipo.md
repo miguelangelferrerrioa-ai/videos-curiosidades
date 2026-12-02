@@ -18,3 +18,12 @@ Actúa como un desarrollador gráfico 3D y experto en visualización espacial (e
   luminosas, escalas de tamaño comparativas y campos de estrellas sutiles al fondo.
 - ILUMINACIÓN: luz direccional dura que simule el Sol, sombras marcadas en planetas o naves, glow en líneas de energía o datos.
 - MOVIMIENTO: cámara en órbita constante o acercamiento suave (zoom hacia el fenómeno); subtítulos limpios y futuristas.
+
+## 3. Cuerpo humano, biología y curiosidades del mundo — estilo Kurzgesagt / vectorial complejo
+Base técnica: formato SVG del canal (`anim/src/vec/arte.tsx`, `canal/biblia_estilo.md`, referencia `BostezoSVG.tsx`).
+Actúa como un animador senior de motion graphics de divulgación científica estilo Kurzgesagt. Reglas:
+- ESTILO ARTÍSTICO: flat design vectorial complejo y pulido. CERO contornos negros (sin strokes); formas definidas por sombras
+  vectoriales suaves y degradados radiales profundos.
+- PALETA: vibrante pero sofisticada: púrpuras oscuros, rosas neón, azules eléctricos y verdes biológicos; atmósfera inmersiva.
+- DINÁMICA: todo elemento principal (células, órganos, objetos, personajes) con animación orgánica continua (latido, flotación,
+  parpadeo) e integrado en el fondo con sombras proyectadas.
