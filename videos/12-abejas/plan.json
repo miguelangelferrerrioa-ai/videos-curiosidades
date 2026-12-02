@@ -1,0 +1,100 @@
+{
+ "nombre": "abejas",
+ "titulo": "¿Y si desaparecieran las abejas?",
+ "modo": "anim",
+ "estilo_video": "pizarra",
+ "frases": [
+  {
+   "say": "Dicen que si las abejas desaparecieran, a la humanidad le quedarían cuatro años de vida.",
+   "show": "Dicen que si las abejas desaparecieran, a la humanidad le quedarían 4 años de vida.",
+   "clave": "4|cuatro",
+   "color": "amarillo"
+  },
+  {
+   "say": "Se lo atribuyen a Einstein. Pero él nunca lo dijo. Y no es verdad.",
+   "show": "Se lo atribuyen a Einstein. Pero él nunca lo dijo. Y no es verdad.",
+   "clave": "nunca",
+   "color": "rosa"
+  },
+  {
+   "say": "Lo que pasaría de verdad es más raro.",
+   "show": "Lo que pasaría de verdad es más raro.",
+   "clave": "raro",
+   "color": "naranja"
+  },
+  {
+   "say": "El trigo, el arroz y el maíz no necesitan abejas: los poliniza el viento. Así que pan no nos faltaría.",
+   "show": "El trigo, el arroz y el maíz no necesitan abejas: los poliniza el viento. Así que pan no nos faltaría.",
+   "clave": "viento",
+   "color": "verde"
+  },
+  {
+   "say": "Pero tres de cada cuatro tipos de cultivos que comemos dependen, al menos en parte, de animales polinizadores.",
+   "show": "Pero 3 de cada 4 tipos de cultivos que comemos dependen, al menos en parte, de animales polinizadores.",
+   "clave": "3|tres",
+   "color": "amarillo"
+  },
+  {
+   "say": "Adiós a casi todas las almendras. Habría muchas menos manzanas, fresas, cerezas, melones… y el café sería más caro.",
+   "show": "Adiós a casi todas las almendras. Habría muchas menos manzanas, fresas, cerezas, melones… y el café sería más caro.",
+   "clave": "almendras",
+   "color": "naranja"
+  },
+  {
+   "say": "Y hay un efecto dominó: la alfalfa que comen las vacas también la polinizan abejas. Menos alfalfa, menos leche y menos carne.",
+   "show": "Y hay un efecto dominó: la alfalfa que comen las vacas también la polinizan abejas. Menos alfalfa, menos leche y menos carne.",
+   "clave": "dominó",
+   "color": "rosa"
+  },
+  {
+   "say": "Hasta tu ropa: el algodón da más cosecha cuando lo visitan las abejas.",
+   "show": "Hasta tu ropa: el algodón da más cosecha cuando lo visitan las abejas.",
+   "clave": "algodón",
+   "color": "verde"
+  },
+  {
+   "say": "¿Y la solución? En algunas zonas de China ya la usan: personas subidas a los árboles, polinizando flor a flor con un pincel.",
+   "show": "¿Y la solución? En algunas zonas de China ya la usan: personas subidas a los árboles, polinizando flor a flor con un pincel.",
+   "clave": "pincel",
+   "color": "amarillo"
+  },
+  {
+   "say": "Es lentísimo y carísimo. Las abejas lo hacen gratis.",
+   "show": "Es lentísimo y carísimo. Las abejas lo hacen gratis.",
+   "clave": "gratis",
+   "color": "verde"
+  },
+  {
+   "say": "Y no hay solo una abeja: existen unas veinte mil especies, y muchas salvajes están en declive.",
+   "show": "Y no hay solo una abeja: existen unas 20.000 especies, y muchas salvajes están en declive.",
+   "clave": "20.000|veinte",
+   "color": "naranja"
+  },
+  {
+   "say": "Así que no nos extinguiríamos. Pero comeríamos peor, pagaríamos más… y el mundo tendría muchos menos colores.",
+   "show": "Así que no nos extinguiríamos. Pero comeríamos peor, pagaríamos más… y el mundo tendría muchos menos colores.",
+   "clave": "colores",
+   "color": "rosa"
+  },
+  {
+   "say": "¿Qué alimento echarías más de menos? Dímelo abajo.",
+   "show": "¿Qué alimento echarías más de menos? Dímelo abajo.",
+   "clave": "abajo",
+   "color": "amarillo"
+  }
+ ],
+ "imagenes": [],
+ "musica": {
+  "prompt": "light playful acoustic underscore, ukulele and soft glockenspiel, gentle hand claps, curious and warm, whiteboard explainer mood, instrumental",
+  "bpm": 104,
+  "seed": 81
+ },
+ "fuentes": [
+  "La cita de Einstein es apócrifa (sin fuente, aparece en 1994)",
+  "FAO/IPBES 2016: ~75 % de los tipos de cultivos alimentarios principales se benefician de la polinización animal; trigo, arroz y maíz se polinizan por el viento",
+  "Almendras ~100 % dependientes de abejas; manzanas, fresas, cerezas, melones, café se benefician",
+  "Alfalfa (forraje) polinizada por abejas; algodón aumenta su rendimiento con polinizadores",
+  "Polinización manual de perales en Maoxian (Sichuan, China)",
+  "~20.000 especies de abejas; declive de muchas especies silvestres (IPBES)"
+ ]
+}
