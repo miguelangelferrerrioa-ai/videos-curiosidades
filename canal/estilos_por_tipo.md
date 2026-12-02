@@ -65,3 +65,13 @@ Actúa como un diseñador UI/UX y animador especializado en visualización de da
   verde ciber, azul eléctrico y blanco puro.
 - MOVIMIENTO: animaciones rápidas y precisas (cubic-bezier enérgicas), contadores que suben a toda velocidad, barras de carga y
   conexiones de red que se iluminan en cadena.
+
+## 8. Comida y química cotidiana — vectorial apetecible con zoom microscópico
+Base técnica: formato SVG del canal (transición `zoomThrough` para entrar al nivel molecular).
+Actúa como un divulgador científico y diseñador gráfico especializado en química cotidiana y gastronomía microscópica. Reglas:
+- ESTILO VISUAL: ilustración vectorial limpia con "zoom microscópico": el alimento apetecible y pulido, y luego transiciones
+  hacia su interior (moléculas, burbujas, reacciones térmicas, estructuras celulares estilizadas).
+- PALETA: cálida, saturada y vibrante (dorados, rojos intensos, verdes frescos) sobre fondos limpios con degradados suaves,
+  sin contornos negros.
+- MOVIMIENTO: efervescencia, vapor que sube suave, moléculas que rebotan con elasticidad y zooms fluidos del objeto entero al
+  nivel molecular.
