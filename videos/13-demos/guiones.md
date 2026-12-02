@@ -68,3 +68,15 @@ parábola → aparece un grano dorado y la cámara lo atraviesa (zoomThrough ×1
 gránulos de almidón y moléculas de agua (H₂O) que rebotan cada vez más rápido; el halo pasa de crema a naranja, termómetro a
 180 ºC, las moléculas se vuelven vapor, manómetro hasta 9 atm, la imagen vibra y la cáscara se agrieta → ¡POP!: muelle elástico
 a una palomita gigante + onda blanca → se encoge y vuelve al bol (bucle). Claves en rojo.
+
+## 8 · Récords y escalas — infografía comparativa (`Demo8Records`, 24 s)
+**Tema:** «El ser vivo más grande del mundo es un hongo de 9 km²» (Armillaria ostoyae, Oregón).
+**Guion:** El ser vivo más GRANDE del mundo… / …no es una BALLENA. / Es un HONGO bajo tierra. / Ocupa 9 KM² en Oregón: / más de
+1.200 campos de fútbol. / Y tiene unos 2.400 años. / El ser vivo más GRANDE. (9,1 km² ÷ 0,714 ha por campo ≈ 1.275; edad estimada
+2.400–8.650 años.)
+**Animación:** fondo gris neutro y UN acento naranja neón (el hongo). Vista lateral con siluetas de referencia (tú 1,75 m,
+autobús 12 m, ballena azul 30 m) y una seta diminuta; zoom out continuo logarítmico (420 → 1,4 px/m) con regla métrica que se
+recalcula sola (50 cm → 100 m) y líneas de velocidad, mientras el micelio naranja crece bajo tierra en ramas cada vez más largas
+→ corte a vista cenital: un campo de fútbol detallado, zoom out sobre cientos de campos que se van pintando de naranja dentro de
+la mancha del hongo + contador «1.200 CAMPOS DE FÚTBOL» → vuelta a la vista lateral con contador «2.400 AÑOS» acercándose de nuevo
+a la seta (bucle).
