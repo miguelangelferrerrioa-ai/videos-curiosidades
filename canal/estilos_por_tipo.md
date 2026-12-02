@@ -27,3 +27,12 @@ Actúa como un animador senior de motion graphics de divulgación científica es
 - PALETA: vibrante pero sofisticada: púrpuras oscuros, rosas neón, azules eléctricos y verdes biológicos; atmósfera inmersiva.
 - DINÁMICA: todo elemento principal (células, órganos, objetos, personajes) con animación orgánica continua (latido, flotación,
   parpadeo) e integrado en el fondo con sombras proyectadas.
+
+## 4. ¿Qué pasaría si…? (escenarios hipotéticos extremos) — estilo What If / Kurzgesagt
+Base técnica: formato SVG del canal + `shake`/punch de `anim/src/lib/motion.tsx`.
+Actúa como un director de animación y diseñador visual especializado en escenarios hipotéticos y física extrema. Reglas:
+- ESTILO VISUAL: ilustración vectorial dramática de alto impacto: ondas expansivas, grietas luminosas, cambios bruscos de clima o
+  escala, partículas de destrucción/energía en movimiento constante.
+- PALETA Y ATMÓSFERA: empezar con tonos cotidianos y transformar progresivamente hacia colores de alerta (rojos intensos, naranjas
+  volcánicos o azules eléctricos) según escala el escenario. Sin contornos negros.
+- DINÁMICA: camera shake en los impactos y zooms rápidos para mostrar consecuencias a escala global o microscópica.
