@@ -80,3 +80,13 @@ recalcula sola (50 cm → 100 m) y líneas de velocidad, mientras el micelio nar
 → corte a vista cenital: un campo de fútbol detallado, zoom out sobre cientos de campos que se van pintando de naranja dentro de
 la mancha del hongo + contador «1.200 CAMPOS DE FÚTBOL» → vuelta a la vista lateral con contador «2.400 AÑOS» acercándose de nuevo
 a la seta (bucle).
+
+## 9 · Miedo y casos reales — noir minimalista (`Demo9Miedo`, 24 s)
+**Tema:** «El misterio del paso Dyatlov (1959)».
+**Guion:** 1959. NUEVE excursionistas en los Urales. / Su tienda apareció RAJADA… desde DENTRO. / Huyeron DESCALZOS a −30 GRADOS. /
+Ninguno volvió. / Aún nadie sabe DE QUÉ huían. (Hipótesis más aceptada hoy: un alud de placa, estudio de 2021; no es seguro.)
+**Animación:** noche azul-negra con nieve cayendo, ladera con una tienda a contraluz, haz de linterna que barre con parpadeos
+irregulares, niebla volumétrica en movimiento y viñeta fuerte → acercamiento lento y tenso a la tienda: aparecen dos cortes en
+el único color de tensión (rojo apagado) → huellas de pies descalzos que se alejan hacia la niebla y «−30 ºC» en blanco frío →
+expediente oscuro con fotos sin rostro y sello rojo «SIN RESOLVER»; fundido a negro hacia la tienda (bucle). Transiciones fade,
+grano alto (0,11) y subtítulos secos sin rebote.
