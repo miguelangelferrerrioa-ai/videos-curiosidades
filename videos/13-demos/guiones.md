@@ -58,3 +58,13 @@ ciber/azul eléctrico, contador gigante con glow que sube a 500 (bezier enérgic
 en cadena desde el centro con paquetes de datos viajando y tarjeta «30.000 h» → terminal «calc.sh» escribiendo el cálculo con
 cursor parpadeante, «82 AÑOS SIN DORMIR» y barra de vida → lluvia de código y embudo del algoritmo: cientos de vídeos entran, casi
 ninguno sale a «TU FEED». Sin logos de marcas.
+
+## 7 · Comida y química cotidiana — zoom microscópico (`Demo7Comida`, 24 s)
+**Tema:** «¿Por qué explotan las palomitas?»
+**Guion:** ¿Por qué EXPLOTAN las PALOMITAS? / Dentro de cada grano hay una gota de AGUA. / A 180 GRADOS se vuelve VAPOR… / …y la
+presión sube a 9 ATMÓSFERAS. / ¡POP! El almidón estalla en ESPUMA. / Por eso EXPLOTAN.
+**Animación:** bol de rayas rojas con palomitas apetecibles (brillos, sin contornos), vapor que sube y palomitas saltando en
+parábola → aparece un grano dorado y la cámara lo atraviesa (zoomThrough ×14 con destello) → corte microscópico: cáscara dorada,
+gránulos de almidón y moléculas de agua (H₂O) que rebotan cada vez más rápido; el halo pasa de crema a naranja, termómetro a
+180 ºC, las moléculas se vuelven vapor, manómetro hasta 9 atm, la imagen vibra y la cáscara se agrieta → ¡POP!: muelle elástico
+a una palomita gigante + onda blanca → se encoge y vuelve al bol (bucle). Claves en rojo.
