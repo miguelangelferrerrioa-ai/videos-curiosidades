@@ -36,3 +36,13 @@ Actúa como un director de animación y diseñador visual especializado en escen
 - PALETA Y ATMÓSFERA: empezar con tonos cotidianos y transformar progresivamente hacia colores de alerta (rojos intensos, naranjas
   volcánicos o azules eléctricos) según escala el escenario. Sin contornos negros.
 - DINÁMICA: camera shake en los impactos y zooms rápidos para mostrar consecuencias a escala global o microscópica.
+
+## 5. Animales y naturaleza — flat design orgánico
+Base técnica: formato SVG del canal (`anim/src/vec/arte.tsx`, `Motes`, `Grain`).
+Actúa como un ilustrador y animador de naturaleza salvaje especializado en diseño vectorial orgánico y limpio. Reglas:
+- ESTILO ARTÍSTICO: flat design orgánico con grano suave, luz ambiental filtrada (rayos bajo el agua o entre árboles) y formas
+  fluidas sin contornos negros.
+- PALETA: tonos naturales vibrantes (verdes selva profundos, azules abisales, amarillos cálidos o bioluminiscencia si es fauna
+  nocturna/marina).
+- MOVIMIENTO: el entorno respira (hojas que se mecen, burbujas que suben, corrientes de aire) y el animal se mueve en bucle natural
+  (parpadeo, respiración, desplazamiento fluido), integrado con sombras en su hábitat.
