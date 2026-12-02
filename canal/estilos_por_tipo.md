@@ -55,3 +55,13 @@ Actúa como un diseñador de motion graphics especializado en psicología, neuro
 - PALETA: fondos oscuros (índigo profundo o gris pizarra) con acentos en violeta neón, cian y coral suave. Cero contornos negros.
 - MOVIMIENTO: transiciones hipnóticas y suaves (morphing entre formas, bucles infinitos, desenfoque de profundidad) al ritmo
   reflexivo de la narración.
+
+## 7. Tecnología e internet — UI motion graphics / dark mode
+Base técnica: formato SVG del canal (contadores `Big`/`Count`, `EASE.out` enérgico de `anim/src/lib/motion.tsx`).
+Actúa como un diseñador UI/UX y animador especializado en visualización de datos, algoritmos e internet. Reglas:
+- ESTILO VISUAL: interfaz futurista limpia (UI motion graphics) con redes de nodos, flujos de datos, ventanas minimalistas
+  flotantes y gráficos vectoriales de alta precisión.
+- PALETA: dark mode profesional: fondo negro carbón o azul marino muy oscuro, con líneas de código, circuitos y resaltados en
+  verde ciber, azul eléctrico y blanco puro.
+- MOVIMIENTO: animaciones rápidas y precisas (cubic-bezier enérgicas), contadores que suben a toda velocidad, barras de carga y
+  conexiones de red que se iluminan en cadena.
