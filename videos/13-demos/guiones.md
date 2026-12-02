@@ -90,3 +90,14 @@ irregulares, niebla volumétrica en movimiento y viñeta fuerte → acercamiento
 el único color de tensión (rojo apagado) → huellas de pies descalzos que se alejan hacia la niebla y «−30 ºC» en blanco frío →
 expediente oscuro con fotos sin rostro y sello rojo «SIN RESOLVER»; fundido a negro hacia la tienda (bucle). Transiciones fade,
 grano alto (0,11) y subtítulos secos sin rebote.
+
+## 10 · Cuerpo humano y ciencia — Kurzgesagt (`Demo10Cuerpo`, 24 s)
+**Tema:** «Tu estómago se renueva cada pocos días».
+**Guion:** Tu ESTÓMAGO podría DIGERIRSE a sí mismo. / Su ÁCIDO llega a pH 1,5. / Lo protege una capa de MOCO… / …pero aun así,
+sus células MUEREN. / Así que renueva su pared cada 3 A 5 DÍAS. / Un estómago NUEVO cada SEMANA. (Las células de la superficie
+del epitelio gástrico se reemplazan cada 3–5 días.)
+**Animación:** fondo púrpura profundo con partículas de colores flotando; estómago rosa neón sin contornos (degradado radial,
+brillo, sombra proyectada con glow) que late, con ácido verde biológico que oleaje y burbujea dentro; píldora «pH 1,5» →
+zoomThrough a la pared: ácido arriba con gotas que atacan, capa de moco azul eléctrico que ondula, fila de células con cara
+(parpadean y respiran) sobre el tejido → las células viejas se apagan a gris con ojos en X y se desprenden; las nuevas brotan
+desde abajo con muelle elástico + «3–5 días» → zoom out al estómago dentro de la silueta del cuerpo (bucle). Claves en amarillo.
