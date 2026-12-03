@@ -6,6 +6,7 @@
 | 01 | Venus (curiosidades) | 2026-11-19 | primer vídeo; voz ElevenLabs |
 | 02 | Las últimas palabras del rover Opportunity | 2026-11-19 | formato "final trágico" (Astrum Cassini 14x, Spirit 9,4x) |
 | 03 | Voyager 1 llega a un día luz | 2026-11-20 | noticia del 18-nov; formato "final de misión" (Cassini 14,2×) |
+| 16 | La Pata de Elefante de Chernóbil | 2026-12-03 | MentesHipoteticas Chernóbil 22,5×; plantilla_guion (fondos por escena + desenfoque) |
 | 15 | La señal Wow! | 2026-12-03 | misterio/ciencia; skills aicontentskills; voz provisional Kokoro (falta Dan) |
 | 12 | ¿Y si desaparecieran las abejas? | 2026-12-02 | ESTILO PIZARRA (prueba 4/8); formato 'desapareciera' 330× |
 | 11 | ¿Qué pasa si miras el móvil antes de dormir? | 2026-12-01 | formato @1mdatos 'qué pasa si' |

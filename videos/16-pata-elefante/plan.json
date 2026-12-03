@@ -1,0 +1,141 @@
+{
+ "nombre": "pata",
+ "titulo": "La Pata de Elefante de Chernóbil",
+ "modo": "anim",
+ "frases": [
+  {
+   "say": "Hay una masa en Chernóbil tan radiactiva… que estar cinco minutos a su lado podía matarte.",
+   "show": "Hay una masa en Chernóbil tan radiactiva… que estar 5 minutos a su lado podía matarte.",
+   "clave": "radiactiva|matarte",
+   "color": "amarillo"
+  },
+  {
+   "say": "Veintiséis de abril de mil novecientos ochenta y seis. El reactor número cuatro explota.",
+   "show": "26 de abril de 1986. El reactor número 4 explota.",
+   "clave": "explota",
+   "color": "amarillo"
+  },
+  {
+   "say": "Su núcleo se funde a más de mil grados… y empieza a bajar, devorando hormigón, acero y arena.",
+   "show": "Su núcleo se funde a más de 1.000 grados… y empieza a bajar, devorando hormigón, acero y arena.",
+   "clave": "funde|bajar",
+   "color": "amarillo"
+  },
+  {
+   "say": "Ocho meses después, unos trabajadores bajan a un pasillo bajo el reactor… y la encuentran.",
+   "show": "8 meses después, unos trabajadores bajan a un pasillo bajo el reactor… y la encuentran.",
+   "clave": "encuentran",
+   "color": "amarillo"
+  },
+  {
+   "say": "Una lava negra, solidificada, con pliegues como la piel de un elefante. La llamaron: la Pata de Elefante.",
+   "show": "Una lava negra, solidificada, con pliegues como la piel de un elefante. La llamaron: la Pata de Elefante.",
+   "clave": "lava|elefante",
+   "color": "amarillo"
+  },
+  {
+   "say": "Emitía hasta diez mil roentgens por hora. Una dosis mortal… en menos de cinco minutos.",
+   "show": "Emitía hasta 10.000 roentgens por hora. Una dosis mortal… en menos de 5 minutos.",
+   "clave": "10.000|mortal",
+   "color": "amarillo"
+  },
+  {
+   "say": "Era tan dura que los taladros no podían con ella. Para sacar una muestra… le dispararon con un rifle.",
+   "show": "Era tan dura que los taladros no podían con ella. Para sacar una muestra… le dispararon con un rifle.",
+   "clave": "dura|rifle",
+   "color": "amarillo"
+  },
+  {
+   "say": "Dentro encontraron algo nuevo: cristales que no existían en la naturaleza. Hoy se llaman chernobilita.",
+   "show": "Dentro encontraron algo nuevo: cristales que no existían en la naturaleza. Hoy se llaman chernobilita.",
+   "clave": "cristales|chernobilita",
+   "color": "amarillo"
+  },
+  {
+   "say": "Hoy emite mucha menos radiación… pero sigue ahí abajo, agrietándose bajo el sarcófago. Y sigue siendo peligrosa.",
+   "show": "Hoy emite mucha menos radiación… pero sigue ahí abajo, agrietándose bajo el sarcófago. Y sigue siendo peligrosa.",
+   "clave": "sarcófago|peligrosa",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Tú bajarías a verla? Porque hay una masa en Chernóbil tan radiactiva… que estar cinco minutos a su lado podía matarte.",
+   "show": "¿Tú bajarías a verla? Porque hay una masa en Chernóbil tan radiactiva… que estar 5 minutos a su lado podía matarte.",
+   "clave": "bajarias|radiactiva",
+   "color": "amarillo"
+  }
+ ],
+ "imagenes": [],
+ "musica": {
+  "prompt": "dark industrial documentary underscore, deep sub drones, geiger counter textures, distant metallic resonances, slow ominous pulse, tension building, instrumental, no vocals",
+  "bpm": 64,
+  "seed": 86,
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "Wikipedia: Elephant's Foot (Chernobyl) — hallazgo dic-1986, 8.000–10.000 R/h, muestra a tiros de rifle, vidrio de silicato con uranio",
+  "Nautilus: 'Chernobyl's Hot Mess, the Elephant's Foot, Is Still Lethal'",
+  "Wikipedia: Chernobylite (circón con uranio formado en el corium)"
+ ],
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "matarte"
+   ],
+   [
+    1,
+    "explota"
+   ],
+   [
+    3,
+    "encuentran"
+   ],
+   [
+    4,
+    "pata"
+   ],
+   [
+    5,
+    "mortal"
+   ],
+   [
+    6,
+    "rifle"
+   ],
+   [
+    7,
+    "chernobilita"
+   ],
+   [
+    9,
+    "radiactiva"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "26"
+   ],
+   [
+    2,
+    "1.000"
+   ],
+   [
+    3,
+    "8"
+   ],
+   [
+    5,
+    "10.000"
+   ]
+  ],
+  "ticks": [
+   [
+    5,
+    "roentgens",
+    10,
+    1.5
+   ]
+  ]
+ }
+}
