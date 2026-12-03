@@ -6,6 +6,7 @@ import {AbsoluteFill, interpolate, Easing, useCurrentFrame} from 'remotion';
 import '@fontsource/montserrat/800.css';
 import '@fontsource/montserrat/900.css';
 import D from './agujeros.json';
+import {Portada} from './lib/cine';
 
 const FPS = 30, W = 1080, H = 1920, FONT = 'Montserrat, sans-serif';
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -210,3 +211,6 @@ export const AgujerosSVG: React.FC = () => {
     <AbsoluteFill style={{opacity: interpolate(t, [D.total - 0.9, D.total], [0, 1], cl), background: '#000'}} />
   </AbsoluteFill>;
 };
+
+// portada: el agujero negro con su disco + titular
+export const AgujerosPortada: React.FC = () => <Portada l1="NO HACEN" l2="RUIDO" color={AMAR} top={520}>{ESC[0].draw(2, 0.4)}</Portada>;

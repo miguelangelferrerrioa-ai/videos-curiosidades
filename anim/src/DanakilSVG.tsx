@@ -3,7 +3,7 @@
 // subtítulos grandes centrados con cambio de color instantáneo (tiempos reales de Whisper sobre la voz de Dan).
 import React from 'react';
 import {AbsoluteFill, interpolate, Easing, useCurrentFrame} from 'remotion';
-import {FPS, W, H, cl, IO, SNAP, rnd, tiempos, grupos, Subs, Capa, Cielo, Halo, Nube, Tag} from './lib/cine';
+import {FPS, W, H, cl, IO, SNAP, rnd, tiempos, grupos, Subs, Capa, Cielo, Halo, Nube, Tag, Portada} from './lib/cine';
 import D from './danakil.json';
 
 const F = D.frases, {kw, ini, fin} = tiempos(F, D.total), G = grupos(F);
@@ -229,3 +229,6 @@ export const DanakilSVG: React.FC = () => {
     <AbsoluteFill style={{opacity: interpolate(t, [D.total - 0.9, D.total], [0, 1], cl), background: '#000'}} />
   </AbsoluteFill>;
 };
+
+// portada: Dallol a todo color + titular
+export const DanakilPortada: React.FC = () => <Portada l1="NO DURARÍAS" l2="NI UN DÍA" color={AMAR}>{ESC[3].draw(kw(3, 'colores') + 0.5, 0.5)}</Portada>;

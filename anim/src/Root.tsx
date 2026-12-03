@@ -2,8 +2,8 @@ import React from 'react';import {Composition} from 'remotion';
 import {SinDormir} from './SinDormir';import D from './sin-dormir.json';
 import {PruebaMillones} from './pruebas/PruebaMillones';
 import {PruebaPompeya} from './pruebas/Pompeya';
-import {AgujerosSVG} from './AgujerosSVG';import AJ from './agujeros.json';
-import {DanakilSVG} from './DanakilSVG';import DK from './danakil.json';
+import {AgujerosSVG, AgujerosPortada} from './AgujerosSVG';import AJ from './agujeros.json';
+import {DanakilSVG, DanakilPortada} from './DanakilSVG';import DK from './danakil.json';
 import {PruebaSegundo} from './pruebas/PruebaSegundo';
 import {PruebaArboles} from './pruebas/PruebaArboles';
 import {PruebaFlamencos} from './pruebas/PruebaFlamencos';
@@ -30,6 +30,8 @@ export const Root:React.FC=()=><>
 <Composition id="BaileSVG" component={BaileSVG} durationInFrames={Math.ceil(BA.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="PataSVG" component={PataSVG} durationInFrames={Math.ceil(PA.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="AgujerosSVG" component={AgujerosSVG} durationInFrames={Math.ceil(AJ.total*30)} fps={30} width={1080} height={1920}/>
+<Composition id="DanakilPortada" component={DanakilPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>
+<Composition id="AgujerosPortada" component={AgujerosPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>
 <Composition id="DanakilSVG" component={DanakilSVG} durationInFrames={Math.ceil(DK.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="WowSVG" component={WowSVG} durationInFrames={Math.ceil(WO.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="CelesteSVG" component={CelesteSVG} durationInFrames={Math.ceil(CE.total*30)} fps={30} width={1080} height={1920}/>

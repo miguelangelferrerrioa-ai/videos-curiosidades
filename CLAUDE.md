@@ -29,6 +29,9 @@ Referencia aprobada: `videos/05-bostezo` → `anim/src/BostezoSVG.tsx`. Estilo @
    (de uno en uno: en paralelo se queda sin memoria) → `anim_sfx` en plan.json + `.venv-voz/bin/python motor/anim_audio.py videos/NN`
    → `npx remotion render src/index.ts <Id> out.mp4 --browser-executable=/opt/pw-browsers/chromium --concurrency=2` + ffmpeg con
    `mezcla_anim.wav` → `videos/NN/final_anim.mp4`. Revisar tira de fotogramas y loudness antes de mandar.
+6. **Portada SIEMPRE** (él la pide con cada vídeo): composición `<Nombre>Portada` (`Portada` de `anim/src/lib/cine.tsx`: escena más
+   vistosa + titular enorme de 2 líneas = texto de portada de `publicar.md`) → `npx remotion still … --jpeg-quality=92` →
+   `videos/NN/portada.jpg` (1080×1920) y mandarla con SendUserFile junto al vídeo.
 El flujo antiguo de abajo (imágenes SDXL + motor/render.js) queda solo como respaldo.
 
 ## Flujo antiguo (respaldo): imágenes SDXL + render.js — objetivo ~1 h, él solo pega 2 celdas y genera la voz en ElevenLabs

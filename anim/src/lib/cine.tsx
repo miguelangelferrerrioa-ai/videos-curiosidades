@@ -74,3 +74,16 @@ export const Tag: React.FC<{t: number; at: number; x: number; y: number; text: s
   return <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${0.85 + 0.15 * p})`, opacity: p, background: 'rgba(12,8,4,.6)',
     borderRadius: 999, padding: '10px 26px', fontFamily: FONT, fontWeight: 800, fontSize: size, color: c, boxShadow: `inset 0 0 0 2px ${c}66, 0 8px 30px rgba(0,0,0,.5)`, whiteSpace: 'nowrap'}}>{text}</div>;
 };
+
+// ---------- portada para YouTube (1080×1920): escena del vídeo + titular enorme en el centro ----------
+export const Portada: React.FC<{l1: string; l2: string; color: string; top?: number; children: React.ReactNode}> = ({l1, l2, color, top = 640, children}) =>
+  <div style={{position: 'absolute', inset: 0, background: '#000', overflow: 'hidden'}}>
+    {children}
+    <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,.1) 20%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.1) 70%)'}} />
+    <div style={{position: 'absolute', top, left: 40, right: 40, textAlign: 'center', fontFamily: FONT, fontWeight: 900, lineHeight: 0.98, letterSpacing: -3,
+      textShadow: '0 10px 0 rgba(0,0,0,.6), 0 0 70px rgba(0,0,0,.8)'}}>
+      <div style={{fontSize: l1.length > 9 ? 124 : 150, color: '#FFFFFF', whiteSpace: 'nowrap'}}>{l1}</div>
+      <div style={{fontSize: 170, color, textShadow: `0 10px 0 rgba(0,0,0,.6), 0 0 60px ${color}99`}}>{l2}</div>
+    </div>
+    <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%)'}} />
+  </div>;
