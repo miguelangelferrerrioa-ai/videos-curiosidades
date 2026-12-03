@@ -68,7 +68,9 @@
  "musica": {
   "prompt": "hot desert ambient, low tense drones, distant tribal percussion, dry wind texture, ominous strings, slow build, instrumental, no vocals",
   "bpm": 80,
-  "seed": 19
+  "seed": 19,
+  "elegida": "m_0",
+  "nota": "copiada de videos/09-baile/musica/m_0.wav (alternativa no publicada)"
  },
  "fuentes": [
   "Wikipedia: Danakil Depression",
@@ -77,5 +79,79 @@
   "Applied Volcanology 2015, doi:10.1186/s13617-015-0042-x (Gaet'ale)",
   "The National 2024: Danakil photo essay",
   "NBC News: African continent slowly peeling apart"
- ]
+ ],
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "dia"
+   ],
+   [
+    1,
+    "100"
+   ],
+   [
+    2,
+    "45"
+   ],
+   [
+    3,
+    "colores"
+   ],
+   [
+    4,
+    "acido"
+   ],
+   [
+    5,
+    "microbio"
+   ],
+   [
+    6,
+    "muertos"
+   ],
+   [
+    7,
+    "dinero"
+   ],
+   [
+    8,
+    "dos"
+   ],
+   [
+    9,
+    "oceano"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "danakil"
+   ],
+   [
+    4,
+    "bateria"
+   ],
+   [
+    6,
+    "gases"
+   ],
+   [
+    6,
+    "momias"
+   ],
+   [
+    8,
+    "africa"
+   ]
+  ],
+  "ticks": [
+   [
+    2,
+    "aire",
+    6,
+    1.0
+   ]
+  ]
+ }
 }
