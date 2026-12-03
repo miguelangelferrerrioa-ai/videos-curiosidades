@@ -1,0 +1,20 @@
+{
+ "nombre": "wow",
+ "titulo": "La señal Wow!",
+ "modo": "anim",
+ "frases": [
+  {"say": "En mil novecientos setenta y siete, la Tierra recibió una señal del espacio… y nadie ha vuelto a oírla.", "show": "En 1977, la Tierra recibió una señal del espacio… y nadie ha vuelto a oírla.", "clave": "señal|nadie", "color": "rosa"},
+  {"say": "Quince de agosto. Ohio. Un radiotelescopio gigante, Big Ear, escucha el cielo en silencio.", "show": "15 de agosto. Ohio. Un radiotelescopio gigante, Big Ear, escucha el cielo en silencio.", "clave": "gigante", "color": "verde"},
+  {"say": "Durante setenta y dos segundos, algo grita treinta veces más fuerte que el ruido de fondo.", "show": "Durante 72 segundos, algo grita 30 veces más fuerte que el ruido de fondo.", "clave": "72|30", "color": "verde"},
+  {"say": "Días después, el astrónomo Jerry Ehman revisa el papel impreso… lo rodea en rojo y escribe una sola palabra: Wow.", "show": "Días después, el astrónomo Jerry Ehman revisa el papel impreso… lo rodea en rojo y escribe una sola palabra: Wow.", "clave": "rojo|wow", "color": "rosa"},
+  {"say": "Lo inquietante no es la fuerza. Es la frecuencia: mil cuatrocientos veinte megahercios. La del hidrógeno, el elemento más común del universo.", "show": "Lo inquietante no es la fuerza. Es la frecuencia: 1.420 megahercios. La del hidrógeno, el elemento más común del universo.", "clave": "frecuencia|hidrogeno", "color": "verde"},
+  {"say": "Una frecuencia reservada: está prohibido emitir en ella.", "show": "Una frecuencia reservada: está prohibido emitir en ella.", "clave": "prohibido", "color": "rosa"},
+  {"say": "Venía de Sagitario. La buscaron decenas de veces. Nunca regresó.", "show": "Venía de Sagitario. La buscaron decenas de veces. Nunca regresó.", "clave": "sagitario|nunca", "color": "verde"},
+  {"say": "En dos mil veinticuatro, un equipo de Puerto Rico propuso otra idea: una nube de hidrógeno que se encendió de golpe, sacudida por el destello de una estrella muerta.", "show": "En 2024, un equipo de Puerto Rico propuso otra idea: una nube de hidrógeno que se encendió de golpe, sacudida por el destello de una estrella muerta.", "clave": "nube|muerta", "color": "verde"},
+  {"say": "¿Una explicación natural… o la mejor pista que hemos tenido? Porque en mil novecientos setenta y siete, la Tierra recibió una señal del espacio…", "show": "¿Una explicación natural… o la mejor pista que hemos tenido? Porque en 1977, la Tierra recibió una señal del espacio…", "clave": "natural|pista", "color": "rosa"}
+ ],
+ "imagenes": [],
+ "musica": {"prompt": "dark ambient documentary, deep sub drones, slow pulsing synth, sparse piano notes, cosmic mystery, tension build at 0:44, instrumental, no vocals", "bpm": 70, "seed": 77, "elegida": "m_1"},
+ "fuentes": ["Big Ear Radio Observatory (bigear.org), informe de Jerry Ehman 'The Big Ear Wow! Signal' (1997, rev. 2010)", "Méndez et al. 2024, arXiv:2408.08513 (hipótesis de nube de hidrógeno iluminada)", "UIT, Reglamento de Radiocomunicaciones 5.340 (1400–1427 MHz, emisiones prohibidas)"],
+ "anim_sfx": {"golpes": [[0, "nadie"], [2, "30"], [3, "wow"], [4, "1.420"], [5, "prohibido"], [6, "nunca"], [7, "golpe"], [8, "pista"]], "etiquetas": [[1, "big"], [2, "72"], [6, "sagitario"], [7, "2024"]], "ticks": [[2, "segundos", 8, 1.2]]}
+}
