@@ -13,7 +13,7 @@ Referencia aprobada: `videos/05-bostezo` → `anim/src/BostezoSVG.tsx`. Estilo @
 0. **Todo guion sigue `canal/plantilla_guion.md`** (61–65 s, voz grave cinematográfica, gancho 0–3 s, giros cada 4–6 s, cierre abierto,
    fondo temático distinto por escena con Ken Burns y desenfoque, subtítulos de 1–3 palabras en amarillo/blanco, SFX al segundo).
 1. Temas (`/tendencias`, variados, no solo espacio) → guion escena por escena (`videos/NN/guion.md`: tiempo, visual, voz, palabra clave),
-   **MÍNIMO 60 s** (él lo exige; ~185 palabras con Dan a 1.2 → 62–66 s), gancho fuerte en 3 s y cierre en bucle con el gancho. **Fotograma 0 lleno** (protagonista ya en pantalla, `inT="none"`,
+   **MÍNIMO 60 s** (él lo exige; ~185 palabras con Dan a 1.2 → 62–66 s), gancho fuerte en 3 s y cierre SIN bucle (nunca repetir la frase del gancho): pregunta abierta o reflexión nueva que invite a comentar. **Fotograma 0 lleno** (protagonista ya en pantalla, `inT="none"`,
    nada de fundidos desde negro): en el 05 la portada/primer fotograma salió vacío y solo el 45 % se quedó a verlo (meta: >70 %). `plan.json`: `frases` con `say`, `show`, `clave` y `color`; `musica`.
 2. Ilustraciones **100 % SVG en línea** (`anim/src/vec/arte.tsx`: Persona, Cabeza que bosteza, Perro, Cerebro, CabezaPerfil, Movil,
    Termometro, fondos Metro/Noche/Salon/Abstracto…). Ampliar esa librería con lo que pida cada tema. NADA de imágenes de SDXL ni recortes.

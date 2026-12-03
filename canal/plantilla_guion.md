@@ -8,7 +8,8 @@ Vocabulario, ritmo y atmósfera visual a la medida del tema concreto; nunca reut
 ## 2. Estructura de retención
 - **Gancho 0–3 s:** afirmación chocante, dato contraintuitivo o pregunta directa. Fotograma 0 ya lleno.
 - **Desarrollo:** bloques cortos, pausas dramáticas marcadas («…» = pausa en la voz) y un giro de información cada 4–6 s.
-- **Cierre:** remate memorable o pregunta abierta que invite a comentar, enlazado con el gancho para el bucle.
+- **Cierre (sin bucle, desde 2026-12-03):** nunca repetir la frase ni el plano del gancho. Terminar con una pregunta abierta o una
+  reflexión distinta que invite a comentar o a quedarse pensando, con una transición fluida (último plano propio, fundido lento de música).
 
 ## 3. Fondos dinámicos
 - Fondo distinto en **cada escena**, coherente con lo que se narra (psicología: neuronas, sombras minimalistas; espacio: cosmos

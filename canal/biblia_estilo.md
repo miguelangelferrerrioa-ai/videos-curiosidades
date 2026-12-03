@@ -40,7 +40,7 @@
 - **Termómetro:** cuerpo #F4F1FF y líquido que baja de #FF5A4A a #6C8BFF.
 - **Grupo (familia, amigos, desconocido):** colocados en arco; líneas de conexión punteadas, gruesas (8 px, #FF5FA2) hacia la familia y finas (2 px, blancas al 40 %) hacia el desconocido.
 - **Perro:** marrón cálido #C9824E (sombra #9E5F36), boca abierta igual que la cara humana; sombra de contacto.
-- **Cierre:** vuelve la cara del gancho (bucle) con el fondo rosa neón más intenso.
+- **Cierre:** (vídeo 05, histórico) volvía la cara del gancho en bucle. Desde 2026-12-03 NO se hace bucle: plano final propio con pregunta o reflexión.
 
 ## 6. Cómo se aplica en el código
 - Sprites: el prompt de SDXL lleva el bloque de estilo de abajo; recorte con rembg; el sprite **no** lleva sombra propia (se añade en Remotion).
