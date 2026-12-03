@@ -47,6 +47,24 @@ formato del canal (SVG en Remotion) se usa la columna **Animación SVG**.
 | 8 | 44–53 s | En dos mil veinticuatro, un equipo de Puerto Rico propuso otra idea: una nube de hidrógeno que se encendió de golpe, sacudida por el destello de una estrella muerta. | *2024* · una *nube* de hidrógeno · una estrella *muerta* | Nube fría azul; a un lado un magnetar lanza un destello que la enciende en cian | Slow dolly through a cold blue interstellar hydrogen cloud that suddenly glows bright cyan as a pulse of light from a distant spinning neutron star sweeps across it, volumetric light, teal and violet palette, 8 seconds, 9:16, cinematic 1080p | 47.5 whoosh largo · 49.8 impacto + brillo |
 | 9 | 53–60 s | ¿Una explicación natural… o la mejor pista que hemos tenido? Porque en mil novecientos setenta y siete, la Tierra recibió una señal del espacio… | ¿*Natural*… o la mejor *pista*? | Zoom in desde la nube hasta el papel con «Wow!» (enlaza con el fotograma 0 para el bucle) | Slow push-in from deep space through a starfield back onto the circled red "Wow!" on the 1977 printout, cold blue to warm desk light, 6 seconds, 9:16, cinematic 1080p | 56.0 pad sube · 59.5 corte seco a estática (bucle) |
 
+## Fondos por escena (nunca estáticos; Ken Burns lento en capa propia: zoom 4→12 % + deriva diagonal, paralaje con el primer plano)
+| # | Fondo | Prompt de fondo (IA) | Movimiento |
+|---|---|---|---|
+| 1a | Escritorio de madera oscura con vetas y luz cálida de flexo | Dark walnut desk surface with deep wood grain, warm desk-lamp pool of light, 1970s office mood | Zoom in lento + deriva a la izquierda |
+| 1b | Espacio profundo con nebulosa violeta y azul tenue | Deep space, faint violet and navy nebula wisps, slowly rotating starfield | Zoom in + giro lento de estrellas |
+| 2 | Cielo nocturno de campo con luna y brillo cian en el horizonte | Rural night sky with full moon halo, cyan horizon glow, crisp stars | Pan suave + zoom 8 % |
+| 3 | Sala de control: líneas de escaneo y pilotos que parpadean | Dark 1970s control room panel, faint CRT scanlines, blinking cyan and red indicator lights | Zoom lento, pilotos parpadeando |
+| 4a | Pared de los 70 con papel pintado a rayas y luz de flexo | 1970s striped wallpaper in brown tones, warm lamp light falling off into shadow | Deriva lateral |
+| 4b | Escritorio de madera (vuelta al papel) | Same walnut desk, closer, warmer | Zoom in + deriva |
+| 5a | Madera de radio antigua con vetas verticales | Vintage radio cabinet wood grain, warm amber glow | Zoom in lento |
+| 5b | Campo de partículas cian que suben | Field of tiny glowing cyan particles drifting upward in dark teal space | Partículas en movimiento + zoom |
+| 6 | Rojo de alarma con barrido de líneas | Deep crimson darkness with pulsing red glow and moving scanlines | Pulso + líneas que bajan |
+| 7a | Núcleo de la Vía Láctea anaranjado sobre Sagitario | Milky Way core in warm amber dust lanes, dense stars | Zoom in hacia Sagitario |
+| 7b | Alba violeta con niebla en el horizonte | Pre-dawn gradient navy to violet to dusty pink, low fog band on the horizon | Pan lento |
+| 8 | Nebulosa violeta y turquesa | Soft violet and teal nebula clouds, volumetric | Zoom 18 % (el más profundo) |
+| 9a | Abismo negro con nebulosa roja y cian | Pitch-black void with faint red and cyan nebula traces | Zoom + deriva opuesta |
+| 9b | Escritorio de madera (bucle con el fotograma 0) | Same as 1a | Zoom out hasta el encuadre inicial |
+
 **Voz seguida para ElevenLabs** (Dan, Multilingual v2, Speed 1.0, todo de una vez):
 > En mil novecientos setenta y siete, la Tierra recibió una señal del espacio… y nadie ha vuelto a oírla. Quince de agosto. Ohio. Un radiotelescopio gigante, Big Ear, escucha el cielo en silencio. Durante setenta y dos segundos, algo grita treinta veces más fuerte que el ruido de fondo. Días después, el astrónomo Jerry Ehman revisa el papel impreso… lo rodea en rojo y escribe una sola palabra: Wow. Lo inquietante no es la fuerza. Es la frecuencia: mil cuatrocientos veinte megahercios. La del hidrógeno, el elemento más común del universo. Una frecuencia reservada: está prohibido emitir en ella. Venía de Sagitario. La buscaron decenas de veces. Nunca regresó. En dos mil veinticuatro, un equipo de Puerto Rico propuso otra idea: una nube de hidrógeno que se encendió de golpe, sacudida por el destello de una estrella muerta. ¿Una explicación natural… o la mejor pista que hemos tenido? Porque en mil novecientos setenta y siete, la Tierra recibió una señal del espacio…
 

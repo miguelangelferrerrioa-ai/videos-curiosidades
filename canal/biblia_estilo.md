@@ -46,3 +46,9 @@
 - Sprites: el prompt de SDXL lleva el bloque de estilo de abajo; recorte con rembg; el sprite **no** lleva sombra propia (se añade en Remotion).
 - Remotion: `<Shadow>` elíptica bajo cada sprite, rim light con `drop-shadow` del color del acento al 25 %, viñeta y grano SVG (feTurbulence) sobre el fotograma.
 - Bloque de estilo SDXL: `flat vector illustration, no outlines, no line art, shapes defined by color only, soft cel shading with 3 tones, simple rounded shapes, cute minimal character design, deep purple and midnight blue palette, subtle neon pink accents, clean edges, motion graphics explainer style`.
+
+## Fondos (regla obligatoria, desde 2026-12-03)
+- **Prohibido** un fondo estático, plano o repetido durante todo el Short: el fondo cambia y evoluciona en cada escena.
+- Cada guion por escenas lleva una columna **Fondo** con su descripción/prompt adaptada a ese momento (piedra antigua oscura
+  para historia, nebulosas tenues y destellos estelares para misterio científico, madera cálida para objetos, transiciones de color sutiles…).
+- Cada fondo se mueve despacio (**Ken Burns**: zoom 4–10 % + desplazamiento lento, en capa propia con paralaje respecto al primer plano). Nada de 3D pesado.

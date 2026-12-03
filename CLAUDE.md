@@ -16,6 +16,7 @@ Referencia aprobada: `videos/05-bostezo` → `anim/src/BostezoSVG.tsx`. Estilo @
 2. Ilustraciones **100 % SVG en línea** (`anim/src/vec/arte.tsx`: Persona, Cabeza que bosteza, Perro, Cerebro, CabezaPerfil, Movil,
    Termometro, fondos Metro/Noche/Salon/Abstracto…). Ampliar esa librería con lo que pida cada tema. NADA de imágenes de SDXL ni recortes.
    Reglas visuales: `canal/biblia_estilo.md` (sin contornos negros, paleta nocturna, sombras de contacto, grano).
+   **Fondos: nunca estáticos ni repetidos**; cada escena con su fondo temático (columna «Fondo» en el guion) y Ken Burns lento en capa propia.
 3. Movimiento: `anim/src/lib/motion.tsx` (nada quieto, easing, transiciones whip/fade/zoomThrough, punch en palabras clave).
    Subtítulos: `anim/src/lib/captions.tsx` (grupos de 2–3 palabras arriba, clave en color al pronunciarse).
 4. Colab: solo la **música** (`python3 motor/celdas.py videos/NN fase1` con `"imagenes": []`; ¡GPU T4 activada!). Voz: **Dan a Speed 1.0** (él lo eligió el 2026-11-30;

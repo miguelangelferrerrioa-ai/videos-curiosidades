@@ -24,8 +24,8 @@ export const Glow: React.FC<{x: number; y: number; r: number; id?: string; o?: n
   <circle cx={x} cy={y} r={r} fill={`url(#${id})`} opacity={o} />;
 
 // cielo estrellado que gira despacio alrededor de un punto
-export const Cielo: React.FC<{t: number; n?: number; giro?: number; cx?: number; cy?: number}> = ({t, n = 160, giro = 0.6, cx = 540, cy = 2400}) => <g>
-  <rect width={1080} height={1920} fill="url(#wCielo)" />
+export const Cielo: React.FC<{t: number; n?: number; giro?: number; cx?: number; cy?: number; base?: boolean}> = ({t, n = 160, giro = 0.6, cx = 540, cy = 2400, base = false}) => <g>
+  {base && <rect width={1080} height={1920} fill="url(#wCielo)" />}
   <g transform={`rotate(${(t / 1000) * giro} ${cx} ${cy})`}>
     {Array.from({length: n}, (_, i) => {const x = rnd(i) * 2600 - 760, y = rnd(i + 99) * 2600 - 340, r = 0.8 + rnd(i + 7) * 2.6, tw = 0.55 + 0.45 * Math.sin(t / 400 + i);
       return <circle key={i} cx={x} cy={y} r={r} fill={i % 9 ? '#E6F3FF' : '#9FEFFF'} opacity={tw} />;})}
@@ -183,3 +183,38 @@ export const Tierra: React.FC<{x: number; y: number; r: number; t: number; onda?
   <circle cx={x - r * 0.25} cy={y - r * 0.3} r={r * 0.9} fill="#FFFFFF" opacity={0.06} />
   {onda > 0 && [0, 1, 2].map(i => {const k = (t / 700 + i / 3) % 1; return <circle key={i} cx={x} cy={y} r={r + (1 - k) * 700} fill="none" stroke={C.cian} strokeWidth={8} opacity={onda * k * 0.7} />;})}
 </g>;
+
+// ---------- FONDOS temáticos por escena (regla del canal: nunca estáticos ni repetidos; Ken Burns en Lienzo) ----------
+export type FondoId = 'escritorio' | 'espacio' | 'campo' | 'control' | 'pared' | 'radio' | 'particulas' | 'alarma' | 'galaxia' | 'alba' | 'nebulosa' | 'abismo';
+const Nebula: React.FC<{t: number; c1: string; c2: string; seed: number; o?: number}> = ({t, c1, c2, seed, o = 0.5}) => <g>
+  {Array.from({length: 9}, (_, i) => {const x = rnd(seed + i) * 1300 - 110, y = rnd(seed + i + 40) * 2100 - 90, r = 260 + rnd(seed + i + 80) * 420;
+    return <circle key={i} cx={x + Math.sin(t / 3000 + i) * 30} cy={y + Math.cos(t / 3500 + i) * 24} r={r} fill={i % 2 ? c1 : c2} opacity={o * (0.12 + rnd(seed + i + 9) * 0.18)} />;})}
+</g>;
+export const Fondo: React.FC<{id: FondoId; t: number}> = ({id, t}) => {
+  const lin = (a: string, b: string, c?: string) => <><defs><linearGradient id={'fd_' + id} x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stopColor={a} /><stop offset={c ? 0.55 : 1} stopColor={c ? b : b} />{c && <stop offset="1" stopColor={c} />}</linearGradient></defs>
+    <rect x={-200} y={-200} width={1480} height={2320} fill={`url(#fd_${id})`} /></>;
+  switch (id) {
+    case 'escritorio': return <g>{lin('#2A1A10', '#120A06')}{Array.from({length: 22}, (_, i) => <path key={i} d={`M-200 ${-150 + i * 105} C200 ${-120 + i * 105 + Math.sin(i) * 30} 700 ${-180 + i * 105} 1300 ${-140 + i * 105}`} stroke="#3B2616" strokeWidth={10 + (i % 3) * 6} fill="none" opacity={0.6} />)}
+      <circle cx={540} cy={620} r={1000} fill="url(#wLampara)" opacity={0.75} /></g>;
+    case 'espacio': return <g>{lin('#03050F', '#0A0F2A')}<Nebula t={t} c1="#6B4BD6" c2="#1E3A8A" seed={3} /><Cielo t={t} n={140} giro={0.3} /></g>;
+    case 'campo': return <g>{lin('#020816', '#0A2140', '#123A5E')}<Nebula t={t} c1="#00E5FF" c2="#1A6B8A" seed={11} o={0.25} />
+      <circle cx={830} cy={330} r={70} fill="#E8F1FF" /><circle cx={830} cy={330} r={220} fill="url(#wGlowB)" opacity={0.35} /><Cielo t={t} n={110} giro={0.4} /></g>;
+    case 'control': return <g>{lin('#061022', '#0B1830')}{Array.from({length: 60}, (_, i) => <rect key={i} x={-200} y={-200 + i * 40} width={1480} height={2} fill="#00E5FF" opacity={0.04} />)}
+      {Array.from({length: 40}, (_, i) => <circle key={i} cx={40 + (i % 8) * 140} cy={i < 20 ? 140 + Math.floor(i / 8) * 60 : 1500 + Math.floor((i - 20) / 8) * 60} r={7} fill={i % 5 ? '#00E5FF' : '#FF3B3B'} opacity={0.25 + 0.6 * Math.max(0, Math.sin(t / 300 + i * 1.7))} />)}</g>;
+    case 'pared': return <g>{lin('#2B2216', '#15100A')}{Array.from({length: 14}, (_, i) => <rect key={i} x={-200 + i * 110} y={-200} width={46} height={2320} fill="#3A2E1E" opacity={0.55} />)}
+      <circle cx={540} cy={700} r={900} fill="url(#wLampara)" opacity={0.7} /><rect x={-200} y={1480} width={1480} height={700} fill="#1A120B" /></g>;
+    case 'radio': return <g>{lin('#24160C', '#0E0805')}{Array.from({length: 30}, (_, i) => <path key={i} d={`M${-200 + i * 52} -200 C${-180 + i * 52 + Math.sin(i * 2) * 40} 700 ${-220 + i * 52} 1300 ${-200 + i * 52} 2200`} stroke="#3A2414" strokeWidth={6 + (i % 4) * 3} fill="none" opacity={0.7} />)}
+      <circle cx={540} cy={820} r={800} fill="url(#wLampara)" opacity={0.5} /></g>;
+    case 'particulas': return <g>{lin('#020A14', '#06283A')}{Array.from({length: 90}, (_, i) => {const y = ((rnd(i) * 2200 - t * (0.02 + rnd(i + 3) * 0.05)) % 2200 + 2200) % 2200 - 200;
+      return <circle key={i} cx={rnd(i + 50) * 1300 - 100} cy={y} r={2 + rnd(i + 7) * 5} fill="#7FF6FF" opacity={0.2 + rnd(i + 9) * 0.5} />;})}
+      <circle cx={540} cy={1060} r={900} fill="url(#wGlowC)" opacity={0.18} /></g>;
+    case 'alarma': return <g>{lin('#16040A', '#05030C')}<circle cx={540} cy={800} r={1100} fill="url(#wGlowR)" opacity={0.18 + 0.06 * Math.sin(t / 250)} />
+      {Array.from({length: 30}, (_, i) => <rect key={i} x={-200} y={-200 + i * 80 + (t / 20) % 80} width={1480} height={3} fill="#FF3B3B" opacity={0.06} />)}</g>;
+    case 'galaxia': return <g>{lin('#05040E', '#160C1E')}<ellipse cx={600} cy={760} rx={900} ry={260} transform="rotate(-35 600 760)" fill="#FFB36B" opacity={0.12} />
+      <ellipse cx={600} cy={760} rx={600} ry={120} transform="rotate(-35 600 760)" fill="#FFE2B0" opacity={0.12} /><Nebula t={t} c1="#B0522E" c2="#3A1E5E" seed={21} o={0.4} /><Cielo t={t} n={260} giro={0.25} /></g>;
+    case 'alba': return <g>{lin('#060C24', '#241A4A', '#5A2E5E')}<Cielo t={t} n={90} giro={0.3} />
+      <ellipse cx={540} cy={1560} rx={1100} ry={160} fill="#B05A7A" opacity={0.25} /><rect x={-200} y={1380} width={1480} height={300} fill="#C9A7FF" opacity={0.06} /></g>;
+    case 'nebulosa': return <g>{lin('#040318', '#120A2E')}<Nebula t={t} c1="#6B4BD6" c2="#00A6C8" seed={31} o={0.55} /><Cielo t={t} n={150} giro={0.35} /></g>;
+    case 'abismo': return <g>{lin('#000000', '#0A0414')}<Nebula t={t} c1="#FF3B3B" c2="#00E5FF" seed={41} o={0.3} /><Cielo t={t} n={220} giro={0.5} /></g>;
+  }
+};
