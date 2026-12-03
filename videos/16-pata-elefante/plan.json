@@ -58,9 +58,9 @@
    "color": "amarillo"
   },
   {
-   "say": "¿Tú bajarías a verla? Porque hay una masa en Chernóbil tan radiactiva… que estar cinco minutos a su lado podía matarte.",
-   "show": "¿Tú bajarías a verla? Porque hay una masa en Chernóbil tan radiactiva… que estar 5 minutos a su lado podía matarte.",
-   "clave": "bajarias|radiactiva",
+   "say": "¿Tú bajarías a verla? Lo que se creó en unos segundos… seguirá ahí durante miles de años.",
+   "show": "¿Tú bajarías a verla? Lo que se creó en unos segundos… seguirá ahí durante miles de años.",
+   "clave": "bajarias|miles",
    "color": "amarillo"
   }
  ],
@@ -108,7 +108,7 @@
    ],
    [
     9,
-    "radiactiva"
+    "miles"
    ]
   ],
   "etiquetas": [

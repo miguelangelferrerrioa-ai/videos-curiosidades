@@ -132,7 +132,7 @@ export const Arco: React.FC<{t: number}> = ({t}) => <g>
 </g>;
 
 // ---------------- FONDOS por escena (nunca repetidos) ----------------
-export type FondoP = 'pasillo' | 'incendio' | 'magma' | 'goteras' | 'basalto' | 'radiacion' | 'acero' | 'micro' | 'niebla' | 'pasilloOsc' | 'interior';
+export type FondoP = 'pasillo' | 'incendio' | 'magma' | 'goteras' | 'basalto' | 'radiacion' | 'acero' | 'micro' | 'niebla' | 'pasilloOsc' | 'interior' | 'eternidad';
 export const FondoPata: React.FC<{id: FondoP; t: number}> = ({id, t}) => {
   const lg = (a: string, b: string) => <><defs><linearGradient id={'fp_' + id} x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
     <rect x={-300} y={-300} width={1680} height={2520} fill={`url(#fp_${id})`} /></>;
@@ -160,6 +160,7 @@ export const FondoPata: React.FC<{id: FondoP; t: number}> = ({id, t}) => {
     case 'micro': return <g>{lg('#03100A', '#000402')}{Array.from({length: 14}, (_, i) => <g key={i}><line x1={-300 + i * 120} y1={-300} x2={-300 + i * 120} y2={2220} stroke="#2A5A3A" strokeWidth={1.5} opacity={0.4} /><line x1={-300} y1={-300 + i * 180} x2={1380} y2={-300 + i * 180} stroke="#2A5A3A" strokeWidth={1.5} opacity={0.4} /></g>)}
       {Array.from({length: 22}, (_, i) => <circle key={i} cx={rnd(i + 3) * 1300 - 100} cy={rnd(i + 13) * 2300 - 200} r={30 + rnd(i + 23) * 90} fill="#7CFF6B" opacity={0.06 + 0.06 * Math.sin(t / 500 + i)} />)}</g>;
     case 'interior': return <g>{lg('#141C24', '#050709')}{Array.from({length: 5}, (_, i) => <path key={i} d={`M${100 + i * 220} -300 L${40 + i * 220 + Math.sin(t / 2000 + i) * 30} 2220 L${160 + i * 220 + Math.sin(t / 2000 + i) * 30} 2220 L${170 + i * 220} -300 Z`} fill="#C9D8E8" opacity={0.05} />)}{polvo('#C9D8E8', 50)}</g>;
+    case 'eternidad': return <g>{lg('#060A14', '#000000')}<path d="M440 -300 L640 -300 L760 2220 L320 2220 Z" fill="#BFD4FF" opacity={0.05} />{polvo('#BFD4FF', 90)}</g>;
     case 'niebla': return <g>{lg('#4A5866', '#1C232A')}<G x={820} y={600} r={500} id="pGlowB" o={0.3} />
       {Array.from({length: 6}, (_, i) => <ellipse key={i} cx={((i * 400 + t * 0.03) % 1800) - 300} cy={1250 + i * 40} rx={600} ry={70} fill="#C8D2DA" opacity={0.12} />)}
       <path d="M-300 1400 L200 1300 L320 1360 L520 1290 L800 1370 L1380 1310 L1380 2220 L-300 2220 Z" fill="#20262B" /></g>;

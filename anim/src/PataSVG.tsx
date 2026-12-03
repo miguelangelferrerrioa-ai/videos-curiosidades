@@ -50,7 +50,7 @@ const PataElef: React.FC<{o: number}> = ({o}) => <g opacity={o}>
 
 export const PataSVG: React.FC = () => {
   const ms = useMs();
-  const s6 = kw(6, 'para') - 120, s8 = kw(8, 'agrietandose') - 600, s9 = kw(9, 'porque') - 120;
+  const s6 = kw(6, 'para') - 120, s8 = kw(8, 'agrietandose') - 600, s9 = kw(9, 'lo') - 120;
   return <AbsoluteFill style={{background: K.n0}}>
     {/* 1 gancho: la Pata ya en pantalla, linterna y Geiger disparado */}
     <Shot startMs={0} endMs={fin(0)} inT="none" punchMs={[kw(0, 'matarte')]}>
@@ -125,15 +125,19 @@ export const PataSVG: React.FC = () => {
       <Lienzo a={s8} b={fin(8)} zoom={0.14} fondo="interior" blur={4}><Pata x={540} y={1150} s={1} t={ms} grietas={interpolate(ms, [kw(8, 'agrietandose'), kw(8, 'sarcofago') + 400], [0, 1], cl)} brillo={0.6} /></Lienzo>
       <Big text="PELIGROSA" at={kw(8, 'peligrosa')} y={1600} color={K.amar} size={110} />
     </Shot>
-    {/* 10a ¿tú bajarías? */}
-    <Shot startMs={ini(9)} endMs={s9} outT="zoomThrough">
-      <Lienzo a={ini(9)} b={s9} zoom={0.1} fondo="pasilloOsc" blur={5}><Trabajador x={420} y={1150} s={1.2} paso={0} /><G x={900} y={1250} r={200} id="pGlowV" o={0.5 + 0.2 * Math.sin(ms / 200)} /></Lienzo>
+    {/* 10a ¿tú bajarías a verla? la linterna se apaga */}
+    <Shot startMs={ini(9)} endMs={s9} outT="fade">
+      <Lienzo a={ini(9)} b={s9} zoom={0.1} fondo="pasilloOsc" blur={5}><Trabajador x={360} y={1150} s={1.2} paso={0} luz={ms < kw(9, 'verla') + 300} />
+        <Pata x={860} y={1260} s={0.6} t={ms} luz={interpolate(ms, [kw(9, 'verla'), kw(9, 'verla') + 400], [1, 0.2], cl)} brillo={1} /></Lienzo>
       <Big text="¿BAJARÍAS?" at={kw(9, 'bajarias')} y={1560} size={110} />
     </Shot>
-    {/* 10b bucle: vuelve el plano del gancho */}
-    <Shot startMs={s9} endMs={D.total * 1000 + 500} inT="zoomThrough" outT="none">
-      <Lienzo a={s9} b={D.total * 1000} zoom={-0.08} fondo="pasillo"><Pata x={540} y={1180} s={1.05 * 1.12} t={ms} luz={1} brillo={0.8} /><Geiger x={860} y={1560} s={0.8} t={ms} v={0.9} /></Lienzo>
+    {/* 10b cierre propio (sin bucle): miles de años */}
+    <Shot startMs={s9} endMs={D.total * 1000 + 500} inT="fade" outT="none" punchMs={[kw(9, 'miles')]}>
+      <Lienzo a={s9} b={D.total * 1000} zoom={-0.05} fondo="eternidad" blur={5}><Pata x={540} y={1180} s={0.75} t={ms} luz={0.3} brillo={0.9} grietas={0.4} /></Lienzo>
+      <Big text={`AÑO ${Math.round(interpolate(ms, [kw(9, 'segundos'), kw(9, 'anos') + 400], [1986, 12000], {...cl, easing: EASE.in})).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`} at={kw(9, 'segundos')} y={1560} size={96} color="#F4F1E8" />
     </Shot>
+    {/* fundido final a negro suave (cierre, no bucle) */}
+    <AbsoluteFill style={{background: '#000', opacity: interpolate(ms, [D.total * 1000 - 700, D.total * 1000], [0, 0.85], cl)}} />
     <Captions frases={F as any} font={FONT} />
     <Vignette /><Grain amount={0.05} />
   </AbsoluteFill>;
