@@ -33,3 +33,4 @@ videos/13-demos/*.mp4
 videos/14-pruebas/*.mp4
 .venv-kokoro/
 videos/*/voz_kokoro/
+videos/*/voz_edge/
