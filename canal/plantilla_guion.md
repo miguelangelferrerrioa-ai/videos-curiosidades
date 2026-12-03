@@ -1,5 +1,5 @@
 # Plantilla obligatoria de guion de Short (desde 2026-12-03)
-45–60 s · español · locución grave, atrapante y cinematográfica · cualquier tema de curiosidades
+61–65 s (TikTok solo paga vídeos de más de 1 minuto) · español · locución grave, atrapante y cinematográfica · cualquier tema de curiosidades
 (ciencia, psicología, espacio, naturaleza, tecnología, datos insólitos, cultura, historia).
 
 ## 1. Adaptación al tema
