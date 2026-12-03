@@ -29,7 +29,7 @@ const GRUPOS: {a: number; b: number; ws: Pal[]}[] = (() => {
       const key = /\d/.test(p.w) || keys.some(k => nz(p.w) === k || (k.length > 4 && nz(p.w).startsWith(k)));
       if (g.length >= 3 || (g.length && len + p.w.length > 16)) cierra();
       g.push({w: p.w, a: p.a, b: p.b, key}); len += p.w.length;
-      if (/[.,;:?!…]$/.test(p.w)) cierra();
+      if (/[.,;:?!…]$/.test(p.w) && !(g.length === 1 && p.w.length <= 3)) cierra();
     });
     cierra();
   });
