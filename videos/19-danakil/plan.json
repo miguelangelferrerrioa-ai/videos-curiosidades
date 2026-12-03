@@ -1,0 +1,81 @@
+{
+ "nombre": "danakil",
+ "titulo": "Danakil: el lugar más infernal de la Tierra",
+ "modo": "anim",
+ "frases": [
+  {
+   "say": "Si te dejaran aquí sin agua… no durarías ni un día.",
+   "show": "Si te dejaran aquí sin agua… no durarías ni un día.",
+   "clave": "agua|dia",
+   "color": "amarillo"
+  },
+  {
+   "say": "Es el Danakil, en Etiopía: más de cien metros bajo el nivel del mar.",
+   "show": "Es el Danakil, en Etiopía: más de 100 metros bajo el nivel del mar.",
+   "clave": "danakil|100",
+   "color": "amarillo"
+  },
+  {
+   "say": "Al mediodía, el aire pasa de cuarenta y cinco grados… incluso en invierno.",
+   "show": "Al mediodía, el aire pasa de 45 grados… incluso en invierno.",
+   "clave": "45|invierno",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero lo peor no es el calor. Son estos colores.",
+   "show": "Pero lo peor no es el calor. Son estos colores.",
+   "clave": "calor|colores",
+   "color": "amarillo"
+  },
+  {
+   "say": "Parecen de otro planeta, pero son charcas de ácido, como el de una batería.",
+   "show": "Parecen de otro planeta, pero son charcas de ácido, como el de una batería.",
+   "clave": "planeta|acido|bateria",
+   "color": "amarillo"
+  },
+  {
+   "say": "Unos científicos buscaron vida en ellas… y no encontraron ni un solo microbio.",
+   "show": "Unos científicos buscaron vida en ellas… y no encontraron ni un solo microbio.",
+   "clave": "vida|microbio",
+   "color": "amarillo"
+  },
+  {
+   "say": "Muy cerca hay un lago aún peor: los pájaros que se acercan aparecen muertos por sus gases… y la sal los conserva, como momias.",
+   "show": "Muy cerca hay un lago aún peor: los pájaros que se acercan aparecen muertos por sus gases… y la sal los conserva, como momias.",
+   "clave": "peor|muertos|gases|momias",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y aun así, aquí trabaja gente. Cortan sal a mano y la cargan en camellos. Durante siglos, esa sal fue dinero.",
+   "show": "Y aun así, aquí trabaja gente. Cortan sal a mano y la cargan en camellos. Durante siglos, esa sal fue dinero.",
+   "clave": "gente|camellos|dinero",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y bajo sus pies, África se está partiendo en dos, milímetro a milímetro.",
+   "show": "Y bajo sus pies, África se está partiendo en dos, milímetro a milímetro.",
+   "clave": "africa|dos",
+   "color": "amarillo"
+  },
+  {
+   "say": "Dentro de millones de años, el mar podría entrar aquí… y este infierno sería el fondo de un océano nuevo. ¿Tú irías a verlo?",
+   "show": "Dentro de millones de años, el mar podría entrar aquí… y este infierno sería el fondo de un océano nuevo. ¿Tú irías a verlo?",
+   "clave": "mar|oceano|verlo",
+   "color": "amarillo"
+  }
+ ],
+ "imagenes": [],
+ "musica": {
+  "prompt": "hot desert ambient, low tense drones, distant tribal percussion, dry wind texture, ominous strings, slow build, instrumental, no vocals",
+  "bpm": 80,
+  "seed": 19
+ },
+ "fuentes": [
+  "Wikipedia: Danakil Depression",
+  "The Weather Network: Dallol, the lakes where nothing lives",
+  "Belilla et al. 2019, Nature Ecology & Evolution",
+  "Applied Volcanology 2015, doi:10.1186/s13617-015-0042-x (Gaet'ale)",
+  "The National 2024: Danakil photo essay",
+  "NBC News: African continent slowly peeling apart"
+ ]
+}
