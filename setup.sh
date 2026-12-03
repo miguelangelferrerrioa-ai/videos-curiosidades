@@ -32,7 +32,8 @@ git clone -q --depth 1 https://github.com/Jakeschincariol/youtube-agent-skill.gi
 git clone -q --depth 1 https://github.com/Leonxlnx/earshot.git "$T/ea" && cp -r "$T"/ea/skills/earshot "$SK/" && echo "skills earshot ok"
 git clone -q --depth 1 https://github.com/obra/superpowers.git "$T/sp" && cp -r "$T"/sp/skills/verification-before-completion "$T"/sp/skills/systematic-debugging "$SK/" && echo "skills superpowers ok"
 git clone -q --depth 1 https://github.com/JuliusBrussee/caveman.git "$T/cv" && cp -r "$T"/cv/skills/caveman "$SK/" && echo "skill caveman ok"
-git clone -q --depth 1 https://github.com/mromidev/claude-animated-shorts.git "$T/cs" && rm -rf "$SK/cartoon-3d-short" && mkdir -p "$SK/cartoon-3d-short" && cp -r "$T"/cs/SKILL.md "$T"/cs/LICENSE "$T"/cs/references "$T"/cs/templates "$SK/cartoon-3d-short/" && echo "skill cartoon-3d-short ok"
+for r in tiktok-reel-hook-generator ai-video-storyboard-skill ai-video-prompt-enhancer; do git clone -q --depth 1 "https://github.com/aicontentskills/$r.git" "$T/acs_$r"; done
+cp -r "$T/acs_tiktok-reel-hook-generator" "$SK/tiktok-reel-hook-generator" && cp -r "$T/acs_ai-video-storyboard-skill" "$SK/ai-video-storyboard" && cp -r "$T/acs_ai-video-prompt-enhancer" "$SK/ai-video-prompt-enhancer" && echo "skills aicontentskills ok"
 cp -r skills/viral-hooks skills/viral-captions-and-ctas skills/tendencias "$SK/" && echo "skills viral ok"
 cp canal/voice.md "${HOME}/.claude/youtube/voice.md"
 rm -rf "$T"

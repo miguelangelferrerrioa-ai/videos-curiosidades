@@ -33,5 +33,3 @@ videos/13-demos/*.mp4
 videos/14-pruebas/*.mp4
 .venv-kokoro/
 videos/*/voz_kokoro/
-videos/15-cartoon/*.mp4
-videos/15-cartoon/*.wav
