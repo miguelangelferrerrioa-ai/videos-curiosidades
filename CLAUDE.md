@@ -10,6 +10,8 @@ yt-viral, yt-package, yt-seo, earshot, verification-before-completion, systemati
 
 ## ⭐ FORMATO DEL CANAL (desde 2026-11-25): animación vectorial SVG en Remotion — es EXACTAMENTE lo que él quiere
 Referencia aprobada: `videos/05-bostezo` → `anim/src/BostezoSVG.tsx`. Estilo @1mdatos / @NEXO.sciences. Todo vídeo nuevo, así:
+0. **Todo guion sigue `canal/plantilla_guion.md`** (45–60 s, voz grave cinematográfica, gancho 0–3 s, giros cada 4–6 s, cierre abierto,
+   fondo temático distinto por escena con Ken Burns y desenfoque, subtítulos de 1–3 palabras en amarillo/blanco, SFX al segundo).
 1. Temas (`/tendencias`, variados, no solo espacio) → guion escena por escena (`videos/NN/guion.md`: tiempo, visual, voz, palabra clave),
    **MÍNIMO 60 s** (él lo exige; ~185 palabras con Dan a 1.2 → 62–66 s), gancho fuerte en 3 s y cierre en bucle con el gancho. **Fotograma 0 lleno** (protagonista ya en pantalla, `inT="none"`,
    nada de fundidos desde negro): en el 05 la portada/primer fotograma salió vacío y solo el 45 % se quedó a verlo (meta: >70 %). `plan.json`: `frases` con `say`, `show`, `clave` y `color`; `musica`.
