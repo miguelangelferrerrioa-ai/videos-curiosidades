@@ -1,0 +1,137 @@
+{
+ "nombre": "agujeros",
+ "titulo": "Los agujeros negros dormidos",
+ "modo": "anim",
+ "frases": [
+  {
+   "say": "Ahora mismo, en nuestra galaxia, hay agujeros negros… que no hacen ningún ruido.",
+   "show": "Ahora mismo, en nuestra galaxia, hay agujeros negros… que no hacen ningún ruido.",
+   "clave": "negros|ruido",
+   "color": "amarillo"
+  },
+  {
+   "say": "Se llaman agujeros negros dormidos. No tragan nada. No brillan. Son totalmente invisibles.",
+   "show": "Se llaman agujeros negros dormidos. No tragan nada. No brillan. Son totalmente invisibles.",
+   "clave": "dormidos|invisibles",
+   "color": "amarillo"
+  },
+  {
+   "say": "Entonces, ¿cómo encuentras algo invisible? Mirando a la estrella que tiene al lado.",
+   "show": "Entonces, ¿cómo encuentras algo invisible? Mirando a la estrella que tiene al lado.",
+   "clave": "invisible|estrella",
+   "color": "amarillo"
+  },
+  {
+   "say": "Si una estrella baila en círculos… alrededor de la nada, esa nada puede pesar como diez soles.",
+   "show": "Si una estrella baila en círculos… alrededor de la nada, esa nada puede pesar como 10 soles.",
+   "clave": "baila|nada|10|soles",
+   "color": "amarillo"
+  },
+  {
+   "say": "Así encontró el satélite Gaia el agujero negro más cercano que conocemos: a unos mil quinientos sesenta años luz.",
+   "show": "Así encontró el satélite Gaia el agujero negro más cercano que conocemos: a unos 1.560 años luz.",
+   "clave": "gaia|cercano|1.560",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y en dos mil veinticuatro, encontró un gigante: treinta y tres veces la masa del Sol, escondido en la constelación del Águila.",
+   "show": "Y en 2024, encontró un gigante: 33 veces la masa del Sol, escondido en la constelación del Águila.",
+   "clave": "2024|gigante|33|aguila",
+   "color": "amarillo"
+  },
+  {
+   "say": "Ahora Gaia acaba de publicar su gran catálogo… y, según los primeros análisis, trae más de veinte agujeros negros dormidos nuevos.",
+   "show": "Ahora Gaia acaba de publicar su gran catálogo… y, según los primeros análisis, trae más de 20 agujeros negros dormidos nuevos.",
+   "clave": "catalogo|20|nuevos",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y es solo el principio. Se calcula que solo en nuestra galaxia hay unos cien millones de agujeros negros.",
+   "show": "Y es solo el principio. Se calcula que solo en nuestra galaxia hay unos 100 millones de agujeros negros.",
+   "clave": "principio|100|millones",
+   "color": "amarillo"
+  },
+  {
+   "say": "Casi todos, dormidos. Quietos. Invisibles.",
+   "show": "Casi todos, dormidos. Quietos. Invisibles.",
+   "clave": "dormidos|quietos|invisibles",
+   "color": "amarillo"
+  },
+  {
+   "say": "Si hay cien millones escondidos tan cerca… ¿qué más habrá ahí fuera que todavía no podemos ver?",
+   "show": "Si hay 100 millones escondidos tan cerca… ¿qué más habrá ahí fuera que todavía no podemos ver?",
+   "clave": "escondidos|mas|ver",
+   "color": "amarillo"
+  }
+ ],
+ "imagenes": [],
+ "musica": {
+  "prompt": "dark cosmic ambient, deep sub drones, slow pulsing synth, distant shimmering pads, mysterious and vast, gentle build at 0:40, instrumental, no vocals",
+  "bpm": 70,
+  "seed": 18,
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "ESA: Sleeping giant surprises Gaia scientists (Gaia BH3, 2024)",
+  "ESA: Gaia discovers a new family of black holes",
+  "arXiv 2612.04279 Gaia DR4 dormant black holes"
+ ],
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "ruido"
+   ],
+   [
+    1,
+    "invisibles"
+   ],
+   [
+    3,
+    "10"
+   ],
+   [
+    4,
+    "1.560"
+   ],
+   [
+    5,
+    "33"
+   ],
+   [
+    6,
+    "20"
+   ],
+   [
+    7,
+    "millones"
+   ]
+  ],
+  "etiquetas": [
+   [
+    4,
+    "gaia"
+   ],
+   [
+    5,
+    "2024"
+   ],
+   [
+    5,
+    "aguila"
+   ],
+   [
+    6,
+    "catalogo"
+   ]
+  ],
+  "ticks": [
+   [
+    3,
+    "baila",
+    6,
+    1.6
+   ]
+  ]
+ }
+}
