@@ -80,12 +80,80 @@
  "musica": {
   "prompt": "cold north atlantic ambient, deep ocean drones, distant volcanic rumble, slow cinematic strings, sense of wonder and birth, gentle build to awe, instrumental, no vocals",
   "bpm": 78,
-  "seed": 20
+  "seed": 20,
+  "duracion": 72,
+  "elegida": "m_0"
  },
  "fuentes": [
   "https://english.surtsey.is/?p=1394",
   "https://en.wikipedia.org/wiki/Surtsey",
   "https://whc.unesco.org/en/list/01267",
   "https://www.mentalfloss.com/article/64183/surtsey-islands-mysterious-plant-invader"
- ]
+ ],
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "permiso"
+   ],
+   [
+    1,
+    "barco"
+   ],
+   [
+    2,
+    "130"
+   ],
+   [
+    3,
+    "negra"
+   ],
+   [
+    4,
+    "150"
+   ],
+   [
+    5,
+    "vida"
+   ],
+   [
+    6,
+    "semilla"
+   ],
+   [
+    7,
+    "flotando"
+   ],
+   [
+    8,
+    "verde"
+   ],
+   [
+    9,
+    "arrancarla"
+   ],
+   [
+    10,
+    "mitad"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "1963"
+   ],
+   [
+    3,
+    "surtsey"
+   ],
+   [
+    7,
+    "1965"
+   ],
+   [
+    9,
+    "tomatera"
+   ]
+  ]
+ }
 }

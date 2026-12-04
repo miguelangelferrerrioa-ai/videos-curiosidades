@@ -32,7 +32,10 @@ while len(m) < len(sfx):  # música más corta que el vídeo: se repite con fund
     m = np.concatenate([m[:-xf], m[-xf:] * np.linspace(1, 0, xf) + m[:xf] * np.linspace(0, 1, xf), m[xf:]])
 bed = m[:len(sfx)].copy()
 fo = int(1.5 * SR); bed[len(vo) - fo:len(vo)] *= np.linspace(1, 0, fo); bed[len(vo):] = 0
-env = np.convolve((np.abs(np.pad(vo, (0, len(sfx) - len(vo)))) > .02).astype(float), np.ones(int(.3 * SR)) / int(.3 * SR), 'same').clip(0, 1)
+def suave(x, n):  # media móvil centrada (rápida, con suma acumulada)
+    c = np.concatenate([[0], np.cumsum(x)]); h = n // 2; i = np.arange(len(x))
+    return (c[np.minimum(i + n - h, len(x))] - c[np.maximum(i - h, 0)]) / n
+env = suave((np.abs(np.pad(vo, (0, len(sfx) - len(vo)))) > .02).astype(float), int(.3 * SR)).clip(0, 1)
 mix = np.pad(vo, (0, len(sfx) - len(vo))) + bed / np.abs(bed).max() * (.30 - .20 * env) + sfx * .7
 mix = mix[:len(vo)]; mix /= max(1, np.abs(mix).max() / .95)
 sf.write(D + '/mezcla_anim.wav', mix, SR); print('mezcla ok', round(len(mix) / SR, 1), 's')
