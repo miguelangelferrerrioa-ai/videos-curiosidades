@@ -6,6 +6,7 @@
 | 01 | Venus (curiosidades) | 2026-11-19 | primer vídeo; voz ElevenLabs |
 | 02 | Las últimas palabras del rover Opportunity | 2026-11-19 | formato "final trágico" (Astrum Cassini 14x, Spirit 9,4x) |
 | 03 | Voyager 1 llega a un día luz | 2026-11-20 | noticia del 18-nov; formato "final de misión" (Cassini 14,2×) |
+| 20 | Surtsey: la isla que nació del mar | 2026-12-05 | tema poco visto (él pidió evitar los típicos); ⭐ primer vídeo 3D low-poly (Three.js en Remotion, GPU del PC); voz Dan; música ACE-Step en Colab |
 | 19 | Danakil: el lugar más infernal de la Tierra | 2026-12-03 | lugares del mundo; formato «¿cuánto durarías en…?» (4,2×); 2.5D; voz Dan |
 | 18 | Los agujeros negros dormidos | 2026-12-03 | actualidad Gaia DR4; estilo ilustración cinematográfica 2.5D + subtítulos centrados; voz Dan (ElevenLabs) |
 | 16 | La Pata de Elefante de Chernóbil | 2026-12-03 | MentesHipoteticas Chernóbil 22,5×; plantilla_guion (fondos por escena + desenfoque) |
