@@ -10,7 +10,7 @@ Lee primero `CLAUDE.md` y `canal/plantilla_guion.md`. Resumen de lo que no está
 - **Portada SIEMPRE** con cada vídeo (`Portada` en lib/cine.tsx → `videos/NN/portada.jpg`).
 - **Temas:** variados (miedo real, tecnología, lugares del mundo, historia, animales, cuerpo, espacio…); `/tendencias` da 5 de
   temáticas distintas (máximo 1 de espacio).
-- **Pendiente:** probar un estilo **3D low-poly** (referencia: Reel con pista de aterrizaje al atardecer, cientos de soldados simples
+- **HECHO (2026-12-05):** el 3D low-poly es ya el flujo fijo (ver «FLUJO DEFINITIVO» en CLAUDE.md). Antes estaba pendiente probar un estilo **3D low-poly** (referencia: Reel con pista de aterrizaje al atardecer, cientos de soldados simples
   en formación, avión de carga que abre la rampa, cámara que vuela, ciudad de bloques de noche, subtítulos palabra a palabra arriba).
   Hacerlo con Three.js dentro de Remotion (`@remotion/three`), con InstancedMesh, niebla y cielo en degradado, y renderizarlo en ESTE PC
   con la GPU (`npx remotion render … --gl=angle`). Empezar con una prueba de 10 s. Nada de copiar ese vídeo: escenas propias de cada tema.

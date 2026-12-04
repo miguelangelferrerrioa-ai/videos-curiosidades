@@ -8,8 +8,31 @@ El dueño trabaja **desde el móvil**: responder siempre en español, **máximo 
 yt-viral, yt-package, yt-seo, earshot, verification-before-completion, systematic-debugging, caveman) y Whisper + earshot
 (`.venv-voz`, para partir la voz de ElevenLabs y escuchar el audio). Copia `canal/voice.md`.
 
-## ⭐ FORMATO DEL CANAL (desde 2026-11-25): animación vectorial SVG en Remotion — es EXACTAMENTE lo que él quiere
-Referencia aprobada: `videos/05-bostezo` → `anim/src/BostezoSVG.tsx`. Estilo @1mdatos / @NEXO.sciences. Todo vídeo nuevo, así:
+## ⭐⭐ FLUJO DEFINITIVO (desde 2026-12-05): 3D low-poly en su PC Windows — SIEMPRE así
+Él lo fijó con el vídeo 20 (`videos/20-surtsey`, `anim/src/SurtseyTres.tsx` = plantilla de referencia). Máquina: Windows, RTX 2060.
+1. **Tema poco visto** (nada de lo básico ni lo que ya ha hecho mucha gente; `/tendencias` solo como señal) → 4 opciones con
+   AskUserQuestion; él elige. Datos comprobados con WebSearch y fuentes en `guion.md`.
+2. **Guion** (`canal/plantilla_guion.md`): ~170 palabras (Dan a 1.0 → 65–68 s), gancho fuerte, cierre con pregunta abierta sin bucle.
+   `plan.json` (`frases` con say/show/clave, `musica`, `anim_sfx`) + `voz.txt` (texto de `say` seguido) → mandárselo con SendUserFile.
+3. **Voz:** él la hace en ElevenLabs (Dan, Multilingual v2, Speed 1.0) y la deja en Descargas → `voz_eleven/narracion.mp3`.
+   Tiempos por palabra: whisper.cpp (`C:/Users/migue/whisper.cpp/main.exe -m ggml-medium.bin -l es -ml 1 -sow -oj` sobre wav 16 kHz)
+   alineados 1:1 con las palabras de `show` → `anim/src/<nombre>.json` (`frases[].words`, `audio`).
+4. **Escena 3D** (`anim/src/<Nombre>Tres.tsx`, Three.js con `@remotion/three`): un mundo continuo que cambia de estado con la historia,
+   cámara que vuela entre escenas, cielo en degradado, niebla, luces y sombras que cambian por escena, miles de objetos con InstancedMesh,
+   subtítulos palabra a palabra arriba (clave en amarillo #FFD23F) y cifras grandes abajo. Fotograma 0 lleno. Revisar un fotograma de
+   cada escena (`npx remotion still … --gl=angle --scale=0.4`) y corregir antes de renderizar.
+5. **Música** en Colab, por el navegador de la app: `python3 motor/celdas.py videos/NN fase1` (con `timeline.json` {"total": s} para
+   la duración; quitar los \r) → pegar la celda codificada en base64 dentro de `get_ipython().run_cell(...)` (escrita tal cual, el
+   editor la estropea) → GPU T4 → él acepta el acceso a Drive → él baja el zip de Drive a Descargas → `musica/`.
+6. **Mezcla:** `anim_sfx` (golpes en las cifras y revelaciones, clics en los rótulos) + `python3 motor/anim_audio.py videos/NN` →
+   `anim/public/<nombre>/mezcla.wav`.
+7. **Render 4K** en GPU: `npx remotion render src/index.ts <Id> ../videos/NN/final_anim.mp4 --gl=angle --scale=2 --concurrency=4 --crf=16`
+   (~4 min) y comprobar con ffprobe (2160×3840 + audio). Copia de 1080 (<30 MB) para su móvil. **Portada** `<Nombre>Portada` → `portada.jpg`.
+8. **Entregar:** SendUserFile (vídeo 1080 + portada), `publicar.md`, fila en `canal/temas.md`, commit + push.
+Herramientas del PC: Python 3.12 (winget; `~/bin/python3` para Git Bash), ffmpeg en `anim/node_modules/@remotion/compositor-win32-x64-msvc/`.
+
+## FORMATO ANTERIOR (2026-11-25 a 12-04): animación vectorial SVG en Remotion — solo como respaldo
+Referencia: `videos/05-bostezo` → `anim/src/BostezoSVG.tsx`. Estilo @1mdatos / @NEXO.sciences:
 0. **Todo guion sigue `canal/plantilla_guion.md`** (61–65 s, voz grave cinematográfica, gancho 0–3 s, giros cada 4–6 s, cierre abierto,
    fondo temático distinto por escena con Ken Burns y desenfoque, subtítulos de 1–3 palabras en amarillo/blanco, SFX al segundo).
 1. Temas (`/tendencias`, variados, no solo espacio) → guion escena por escena (`videos/NN/guion.md`: tiempo, visual, voz, palabra clave),
