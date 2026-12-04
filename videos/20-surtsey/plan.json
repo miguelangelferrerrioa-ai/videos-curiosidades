@@ -1,0 +1,91 @@
+{
+ "nombre": "surtsey",
+ "titulo": "Surtsey: la isla que nació del mar",
+ "modo": "anim3d",
+ "frases": [
+  {
+   "say": "Esta isla no existía hace sesenta y tres años… y casi nadie tiene permiso para pisarla.",
+   "show": "Esta isla no existía hace 63 años… y casi nadie tiene permiso para pisarla.",
+   "clave": "existia|permiso",
+   "color": "amarillo"
+  },
+  {
+   "say": "Mil novecientos sesenta y tres. Unos pescadores de Islandia ven humo saliendo del mar… y no era un barco.",
+   "show": "1963. Unos pescadores de Islandia ven humo saliendo del mar… y no era un barco.",
+   "clave": "humo|barco",
+   "color": "amarillo"
+  },
+  {
+   "say": "Era un volcán, a ciento treinta metros de profundidad, empujando hacia arriba.",
+   "show": "Era un volcán, a 130 metros de profundidad, empujando hacia arriba.",
+   "clave": "volcan|130",
+   "color": "amarillo"
+  },
+  {
+   "say": "En un día asomó una roca negra. La llamaron Surtsey, por Surtur, el gigante de fuego de los vikingos.",
+   "show": "En un día asomó una roca negra. La llamaron Surtsey, por Surtur, el gigante de fuego de los vikingos.",
+   "clave": "negra|surtsey|gigante",
+   "color": "amarillo"
+  },
+  {
+   "say": "Estuvo en erupción tres años y medio… y superó los ciento cincuenta metros.",
+   "show": "Estuvo en erupción 3 años y medio… y superó los 150 metros.",
+   "clave": "3|150",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y los científicos vieron algo único: ver cómo llega la vida a una tierra vacía.",
+   "show": "Y los científicos vieron algo único: ver cómo llega la vida a una tierra vacía.",
+   "clave": "unico|vida",
+   "color": "amarillo"
+  },
+  {
+   "say": "Por eso solo entran unos pocos investigadores… sin una sola semilla encima.",
+   "show": "Por eso solo entran unos pocos investigadores… sin una sola semilla encima.",
+   "clave": "investigadores|semilla",
+   "color": "amarillo"
+  },
+  {
+   "say": "En mil novecientos sesenta y cinco brotó la primera planta. Su semilla llegó flotando.",
+   "show": "En 1965 brotó la primera planta. Su semilla llegó flotando.",
+   "clave": "1965|flotando",
+   "color": "amarillo"
+  },
+  {
+   "say": "Después llegaron las gaviotas… y con sus excrementos, la roca se volvió verde.",
+   "show": "Después llegaron las gaviotas… y con sus excrementos, la roca se volvió verde.",
+   "clave": "gaviotas|verde",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero un día apareció una tomatera. Alguien había hecho sus necesidades allí… y hubo que arrancarla.",
+   "show": "Pero un día apareció una tomatera. Alguien había hecho sus necesidades allí… y hubo que arrancarla.",
+   "clave": "tomatera|arrancarla",
+   "color": "amarillo"
+  },
+  {
+   "say": "Hoy el mar se la come: ya ha perdido la mitad.",
+   "show": "Hoy el mar se la come: ya ha perdido la mitad.",
+   "clave": "come|mitad",
+   "color": "amarillo"
+  },
+  {
+   "say": "Algún día volverá a hundirse… ¿Tú qué plantarías en una isla recién nacida?",
+   "show": "Algún día volverá a hundirse… ¿Tú qué plantarías en una isla recién nacida?",
+   "clave": "hundirse|plantarias",
+   "color": "amarillo"
+  }
+ ],
+ "imagenes": [],
+ "musica": {
+  "prompt": "cold north atlantic ambient, deep ocean drones, distant volcanic rumble, slow cinematic strings, sense of wonder and birth, gentle build to awe, instrumental, no vocals",
+  "bpm": 78,
+  "seed": 20
+ },
+ "fuentes": [
+  "https://english.surtsey.is/?p=1394",
+  "https://en.wikipedia.org/wiki/Surtsey",
+  "https://whc.unesco.org/en/list/01267",
+  "https://www.mentalfloss.com/article/64183/surtsey-islands-mysterious-plant-invader"
+ ]
+}
