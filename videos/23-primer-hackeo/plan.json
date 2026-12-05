@@ -1,0 +1,101 @@
+{
+ "nombre": "hackeo",
+ "titulo": "El primer hackeo de la historia: un mago contra Marconi (1903)",
+ "modo": "anim3d",
+ "estilo": "halftone-dossier",
+ "imagenes": [],
+ "musica": {
+  "prompt": "playful Edwardian era mystery caper, pizzicato strings and finger snaps, marimba plucks, woodblock ticks like a telegraph key, walking upright bass, brushed snare, sneaky detective mood, a cheeky comic twist in the middle, soft music box ending, instrumental, no vocals",
+  "bpm": 104,
+  "seed": 23,
+  "duracion": 74
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Nevil_Maskelyne_(magician)",
+  "https://www.rigb.org/node/6238",
+  "https://hackaday.com/2017/03/02/great-hacks-of-history-the-marconi-radio-hack-1903",
+  "https://www.npr.org/sections/13.7/2012/06/03/154236954/new-wireless-technology-hacked-june-4-1903",
+  "https://www.schneier.com/blog/archives/2011/12/hacking_marconi.html"
+ ],
+ "frases": [
+  {
+   "say": "El primer hackeo de la historia no lo hizo un informático. Lo hizo un mago… en mil novecientos tres.",
+   "show": "El primer hackeo de la historia no lo hizo un informático. Lo hizo un mago… en 1903.",
+   "clave": "hackeo|mago",
+   "color": "amarillo"
+  },
+  {
+   "say": "Marconi, el pionero de la radio, presumía de que nadie podía espiar sus mensajes.",
+   "show": "Marconi, el pionero de la radio, presumía de que nadie podía espiar sus mensajes.",
+   "clave": "marconi|espiar",
+   "color": "amarillo"
+  },
+  {
+   "say": "Una compañía de telégrafos, que temía perder el negocio, contrató a un mago de teatro: Nevil Maskelyne.",
+   "show": "Una compañía de telégrafos, que temía perder el negocio, contrató a un mago de teatro: Nevil Maskelyne.",
+   "clave": "telegrafos|maskelyne",
+   "color": "amarillo"
+  },
+  {
+   "say": "Maskelyne levantó una antena de cincuenta metros en los acantilados de Cornualles… y espió a Marconi sin problema.",
+   "show": "Maskelyne levantó una antena de 50 metros en los acantilados de Cornualles… y espió a Marconi sin problema.",
+   "clave": "50|espio",
+   "color": "amarillo"
+  },
+  {
+   "say": "En junio de mil novecientos tres, en Londres, iban a demostrar el invento ante el público.",
+   "show": "En junio de 1903, en Londres, iban a demostrar el invento ante el público.",
+   "clave": "1903|londres",
+   "color": "amarillo"
+  },
+  {
+   "say": "El mensaje oficial llegaría por radio desde Cornualles, a más de trescientos kilómetros.",
+   "show": "El mensaje oficial llegaría por radio desde Cornualles, a más de 300 kilómetros.",
+   "clave": "radio|300",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero poco antes de empezar, el receptor se puso a escribir solo.",
+   "show": "Pero poco antes de empezar, el receptor se puso a escribir solo.",
+   "clave": "solo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Una palabra, una y otra vez: «Ratas. Ratas. Ratas.»",
+   "show": "Una palabra, una y otra vez: «Ratas. Ratas. Ratas.»",
+   "clave": "ratas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y luego, un poema burlón sobre un jovencito de Italia que engañaba al público.",
+   "show": "Y luego, un poema burlón sobre un jovencito de Italia que engañaba al público.",
+   "clave": "poema|italia",
+   "color": "amarillo"
+  },
+  {
+   "say": "Era Maskelyne, transmitiendo desde un teatro cercano.",
+   "show": "Era Maskelyne, transmitiendo desde un teatro cercano.",
+   "clave": "maskelyne|teatro",
+   "color": "amarillo"
+  },
+  {
+   "say": "El profesor que presentaba la demostración lo llamó «vandalismo científico».",
+   "show": "El profesor que presentaba la demostración lo llamó «vandalismo científico».",
+   "clave": "vandalismo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y Maskelyne respondió que el público debía saber que la radio no era segura.",
+   "show": "Y Maskelyne respondió que el público debía saber que la radio no era segura.",
+   "clave": "segura",
+   "color": "amarillo"
+  },
+  {
+   "say": "Hoy confiamos nuestros secretos a mensajes invisibles. ¿Crees que existe algo imposible de hackear?",
+   "show": "Hoy confiamos nuestros secretos a mensajes invisibles. ¿Crees que existe algo imposible de hackear?",
+   "clave": "imposible",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {}
+}
