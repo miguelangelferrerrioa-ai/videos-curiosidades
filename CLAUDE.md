@@ -22,8 +22,8 @@ yt-viral, yt-package, yt-seo, earshot, verification-before-completion, systemati
    cámara que vuela entre escenas, cielo en degradado, niebla, luces y sombras que cambian por escena, miles de objetos con InstancedMesh,
    subtítulos palabra a palabra arriba (clave en amarillo #FFD23F) y cifras grandes abajo. Fotograma 0 lleno.
    **Estilos (desde 2026-12-05):** librería Lemo-Opuscar en `~/lemo-opuscar` (skill `lemo-opuscar` en ~/.claude/skills). Para cada
-   vídeo, usar el estilo FIJO de su tipo de curiosidad (tabla al principio de `canal/estilos_por_tipo.md`: lugares → lowpoly-island,
-   historia → halftone-dossier, cuerpo/mente → colored-pencil, espacio → flat-space-explainer, ¿y si…? → isometric-picture-book).
+   vídeo, **PREGUNTARLE el estilo** (él lo pidió el 2026-12-06): 3–4 opciones con AskUserQuestion, la del tipo de curiosidad
+   (`canal/estilos_por_tipo.md`) como recomendada, y mandarle antes con SendUserFile una imagen/collage de cada opción.
    Leer su `STYLE.md` y `~/lemo-opuscar/DIRECTOR.md` (ritmo, cámara, sonido, autocomprobaciones) y aplicarlos en NUESTRA escena de
    Remotion: no se usa su render. Licencia: los vídeos que hagamos son nuestros (también los monetizados); sus guías no se republican. Revisar un fotograma de
    cada escena y corregir antes de renderizar: `cd anim && node hoja.mjs <Id> ../videos/NN/pruebas 0.4 <seg1> <seg2> …` (muchos de una vez).
