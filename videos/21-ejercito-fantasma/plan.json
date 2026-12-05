@@ -1,0 +1,485 @@
+{
+ "nombre": "fantasma",
+ "titulo": "El Ejército Fantasma: tanques de goma contra los nazis",
+ "modo": "anim3d",
+ "estilo": "halftone-dossier",
+ "frases": [
+  {
+   "say": "Este tanque pesa cuarenta y dos kilos… porque es de goma. Y con cientos como él, unos artistas engañaron a los nazis.",
+   "show": "Este tanque pesa 42 kilos… porque es de goma. Y con cientos como él, unos artistas engañaron a los nazis.",
+   "clave": "goma|nazis",
+   "color": "amarillo"
+  },
+  {
+   "say": "Mil novecientos cuarenta y cuatro. Estados Unidos crea en secreto el Ejército Fantasma: mil cien hombres.",
+   "show": "1944. Estados Unidos crea en secreto el Ejército Fantasma: 1.100 hombres.",
+   "clave": "fantasma|1.100",
+   "color": "amarillo"
+  },
+  {
+   "say": "Muchos eran artistas: pintores, diseñadores y fotógrafos.",
+   "show": "Muchos eran artistas: pintores, diseñadores y fotógrafos.",
+   "clave": "artistas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Sus armas: tanques hinchables, altavoces con ruido de blindados… y mensajes de radio falsos.",
+   "show": "Sus armas: tanques hinchables, altavoces con ruido de blindados… y mensajes de radio falsos.",
+   "clave": "hinchables|altavoces|falsos",
+   "color": "amarillo"
+  },
+  {
+   "say": "Un día, dos franceses vieron a cuatro soldados levantar un tanque… con las manos.",
+   "show": "Un día, dos franceses vieron a cuatro soldados levantar un tanque… con las manos.",
+   "clave": "tanque|manos",
+   "color": "amarillo"
+  },
+  {
+   "say": "Uno de ellos les dijo: «Los americanos son muy fuertes».",
+   "show": "Uno de ellos les dijo: «Los americanos son muy fuertes».",
+   "clave": "fuertes",
+   "color": "amarillo"
+  },
+  {
+   "say": "Hicieron más de veinte engaños. El último, en mil novecientos cuarenta y cinco, junto al río Rin.",
+   "show": "Hicieron más de 20 engaños. El último, en 1945, junto al río Rin.",
+   "clave": "20|rin",
+   "color": "amarillo"
+  },
+  {
+   "say": "Más de seiscientos vehículos de goma fingieron ser dos divisiones.",
+   "show": "Más de 600 vehículos de goma fingieron ser dos divisiones.",
+   "clave": "600|divisiones",
+   "color": "amarillo"
+  },
+  {
+   "say": "Los alemanes movieron sus tropas hacia allí… mientras el ejército de verdad cruzaba el río por otro sitio.",
+   "show": "Los alemanes movieron sus tropas hacia allí… mientras el ejército de verdad cruzaba el río por otro sitio.",
+   "clave": "alemanes|verdad",
+   "color": "amarillo"
+  },
+  {
+   "say": "Se calcula que salvaron entre quince mil y treinta mil vidas.",
+   "show": "Se calcula que salvaron entre 15.000 y 30.000 vidas.",
+   "clave": "15.000|30.000|vidas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero no podían contarlo: fue secreto más de cincuenta años.",
+   "show": "Pero no podían contarlo: fue secreto más de 50 años.",
+   "clave": "secreto|50",
+   "color": "amarillo"
+  },
+  {
+   "say": "En dos mil veinticuatro recibieron por fin la Medalla de Oro del Congreso… y casi ninguno seguía vivo.",
+   "show": "En 2024 recibieron por fin la Medalla de Oro del Congreso… y casi ninguno seguía vivo.",
+   "clave": "medalla|vivo",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Cuántos secretos como este siguen guardados en un cajón?",
+   "show": "¿Cuántos secretos como este siguen guardados en un cajón?",
+   "clave": "secretos|cajon",
+   "color": "amarillo"
+  }
+ ],
+ "imagenes": [],
+ "musica": {
+  "prompt": "playful 1940s spy caper, pizzicato strings and finger snaps, marimba plucks, walking upright bass, brushed snare, muted trumpet stabs, sneaky detective mood, builds to a bright triumphant brass finish then a soft music box ending, instrumental, no vocals",
+  "bpm": 104,
+  "seed": 21,
+  "duracion": 78,
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Ghost_Army",
+  "https://ghostarmy.org/about/history",
+  "https://www.nga.gov/stories/articles/ghost-armys-artists-war",
+  "https://www.smithsonianmag.com/daily-planet/ghost-army-world-war-ii-180955617/",
+  "https://www.smithsonianmag.com/history/how-the-ghost-army-of-wwii-used-art-to-deceive-the-nazis-180980336/",
+  "https://www.history.com/news/ghost-army-world-war-ii",
+  "https://npr.org/2024/03/21/1239871379/ghost-army-congressional-gold-medal-world-war-2"
+ ],
+ "anim_sfx": {
+  "transiciones": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   11,
+   12
+  ],
+  "golpes": [
+   [
+    0,
+    "42"
+   ],
+   [
+    1,
+    "1.100"
+   ],
+   [
+    6,
+    "20"
+   ],
+   [
+    7,
+    "600"
+   ],
+   [
+    9,
+    "15.000"
+   ],
+   [
+    9,
+    "30.000"
+   ],
+   [
+    11,
+    "2024"
+   ]
+  ],
+  "etiquetas": [
+   [
+    0,
+    "cientos"
+   ],
+   [
+    8,
+    "alemanes"
+   ],
+   [
+    8,
+    "verdad"
+   ],
+   [
+    8,
+    "otro"
+   ]
+  ],
+  "eventos": [
+   [
+    0,
+    "goma",
+    "bounce-spin-zoom/move-spring",
+    0.5,
+    0.05
+   ],
+   [
+    0,
+    "nazis",
+    "impacts/impact-heavy-firm",
+    0.75,
+    0
+   ],
+   [
+    1,
+    "1944",
+    "data/data-number-land",
+    0.4,
+    0.1
+   ],
+   [
+    1,
+    "secreto",
+    "impacts/impact-heavy-firm",
+    0.65,
+    0
+   ],
+   [
+    1,
+    "fantasma",
+    "keyboard/keyboard-typing-quick-short",
+    0.3,
+    0.05
+   ],
+   [
+    2,
+    "artistas",
+    "pops/pop-large-in",
+    0.4,
+    0
+   ],
+   [
+    3,
+    "hinchables",
+    "shape-changes/transform-inflate",
+    0.3,
+    -0.12
+   ],
+   [
+    3,
+    "altavoces",
+    "booms-and-bass/bass-rumble-short",
+    0.55,
+    0.1
+   ],
+   [
+    3,
+    "mensajes",
+    "digital/digital-radio",
+    0.3,
+    0.1
+   ],
+   [
+    3,
+    "falsos",
+    "impacts/impact-heavy-firm",
+    0.7,
+    0
+   ],
+   [
+    4,
+    "franceses",
+    "everyday-props/props-shop-bell",
+    0.35,
+    0
+   ],
+   [
+    4,
+    "levantar",
+    "swishes-and-zips/swish-medium",
+    0.45,
+    0.1
+   ],
+   [
+    4,
+    "manos",
+    "pops/pop-large-in",
+    0.5,
+    0
+   ],
+   [
+    5,
+    "americanos",
+    "pops/pop-medium-in",
+    0.4,
+    -0.15
+   ],
+   [
+    5,
+    "fuertes",
+    "logo-stings/sting-playful-short",
+    0.35,
+    0.1
+   ],
+   [
+    6,
+    "ultimo",
+    "foley/foley-paper-slide",
+    0.45,
+    0
+   ],
+   [
+    6,
+    "rin",
+    "impacts/impact-medium-firm",
+    0.45,
+    0
+   ],
+   [
+    7,
+    "600",
+    "appear-and-vanish/appear-burst",
+    0.4,
+    0.1
+   ],
+   [
+    7,
+    "divisiones",
+    "shape-changes/transform-inflate",
+    0.35,
+    0
+   ],
+   [
+    8,
+    "movieron",
+    "booms-and-bass/bass-rumble-medium",
+    0.45,
+    0.1
+   ],
+   [
+    8,
+    "cruzaba",
+    "everyday-props/props-splash",
+    0.35,
+    0.1
+   ],
+   [
+    9,
+    "vidas",
+    "shimmers/shimmer-medium-bright",
+    0.35,
+    0
+   ],
+   [
+    10,
+    "secreto",
+    "impacts/impact-heavy-firm",
+    0.8,
+    0
+   ],
+   [
+    10,
+    "50",
+    "data/data-countup-medium",
+    0.3,
+    0.25
+   ],
+   [
+    11,
+    "medalla",
+    "shimmers/shimmer-medium-sparkle",
+    0.4,
+    0
+   ],
+   [
+    11,
+    "casi",
+    "risers-and-fallers/faller-2s-soft",
+    0.35,
+    0.4
+   ],
+   [
+    12,
+    "guardados",
+    "foley/foley-paper-slide",
+    0.4,
+    0
+   ],
+   [
+    12,
+    "guardados",
+    "mechanical/mechanical-slider-heavy",
+    0.45,
+    0.45
+   ],
+   [
+    12,
+    "cajon",
+    "impacts/impact-heavy-firm",
+    0.7,
+    0
+   ]
+  ],
+  "series": [
+   [
+    2,
+    "pintores",
+    "mechanical/mechanical-shutter-light",
+    0.4,
+    [
+     0.05
+    ]
+   ],
+   [
+    2,
+    "diseñadores",
+    "mechanical/mechanical-shutter-light",
+    0.4,
+    [
+     0.05
+    ]
+   ],
+   [
+    2,
+    "fotógrafos",
+    "mechanical/mechanical-shutter-light",
+    0.45,
+    [
+     0.05
+    ]
+   ],
+   [
+    3,
+    "mensajes",
+    "digital/digital-blip-subtle",
+    0.22,
+    [
+     0.02,
+     0.15,
+     0.28,
+     0.41,
+     0.67,
+     0.8,
+     0.93,
+     1.06,
+     1.32,
+     1.45,
+     1.58,
+     1.84,
+     1.97,
+     2.23,
+     2.36,
+     2.49,
+     2.75,
+     2.88,
+     3.01
+    ]
+   ],
+   [
+    6,
+    "20",
+    "interface/click-clip-soft",
+    0.2,
+    [
+     -0.25,
+     -0.205,
+     -0.16,
+     -0.115,
+     -0.07,
+     -0.025,
+     0.02,
+     0.065,
+     0.11,
+     0.155,
+     0.2,
+     0.245,
+     0.29,
+     0.335,
+     0.38,
+     0.425,
+     0.47,
+     0.515,
+     0.56,
+     0.605
+    ]
+   ],
+   [
+    10,
+    "contarlo",
+    "writing-and-drawing/writing-marker-tick",
+    0.35,
+    [
+     -0.53,
+     -0.42,
+     -0.31,
+     -0.2,
+     -0.09,
+     0.02,
+     0.13,
+     0.24
+    ]
+   ]
+  ],
+  "silencios": [
+   [
+    10,
+    "secreto",
+    0.6
+   ],
+   [
+    11,
+    "vivo",
+    0.5
+   ],
+   [
+    12,
+    "cajon",
+    0.35
+   ]
+  ]
+ }
+}

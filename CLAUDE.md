@@ -16,7 +16,8 @@ yt-viral, yt-package, yt-seo, earshot, verification-before-completion, systemati
    `plan.json` (`frases` con say/show/clave, `musica`, `anim_sfx`) + `voz.txt` (texto de `say` seguido) → mandárselo con SendUserFile.
 3. **Voz:** él la hace en ElevenLabs (Dan, Multilingual v2, Speed 1.0) y la deja en Descargas → `voz_eleven/narracion.mp3`.
    Tiempos por palabra: whisper.cpp (`C:/Users/migue/whisper.cpp/main.exe -m ggml-medium.bin -l es -ml 1 -sow -oj` sobre wav 16 kHz)
-   alineados 1:1 con las palabras de `show` → `anim/src/<nombre>.json` (`frases[].words`, `audio`).
+   alineados 1:1 con las palabras de `show` → `anim/src/<nombre>.json` (`frases[].words`, `audio`). Todo en uno:
+   `python motor/alinear_whisper.py videos/NN videos/NN/voz_eleven/narracion.mp3` (sin el mp3: tiempos provisionales para montar antes).
 4. **Escena 3D** (`anim/src/<Nombre>Tres.tsx`, Three.js con `@remotion/three`): un mundo continuo que cambia de estado con la historia,
    cámara que vuela entre escenas, cielo en degradado, niebla, luces y sombras que cambian por escena, miles de objetos con InstancedMesh,
    subtítulos palabra a palabra arriba (clave en amarillo #FFD23F) y cifras grandes abajo. Fotograma 0 lleno.
@@ -25,14 +26,15 @@ yt-viral, yt-package, yt-seo, earshot, verification-before-completion, systemati
    historia → halftone-dossier, cuerpo/mente → colored-pencil, espacio → flat-space-explainer, ¿y si…? → isometric-picture-book).
    Leer su `STYLE.md` y `~/lemo-opuscar/DIRECTOR.md` (ritmo, cámara, sonido, autocomprobaciones) y aplicarlos en NUESTRA escena de
    Remotion: no se usa su render. Licencia: los vídeos que hagamos son nuestros (también los monetizados); sus guías no se republican. Revisar un fotograma de
-   cada escena (`npx remotion still … --gl=angle --scale=0.4`) y corregir antes de renderizar.
+   cada escena y corregir antes de renderizar: `cd anim && node hoja.mjs <Id> ../videos/NN/pruebas 0.4 <seg1> <seg2> …` (muchos de una vez).
 5. **Música** en Colab, por el navegador de la app: `python3 motor/celdas.py videos/NN fase1` (con `timeline.json` {"total": s} para
    la duración; quitar los \r) → pegar la celda codificada en base64 dentro de `get_ipython().run_cell(...)` (escrita tal cual, el
    editor la estropea) → GPU T4 → él acepta el acceso a Drive → él baja el zip de Drive a Descargas → `musica/`.
-6. **Mezcla:** `anim_sfx` (golpes en las cifras y revelaciones, clics en los rótulos) + `python3 motor/anim_audio.py videos/NN` →
-   `anim/public/<nombre>/mezcla.wav`.
+6. **Mezcla:** `anim_sfx` (golpes en las cifras y revelaciones, clics en los rótulos; `eventos`/`series`/`silencios` para sonidos
+   concretos, ver cabecera del script) + `python3 motor/anim_audio.py videos/NN` → `anim/public/<nombre>/mezcla.wav`.
 7. **Render 4K** en GPU: `npx remotion render src/index.ts <Id> ../videos/NN/final_anim.mp4 --gl=angle --scale=2 --concurrency=4 --crf=16`
-   (~4 min) y comprobar con ffprobe (2160×3840 + audio). Copia de 1080 (<30 MB) para su móvil. **Portada** `<Nombre>Portada` → `portada.jpg`.
+   (~4 min) y comprobar con ffprobe (2160×3840 + audio). Para no esperar a Colab: renderizar con `--muted` mientras se hace la música y
+   luego unir la mezcla con ffmpeg (`-c:v copy -c:a aac`). Copia de 1080 (<30 MB) para su móvil. **Portada** `<Nombre>Portada` → `portada.jpg`.
 8. **Entregar:** SendUserFile (vídeo 1080 + portada), `publicar.md`, fila en `canal/temas.md`, commit + push.
 Herramientas del PC: Python 3.12 (winget; `~/bin/python3` para Git Bash), ffmpeg en `anim/node_modules/@remotion/compositor-win32-x64-msvc/`.
 
