@@ -10,7 +10,7 @@ yt-viral, yt-package, yt-seo, earshot, verification-before-completion, systemati
 
 ## ⭐⭐ FLUJO DEFINITIVO (desde 2026-12-05): 3D low-poly en su PC Windows — SIEMPRE así
 Él lo fijó con el vídeo 20 (`videos/20-surtsey`, `anim/src/SurtseyTres.tsx` = plantilla de referencia). Máquina: Windows, RTX 2060.
-1. **Tema poco visto** (nada de lo básico ni lo que ya ha hecho mucha gente; `/tendencias` solo como señal) → 4 opciones con
+1. **Leer `canal/aprendizajes.md` y aplicarlo.** **Tema poco visto** (nada de lo básico ni lo que ya ha hecho mucha gente; `/tendencias` solo como señal) → 4 opciones con
    AskUserQuestion; él elige. Datos comprobados con WebSearch y fuentes en `guion.md`.
 2. **Guion** (`canal/plantilla_guion.md`): ~170 palabras (Dan a 1.0 → 65–68 s), gancho fuerte, cierre con pregunta abierta sin bucle.
    `plan.json` (`frases` con say/show/clave, `musica`, `anim_sfx`) + `voz.txt` (texto de `say` seguido) → mandárselo con SendUserFile.
