@@ -19,7 +19,12 @@ yt-viral, yt-package, yt-seo, earshot, verification-before-completion, systemati
    alineados 1:1 con las palabras de `show` → `anim/src/<nombre>.json` (`frases[].words`, `audio`).
 4. **Escena 3D** (`anim/src/<Nombre>Tres.tsx`, Three.js con `@remotion/three`): un mundo continuo que cambia de estado con la historia,
    cámara que vuela entre escenas, cielo en degradado, niebla, luces y sombras que cambian por escena, miles de objetos con InstancedMesh,
-   subtítulos palabra a palabra arriba (clave en amarillo #FFD23F) y cifras grandes abajo. Fotograma 0 lleno. Revisar un fotograma de
+   subtítulos palabra a palabra arriba (clave en amarillo #FFD23F) y cifras grandes abajo. Fotograma 0 lleno.
+   **Estilos (desde 2026-12-05):** librería Lemo-Opuscar en `~/lemo-opuscar` (skill `lemo-opuscar` en ~/.claude/skills). Para cada
+   vídeo, elegir del índice `~/lemo-opuscar/styles/README.md` el estilo que encaje con el tema (p. ej. `lowpoly-island`,
+   `memphis-diorama`, `brick-toy`, `isometric-picture-book`) y cambiarlo de un vídeo a otro para que no parezcan hechos en serie.
+   Leer su `STYLE.md` y `~/lemo-opuscar/DIRECTOR.md` (ritmo, cámara, sonido, autocomprobaciones) y aplicarlos en NUESTRA escena de
+   Remotion: no se usa su render. Licencia: los vídeos que hagamos son nuestros (también los monetizados); sus guías no se republican. Revisar un fotograma de
    cada escena (`npx remotion still … --gl=angle --scale=0.4`) y corregir antes de renderizar.
 5. **Música** en Colab, por el navegador de la app: `python3 motor/celdas.py videos/NN fase1` (con `timeline.json` {"total": s} para
    la duración; quitar los \r) → pegar la celda codificada en base64 dentro de `get_ipython().run_cell(...)` (escrita tal cual, el
