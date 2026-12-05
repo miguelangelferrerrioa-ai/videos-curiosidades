@@ -32,9 +32,9 @@ yt-viral, yt-package, yt-seo, earshot, verification-before-completion, systemati
    editor la estropea) → GPU T4 → él acepta el acceso a Drive → él baja el zip de Drive a Descargas → `musica/`.
 6. **Mezcla:** `anim_sfx` (golpes en las cifras y revelaciones, clics en los rótulos; `eventos`/`series`/`silencios` para sonidos
    concretos, ver cabecera del script) + `python3 motor/anim_audio.py videos/NN` → `anim/public/<nombre>/mezcla.wav`.
-7. **Render 4K** en GPU: `npx remotion render src/index.ts <Id> ../videos/NN/final_anim.mp4 --gl=angle --scale=2 --concurrency=4 --crf=16`
-   (~4 min) y comprobar con ffprobe (2160×3840 + audio). Para no esperar a Colab: renderizar con `--muted` mientras se hace la música y
-   luego unir la mezcla con ffmpeg (`-c:v copy -c:a aac`). Copia de 1080 (<30 MB) para su móvil. **Portada** `<Nombre>Portada` → `portada.jpg`.
+7. **Render 1080p** (él lo pidió el 2026-12-05: «siempre en 1080p, no hace falta 4K»): `npx remotion render src/index.ts <Id>
+   ../videos/NN/final_anim.mp4 --gl=angle --concurrency=4 --crf=18` y comprobar con ffprobe (1080×1920 + audio). Para no esperar a Colab: renderizar con `--muted` mientras se hace la música y
+   luego unir la mezcla con ffmpeg (`-c:v copy -c:a aac`). Si pasa de 30 MB, recomprimir para su móvil. **Portada** `<Nombre>Portada` → `portada.jpg`.
 8. **Entregar:** SendUserFile (vídeo 1080 + portada), `publicar.md`, fila en `canal/temas.md`, commit + push.
 Herramientas del PC: Python 3.12 (winget; `~/bin/python3` para Git Bash), ffmpeg en `anim/node_modules/@remotion/compositor-win32-x64-msvc/`.
 
@@ -119,9 +119,8 @@ El flujo antiguo de abajo (imágenes SDXL + motor/render.js) queda solo como res
 en serie casi iguales): cada vídeo con tema, guion y montaje propios. Celdas antiguas (`motor/celda.py --solo-imagenes /
 --musica / --clips`, sin Drive) siguen valiendo como respaldo.
 
-## Calidad de imagen (obligatorio)
-- Exportar en **4K vertical (2160×3840)** o, si él lo pide, 2K (1440×2560). Nunca bajar a 1080p voluntariamente
-  (`RES=1080` solo para borradores internos). Comprobar con ffprobe la resolución real antes de entregar.
+## Calidad de imagen (flujo antiguo; en el PC Windows se renderiza en 1080p, ver paso 7 del flujo definitivo)
+- Flujo antiguo: exportar en 4K vertical (2160×3840) o 2K (1440×2560). Comprobar con ffprobe la resolución real antes de entregar.
 - SDXL en la T4 de Colab genera ~832×1216: **no es 4K nativo**. Las imágenes elegidas se escalan ×4 con IA
   (Real-ESRGAN, `motor/escalar.py`, ~40 s/imagen en CPU) → 3328×4864, y el vídeo se renderiza a 4K a partir de ellas.
   Decirlo así al entregar: "renderizado en 4K a partir de imágenes escaladas ×4 con IA", nunca "4K nativo".

@@ -1,0 +1,747 @@
+{
+ "nombre": "capgras",
+ "titulo": "El síndrome de Capgras: cuando tu madre parece una impostora",
+ "modo": "anim3d",
+ "estilo": "midcentury-toon",
+ "frases": [
+  {
+   "say": "Imagina que miras a tu madre… y estás seguro de que no es ella. Es idéntica. Pero es una impostora.",
+   "show": "Imagina que miras a tu madre… y estás seguro de que no es ella. Es idéntica. Pero es una impostora.",
+   "clave": "madre|impostora",
+   "color": "amarillo"
+  },
+  {
+   "say": "Esto le pasa de verdad a algunas personas. Se llama síndrome de Capgras.",
+   "show": "Esto le pasa de verdad a algunas personas. Se llama síndrome de Capgras.",
+   "clave": "verdad|capgras",
+   "color": "amarillo"
+  },
+  {
+   "say": "En mil novecientos veintitrés, dos psiquiatras franceses describieron el primer caso: Madame Eme.",
+   "show": "En 1923, dos psiquiatras franceses describieron el primer caso: Madame M.",
+   "clave": "1923|caso",
+   "color": "amarillo"
+  },
+  {
+   "say": "Decía que unos dobles habían sustituido a su marido… y a otras personas que conocía.",
+   "show": "Decía que unos dobles habían sustituido a su marido… y a otras personas que conocía.",
+   "clave": "dobles|marido",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Qué falla en su cerebro? Reconocer una cara tiene dos partes.",
+   "show": "¿Qué falla en su cerebro? Reconocer una cara tiene 2 partes.",
+   "clave": "cerebro|2",
+   "color": "amarillo"
+  },
+  {
+   "say": "Una dice: «es mamá». La otra te da el calorcito del cariño.",
+   "show": "Una dice: «es mamá». La otra te da el calorcito del cariño.",
+   "clave": "mama|carino",
+   "color": "amarillo"
+  },
+  {
+   "say": "En el Capgras, la primera funciona… pero la segunda no llega.",
+   "show": "En el Capgras, la primera funciona… pero la segunda no llega.",
+   "clave": "funciona|llega",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y el cerebro concluye: si se parece pero no siento nada… es un impostor.",
+   "show": "Y el cerebro concluye: si se parece pero no siento nada… es un impostor.",
+   "clave": "nada|impostor",
+   "color": "amarillo"
+  },
+  {
+   "say": "En mil novecientos noventa y siete, un joven, tras un accidente de coche, creía que sus padres eran impostores.",
+   "show": "En 1997, un joven, tras un accidente de coche, creía que sus padres eran impostores.",
+   "clave": "1997|impostores",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero cuando le llamaban por teléfono… los reconocía sin problema.",
+   "show": "Pero cuando le llamaban por teléfono… los reconocía sin problema.",
+   "clave": "telefono|reconocia",
+   "color": "amarillo"
+  },
+  {
+   "say": "Porque la voz llega al cerebro por otro camino.",
+   "show": "Porque la voz llega al cerebro por otro camino.",
+   "clave": "voz|camino",
+   "color": "amarillo"
+  },
+  {
+   "say": "Es raro, pero en el alzhéimer lo sufren unos seis de cada cien enfermos.",
+   "show": "Es raro, pero en el alzhéimer lo sufren unos 6 de cada 100 enfermos.",
+   "clave": "6|100",
+   "color": "amarillo"
+  },
+  {
+   "say": "Si alguien idéntico a tu madre llamara a tu puerta… ¿qué le preguntarías para saber que es ella?",
+   "show": "Si alguien idéntico a tu madre llamara a tu puerta… ¿qué le preguntarías para saber que es ella?",
+   "clave": "preguntarias",
+   "color": "amarillo"
+  }
+ ],
+ "imagenes": [],
+ "musica": {
+  "prompt": "1950s West Coast cool jazz combo, vibraphone chords and soft glissandi, muted trumpet and flute melody, pizzicato walking upright bass, brushed snare, celesta sparkles, finger snaps, curious classroom film mood, a little mysterious in the middle, warm gentle resolution at the end, instrumental, no vocals",
+  "bpm": 108,
+  "seed": 22,
+  "duracion": 72,
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Capgras_delusion",
+  "https://litfl.com/capgras-syndrome/",
+  "https://www.ncbi.nlm.nih.gov/books/NBK570557/",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC1688258",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC1688551",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6907701",
+  "https://www.apa.org/monitor/2010/10/imposter",
+  "https://theconversation.com/ever-thought-a-loved-one-was-an-imposter-thats-the-capgras-delusion-78291"
+ ],
+ "anim_sfx": {
+  "transiciones": [],
+  "etiquetas": [
+   [
+    0,
+    "identica"
+   ],
+   [
+    1,
+    "verdad"
+   ],
+   [
+    2,
+    "psiquiatras"
+   ],
+   [
+    2,
+    "franceses"
+   ],
+   [
+    3,
+    "marido"
+   ],
+   [
+    5,
+    "carino"
+   ],
+   [
+    7,
+    "parece"
+   ],
+   [
+    8,
+    "joven"
+   ],
+   [
+    8,
+    "padres"
+   ],
+   [
+    10,
+    "camino"
+   ],
+   [
+    11,
+    "raro"
+   ],
+   [
+    11,
+    "alzheimer"
+   ],
+   [
+    12,
+    "identico"
+   ]
+  ],
+  "eventos": [
+   [
+    0,
+    "imagina",
+    "shimmers/shimmer-medium-soft",
+    0.25,
+    0.1
+   ],
+   [
+    0,
+    "madre",
+    "pops/pop-medium-in",
+    0.4,
+    -0.1
+   ],
+   [
+    0,
+    "seguro",
+    "swishes-and-zips/swish-soft",
+    0.35,
+    0
+   ],
+   [
+    0,
+    "impostora",
+    "impacts/impact-heavy-firm",
+    0.8,
+    0
+   ],
+   [
+    0,
+    "impostora",
+    "booms-and-bass/boom-hit-soft",
+    0.35,
+    0.02
+   ],
+   [
+    1,
+    "esto",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.12
+   ],
+   [
+    1,
+    "sindrome",
+    "impacts/impact-medium-firm",
+    0.55,
+    0
+   ],
+   [
+    1,
+    "capgras",
+    "impacts/impact-heavy-firm",
+    0.6,
+    0
+   ],
+   [
+    1,
+    "capgras",
+    "shimmers/shimmer-short-sparkle",
+    0.3,
+    0.12
+   ],
+   [
+    2,
+    "en",
+    "impacts/impact-light-firm",
+    0.5,
+    -0.57
+   ],
+   [
+    2,
+    "en",
+    "swishes-and-zips/swish-medium",
+    0.35,
+    -0.15
+   ],
+   [
+    2,
+    "1923",
+    "data/data-number-land",
+    0.45,
+    -0.05
+   ],
+   [
+    2,
+    "describieron",
+    "writing-and-drawing/writing-pen-write",
+    0.3,
+    0.1,
+    1.2
+   ],
+   [
+    2,
+    "caso",
+    "foley/foley-card-slide",
+    0.45,
+    -0.05
+   ],
+   [
+    2,
+    "caso",
+    "keyboard/keyboard-typing-quick-short",
+    0.22,
+    0.15
+   ],
+   [
+    2,
+    "madame",
+    "pops/pop-medium-in",
+    0.4,
+    -0.05
+   ],
+   [
+    3,
+    "decia",
+    "foley/foley-paper-slide",
+    0.4,
+    -0.12
+   ],
+   [
+    3,
+    "dobles",
+    "writing-and-drawing/writing-marker-draw",
+    0.2,
+    -0.1,
+    0.5
+   ],
+   [
+    4,
+    "que",
+    "swishes-and-zips/swish-medium",
+    0.35,
+    -0.15
+   ],
+   [
+    4,
+    "falla",
+    "pops/pop-large-in",
+    0.35,
+    -0.1
+   ],
+   [
+    4,
+    "partes",
+    "impacts/impact-light-firm",
+    0.5,
+    -0.3
+   ],
+   [
+    4,
+    "partes",
+    "impacts/impact-light-firm",
+    0.5,
+    -0.05
+   ],
+   [
+    5,
+    "una",
+    "tones/tone-step-1",
+    0.3,
+    0
+   ],
+   [
+    5,
+    "mama",
+    "notifications/notification-success-pluck",
+    0.3,
+    -0.1
+   ],
+   [
+    5,
+    "otra",
+    "tones/tone-step-3",
+    0.3,
+    0
+   ],
+   [
+    5,
+    "calorcito",
+    "shimmers/shimmer-medium-bright",
+    0.35,
+    -0.1
+   ],
+   [
+    6,
+    "funciona",
+    "notifications/notification-success-soft",
+    0.35,
+    0
+   ],
+   [
+    6,
+    "segunda",
+    "swishes-and-zips/swish-soft",
+    0.3,
+    -0.2
+   ],
+   [
+    6,
+    "no",
+    "everyday-props/props-scissors",
+    0.6,
+    0
+   ],
+   [
+    6,
+    "llega",
+    "notifications/notification-failure-deflate",
+    0.4,
+    0
+   ],
+   [
+    7,
+    "y",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.12
+   ],
+   [
+    7,
+    "parece",
+    "notifications/notification-success-pluck",
+    0.3,
+    0
+   ],
+   [
+    7,
+    "pero",
+    "pops/pop-small-in",
+    0.3,
+    -0.1
+   ],
+   [
+    7,
+    "nada",
+    "notifications/notification-failure-thud",
+    0.4,
+    0
+   ],
+   [
+    7,
+    "es",
+    "pops/pop-small-in",
+    0.3,
+    -0.1
+   ],
+   [
+    7,
+    "impostor",
+    "impacts/impact-heavy-firm",
+    0.85,
+    0
+   ],
+   [
+    7,
+    "impostor",
+    "booms-and-bass/boom-hit-soft",
+    0.4,
+    0.02
+   ],
+   [
+    8,
+    "en",
+    "foley/foley-paper-slide",
+    0.4,
+    -0.12
+   ],
+   [
+    8,
+    "1997",
+    "data/data-number-land",
+    0.45,
+    -0.05
+   ],
+   [
+    8,
+    "accidente",
+    "whooshes/whoosh-fast-soft",
+    0.35,
+    -0.35
+   ],
+   [
+    8,
+    "accidente",
+    "impacts/impact-medium-hard",
+    0.6,
+    0.02
+   ],
+   [
+    8,
+    "accidente",
+    "foley/foley-glass-touch",
+    0.3,
+    0.06
+   ],
+   [
+    8,
+    "creia",
+    "swishes-and-zips/swish-soft",
+    0.3,
+    0
+   ],
+   [
+    8,
+    "impostores",
+    "impacts/impact-heavy-firm",
+    0.55,
+    -0.05
+   ],
+   [
+    8,
+    "impostores",
+    "impacts/impact-medium-firm",
+    0.5,
+    0.12
+   ],
+   [
+    9,
+    "pero",
+    "swishes-and-zips/swish-medium",
+    0.35,
+    -0.15
+   ],
+   [
+    9,
+    "pero",
+    "phone/phone-ring-classic",
+    0.4,
+    -0.1,
+    1.25
+   ],
+   [
+    9,
+    "telefono",
+    "mechanical/mechanical-latch-light",
+    0.45,
+    -0.1
+   ],
+   [
+    9,
+    "telefono",
+    "pops/pop-medium-in",
+    0.35,
+    0.35
+   ],
+   [
+    9,
+    "reconocia",
+    "notifications/notification-success-chime",
+    0.35,
+    0
+   ],
+   [
+    10,
+    "porque",
+    "swishes-and-zips/swish-medium",
+    0.35,
+    -0.15
+   ],
+   [
+    10,
+    "voz",
+    "writing-and-drawing/writing-pen-draw",
+    0.3,
+    1.0
+   ],
+   [
+    10,
+    "voz",
+    "shimmers/shimmer-long-sparkle",
+    0.22,
+    0.2
+   ],
+   [
+    10,
+    "camino",
+    "notifications/notification-success-warm",
+    0.4,
+    0
+   ],
+   [
+    11,
+    "es",
+    "foley/foley-paper-slide",
+    0.4,
+    -0.12
+   ],
+   [
+    11,
+    "100",
+    "impacts/impact-light-firm",
+    0.45,
+    -0.05
+   ],
+   [
+    12,
+    "si",
+    "swishes-and-zips/swish-medium",
+    0.35,
+    -0.15
+   ],
+   [
+    12,
+    "puerta",
+    "swishes-and-zips/swish-soft",
+    0.3,
+    -0.05
+   ],
+   [
+    12,
+    "preguntarias",
+    "pops/pop-large-in",
+    0.45,
+    -0.1
+   ],
+   [
+    12,
+    "preguntarias",
+    "shimmers/shimmer-short-bright",
+    0.25,
+    0
+   ],
+   [
+    12,
+    "ella",
+    "swishes-and-zips/swish-soft",
+    0.3,
+    1.2
+   ],
+   [
+    11,
+    "6",
+    "tones/tone-step-1",
+    0.32,
+    -0.05
+   ],
+   [
+    11,
+    "6",
+    "tones/tone-step-2",
+    0.32,
+    0.06999999999999999
+   ],
+   [
+    11,
+    "6",
+    "tones/tone-step-3",
+    0.32,
+    0.19
+   ],
+   [
+    11,
+    "6",
+    "tones/tone-step-4",
+    0.32,
+    0.31
+   ],
+   [
+    11,
+    "6",
+    "tones/tone-step-5",
+    0.32,
+    0.43
+   ],
+   [
+    11,
+    "6",
+    "tones/tone-ding-high",
+    0.32,
+    0.5499999999999999
+   ]
+  ],
+  "series": [
+   [
+    0,
+    "seguro",
+    "pops/pop-small-in",
+    0.3,
+    [
+     0.3,
+     0.42,
+     0.54
+    ]
+   ],
+   [
+    1,
+    "personas",
+    "pops/pop-small-in",
+    0.28,
+    [
+     -0.25,
+     -0.18,
+     -0.10999999999999999,
+     -0.03999999999999998,
+     0.030000000000000027,
+     0.10000000000000003,
+     0.17000000000000004
+    ]
+   ],
+   [
+    3,
+    "dobles",
+    "pops/pop-large-in",
+    0.4,
+    [
+     0.21,
+     0.37,
+     0.53
+    ]
+   ],
+   [
+    3,
+    "personas",
+    "pops/pop-medium-in",
+    0.3,
+    [
+     -0.1,
+     0.02,
+     0.14
+    ]
+   ],
+   [
+    3,
+    "conocia",
+    "impacts/impact-light-firm",
+    0.4,
+    [
+     -0.1,
+     0.0,
+     0.1
+    ]
+   ],
+   [
+    11,
+    "es",
+    "pops/pop-small-bubble",
+    0.18,
+    [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45
+    ]
+   ],
+   [
+    12,
+    "llamara",
+    "foley/foley-wood-touch",
+    0.7,
+    [
+     0.05,
+     0.3,
+     0.55
+    ]
+   ]
+  ],
+  "silencios": [
+   [
+    0,
+    "impostora",
+    0.5
+   ],
+   [
+    6,
+    "no",
+    0.5
+   ],
+   [
+    7,
+    "impostor",
+    0.5
+   ],
+   [
+    12,
+    "preguntarias",
+    0.4
+   ]
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 # Mezcla de audio para la animación Remotion: voz unida + música (con ducking) + efectos CC0 reales.
 # Uso: python motor/anim_audio.py videos/NN-tema   (eventos en plan.json -> "anim_sfx": {"golpes": [[frase, "palabra"], ...], "etiquetas": [...],
-#   "transiciones": [frases con barrido], "eventos": [[frase, "palabra", "categoria/sonido", ganancia, desfase]],
+#   "transiciones": [frases con barrido], "eventos": [[frase, "palabra", "categoria/sonido", ganancia, desfase, duración máx. opcional]],
 #   "series": [[frase, "palabra", "categoria/sonido", ganancia, [desfases]]], "silencios": [[frase, "palabra", segundos]]})
 # La mezcla dura lo que el vídeo (total de anim/src/<nombre>.json): la música sigue tras la última palabra y se funde al final.
 import json, glob, os, subprocess, sys, unicodedata, re, numpy as np, soundfile as sf, soxr
@@ -22,14 +22,15 @@ def kw(i, w):
         if nz(w) in nz(p['w']): return p['a']
     return F[i]['a']
 L = max(len(vo), int(J['total'] * SR)); sfx = np.zeros(L + SR * 3); C = P.get('anim_sfx', {})
-def at(n, t, g):
+def at(n, t, g, dur=None):
     x = cc0('sfx-kit/sounds/' + n); x = x / np.abs(x).max() * g; s = max(0, int((t - np.argmax(np.abs(x)) / SR) * SR))
+    if dur: x = x[:int(dur * SR)].copy(); f = min(len(x), int(0.08 * SR)); x[-f:] *= np.linspace(1, 0, f)  # corta el sonido (p. ej. el timbre al descolgar)
     sfx[s:s + len(x)] += x[:len(sfx) - s]
 for i in C.get('transiciones', range(1, len(F))): at(['whooshes/whoosh-medium-soft', 'swipes/swipe-fast-soft', 'whooshes/whoosh-fast-soft'][i % 3], F[i]['a'] - .12, .35)
 for k, (i, w) in enumerate(C.get('golpes', [])): at(['booms-and-bass/boom-hit-soft', 'cinematic-hits/cinematic-drum-big', 'booms-and-bass/bass-808-short'][k % 3], kw(i, w), .55)
 for i, w in C.get('etiquetas', []): at('interface/click-tap-soft', kw(i, w), .4)
 for ev in C.get('eventos', []):
-    i, w, n, g = ev[:4]; at(n, kw(i, w) + (ev[4] if len(ev) > 4 else 0), g)
+    i, w, n, g = ev[:4]; at(n, kw(i, w) + (ev[4] if len(ev) > 4 else 0), g, ev[5] if len(ev) > 5 else None)
 for i, w, n, g, offs in C.get('series', []):
     for o in offs: at(n, kw(i, w) + o, g)
 for i, w, n, d in C.get('ticks', []):

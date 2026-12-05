@@ -3,7 +3,7 @@ import {SinDormir} from './SinDormir';import D from './sin-dormir.json';
 import {PruebaMillones} from './pruebas/PruebaMillones';
 import {PruebaPompeya} from './pruebas/Pompeya';
 import {AgujerosSVG, AgujerosPortada} from './AgujerosSVG';import AJ from './agujeros.json';
-import {DanakilSVG, DanakilPortada} from './DanakilSVG';import {DanakilTres} from './DanakilTres';import {PruebaTres} from './PruebaTres';import {SurtseyTres, SurtseyPortada} from './SurtseyTres';import SU from './surtsey.json';import {FantasmaTres, FantasmaPortada} from './FantasmaTres';import FA from './fantasma.json';import DK from './danakil.json';
+import {DanakilSVG, DanakilPortada} from './DanakilSVG';import {DanakilTres} from './DanakilTres';import {PruebaTres} from './PruebaTres';import {SurtseyTres, SurtseyPortada} from './SurtseyTres';import SU from './surtsey.json';import {FantasmaTres, FantasmaPortada} from './FantasmaTres';import {CapgrasToon, CapgrasPortada} from './CapgrasToon';import CG from './capgras.json';import FA from './fantasma.json';import DK from './danakil.json';
 import {PruebaSegundo} from './pruebas/PruebaSegundo';
 import {PruebaArboles} from './pruebas/PruebaArboles';
 import {PruebaFlamencos} from './pruebas/PruebaFlamencos';
@@ -37,6 +37,8 @@ export const Root:React.FC=()=><>
 <Composition id="PruebaTres" component={PruebaTres} durationInFrames={300} fps={30} width={1080} height={1920}/>
 <Composition id="SurtseyTres" component={SurtseyTres} durationInFrames={Math.ceil(SU.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="FantasmaTres" component={FantasmaTres} durationInFrames={Math.ceil(FA.total*30)} fps={30} width={1080} height={1920}/>
+<Composition id="CapgrasToon" component={CapgrasToon} durationInFrames={Math.ceil(CG.total*30)} fps={30} width={1080} height={1920}/>
+<Composition id="CapgrasPortada" component={CapgrasPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>
 <Composition id="FantasmaPortada" component={FantasmaPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>
 <Composition id="SurtseyPortada" component={SurtseyPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>
 <Composition id="WowSVG" component={WowSVG} durationInFrames={Math.ceil(WO.total*30)} fps={30} width={1080} height={1920}/>
