@@ -35,7 +35,7 @@ yt-viral, yt-package, yt-seo, earshot, verification-before-completion, systemati
 7. **Render 1080p** (él lo pidió el 2026-12-05: «siempre en 1080p, no hace falta 4K»): `npx remotion render src/index.ts <Id>
    ../videos/NN/final_anim.mp4 --gl=angle --concurrency=4 --crf=18` y comprobar con ffprobe (1080×1920 + audio). Para no esperar a Colab: renderizar con `--muted` mientras se hace la música y
    luego unir la mezcla con ffmpeg (`-c:v copy -c:a aac`). Si pasa de 30 MB, recomprimir para su móvil. **Portada** `<Nombre>Portada` → `portada.jpg`.
-8. **Entregar:** SendUserFile (vídeo 1080 + portada), `publicar.md`, fila en `canal/temas.md`, commit + push.
+8. **Entregar** (y publicar según `canal/publicacion.md`): SendUserFile (vídeo 1080 + portada), `publicar.md`, fila en `canal/temas.md`, commit + push.
 Herramientas del PC: Python 3.12 (winget; `~/bin/python3` para Git Bash), ffmpeg en `anim/node_modules/@remotion/compositor-win32-x64-msvc/`.
 
 ## FORMATO ANTERIOR (2026-11-25 a 12-04): animación vectorial SVG en Remotion — solo como respaldo
