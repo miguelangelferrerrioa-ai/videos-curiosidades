@@ -1,6 +1,18 @@
 # Estilos visuales por tipo de curiosidad (prompts del dueño)
 Cuando pida un vídeo de una de estas temáticas, aplicar SU estilo y prompt (además de las reglas generales de CLAUDE.md).
 
+## 2026-12-05 — ESTILO FIJO POR TIPO (Lemo-Opuscar, elegido por él)
+Un estilo fijo para cada tipo, para que los vídeos de una misma categoría se reconozcan. Guía de cada estilo:
+`~/lemo-opuscar/styles/<carpeta>/STYLE.md` (+ `DIRECTOR.md`), aplicada en nuestra escena de Remotion. Los prompts de abajo siguen valiendo para el tono.
+| Tipo de curiosidad | Estilo | Carpeta |
+|---|---|---|
+| Lugares extremos y naturaleza | Isla low-poly 3D | `lowpoly-island` (vídeo 20 Surtsey) |
+| Historia y misterios reales | Expediente con puntos de imprenta | `halftone-dossier` |
+| Cuerpo y mente | Ilustración científica a lápiz de color | `colored-pencil` |
+| Espacio y ciencia | Viaje de escala | `flat-space-explainer` |
+| ¿Y si…? (hipótesis) | Gente en isométrico | `isometric-picture-book` |
+Al proponer otros estilos, mandar siempre una imagen de cada uno (sus `poster.jpg`).
+
 ## 1. Historia, misterios y sucesos históricos — estilo documental / Vox
 Actúa como un director de documentales y motion designer especializado en contenido histórico de alto impacto.
 Diseña la estructura visual y el estilo estético para un vídeo corto sobre el suceso histórico. Reglas:
