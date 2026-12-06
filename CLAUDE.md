@@ -36,6 +36,9 @@ yt-viral, yt-package, yt-seo, earshot, verification-before-completion, systemati
    ../videos/NN/final_anim.mp4 --gl=angle --concurrency=4 --crf=18` y comprobar con ffprobe (1080×1920 + audio). Para no esperar a Colab: renderizar con `--muted` mientras se hace la música y
    luego unir la mezcla con ffmpeg (`-c:v copy -c:a aac`). Si pasa de 30 MB, recomprimir para su móvil. **Portada** `<Nombre>Portada` → `portada.jpg`.
 8. **Entregar** (y publicar según `canal/publicacion.md`): SendUserFile (vídeo 1080 + portada), `publicar.md`, fila en `canal/temas.md`, commit + push.
+**Blender 5.3** (instalado 2026-12-06, `C:/Program Files/Blender Foundation/Blender 5.3/blender.exe`): para vídeos 3D (lugares, espacio)
+se puede renderizar la escena en Blender sin ventana (`blender -b -P script.py -- …`, ejemplo `motor/blender_prueba.py`) con la RTX 2060
+(OptiX) y montar subtítulos/sonido en Remotion. EEVEE ≈ 1 s/fotograma, Cycles 64 muestras ≈ 5 s; usar vista «Standard» (AgX lava los colores).
 Herramientas del PC: Python 3.12 (winget; `~/bin/python3` para Git Bash), ffmpeg en `anim/node_modules/@remotion/compositor-win32-x64-msvc/`.
 
 ## FORMATO ANTERIOR (2026-11-25 a 12-04): animación vectorial SVG en Remotion — solo como respaldo
