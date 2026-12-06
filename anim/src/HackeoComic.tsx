@@ -602,7 +602,7 @@ export const HackeoComic: React.FC<{audio?: boolean}> = ({audio = true}) => {
 // portada: la viñeta de las ratas con titular de 2 líneas pegado en papel
 const portadaExtra = (c: any) => {
   c.save(); c.setTransform(Math.max(1, window.devicePixelRatio || 1), 0, 0, Math.max(1, window.devicePixelRatio || 1), 0, 0);
-  tira(c, ['UN MAGO', 'HACKEÓ LA RADIO'], 540, 330, 99, 0, {font: SC(118), track: 4, rot: -0.03, pad: 40});
+  tira(c, ['UN MAGO', 'HACKEÓ LA RADIO'], 540, 380, 99, 0, {font: SC(90), track: 3, rot: -0.03, pad: 40});
   sello(c, '1903', 820, 1640, -0.12, 110, 99, 0);
   c.restore();
 };
