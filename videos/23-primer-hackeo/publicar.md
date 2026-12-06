@@ -16,3 +16,5 @@ Fuentes: Royal Institution (rigb.org), Wikipedia (Nevil Maskelyne), Hackaday (20
 **TikTok:** mismo título como texto + #historia #curiosidades #hackeo #fyp
 
 ⚠️ Al subir: **no está creado para niños**, y marcar **contenido alterado o sintético (IA)** (voz ElevenLabs y música ACE-Step).
+
+**Subido:** YouTube https://youtube.com/shorts/60DMDx_PCfU — programado 6 dic 2026 21:00 (no para niños, IA sí). TikTok: pendiente.
