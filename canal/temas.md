@@ -6,6 +6,7 @@
 | 01 | Venus (curiosidades) | 2026-11-19 | primer vídeo; voz ElevenLabs |
 | 02 | Las últimas palabras del rover Opportunity | 2026-11-19 | formato "final trágico" (Astrum Cassini 14x, Spirit 9,4x) |
 | 03 | Voyager 1 llega a un día luz | 2026-11-20 | noticia del 18-nov; formato "final de misión" (Cassini 14,2×) |
+| 24 | El gato espía de la CIA (Operación Acoustic Kitty) | 2026-12-06 | historia poco vista; estilo: spy-titles (Lemo-Opuscar) hecho en Blender 5.3 como diorama de papel (primer vídeo en Blender), subtítulos en Remotion; render 1080p; voz Dan; música ACE-Step |
 | 23 | El primer hackeo: un mago saboteó la radio de Marconi (1903) | 2026-12-06 | historia poco vista; estilo elegido por él: comic-history (Lemo-Opuscar) en lienzo 2D de Remotion; render 1080p; voz Dan; música ACE-Step (m_0) |
 | 22 | El síndrome de Capgras: cuando tu madre parece una impostora | 2026-12-05 | cuerpo/mente poco visto; estilo elegido por él: midcentury-toon (dibujos de los 50, Lemo-Opuscar) en lienzo 2D de Remotion; render 1080p (lo pidió él); voz Dan; música ACE-Step (cool jazz) |
 | 21 | El Ejército Fantasma: tanques de goma contra los nazis | 2026-12-05 | historia poco vista; primer estilo fijo por tipo (historia → halftone-dossier de Lemo-Opuscar en 3D); voz Dan; música ACE-Step en Colab |

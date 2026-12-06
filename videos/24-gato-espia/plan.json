@@ -1,0 +1,349 @@
+{
+ "nombre": "gato",
+ "titulo": "El gato espía de la CIA (Operación Acoustic Kitty)",
+ "modo": "anim3d",
+ "estilo": "spy-titles-blender",
+ "imagenes": [],
+ "musica": {
+  "prompt": "1960s cold war spy jazz caper, cool vibraphone, bongos and brushed drums, walking upright bass, muted trumpet stabs, sneaky playful mood, a comic crash in the middle, soft fade out ending, instrumental, no vocals",
+  "bpm": 112,
+  "seed": 24,
+  "duracion": 74,
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Acoustic_Kitty",
+  "https://www.smithsonianmag.com/smart-news/cia-experimented-animals-1960s-too-just-ask-acoustic-kitty-180964313/",
+  "https://history.howstuffworks.com/historical-events/acoustic-kitty.htm",
+  "https://unredacted.com/2010/03/05/document-friday-acoustic-kitty/",
+  "https://www.history.com/articles/cia-spy-cat-espionage-fail"
+ ],
+ "frases": [
+  {
+   "say": "La CIA gastó hasta veinte millones de dólares en convertir a un gato en espía.",
+   "show": "La CIA gastó hasta 20 millones de dólares en convertir a un gato en espía.",
+   "clave": "millones|gato",
+   "color": "amarillo"
+  },
+  {
+   "say": "Años sesenta, plena Guerra Fría. La CIA quería escuchar a los soviéticos sin levantar sospechas.",
+   "show": "Años 60, plena Guerra Fría. La CIA quería escuchar a los soviéticos sin levantar sospechas.",
+   "clave": "soviéticos",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Y quién sospecha de un gato callejero?",
+   "show": "¿Y quién sospecha de un gato callejero?",
+   "clave": "gato",
+   "color": "amarillo"
+  },
+  {
+   "say": "Así nació la Operación Acoustic Kitty.",
+   "show": "Así nació la Operación Acoustic Kitty.",
+   "clave": "acoustic|kitty",
+   "color": "amarillo"
+  },
+  {
+   "say": "Un veterinario le puso un micrófono en el oído y una batería bajo la piel.",
+   "show": "Un veterinario le puso un micrófono en el oído y una batería bajo la piel.",
+   "clave": "micrófono|batería",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y la antena… se la cosieron a lo largo de la cola.",
+   "show": "Y la antena… se la cosieron a lo largo de la cola.",
+   "clave": "cola",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero había un problema: el gato hacía lo que le daba la gana.",
+   "show": "Pero había un problema: el gato hacía lo que le daba la gana.",
+   "clave": "problema",
+   "color": "amarillo"
+  },
+  {
+   "say": "Se distraía, se aburría y, cuando tenía hambre, se iba a buscar comida.",
+   "show": "Se distraía, se aburría y, cuando tenía hambre, se iba a buscar comida.",
+   "clave": "hambre",
+   "color": "amarillo"
+  },
+  {
+   "say": "Por fin llegó la primera misión: grabar a dos hombres sentados en un banco de un parque.",
+   "show": "Por fin llegó la primera misión: grabar a dos hombres sentados en un banco de un parque.",
+   "clave": "misión",
+   "color": "amarillo"
+  },
+  {
+   "say": "Lo soltaron desde una furgoneta… y, según un exagente, a los pocos metros lo atropelló un taxi.",
+   "show": "Lo soltaron desde una furgoneta… y, según un exagente, a los pocos metros lo atropelló un taxi.",
+   "clave": "taxi",
+   "color": "amarillo"
+  },
+  {
+   "say": "Otros dicen que sobrevivió y que le quitaron los cables. Pero la misión fracasó.",
+   "show": "Otros dicen que sobrevivió y que le quitaron los cables. Pero la misión fracasó.",
+   "clave": "fracasó",
+   "color": "amarillo"
+  },
+  {
+   "say": "En mil novecientos sesenta y siete, la CIA lo canceló: los gatos espía, concluyó, no eran prácticos.",
+   "show": "En 1967, la CIA lo canceló: los gatos espía, concluyó, no eran prácticos.",
+   "clave": "1967|prácticos",
+   "color": "amarillo"
+  },
+  {
+   "say": "Ese informe se hizo público en dos mil uno… casi todo tachado.",
+   "show": "Ese informe se hizo público en 2001… casi todo tachado.",
+   "clave": "tachado",
+   "color": "amarillo"
+  },
+  {
+   "say": "Si tuvieras que entrenar a un animal espía, ¿cuál elegirías tú?",
+   "show": "Si tuvieras que entrenar a un animal espía, ¿cuál elegirías tú?",
+   "clave": "animal",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {
+  "transiciones": [],
+  "golpes": [
+   [
+    0,
+    "millones"
+   ],
+   [
+    9,
+    "taxi"
+   ],
+   [
+    11,
+    "1967"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "guerra"
+   ],
+   [
+    8,
+    "parque"
+   ],
+   [
+    12,
+    "2001"
+   ]
+  ],
+  "eventos": [
+   [
+    1,
+    "años",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    2,
+    "quien",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    3,
+    "asi",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    4,
+    "un",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    5,
+    "y",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    6,
+    "pero",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    7,
+    "se",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    8,
+    "por",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    9,
+    "lo",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    10,
+    "otros",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    11,
+    "en",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    12,
+    "ese",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    13,
+    "si",
+    "foley/foley-paper-slide",
+    0.45,
+    -0.15
+   ],
+   [
+    0,
+    "gato",
+    "bounce-spin-zoom/move-bounce",
+    0.4,
+    -0.2
+   ],
+   [
+    1,
+    "sovieticos",
+    "impacts/impact-medium-firm",
+    0.5
+   ],
+   [
+    2,
+    "callejero",
+    "foley/foley-card-touch",
+    0.45
+   ],
+   [
+    4,
+    "microfono",
+    "digital/digital-static",
+    0.3,
+    0,
+    0.6
+   ],
+   [
+    4,
+    "bateria",
+    "mechanical/mechanical-switch-light",
+    0.5
+   ],
+   [
+    5,
+    "cosieron",
+    "everyday-props/props-tape",
+    0.5
+   ],
+   [
+    6,
+    "problema",
+    "notifications/notification-failure-wobble",
+    0.45
+   ],
+   [
+    7,
+    "hambre",
+    "pops/pop-medium-in",
+    0.4
+   ],
+   [
+    8,
+    "grabar",
+    "mechanical/mechanical-shutter-light",
+    0.45
+   ],
+   [
+    9,
+    "furgoneta",
+    "mechanical/mechanical-latch-heavy",
+    0.45
+   ],
+   [
+    10,
+    "cables",
+    "notifications/notification-failure-fall",
+    0.4
+   ],
+   [
+    10,
+    "fracaso",
+    "impacts/impact-heavy-firm",
+    0.55
+   ],
+   [
+    11,
+    "practicos",
+    "impacts/impact-medium-hard",
+    0.6
+   ],
+   [
+    12,
+    "tachado",
+    "writing-and-drawing/writing-marker-draw",
+    0.5,
+    -0.2,
+    1.2
+   ],
+   [
+    13,
+    "animal",
+    "foley/foley-card-touch",
+    0.45
+   ]
+  ],
+  "series": [
+   [
+    3,
+    "operacion",
+    "foley/foley-card-touch",
+    0.4,
+    [
+     0,
+     0.25,
+     0.5,
+     0.75,
+     1.0,
+     1.25
+    ]
+   ]
+  ],
+  "silencios": [
+   [
+    9,
+    "taxi",
+    0.45
+   ]
+  ]
+ }
+}
