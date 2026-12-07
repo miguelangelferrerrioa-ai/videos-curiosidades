@@ -9,3 +9,9 @@ Revisión 2026-12-06 (YouTube, 8 Shorts): «se quedaron viendo» 46–64 % (meta
 4. **Re-gancho cada ~10 s** («pero…», «y lo peor…», cifra nueva) porque la mitad se va antes del segundo 30.
 5. Títulos: misma regla que el gancho (afirmación + emoji), sin «¿…?» al principio.
 6. Antes de publicar: comprobar «no creado para niños» (el 08 se quedó en 1 visualización por eso).
+
+## Novedades a probar (él las eligió el 2026-12-07, «estamos estancados»: ~1.200 vistas YT / ~200 TikTok por vídeo)
+7. **Versión corta para YouTube (30–40 s)**: mismo vídeo recortado a lo esencial (gancho + 2–3 giros + cierre); TikTok sigue con la de 61+ s.
+8. **Series por partes**: historias en «Parte 1 / Parte 2» con final en suspense («sígueme para la parte 2»); publicar la 2 al día siguiente.
+9. **Gancho visual extremo**: el segundo 0 ya es acción imposible o choque visual (sin intro) + texto de 4 palabras; re-gancho cada ~8 s.
+Medir a las 48 h contra la media (YT 1.200 vistas, 46–64 % se quedan) y quedarse con lo que funcione.
