@@ -155,7 +155,11 @@ const Movil: React.FC<{t: number; f: number}> = ({t, f}) => {
       </div>
     </div>;
     return <>{hora}{chat}
-      {i === 15 && <div style={{position: 'absolute', left: 30, right: 30, bottom: 60, height: 90, borderRadius: 45, border: '3px solid #444', display: 'flex', alignItems: 'center', padding: '0 34px',
+      {i >= 16 && <div style={{position: 'absolute', left: 30, right: 30, top: 470, padding: '22px 28px', borderRadius: 26, background: 'rgba(60,15,15,0.95)', border: `3px solid ${ROJO}`,
+        transform: `scale(${interpolate(t, [T(16), T(16) + 0.2], [0.6, 1], {...cl, easing: BACK})})`}}>
+        <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 42, color: ROJO}}>Batería al 1 %</div>
+        <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 32, color: '#fff', marginTop: 6}}>El teléfono se apagará pronto</div></div>}
+      {i >= 15 && <div style={{position: 'absolute', left: 30, right: 30, bottom: 60, height: 90, borderRadius: 45, border: '3px solid #444', display: 'flex', alignItems: 'center', padding: '0 34px',
         fontFamily: SANS, fontWeight: 600, fontSize: 40, color: '#888'}}><span style={{color: '#4da3ff', opacity: Math.floor(t * 2.5) % 2 ? 0 : 1, marginRight: 8}}>|</span>Escribe un mensaje</div>}
     </>;
   })();
@@ -206,9 +210,18 @@ export const EnterradoBlender: React.FC<{audio?: boolean}> = ({audio = true}) =>
     <Cifra t={t} a={kw(12, 'siglo')} b={kw(12, 'campana') + 0.2} txt="1800s" sub="ataúdes con campana" y={1240} color="#f3e2b8" />
     {i === 13 && t < T(13) + 1.6 && <div style={{position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center', fontFamily: MONO, fontWeight: 800, fontSize: 60, color: '#fff', textShadow: '0 0 14px #000, 3px 3px 0 #000',
       opacity: interpolate(t, [T(13), T(13) + 0.1, T(13) + 1.3, T(13) + 1.6], [0, 1, 1, 0], cl)}}>[ 1 HORA DESPUÉS ]</div>}
-    {/* final: parte 2 */}
-    {t > D.total - 2.4 && <div style={{position: 'absolute', left: 0, right: 0, top: 1400, textAlign: 'center', opacity: interpolate(t, [D.total - 2.4, D.total - 2.1], [0, 1], cl)}}>
-      <div style={{display: 'inline-block', background: AMAR, padding: '18px 40px 12px', fontFamily: SANS, fontWeight: 800, fontSize: 80, color: '#111'}}>PARTE 2 · MAÑANA</div>
+    {/* final: el dilema A/B, lo decide la gente en los comentarios */}
+    {F.length > 18 && i >= 17 && <AbsoluteFill style={{background: 'rgba(0,0,0,0.55)'}} />}
+    {F.length > 18 && i >= 17 && [['A', 'CONTESTAS', 'AL MENSAJE', '#4da3ff', kw(17, 'contestas')], ['B', 'ENCIENDES', 'LA LINTERNA', AMAR, kw(17, 'enciendes')]].map(([l, a1, a2, c, a0], k) => t >= a0 - 0.25 &&
+      <div key={l} style={{position: 'absolute', left: 70, right: 70, top: 560 + k * 400, height: 340, borderRadius: 36, background: 'rgba(12,12,14,0.92)', border: `6px solid ${c}`, display: 'flex', alignItems: 'center', gap: 36, padding: '0 40px',
+        transform: `scale(${interpolate(t, [a0 - 0.25, a0], [0.5, 1], {...cl, easing: BACK}) * (i === 18 ? 1 + 0.03 * Math.sin(t * 6 + k * 3) : 1)})`}}>
+        <div style={{width: 210, height: 210, borderRadius: 105, background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 160, color: '#111', lineHeight: 1}}>{l}</div>
+        <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 76, color: '#fff', lineHeight: 1.05}}>{a1}<br /><span style={{color: c}}>{a2}</span></div>
+      </div>)}
+    {F.length > 18 && i === 18 && t >= kw(18, 'comentarios') - 0.3 && <div style={{position: 'absolute', left: 0, right: 0, top: 1400, textAlign: 'center',
+      transform: `scale(${interpolate(t, [kw(18, 'comentarios') - 0.3, kw(18, 'comentarios')], [0.5, 1], {...cl, easing: BACK})})`}}>
+      <div style={{display: 'inline-block', background: AMAR, padding: '20px 40px 14px', fontFamily: SANS, fontWeight: 800, fontSize: 62, color: '#111', whiteSpace: 'nowrap'}}>VOTA EN COMENTARIOS ▼</div>
+      <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 46, color: '#fff', marginTop: 20, textShadow: '0 0 12px #000'}}>LO MÁS VOTADO DECIDE LA PARTE 2</div>
     </div>}
     {!tumba && <OSD t={t} f={f} />}
     <Subtitulo t={t} />

@@ -110,9 +110,27 @@
    "color": "amarillo"
   },
   {
-   "say": "¿Quién sabe que estás aquí? Parte dos, mañana. ¿Tú contestarías?",
-   "show": "¿Quién sabe que estás aquí? Parte 2, mañana. ¿Tú contestarías?",
-   "clave": "contestarías",
+   "say": "¿Quién sabe que estás aquí?",
+   "show": "¿Quién sabe que estás aquí?",
+   "clave": "aqui",
+   "color": "amarillo"
+  },
+  {
+   "say": "Te queda un uno por ciento de batería. Solo te da para una cosa.",
+   "show": "Te queda un 1 % de batería. Solo te da para una cosa.",
+   "clave": "1|una",
+   "color": "amarillo"
+  },
+  {
+   "say": "Opción A: contestas al mensaje. Opción B: enciendes la linterna y buscas por dónde salir.",
+   "show": "Opción A: contestas al mensaje. Opción B: enciendes la linterna y buscas por dónde salir.",
+   "clave": "contestas|linterna",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿A o B? Lo que más votéis en los comentarios… es lo que harás.",
+   "show": "¿A o B? Lo que más votéis en los comentarios… es lo que harás.",
+   "clave": "comentarios",
    "color": "amarillo"
   }
  ],
@@ -206,10 +224,28 @@
     -0.1
    ],
    [
-    15,
-    "mañana",
+    16,
+    "1",
+    "digital/digital-blip-subtle",
+    0.4
+   ],
+   [
+    17,
+    "contestas",
+    "interface/click-tap-soft",
+    0.45
+   ],
+   [
+    17,
+    "enciendes",
+    "interface/click-tap-soft",
+    0.45
+   ],
+   [
+    18,
+    "comentarios",
     "booms-and-bass/bass-rumble-short",
-    0.35
+    0.4
    ]
   ],
   "series": [
@@ -229,13 +265,14 @@
     "impacts/impact-deep-firm",
     0.8,
     [
-     1.2800000000000011,
-     1.730000000000001,
-     2.180000000000001
+     1.0399999999999991,
+     1.489999999999999,
+     1.939999999999999
     ]
    ]
   ],
   "silencios": []
  },
- "version": "una sola (YouTube y TikTok), él lo pidió el 2026-12-07"
+ "version": "una sola (YouTube y TikTok), él lo pidió el 2026-12-07",
+ "final": "sin «Parte 2, mañana»: dilema A/B y la Parte 2 sigue la opción más votada en comentarios (él lo pidió el 2026-12-07)"
 }
