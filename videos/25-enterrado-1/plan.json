@@ -1,0 +1,241 @@
+{
+ "nombre": "enterrado1",
+ "titulo": "Enterrado vivo — Parte 1",
+ "serie": {
+  "nombre": "Enterrado vivo",
+  "parte": 1
+ },
+ "modo": "anim",
+ "estilo": "pendiente",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado con motor/sonido_enterrado.py — zumbido, latido, respiración, tierra, viento y campana)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://www.popsci.com/science/article/2013-10/how-long-could-you-survive-coffin-if-you-were-buried-alive/ (≈5,5 h de aire; 886 L de ataúd; 0,5 L O₂/min)",
+  "https://www.inverse.com/article/7543-how-do-you-die-when-you-re-buried-alive (el CO₂ mata antes que la falta de O₂; ~7 h)",
+  "https://en.wikipedia.org/wiki/Safety_coffin (ataúdes de seguridad del s. XIX con campana; Taberger 1829, patente Vester 1868)",
+  "https://australian.museum/about/history/exhibitions/death-the-last-taboo/safety-coffins/"
+ ],
+ "frases": [
+  {
+   "say": "Te despiertas a oscuras.",
+   "show": "Te despiertas a oscuras.",
+   "clave": "oscuras",
+   "color": "amarillo"
+  },
+  {
+   "say": "No puedes estirar los brazos: a diez centímetros de tu cara hay madera.",
+   "show": "No puedes estirar los brazos: a 10 cm de tu cara hay madera.",
+   "clave": "madera",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y encima… oyes tierra cayendo.",
+   "show": "Y encima… oyes tierra cayendo.",
+   "clave": "tierra",
+   "color": "amarillo"
+  },
+  {
+   "say": "Estás enterrado vivo.",
+   "show": "Estás enterrado vivo.",
+   "clave": "enterrado|vivo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Golpeas la tapa. Gritas. Nadie responde.",
+   "show": "Golpeas la tapa. Gritas. Nadie responde.",
+   "clave": "nadie",
+   "color": "amarillo"
+  },
+  {
+   "say": "En un ataúd hay aire para unas cinco horas y media. Pero solo si estás tranquilo.",
+   "show": "En un ataúd hay aire para unas 5 horas y media. Pero solo si estás tranquilo.",
+   "clave": "horas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Si te entra el pánico, respiras más rápido… y el dióxido de carbono te dormirá mucho antes.",
+   "show": "Si te entra el pánico, respiras más rápido… y el CO₂ te dormirá mucho antes.",
+   "clave": "pánico",
+   "color": "amarillo"
+  },
+  {
+   "say": "Así que respiras despacio. Uno. Dos. Tres.",
+   "show": "Así que respiras despacio. Uno. Dos. Tres.",
+   "clave": "despacio",
+   "color": "amarillo"
+  },
+  {
+   "say": "Encima de la tapa hay casi dos metros de tierra: más de dos toneladas. Empujar no sirve.",
+   "show": "Encima de la tapa hay casi 2 metros de tierra: más de 2 toneladas. Empujar no sirve.",
+   "clave": "toneladas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y el aire ya huele a tu propio aliento.",
+   "show": "Y el aire ya huele a tu propio aliento.",
+   "clave": "aliento",
+   "color": "amarillo"
+  },
+  {
+   "say": "Palpas tu bolsillo. Tu móvil. Tres por ciento de batería.",
+   "show": "Palpas tu bolsillo. Tu móvil. 3 % de batería.",
+   "clave": "3",
+   "color": "amarillo"
+  },
+  {
+   "say": "Marcas el uno, uno, dos. Sin cobertura.",
+   "show": "Marcas el 112. Sin cobertura.",
+   "clave": "cobertura",
+   "color": "amarillo"
+  },
+  {
+   "say": "En el siglo diecinueve la gente temía tanto esto que inventaron ataúdes con una campana para avisar desde dentro. Tú no tienes campana.",
+   "show": "En el siglo XIX la gente temía tanto esto que inventaron ataúdes con una campana para avisar desde dentro. Tú no tienes campana.",
+   "clave": "campana",
+   "color": "amarillo"
+  },
+  {
+   "say": "Una hora después, el móvil vibra. Un mensaje. Número desconocido.",
+   "show": "Una hora después, el móvil vibra. Un mensaje. Número desconocido.",
+   "clave": "desconocido",
+   "color": "amarillo"
+  },
+  {
+   "say": "«No grites. Te estoy oyendo.»",
+   "show": "«No grites. Te estoy oyendo.»",
+   "clave": "oyendo",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Quién sabe que estás aquí? Parte dos, mañana. ¿Tú contestarías?",
+   "show": "¿Quién sabe que estás aquí? Parte 2, mañana. ¿Tú contestarías?",
+   "clave": "contestarías",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {
+  "transiciones": [],
+  "golpes": [],
+  "eventos": [
+   [
+    2,
+    "tierra",
+    "impacts/impact-heavy-soft",
+    0.5
+   ],
+   [
+    2,
+    "cayendo",
+    "impacts/impact-medium-soft",
+    0.35,
+    0.3
+   ],
+   [
+    3,
+    "enterrado",
+    "impacts/impact-deep-hard",
+    0.75
+   ],
+   [
+    4,
+    "tapa",
+    "impacts/impact-medium-firm",
+    0.55
+   ],
+   [
+    8,
+    "toneladas",
+    "impacts/impact-deep-hard",
+    0.7
+   ],
+   [
+    8,
+    "toneladas",
+    "foley/foley-wood-slide",
+    0.45,
+    0.15
+   ],
+   [
+    8,
+    "empujar",
+    "foley/foley-wood-touch",
+    0.5,
+    0.1
+   ],
+   [
+    10,
+    "bolsillo",
+    "foley/foley-fabric-slide",
+    0.35
+   ],
+   [
+    10,
+    "3",
+    "digital/digital-blip-subtle",
+    0.35
+   ],
+   [
+    11,
+    "112",
+    "phone/phone-keypad",
+    0.35,
+    -0.05,
+    0.9
+   ],
+   [
+    11,
+    "cobertura",
+    "digital/digital-denied",
+    0.4
+   ],
+   [
+    13,
+    "una",
+    "digital/digital-glitch-clear",
+    0.45,
+    -0.05
+   ],
+   [
+    13,
+    "vibra",
+    "phone/phone-vibrate-hand",
+    0.6,
+    -0.1
+   ],
+   [
+    15,
+    "mañana",
+    "booms-and-bass/bass-rumble-short",
+    0.35
+   ]
+  ],
+  "series": [
+   [
+    4,
+    "golpeas",
+    "impacts/impact-medium-firm",
+    0.5,
+    [
+     0,
+     0.25
+    ]
+   ],
+   [
+    14,
+    "oyendo",
+    "impacts/impact-deep-firm",
+    0.8,
+    [
+     1.2800000000000011,
+     1.730000000000001,
+     2.180000000000001
+    ]
+   ]
+  ],
+  "silencios": []
+ },
+ "version": "una sola (YouTube y TikTok), él lo pidió el 2026-12-07"
+}

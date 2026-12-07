@@ -3,7 +3,7 @@ import {SinDormir} from './SinDormir';import D from './sin-dormir.json';
 import {PruebaMillones} from './pruebas/PruebaMillones';
 import {PruebaPompeya} from './pruebas/Pompeya';
 import {AgujerosSVG, AgujerosPortada} from './AgujerosSVG';import AJ from './agujeros.json';
-import {DanakilSVG, DanakilPortada} from './DanakilSVG';import {DanakilTres} from './DanakilTres';import {PruebaTres} from './PruebaTres';import {SurtseyTres, SurtseyPortada} from './SurtseyTres';import SU from './surtsey.json';import {FantasmaTres, FantasmaPortada} from './FantasmaTres';import {CapgrasToon, CapgrasPortada} from './CapgrasToon';import CG from './capgras.json';import FA from './fantasma.json';import {HackeoComic, HackeoPortada} from './HackeoComic';import HK from './hackeo.json';import {GatoBlender, GatoPortada} from './GatoBlender';import GT from './gato.json';import DK from './danakil.json';
+import {DanakilSVG, DanakilPortada} from './DanakilSVG';import {DanakilTres} from './DanakilTres';import {PruebaTres} from './PruebaTres';import {SurtseyTres, SurtseyPortada} from './SurtseyTres';import SU from './surtsey.json';import {FantasmaTres, FantasmaPortada} from './FantasmaTres';import {CapgrasToon, CapgrasPortada} from './CapgrasToon';import CG from './capgras.json';import FA from './fantasma.json';import {HackeoComic, HackeoPortada} from './HackeoComic';import HK from './hackeo.json';import {GatoBlender, GatoPortada} from './GatoBlender';import {EnterradoBlender, EnterradoPortada} from './EnterradoBlender';import EN from './enterrado1.json';import GT from './gato.json';import DK from './danakil.json';
 import {PruebaSegundo} from './pruebas/PruebaSegundo';
 import {PruebaArboles} from './pruebas/PruebaArboles';
 import {PruebaFlamencos} from './pruebas/PruebaFlamencos';
@@ -42,6 +42,8 @@ export const Root:React.FC=()=><>
 <Composition id="HackeoComic" component={HackeoComic} durationInFrames={Math.ceil(HK.total*30)} fps={30} width={1080} height={1920}/>
 <Composition id="HackeoPortada" component={HackeoPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>
 <Composition id="GatoBlender" component={GatoBlender} durationInFrames={Math.ceil(GT.total*30)} fps={30} width={1080} height={1920}/>
+<Composition id="EnterradoBlender" component={EnterradoBlender} durationInFrames={Math.ceil(EN.total*30)} fps={30} width={1080} height={1920}/>
+<Composition id="EnterradoPortada" component={EnterradoPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>
 <Composition id="GatoPortada" component={GatoPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>
 <Composition id="FantasmaPortada" component={FantasmaPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>
 <Composition id="SurtseyPortada" component={SurtseyPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>
