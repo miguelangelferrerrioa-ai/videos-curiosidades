@@ -15,3 +15,8 @@ Revisión 2026-12-06 (YouTube, 8 Shorts): «se quedaron viendo» 46–64 % (meta
 8. **Series por partes**: historias en «Parte 1 / Parte 2» con final en suspense («sígueme para la parte 2»); publicar la 2 al día siguiente. **Desde el 2026-12-07 (él): sin «parte 2 mañana»; el final plantea un dilema A/B difícil y la Parte 2 sigue lo más votado en comentarios.**
 9. **Gancho visual extremo**: el segundo 0 ya es acción imposible o choque visual (sin intro) + texto de 4 palabras; re-gancho cada ~8 s.
 Medir a las 48 h contra la media (YT 1.200 vistas, 46–64 % se quedan) y quedarse con lo que funcione.
+
+Revisión 2026-12-09 (vídeo 25, Enterrado vivo · Parte 1, 84 s): 1.071 vistas YT en 1 día (récord de comentarios: 12), pero solo
+40,7 % se quedó (el peor) y ~23 s vistos de media; TikTok 60 vistas. Todos los Shorts se frenan en 1.100–1.500 vistas YT.
+10. **Arrancar a oscuras hunde la retención**: el primer fotograma debe tener luz y algo legible (en la Parte 2: chat claro del móvil
+    + titular «ESTOY ENTERRADO A TU LADO»). Y no pasar de ~62 s en las partes de la serie.

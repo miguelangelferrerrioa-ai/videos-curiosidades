@@ -1,0 +1,278 @@
+{
+ "nombre": "enterrado2",
+ "titulo": "Enterrado vivo — Parte 2",
+ "serie": {
+  "nombre": "Enterrado vivo",
+  "parte": 2,
+  "voto_parte1": "A (5–1)"
+ },
+ "modo": "anim",
+ "estilo": "igual que la Parte 1 (Blender + móvil en Remotion)",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado como la Parte 1)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://tidbits.com/2008/10/06/peering-inside-a-mobile-phone-network/ (SMS por el canal de control, <1 s de señal)",
+  "https://19january2021snapshot.epa.gov/sites/static/files/2015-06/documents/co2appendixb.pdf (CO2: dolor ~5 %, inconsciencia 7–10 %)",
+  "https://www.popsci.com/science/article/2013-10/how-long-could-you-survive-coffin-if-you-were-buried-alive/ (≈5,5 h de aire)"
+ ],
+ "frases": [
+  {
+   "say": "Le contestas.",
+   "show": "Le contestas.",
+   "clave": "contestas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y en tres segundos llega la respuesta: «Estoy enterrado a tu lado.»",
+   "show": "Y en 3 segundos llega la respuesta: «Estoy enterrado a tu lado.»",
+   "clave": "lado",
+   "color": "amarillo"
+  },
+  {
+   "say": "Ganó la A.",
+   "show": "Ganó la A.",
+   "clave": "A",
+   "color": "amarillo"
+  },
+  {
+   "say": "Escribes: «¿Quién eres? Sácame de aquí.»",
+   "show": "Escribes: «¿Quién eres? Sácame de aquí.»",
+   "clave": "sácame",
+   "color": "amarillo"
+  },
+  {
+   "say": "No hay cobertura para llamar… pero un mensaje sí sale: va por el canal de control de la red y le basta menos de un segundo de señal.",
+   "show": "No hay cobertura para llamar… pero un mensaje sí sale: va por el canal de control de la red y le basta menos de 1 segundo de señal.",
+   "clave": "segundo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Vibra otra vez. «No puedo. Yo también estoy enterrado.",
+   "show": "Vibra otra vez. «No puedo. Yo también estoy enterrado.",
+   "clave": "también",
+   "color": "amarillo"
+  },
+  {
+   "say": "A tu izquierda. Llevo aquí dos días.»",
+   "show": "A tu izquierda. Llevo aquí 2 días.»",
+   "clave": "días",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Dos días? En un ataúd el aire no dura ni seis horas… a no ser que le entre desde fuera.",
+   "show": "¿2 días? En un ataúd el aire no dura ni 6 horas… a no ser que le entre desde fuera.",
+   "clave": "fuera",
+   "color": "amarillo"
+  },
+  {
+   "say": "«Golpea dos veces.» Golpeas a la izquierda. Una. Dos. Silencio.",
+   "show": "«Golpea 2 veces.» Golpeas a la izquierda. Una. Dos. Silencio.",
+   "clave": "silencio",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y entonces… dos golpes te contestan.",
+   "show": "Y entonces… 2 golpes te contestan.",
+   "clave": "golpes",
+   "color": "amarillo"
+  },
+  {
+   "say": "Te late la cabeza. Es el dióxido de carbono: al cinco por ciento, dolor; al diez, te desmayas.",
+   "show": "Te late la cabeza. Es el CO₂: al 5 %, dolor; al 10 %, te desmayas.",
+   "clave": "desmayas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Último mensaje: «Hay un tubo de aire. Lo puso él. Esta noche vuelve a por ti.»",
+   "show": "Último mensaje: «Hay un tubo de aire. Lo puso él. Esta noche vuelve a por ti.»",
+   "clave": "vuelve",
+   "color": "amarillo"
+  },
+  {
+   "say": "Cero por ciento. Oscuridad.",
+   "show": "0 %. Oscuridad.",
+   "clave": "oscuridad",
+   "color": "amarillo"
+  },
+  {
+   "say": "Opción A: cavas hacia él. Opción B: buscas el tubo de aire a ciegas.",
+   "show": "Opción A: cavas hacia él. Opción B: buscas el tubo de aire a ciegas.",
+   "clave": "A|B",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿A o B? Lo más votado decide la Parte 3.",
+   "show": "¿A o B? Lo más votado decide la Parte 3.",
+   "clave": "Parte",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {
+  "transiciones": [],
+  "golpes": [],
+  "eventos": [
+   [
+    0,
+    "contestas",
+    "keyboard/keyboard-return-soft",
+    0.35,
+    0.4
+   ],
+   [
+    1,
+    "estoy",
+    "notifications/notification-message-in-clear",
+    0.45,
+    -0.1
+   ],
+   [
+    1,
+    "lado",
+    "impacts/impact-deep-hard",
+    0.6,
+    0.25
+   ],
+   [
+    3,
+    "escribes",
+    "keyboard/keyboard-typing-quick-long",
+    0.25,
+    0.1,
+    1.6
+   ],
+   [
+    3,
+    "aqui",
+    "keyboard/keyboard-return-soft",
+    0.35,
+    0.35
+   ],
+   [
+    4,
+    "cobertura",
+    "digital/digital-denied",
+    0.35
+   ],
+   [
+    4,
+    "sale",
+    "digital/digital-blip-subtle",
+    0.35
+   ],
+   [
+    5,
+    "vibra",
+    "phone/phone-vibrate-hand",
+    0.6,
+    -0.1
+   ],
+   [
+    5,
+    "enterrado",
+    "notifications/notification-message-in-clear",
+    0.35,
+    0.1
+   ],
+   [
+    6,
+    "izquierda",
+    "foley/foley-fabric-slide",
+    0.4,
+    -0.1
+   ],
+   [
+    6,
+    "dias",
+    "impacts/impact-medium-soft",
+    0.45,
+    0.1
+   ],
+   [
+    8,
+    "golpea",
+    "notifications/notification-message-in-clear",
+    0.35,
+    -0.1
+   ],
+   [
+    10,
+    "desmayas",
+    "booms-and-bass/bass-rumble-short",
+    0.4
+   ],
+   [
+    11,
+    "ultimo",
+    "phone/phone-vibrate-hand",
+    0.5,
+    -0.1
+   ],
+   [
+    11,
+    "vuelve",
+    "impacts/impact-deep-hard",
+    0.55,
+    0.1
+   ],
+   [
+    12,
+    "0",
+    "digital/digital-power-down",
+    0.6,
+    -0.1
+   ],
+   [
+    13,
+    "cavas",
+    "interface/click-tap-soft",
+    0.45
+   ],
+   [
+    13,
+    "buscas",
+    "interface/click-tap-soft",
+    0.45
+   ],
+   [
+    14,
+    "votado",
+    "booms-and-bass/bass-rumble-short",
+    0.4
+   ]
+  ],
+  "series": [
+   [
+    8,
+    "una",
+    "impacts/impact-medium-firm",
+    0.6,
+    [
+     0
+    ]
+   ],
+   [
+    8,
+    "dos",
+    "impacts/impact-medium-firm",
+    0.6,
+    [
+     0
+    ]
+   ],
+   [
+    9,
+    "golpes",
+    "impacts/impact-deep-firm",
+    0.85,
+    [
+     -0.55,
+     0.05
+    ]
+   ]
+  ],
+  "silencios": []
+ }
+}
