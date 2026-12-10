@@ -20,3 +20,10 @@ Revisión 2026-12-09 (vídeo 25, Enterrado vivo · Parte 1, 84 s): 1.071 vistas 
 40,7 % se quedó (el peor) y ~23 s vistos de media; TikTok 60 vistas. Todos los Shorts se frenan en 1.100–1.500 vistas YT.
 10. **Arrancar a oscuras hunde la retención**: el primer fotograma debe tener luz y algo legible (en la Parte 2: chat claro del móvil
     + titular «ESTOY ENTERRADO A TU LADO»). Y no pasar de ~62 s en las partes de la serie.
+
+Revisión 2026-12-10 (vídeo 26, Parte 2, 62 s, a las ~11 h): YT 1.118 vistas y parado (0–2 vistas/hora), 47,5 % se quedó
+(mejor que el 40,7 % de la Parte 1, gracias al gancho con luz), ~19 s vistos de 63. TikTok 69 vistas, media 7,4 s,
+1,4 % lo termina, «la mayoría se va en el segundo 1»; TikTok ha caído de ~220 a ~65 vistas desde el 7 dic.
+11. **El techo de ~1.100–1.500 vistas YT es el lote de prueba**: YouTube no lo amplía si «se quedaron viendo» < ~60–65 %.
+    El único Short que pasó de 1.400 (agujeros negros) es el que tuvo 64 %. Prioridad absoluta: el SEGUNDO 1.
+12. **Probar 35–45 s** (en vez de 62 s): con ~19 s vistos de media, un vídeo de 40 s se ve casi al 50 % y el algoritmo lo premia.
