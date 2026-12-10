@@ -1,0 +1,175 @@
+{
+ "nombre": "enterrado3",
+ "titulo": "Enterrado vivo — Parte 3",
+ "serie": {
+  "nombre": "Enterrado vivo",
+  "parte": 3,
+  "voto_parte2": "B (3–0)"
+ },
+ "modo": "anim",
+ "estilo": "igual que las Partes 1–2 (Blender + móvil en Remotion); prueba de 35–40 s",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Safety_coffin (Le Karnice, 1897: tubo, bandera y campana)",
+  "https://www.mentalfloss.com/history/le-karnice-victorian-coffin-designed-save-lives"
+ ],
+ "frases": [
+  {
+   "say": "Encuentras el tubo.",
+   "show": "Encuentras el tubo.",
+   "clave": "tubo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y por él baja una luz.",
+   "show": "Y por él baja una luz.",
+   "clave": "luz",
+   "color": "amarillo"
+  },
+  {
+   "say": "Alguien te está mirando desde arriba.",
+   "show": "Alguien te está mirando desde arriba.",
+   "clave": "mirando",
+   "color": "amarillo"
+  },
+  {
+   "say": "Ganó la B.",
+   "show": "Ganó la B.",
+   "clave": "B",
+   "color": "amarillo"
+  },
+  {
+   "say": "En mil ochocientos noventa y siete, un chambelán del zar patentó un ataúd con un tubo hasta la superficie:",
+   "show": "En 1897, un chambelán del zar patentó un ataúd con un tubo hasta la superficie:",
+   "clave": "1897",
+   "color": "amarillo"
+  },
+  {
+   "say": "si el enterrado movía el pecho, el tubo se abría, subía una bandera y sonaba una campana.",
+   "show": "si el enterrado movía el pecho, el tubo se abría, subía una bandera y sonaba una campana.",
+   "clave": "campana",
+   "color": "amarillo"
+  },
+  {
+   "say": "Aquí no hay campana.",
+   "show": "Aquí no hay campana.",
+   "clave": "no",
+   "color": "amarillo"
+  },
+  {
+   "say": "Solo una voz que baja por el tubo: «¿Sigues vivo?»",
+   "show": "Solo una voz que baja por el tubo: «¿Sigues vivo?»",
+   "clave": "vivo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y a tu izquierda… el otro deja de golpear.",
+   "show": "Y a tu izquierda… el otro deja de golpear.",
+   "clave": "golpear",
+   "color": "amarillo"
+  },
+  {
+   "say": "Opción A: contestas y pides ayuda. Opción B: te haces el muerto.",
+   "show": "Opción A: contestas y pides ayuda. Opción B: te haces el muerto.",
+   "clave": "A|B",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿A o B? Lo más votado decide la Parte 4.",
+   "show": "¿A o B? Lo más votado decide la Parte 4.",
+   "clave": "Parte",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {
+  "transiciones": [],
+  "golpes": [],
+  "eventos": [
+   [
+    0,
+    "encuentras",
+    "foley/foley-fabric-slide",
+    0.35,
+    -0.05
+   ],
+   [
+    1,
+    "luz",
+    "impacts/impact-deep-hard",
+    0.6,
+    -0.1
+   ],
+   [
+    2,
+    "mirando",
+    "booms-and-bass/bass-rumble-short",
+    0.45
+   ],
+   [
+    4,
+    "1897",
+    "digital/digital-glitch-clear",
+    0.4,
+    -0.1
+   ],
+   [
+    6,
+    "campana",
+    "impacts/impact-medium-soft",
+    0.4
+   ],
+   [
+    7,
+    "vivo",
+    "impacts/impact-deep-hard",
+    0.6,
+    0.15
+   ],
+   [
+    9,
+    "opcion",
+    "interface/click-tap-soft",
+    0.45
+   ],
+   [
+    9,
+    "b",
+    "interface/click-tap-soft",
+    0.45
+   ],
+   [
+    10,
+    "votado",
+    "booms-and-bass/bass-rumble-short",
+    0.4
+   ]
+  ],
+  "series": [
+   [
+    8,
+    "y",
+    "impacts/impact-deep-firm",
+    0.75,
+    [
+     -1.6,
+     -1.0,
+     -0.4
+    ]
+   ],
+   [
+    8,
+    "izquierda",
+    "impacts/impact-deep-firm",
+    0.8,
+    [
+     0
+    ]
+   ]
+  ],
+  "silencios": []
+ }
+}
