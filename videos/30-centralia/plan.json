@@ -1,0 +1,91 @@
+{
+ "nombre": "centralia",
+ "titulo": "Centralia: el pueblo que arde bajo tierra desde 1962",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sonido sintetizado: motor/sonido_centralia.py)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://www.wikipedia.org/wiki/Centralia_mine_fire",
+  "https://www.wikipedia.org/wiki/Centralia,_Pennsylvania",
+  "https://www.history.com/news/mine-fire-burning-more-50-years-ghost-town",
+  "https://www.nationalgeographic.com/history/article/130108-centralia-mine-fire"
+ ],
+ "frases": [
+  {
+   "say": "Este pueblo lleva ardiendo bajo tierra desde mil novecientos sesenta y dos.",
+   "show": "Este pueblo lleva ardiendo bajo tierra desde 1962.",
+   "clave": "ardiendo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y nadie ha conseguido apagarlo.",
+   "show": "Y nadie ha conseguido apagarlo.",
+   "clave": "apagarlo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Centralia, Pensilvania. Mil vecinos viviendo encima de minas de carbón.",
+   "show": "Centralia, Pensilvania. 1.000 vecinos viviendo encima de minas de carbón.",
+   "clave": "carbón",
+   "color": "amarillo"
+  },
+  {
+   "say": "En mayo de mil novecientos sesenta y dos queman la basura del vertedero… y el fuego se cuela en una mina.",
+   "show": "En mayo de 1962 queman la basura del vertedero… y el fuego se cuela en una mina.",
+   "clave": "mina",
+   "color": "amarillo"
+  },
+  {
+   "say": "Bajo las calles, el carbón empieza a arder.",
+   "show": "Bajo las calles, el carbón empieza a arder.",
+   "clave": "arder",
+   "color": "amarillo"
+  },
+  {
+   "say": "Durante años sale humo de las grietas del asfalto y de los jardines.",
+   "show": "Durante años sale humo de las grietas del asfalto y de los jardines.",
+   "clave": "humo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Hasta que en mil novecientos ochenta y uno el suelo se abre bajo un niño de doce años.",
+   "show": "Hasta que en 1981 el suelo se abre bajo un niño de 12 años.",
+   "clave": "niño",
+   "color": "amarillo"
+  },
+  {
+   "say": "Un agujero de cuarenta y seis metros, lleno de gas mortal.",
+   "show": "Un agujero de 46 metros, lleno de gas mortal.",
+   "clave": "46",
+   "color": "amarillo"
+  },
+  {
+   "say": "Su primo lo saca justo a tiempo.",
+   "show": "Su primo lo saca justo a tiempo.",
+   "clave": "primo",
+   "color": "amarillo"
+  },
+  {
+   "say": "El gobierno compra el pueblo y derriba casi todas las casas.",
+   "show": "El gobierno compra el pueblo y derriba casi todas las casas.",
+   "clave": "derriba",
+   "color": "amarillo"
+  },
+  {
+   "say": "Hoy quedan cinco vecinos… y el fuego podría durar doscientos cincuenta años más.",
+   "show": "Hoy quedan 5 vecinos… y el fuego podría durar 250 años más.",
+   "clave": "250",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Tú te quedarías a vivir encima?",
+   "show": "¿Tú te quedarías a vivir encima?",
+   "clave": "quedarías",
+   "color": "amarillo"
+  }
+ ]
+}
