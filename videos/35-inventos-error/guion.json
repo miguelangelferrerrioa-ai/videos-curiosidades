@@ -1,0 +1,99 @@
+[
+ {
+  "bloque": 1,
+  "partes": [
+   {
+    "id": "gancho",
+    "say": "Un ingeniero se dio cuenta de que la chocolatina se le había derretido en el bolsillo. Un químico se olvidó de lavarse las manos antes de cenar. Y dos astrónomos pasaron semanas limpiando caca de paloma de una antena. Los tres cambiaron el mundo por error. Estos son dieciséis inventos que nadie estaba buscando… y el número uno empezó con unas palomas."
+   },
+   {
+    "id": "16",
+    "say": "Número dieciséis. Filadelfia, mil novecientos cuarenta y tres. Richard James, ingeniero naval, busca un muelle que mantenga firmes los instrumentos de los barcos cuando hay oleaje. Uno de sus muelles se cae de la estantería… y en vez de quedarse quieto, baja andando: escalón a escalón, hasta el suelo, y se queda de pie. Su mujer, Betty, buscó el nombre en el diccionario: Slinky. En la primera demostración, en unos grandes almacenes de Filadelfia, vendieron cuatrocientos en noventa minutos."
+   },
+   {
+    "id": "15",
+    "say": "Número quince. Battle Creek, Michigan, finales del siglo diecinueve. Los hermanos Kellogg dirigen un balneario de salud y buscan algo más fácil de digerir que el pan. Un día dejan trigo cocido a medias para atender un asunto urgente. Cuando vuelven, está duro y pasado. En vez de tirarlo, lo pasan por los rodillos… y en lugar de una masa salen copos. Los tuestan, y a los pacientes les encantan. Años después probaron con maíz. Así nacieron los copos de maíz, los Corn Flakes."
+   },
+   {
+    "id": "14",
+    "say": "Número catorce. Cincinnati, años treinta. La empresa Kutol fabrica una masa blanda para limpiar el hollín de las paredes empapeladas. Pero las casas dejan de calentarse con carbón, las paredes ya no se ensucian… y las ventas se hunden. Hasta que una maestra, Kay Zufall, descubre que sus alumnos la usan para modelar figuras. Le quitan el detergente, le añaden colores y un olor suave. En mil novecientos cincuenta y seis sale a la venta con otro nombre: Play-Doh."
+   }
+  ]
+ },
+ {
+  "bloque": 2,
+  "partes": [
+   {
+    "id": "13",
+    "say": "Número trece. París, mil novecientos tres. El químico Édouard Bénédictus tira sin querer un matraz de cristal al suelo. Se rompe… pero los trozos no salen volando. Se quedan pegados, con la forma del matraz. Dentro había quedado una capa seca de un plástico, el nitrato de celulosa, que sujetaba el vidrio. Años después leyó sobre heridos por cristales en accidentes de coche. Así nació el vidrio laminado, el que hoy llevan casi todos los parabrisas."
+   },
+   {
+    "id": "12",
+    "say": "Número doce. Universidad Johns Hopkins, mil ochocientos setenta y ocho. Constantin Fahlberg trabaja hasta tarde con derivados del alquitrán y se va corriendo a cenar… sin lavarse las manos. El pan le sabe dulce. Todo le sabe dulce. Vuelve al laboratorio y empieza a probar, uno a uno, los productos de su mesa. Uno de ellos era trescientas veces más dulce que el azúcar. Lo llamó sacarina."
+   },
+   {
+    "id": "11",
+    "say": "Número once. Delaware, seis de abril de mil novecientos treinta y ocho. Roy Plunkett, químico de DuPont, abre una bombona llena de un gas para frigoríficos… y no sale nada. La bombona pesa lo mismo que antes, así que el gas sigue ahí. La corta por la mitad y dentro encuentra un polvo blanco y resbaladizo. El gas se había convertido solo en un plástico al que casi nada se le pega. Hoy lo conoces como teflón."
+   },
+   {
+    "id": "10",
+    "say": "Número diez. Londres, mil ochocientos cincuenta y seis. William Perkin tiene dieciocho años y en vacaciones intenta fabricar quinina, el único remedio contra la malaria. Le sale un lodo negro. Al limpiarlo con alcohol, el matraz se tiñe de un morado intenso. Hasta entonces, ese color salía de unos caracoles de mar y costaba una fortuna. Perkin patentó el primer tinte artificial de la historia… y se hizo rico antes de cumplir veinte años."
+   }
+  ]
+ },
+ {
+  "bloque": 3,
+  "partes": [
+   {
+    "id": "9",
+    "say": "Número nueve. Mil novecientos cuarenta y dos, en plena guerra. Un equipo de Kodak busca un plástico transparente para las miras de los fusiles. Harry Coover prueba uno que se pega a todo lo que toca. Inútil: lo descartan. Nueve años después, trabajando en las cabinas de los aviones a reacción, vuelve a encontrárselo y esta vez se da cuenta de lo que tiene. Pegaba dos piezas en segundos, sin calor ni presión. Lo vendieron como Super Glue. Y en la guerra de Vietnam se llegó a usar en espray para cerrar heridas en el campo de batalla, hasta que llegaban al hospital. Y el siguiente, seguramente lo llevas puesto ahora mismo."
+   },
+   {
+    "id": "8",
+    "say": "Número ocho. Suiza, mil novecientos cuarenta y uno. George de Mestral vuelve de cazar en los Alpes con su perro, los dos cubiertos de cardos. Mientras se los quita, se pregunta por qué se agarran tan fuerte. Los mira al microscopio: están llenos de diminutos ganchos que se enganchan en cualquier pelo o tela. Tardó diez años en copiar ese mecanismo con nailon. Lo llamó velcro, de velours y crochet: terciopelo y gancho. Al principio, el mundo de la moda lo rechazó por feo. Lo que lo salvó fue el espacio: la NASA lo usaba para que las cosas no salieran flotando dentro de las naves."
+   },
+   {
+    "id": "7",
+    "say": "Número siete. Mil ochocientos treinta y nueve. Charles Goodyear lleva años obsesionado con el caucho, que en verano se derrite y en invierno se rompe. Está arruinado y ha pasado por la cárcel por deudas. Un día, una mezcla de caucho y azufre cae sobre una estufa caliente. Esperaba que se derritiera… pero se endurece, como el cuero, y sigue siendo elástico. Lo llamó vulcanización. Sin eso no habría neumáticos. Pero Goodyear murió en mil ochocientos sesenta lleno de deudas. La famosa marca de neumáticos se fundó casi cuarenta años después, y no tiene nada que ver con su familia: solo lleva su nombre en su honor."
+   }
+  ]
+ },
+ {
+  "bloque": 4,
+  "partes": [
+   {
+    "id": "6",
+    "say": "Número seis. Mil novecientos sesenta y ocho. Spencer Silver, químico de 3M, intenta crear un pegamento superfuerte… y le sale uno que apenas pega. Se puede despegar y volver a pegar sin dejar marca. Nadie sabe para qué sirve. Seis años después, su compañero Art Fry está harto de que los marcapáginas se le caigan del libro de canciones en el coro de la iglesia. Pone un poco de ese pegamento en un papel. En mil novecientos ochenta salen a la venta los pósits. Y al principio casi nadie los compraba. Hasta que 3M regaló muestras en las oficinas de una ciudad de Idaho. Casi todos los que los probaron quisieron más."
+   },
+   {
+    "id": "5",
+    "say": "Número cinco. Mil novecientos cuarenta y cinco. Percy Spencer, ingeniero de Raytheon, trabaja junto a un magnetrón, la pieza que genera las ondas de los radares. De repente nota que la chocolatina que llevaba en el bolsillo se ha derretido. Al día siguiente pone granos de maíz junto al aparato… y empiezan a saltar palomitas. Ese mismo año su empresa pidió la patente. El primer microondas medía casi dos metros y pesaba más que una nevera. Durante años solo lo compraban restaurantes, barcos y trenes. Y atención al número tres, porque es un error que hoy mantiene vivas a millones de personas."
+   },
+   {
+    "id": "4",
+    "say": "Número cuatro. Alemania, ocho de noviembre de mil ochocientos noventa y cinco. Wilhelm Röntgen experimenta con un tubo de rayos catódicos tapado con cartón negro. En la oscuridad, una pantalla al otro lado de la mesa empieza a brillar. Algo invisible atraviesa el cartón. Lo llama rayos X, porque no sabe qué es. Semanas después hace una foto de la mano de su mujer: se ven los huesos y el anillo. Ella dijo que había visto su propia muerte. En pocos meses, médicos de todo el mundo los usaban para buscar balas y huesos rotos. Röntgen se negó a patentarlos: quería que fueran de todos. En mil novecientos uno recibió el primer premio Nobel de Física de la historia."
+   }
+  ]
+ },
+ {
+  "bloque": 5,
+  "partes": [
+   {
+    "id": "3",
+    "say": "Número tres. Mil novecientos cincuenta y seis. Wilson Greatbatch está montando un aparato para grabar los latidos del corazón. Mete la mano en la caja y coge la resistencia equivocada: cien veces más grande de lo que tocaba. El circuito, en vez de grabar, empieza a dar pulsos eléctricos regulares: uno por segundo, como un corazón. Greatbatch se dio cuenta de lo que tenía en las manos. Fue el origen del marcapasos implantable, que hoy mantiene vivas a millones de personas."
+   },
+   {
+    "id": "2",
+    "say": "Número dos. Londres, septiembre de mil novecientos veintiocho. Alexander Fleming vuelve de vacaciones y encuentra su laboratorio hecho un desastre. Había dejado placas con bacterias sin limpiar, y en una ha crecido un moho. Alrededor del moho, las bacterias han muerto. Ese moho, el Penicillium, producía una sustancia que mataba bacterias. La llamó penicilina. Fue el primer antibiótico… y empezó con un descuido antes de irse de vacaciones."
+   },
+   {
+    "id": "1",
+    "say": "Número uno. Nueva Jersey, mil novecientos sesenta y cuatro. Arno Penzias y Robert Wilson usan una enorme antena con forma de cuerno, y oyen un zumbido que no se va. Venga de donde venga el cielo, siempre está ahí. Sospechan de unas palomas que anidan dentro y lo dejan todo perdido. Las sacan, limpian la antena… y el zumbido sigue. No eran las palomas. Era el eco del Big Bang: la luz más antigua del universo. Les dieron el premio Nobel."
+   },
+   {
+    "id": "cierre",
+    "say": "Dieciséis errores que cambiaron el mundo. Una chocolatina derretida, un muelle que se cae, unas manos sin lavar, unas palomas en una antena… La próxima vez que algo te salga mal, piénsalo dos veces: a lo mejor acabas de inventar algo. ¿Cuál te ha sorprendido más? Te leo en los comentarios."
+   }
+  ]
+ }
+]
