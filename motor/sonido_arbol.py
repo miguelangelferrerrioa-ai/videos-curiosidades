@@ -27,15 +27,16 @@ for k in range(int(TOT * 0.8)):
 lluvia = bp(rng.standard_normal(N), 800, 9000) * tormenta
 def trueno(tb, db):
     e = np.clip(t - tb, 0, None); return nrm(lo(rng.standard_normal(N), 180) * (np.exp(-e / 1.6) * (1 - np.exp(-e / 0.05))) * (t >= tb), db)
-e = np.clip(t - CAE, 0, None)
-crash = nrm((lo(rng.standard_normal(N), 200) * np.exp(-e / 0.5) * 1.5 + bp(rng.standard_normal(N) * (rng.random(N) < 0.06), 400, 5000) * np.exp(-e / 0.9)) * (t >= CAE), -14)
+CR = CAE + 0.55   # el golpe va justo después de «cayó» para no taparla
+e = np.clip(t - CR, 0, None)
+crash = nrm((lo(rng.standard_normal(N), 200) * np.exp(-e / 0.5) * 1.5 + bp(rng.standard_normal(N) * (rng.random(N) < 0.06), 400, 5000) * np.exp(-e / 0.9)) * (t >= CR), -21)
 crujido = nrm(bp(rng.standard_normal(N) * (rng.random(N) < 0.02), 200, 2500) * sm(CAE - 1.6, CAE - 0.1, t) * (t < CAE), -24)
 def golpe(tb, db=-22):
     e = np.clip(t - tb, 0, None); return nrm((np.sin(2 * np.pi * np.cumsum(45 + 80 * np.exp(-e / 0.05)) / SR) * np.exp(-e / 0.5)) * (t >= tb), db)
 def papel(tb):
     e = np.clip(t - tb, 0, None); return nrm(bp(rng.standard_normal(N), 1500, 8000) * np.exp(-e / 0.18) * (1 - np.exp(-e / 0.03)) * (t >= tb), -26)
 cifras = [kw(3, '8'), kw(6, '1942'), kw(7, 'bellotas') - 0.2, kw(8, 'heredado') - 0.1]
-efectos = crash + crujido + trueno(TS0 + 0.9, -20) + trueno(CAE - 0.5, -18) + trueno(TS0 + 5.0, -24) + sum(golpe(c - 0.1) for c in cifras) + papel(kw(2, 'escritura') - 0.25) + papel(kw(5, '1890') - 0.25)
+efectos = crash + crujido + trueno(TS0 + 0.9, -20) + trueno(CAE - 1.2, -22) + trueno(TS0 + 5.0, -24) + sum(golpe(c - 0.1) for c in cifras) + papel(kw(2, 'escritura') - 0.25) + papel(kw(5, '1890') - 0.25)
 fondo_m = nrm(fondo, -30) + nrm(hojas, -42) + nrm(pajaros + 1e-9 * rng.standard_normal(N), -40) + nrm(lluvia + 1e-9 * rng.standard_normal(N), -30)
 voz = np.zeros(N); mp3 = 'videos/31-arbol/voz_eleven/narracion.mp3'
 if os.path.exists(mp3):
