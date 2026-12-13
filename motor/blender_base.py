@@ -18,7 +18,7 @@ FUERA = Vector((0, 0, -9999))
 def sm(a, b, t):
     u = min(1, max(0, (t - a) / (b - a))) if b != a else float(t >= a); return u * u * (3 - 2 * u)
 def hx(h):
-    h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    h = h.lstrip('#'); h = ''.join(ch * 2 for ch in h) if len(h) == 3 else h; c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     return [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -26,11 +26,31 @@ sc = bpy.context.scene
 sc.render.resolution_x, sc.render.resolution_y = 1080, 1920; sc.render.resolution_percentage = int(round(100 * ESC)); sc.render.fps = FPS
 _eng = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items]
 sc.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in _eng else 'BLENDER_EEVEE'
-sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = -0.1
-for k, v in dict(taa_render_samples=8 if BORRADOR else 16, use_shadows=True, shadow_ray_count=1, shadow_step_count=8,
-                 use_gtao=True, gtao_distance=2, use_raytracing=True, use_bloom=False).items():
+if os.environ.get('LOOK', 'agx') == 'agx':
+    sc.view_settings.view_transform = 'AgX'
+    for lk in ('AgX - Punchy', 'Punchy', 'AgX - High Contrast', 'None'):
+        try: sc.view_settings.look = lk; break
+        except Exception: pass
+    sc.view_settings.exposure = 0.3
+else:
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = -0.1
+    try: sc.view_settings.look = 'Medium High Contrast'
+    except Exception: sc.view_settings.look = 'None'
+# Calidad «cine» barata en EEVEE: más muestras, trazado de rayos en pantalla con iluminación indirecta rápida (fast GI),
+# oclusión ambiental, sombras suaves y volumen con algo más de detalle. Sube el tiempo poco (≈ +30–40 %).
+for k, v in dict(taa_render_samples=16 if BORRADOR else 32, use_shadows=True, shadow_ray_count=2, shadow_step_count=10,
+                 shadow_resolution_scale=1.0, use_gtao=True, gtao_distance=1.5, gtao_quality=0.5, use_raytracing=True,
+                 ray_tracing_method='SCREEN', fast_gi_method='GLOBAL_ILLUMINATION', fast_gi_resolution='2', fast_gi_step_count=8,
+                 fast_gi_distance=12.0, use_fast_gi=True, use_bloom=False, volumetric_tile_size='8', volumetric_samples=48,
+                 volumetric_light_clamp=0.0, use_volumetric_shadows=True, clamp_surface_indirect=10.0).items():
     try: setattr(sc.eevee, k, v)
     except Exception: pass
+try:
+    o = sc.eevee.ray_tracing_options; o.resolution_scale = '2'; o.use_denoise = True; o.screen_trace_quality = 0.4; o.trace_max_roughness = 0.6
+except Exception: pass
+sc.render.film_transparent = False
+try: sc.render.filter_size = 1.2
+except Exception: pass
 
 SOL = None
 def cielo(modo='dia', elev=30, az=160, fuerza=None, sol=4.2, color_sol=(1.0, 0.93, 0.82), fondo='#141c2a', densidad=1.3):
@@ -48,7 +68,7 @@ def cielo(modo='dia', elev=30, az=160, fuerza=None, sol=4.2, color_sol=(1.0, 0.9
     else:
         bg.inputs['Color'].default_value = (*hx(fondo), 1); bg.inputs['Strength'].default_value = 1.0 if fuerza is None else fuerza
     bpy.ops.object.light_add(type='SUN'); SOL = bpy.context.object
-    SOL.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler(); SOL.data.angle = math.radians(1.5 if modo == 'dia' else 8)
+    SOL.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler(); SOL.data.angle = math.radians(3.0 if modo == 'dia' else 10)
     SOL.data.energy = sol; SOL.data.color = color_sol
     return SOL
 
@@ -92,6 +112,7 @@ def mat_ruido(nombre, c1, c2, escala=0.5, rough=0.95, bump=0.3, aleatorio=False,
     Ll.new(cr.outputs['Color'], bs.inputs['Base Color'])
     if bump:
         bp = Nn.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; Ll.new(nz_.outputs['Fac'], bp.inputs['Height']); Ll.new(bp.outputs['Normal'], bs.inputs['Normal'])
+    variar(m, 4.0, 0.08, 0.12, 0.3)
     return m
 ANIMADOS = []   # nodos de ruido 4D cuyo W avanza con el tiempo (agua, melaza)
 def mat_liquido(nombre, color, rough=0.08, escala=0.25, bump=0.35, vel=0.3, c2=None, metal=0.0, transm=0.0):
@@ -121,12 +142,25 @@ def caja(nombre, c, s, m, rz=0.0, padre=None):
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts: v.co = Vector((v.co.x * s[0], v.co.y * s[1], v.co.z * s[2] + s[2] / 2))
     me = bpy.data.meshes.new(nombre); bm.to_mesh(me); me.materials.append(m); o = obj(nombre, me, c, rz)
+    bisel(o, min(s))
     if padre: o.parent = padre
     return o
+def bisel(o, tam):
+    w = min(0.06, tam * 0.08)
+    if w < 0.003: return
+    b = o.modifiers.new('bisel', 'BEVEL'); b.width = w; b.segments = 2; b.limit_method = 'ANGLE'; b.angle_limit = math.radians(40)
+    try: b.harden_normals = True
+    except Exception: pass
+    o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons))
 def cilindro(nombre, c, r, h, m, v=16, padre=None, r2=None):
     if r2 is None: bpy.ops.mesh.primitive_cylinder_add(vertices=v, radius=r, depth=h, location=(c[0], c[1], c[2] + h / 2))
     else: bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r, radius2=r2, depth=h, location=(c[0], c[1], c[2] + h / 2))
     o = bpy.context.object; o.name = nombre; o.data.materials.append(m)
+    if v >= 10:   # suavizado por ángulo: tapas planas, laterales redondos
+        try: o.data.shade_auto_smooth(angle=math.radians(35))
+        except Exception:
+            try: bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
+            except Exception: pass
     if padre: o.parent = padre
     return o
 def esfera(nombre, c, r, m, sub=3, s=(1, 1, 1), suave=True):
@@ -181,9 +215,39 @@ def mira(pos, objv, giro=0.0):
     if giro: M = M @ Matrix.Rotation(giro, 4, 'Z')
     cam.matrix_world = Matrix.Translation(Vector(pos)) @ M
 
+def composicion(bloom=0.6):
+    """Compositor: bloom suave en las luces (ventanas, farolas, sol en el agua). Si la API cambia, se salta sin romper."""
+    if bloom <= 0: return
+    try:
+        if hasattr(sc, 'compositing_node_group'):
+            t = bpy.data.node_groups.new('comp', 'CompositorNodeTree'); sc.compositing_node_group = t
+            rl = t.nodes.new('CompositorNodeRLayers'); out = t.nodes.new('NodeGroupOutput'); t.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+        else:
+            sc.use_nodes = True; t = sc.node_tree; t.nodes.clear(); rl = t.nodes.new('CompositorNodeRLayers'); out = t.nodes.new('CompositorNodeComposite')
+        g = t.nodes.new('CompositorNodeGlare')
+        for k, v in (('glare_type', 'BLOOM'), ('quality', 'MEDIUM'), ('mix', -1 + bloom * 0.5), ('threshold', 1.0), ('size', 7)):
+            try: setattr(g, k, v)
+            except Exception: pass
+        for nm, v in (('Type', 'Bloom'), ('Strength', bloom * 0.5), ('Threshold', 1.0), ('Size', 0.6)):
+            if nm in g.inputs:
+                try: g.inputs[nm].default_value = v
+                except Exception: pass
+        t.links.new(rl.outputs['Image'], g.inputs['Image']); t.links.new(g.outputs['Image'], out.inputs[0])
+    except Exception as e: print('COMPOSITOR omitido:', e)
+
 def renderizar(PLANOS, actualiza, mano=0.05):
     """PLANOS[nombre] = dict(dur=s, cam=lambda k, t: (pos, objetivo, lente[, giro])). actualiza(t, k, PL) mueve la escena."""
     PL = PLANOS[PLANO]
+    # luz de cine: el sol se coloca respecto a la cámara (no respecto al mundo) para que el sujeto tenga volumen:
+    # sol_rel ≈ 50–70° = luz de 3/4 (modela); 120–160° = contraluz con borde de luz. Se mantiene la elevación de la escena.
+    if SOL is not None and PL.get('sol_rel', 55) is not None:
+        r0 = PL['cam'](0.0, 0.0); d = (Vector(r0[1]) - Vector(r0[0])); yaw = math.atan2(d.x, d.y)
+        e0 = (SOL.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); el = math.asin(max(0.05, min(0.95, e0.z)))
+        if 'sol_elev' in PL: el = math.radians(PL['sol_elev'])
+        az = yaw + math.radians(PL.get('sol_rel', 55)) + math.pi   # dirección DESDE la que llega la luz
+        dd = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))
+        SOL.rotation_euler = (-dd).to_track_quat('-Z', 'Y').to_euler()
+    composicion(PL.get('bloom', 0.6))
     sc.frame_start = 0; sc.frame_end = max(0, int(round(PL['dur'] * FPS)) - 1)
     def paso(frame):
         tc = frame / FPS; k = sm(0, PL['dur'], tc)
@@ -191,6 +255,7 @@ def renderizar(PLANOS, actualiza, mano=0.05):
         m = PL.get('mano', mano)
         pos = Vector(pos) + V(ruido(tc, 1.1, 1), ruido(tc, 0.9, 2), ruido(tc, 0.7, 3)) * m
         mira(pos, objv, giro); cam_d.lens = lente
+        cam_d.dof.use_dof = PL.get('f', 5.6) > 0; cam_d.dof.focus_distance = PL.get('foco', (Vector(objv) - pos).length); cam_d.dof.aperture_fstop = max(0.5, PL.get('f', 5.6))
         for nz_, vel in ANIMADOS: nz_.inputs['W'].default_value = tc * vel
         actualiza(tc, k, PL)
     bpy.app.handlers.frame_change_pre.append(lambda scene, *a: paso(scene.frame_current))
@@ -202,3 +267,136 @@ def renderizar(PLANOS, actualiza, mano=0.05):
         for s in [float(x) for x in QUE.split(',')]:
             f = int(round(s * FPS)); sc.frame_set(f); paso(f)
             sc.render.filepath = os.path.join(SALIDA, f'still_{s:05.1f}.png'); bpy.ops.render.render(write_still=True)
+
+# ---------- recursos CC0 de Poly Haven (motor/d20/ph.py los baja a ~/ph_cache) ----------
+PH = os.path.expanduser('~/ph_cache'); _MATS = {}; _MODELOS = {}
+def hdri(i, fuerza=1.0, rot=0.0, fondo=None, fondo_fuerza=1.0, sol=None):
+    """Cielo e iluminación de un HDRI real. fondo='#color': la cámara ve ese color, pero la escena se ilumina con el HDRI.
+    sol=(elev, az, energía, color): añade además un sol direccional con sombras nítidas."""
+    global SOL
+    w = bpy.data.worlds.new('mundo'); sc.world = w; w.use_nodes = True; N = w.node_tree.nodes; L = w.node_tree.links
+    bg = N['Background']; tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value[2] = rot
+    L.new(tc.outputs['Generated'], mp.inputs['Vector']); en = N.new('ShaderNodeTexEnvironment')
+    en.image = bpy.data.images.load(os.path.join(PH, 'hdri', f'{i}_2k.hdr'), check_existing=True); L.new(mp.outputs['Vector'], en.inputs['Vector'])
+    out = en.outputs['Color']
+    if fondo:
+        lp = N.new('ShaderNodeLightPath'); mx = N.new('ShaderNodeMixRGB'); L.new(lp.outputs['Is Camera Ray'], mx.inputs['Fac'])
+        L.new(out, mx.inputs['Color1']); mx.inputs['Color2'].default_value = (*[c * fondo_fuerza for c in hx(fondo)], 1); out = mx.outputs['Color']
+    L.new(out, bg.inputs['Color']); bg.inputs['Strength'].default_value = fuerza
+    if sol:
+        E, A = math.radians(sol[0]), math.radians(sol[1]); d = Vector((math.sin(A) * math.cos(E), math.cos(A) * math.cos(E), math.sin(E)))
+        bpy.ops.object.light_add(type='SUN'); SOL = bpy.context.object; SOL.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
+        SOL.data.angle = math.radians(2.5); SOL.data.energy = sol[2]; SOL.data.color = sol[3] if len(sol) > 3 else (1, 0.95, 0.88)
+    return w
+
+def pbr(i, escala=4.0, nombre=None, bump=0.6, tinte=None, rough_mul=1.0, proy='MUNDO', respaldo='#888888'):
+    """Material PBR real (difuso, rugosidad, normal) con proyección en caja. escala = metros por repetición."""
+    nombre = nombre or f'pbr_{i}_{escala}_{tinte}'
+    if nombre in _MATS: return _MATS[nombre]
+    d = os.path.join(PH, 'tex', i)
+    if not os.path.isdir(d): print('FALTA textura', i); return mat(nombre, respaldo)
+    m = bpy.data.materials.new(nombre); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']
+    geo = N.new('ShaderNodeNewGeometry'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1 / escala,) * 3
+    tc = N.new('ShaderNodeTexCoord'); L.new(geo.outputs['Position'] if proy == 'MUNDO' else tc.outputs['Object'], mp.inputs['Vector'])
+    def img(nom, color=True):
+        for ext in ('jpg', 'png'):
+            p = os.path.join(d, f'{nom}.{ext}')
+            if os.path.exists(p):
+                t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(p, check_existing=True); t.projection = 'BOX'; t.projection_blend = 0.3
+                if not color: t.image.colorspace_settings.name = 'Non-Color'
+                L.new(mp.outputs['Vector'], t.inputs['Vector']); return t
+    df = img('diff')
+    if df:
+        if tinte:
+            mx = N.new('ShaderNodeMixRGB'); mx.blend_type = 'MULTIPLY'; mx.inputs['Fac'].default_value = 1; L.new(df.outputs['Color'], mx.inputs['Color1'])
+            mx.inputs['Color2'].default_value = (*hx(tinte), 1); L.new(mx.outputs['Color'], b.inputs['Base Color'])
+        else: L.new(df.outputs['Color'], b.inputs['Base Color'])
+    rg = img('rough', False)
+    if rg:
+        mm = N.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = rough_mul; L.new(rg.outputs['Color'], mm.inputs[0]); L.new(mm.outputs[0], b.inputs['Roughness'])
+    nr = img('nor', False)
+    if nr:
+        nm = N.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = bump; L.new(nr.outputs['Color'], nm.inputs['Color']); L.new(nm.outputs['Normal'], b.inputs['Normal'])
+    variar(m, escala)
+    _MATS[nombre] = m; return m
+
+def variar(m, escala=4.0, manchas=0.18, rugos=0.18, suciedad=0.35):
+    """Rompe la repetición y el aspecto «de juguete» sin geometría: manchas grandes de color y rugosidad (ruido en el
+    espacio del mundo) y suciedad oscura en las esquinas con el nodo de oclusión ambiental (barato en EEVEE)."""
+    N, L = m.node_tree.nodes, m.node_tree.links; b = N.get('Principled BSDF')
+    if not b: return m
+    geo = N.new('ShaderNodeNewGeometry'); nz_ = N.new('ShaderNodeTexNoise'); nz_.inputs['Scale'].default_value = 0.35 / max(0.2, escala) * 4
+    nz_.inputs['Detail'].default_value = 4; L.new(geo.outputs['Position'], nz_.inputs['Vector'])
+    ao = N.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.4; ao.samples = 8
+    col = b.inputs['Base Color']
+    src = col.links[0].from_socket if col.links else None
+    k1 = N.new('ShaderNodeMapRange'); L.new(nz_.outputs['Fac'], k1.inputs['Value']); k1.inputs['To Min'].default_value = 1 - manchas; k1.inputs['To Max'].default_value = 1 + manchas * 0.5
+    k2 = N.new('ShaderNodeMapRange'); L.new(ao.outputs['AO'], k2.inputs['Value']); k2.inputs['To Min'].default_value = 1 - suciedad; k2.inputs['To Max'].default_value = 1.0
+    f = N.new('ShaderNodeMath'); f.operation = 'MULTIPLY'; L.new(k1.outputs['Result'], f.inputs[0]); L.new(k2.outputs['Result'], f.inputs[1])
+    mx = N.new('ShaderNodeMixRGB'); mx.blend_type = 'MULTIPLY'; mx.inputs['Fac'].default_value = 1
+    if src: L.new(src, mx.inputs['Color1'])
+    else: mx.inputs['Color1'].default_value = col.default_value
+    cv = N.new('ShaderNodeCombineColor'); [L.new(f.outputs[0], cv.inputs[i]) for i in range(3)]; L.new(cv.outputs[0], mx.inputs['Color2'])
+    L.new(mx.outputs['Color'], col)
+    r = b.inputs['Roughness']; rs = r.links[0].from_socket if r.links else None
+    ad = N.new('ShaderNodeMath'); ad.operation = 'ADD'; ad.use_clamp = True
+    if rs: L.new(rs, ad.inputs[0])
+    else: ad.inputs[0].default_value = r.default_value
+    k3 = N.new('ShaderNodeMapRange'); L.new(nz_.outputs['Fac'], k3.inputs['Value']); k3.inputs['To Min'].default_value = -rugos; k3.inputs['To Max'].default_value = rugos
+    L.new(k3.outputs['Result'], ad.inputs[1]); L.new(ad.outputs[0], r)
+    return m
+
+def modelo(i, loc=(0, 0, 0), rot=(0, 0, 0), escala=1.0, nombre=None, padre=None):
+    """Modelo real (glTF de Poly Haven). La primera vez se importa; luego se copia con la malla compartida."""
+    if i not in _MODELOS:
+        d = os.path.join(PH, 'model', i); f = [x for x in os.listdir(d) if x.endswith('.gltf')][0]
+        antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(d, f))
+        nuevos = [o for o in bpy.data.objects if o not in antes]
+        raiz = [o for o in nuevos if o.parent is None or o.parent not in nuevos]
+        e = bpy.data.objects.new(f'base_{i}', None); sc.collection.objects.link(e)
+        for o in raiz: o.parent = e
+        e.location = (0, 0, -10000); _MODELOS[i] = (e, nuevos)
+    base, objs = _MODELOS[i]
+    e = bpy.data.objects.new(nombre or i, None); sc.collection.objects.link(e)
+    mapa = {base: e}
+    for o in objs:
+        c = o.copy(); sc.collection.objects.link(c); mapa[o] = c
+    for o in objs: mapa[o].parent = mapa.get(o.parent, e)
+    e.location = loc; e.rotation_euler = rot; e.scale = (escala,) * 3 if isinstance(escala, (int, float)) else escala
+    if padre: e.parent = padre
+    return e
+
+def mat_ladera(roca='aerial_rocks_02', nieve='snow_02', esc_roca=30.0, esc_nieve=6.0, umbral=0.78, tinte_roca='#8a8680', nombre='ladera'):
+    """Montaña: roca en las pendientes y nieve en lo llano (según la normal), con borde irregular."""
+    m = bpy.data.materials.new(nombre); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; out = N['Material Output']
+    N.remove(N['Principled BSDF'])
+    def capa(i, esc, tinte):
+        sub = pbr(i, esc, tinte=tinte); g = N.new('ShaderNodeGroup')   # copiamos los nodos del material PBR dentro de este
+        return sub
+    A = pbr(roca, esc_roca, tinte=tinte_roca); Bm = pbr(nieve, esc_nieve)
+    # mezcla por nodos: reconstruimos dos BSDF con las texturas de cada material
+    def bsdf_de(src):
+        bs = N.new('ShaderNodeBsdfPrincipled'); mapa = {}
+        for n in src.node_tree.nodes:
+            if n.bl_idname in ('ShaderNodeOutputMaterial', 'ShaderNodeBsdfPrincipled'): continue
+            c = N.new(n.bl_idname); mapa[n.name] = c
+            for attr in ('image', 'projection', 'projection_blend', 'operation', 'blend_type'):
+                if hasattr(n, attr):
+                    try: setattr(c, attr, getattr(n, attr))
+                    except Exception: pass
+            for k, inp in enumerate(n.inputs):
+                if hasattr(inp, 'default_value'):
+                    try: c.inputs[k].default_value = inp.default_value
+                    except Exception: pass
+        for l in src.node_tree.links:
+            a = mapa.get(l.from_node.name); b = bs if l.to_node.bl_idname == 'ShaderNodeBsdfPrincipled' else mapa.get(l.to_node.name)
+            if a and b: L.new(a.outputs[l.from_socket.identifier] if l.from_socket.identifier in a.outputs else a.outputs[0], b.inputs[l.to_socket.name])
+        return bs
+    r, s = bsdf_de(A), bsdf_de(Bm)
+    geo = N.new('ShaderNodeNewGeometry'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(geo.outputs['Normal'], sep.inputs[0])
+    nz_ = N.new('ShaderNodeTexNoise'); nz_.inputs['Scale'].default_value = 0.05; L.new(geo.outputs['Position'], nz_.inputs['Vector'])
+    ad = N.new('ShaderNodeMath'); ad.operation = 'ADD'; L.new(sep.outputs['Z'], ad.inputs[0]); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'
+    L.new(nz_.outputs['Fac'], mu.inputs[0]); mu.inputs[1].default_value = 0.25; L.new(mu.outputs[0], ad.inputs[1])
+    mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = umbral; mr.inputs['From Max'].default_value = umbral + 0.08; L.new(ad.outputs[0], mr.inputs['Value'])
+    mx = N.new('ShaderNodeMixShader'); L.new(mr.outputs['Result'], mx.inputs['Fac']); L.new(r.outputs[0], mx.inputs[1]); L.new(s.outputs[0], mx.inputs[2])
+    L.new(mx.outputs[0], out.inputs['Surface']); return m
