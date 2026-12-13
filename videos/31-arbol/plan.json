@@ -1,0 +1,79 @@
+{
+ "nombre": "arbol",
+ "titulo": "El árbol que es dueño de sí mismo (Athens, Georgia)",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sonido sintetizado: motor/sonido_arbol.py)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://www.wikipedia.org/wiki/Tree_That_Owns_Itself",
+  "https://www.visitathensga.com/things-to-do/attractions/the-tree-that-owns-itself/",
+  "https://www.atlasobscura.com/places/tree-owns-itself",
+  "https://www.mentalfloss.com/article/68698/tree-owns-itself"
+ ],
+ "frases": [
+  {
+   "say": "Este árbol es dueño de sí mismo… y de la tierra que lo rodea.",
+   "show": "Este árbol es dueño de sí mismo… y de la tierra que lo rodea.",
+   "clave": "dueño",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y la ciudad lo respeta.",
+   "show": "Y la ciudad lo respeta.",
+   "clave": "respeta",
+   "color": "amarillo"
+  },
+  {
+   "say": "Atenas, Georgia. Cuenta la leyenda que un coronel quería tanto a este roble que le firmó una escritura.",
+   "show": "Atenas, Georgia. Cuenta la leyenda que un coronel quería tanto a este roble que le firmó una escritura.",
+   "clave": "escritura",
+   "color": "amarillo"
+  },
+  {
+   "say": "El árbol pasaba a ser dueño de sí mismo y de toda la tierra a ocho pies a su alrededor.",
+   "show": "El árbol pasaba a ser dueño de sí mismo y de toda la tierra a 8 pies a su alrededor.",
+   "clave": "8",
+   "color": "amarillo"
+  },
+  {
+   "say": "Nadie ha encontrado nunca ese papel, y un árbol no puede ser dueño de nada.",
+   "show": "Nadie ha encontrado nunca ese papel, y un árbol no puede ser dueño de nada.",
+   "clave": "papel",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero en mil ochocientos noventa el periódico local lo contó… y el pueblo se lo creyó.",
+   "show": "Pero en 1890 el periódico local lo contó… y el pueblo se lo creyó.",
+   "clave": "1890",
+   "color": "amarillo"
+  },
+  {
+   "say": "En mil novecientos cuarenta y dos, viejo y enfermo, el roble se cayó.",
+   "show": "En 1942, viejo y enfermo, el roble se cayó.",
+   "clave": "cayó",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y los vecinos plantaron en su sitio un roble nacido de una de sus bellotas.",
+   "show": "Y los vecinos plantaron en su sitio un roble nacido de una de sus bellotas.",
+   "clave": "bellotas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Hoy lo llaman el hijo del árbol que se posee a sí mismo… y ha heredado su tierra.",
+   "show": "Hoy lo llaman el hijo del árbol que se posee a sí mismo… y ha heredado su tierra.",
+   "clave": "heredado",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Y tú, a quién le dejarías todo lo que tienes?",
+   "show": "¿Y tú, a quién le dejarías todo lo que tienes?",
+   "clave": "quién",
+   "color": "amarillo"
+  }
+ ]
+}
