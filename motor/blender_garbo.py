@@ -230,7 +230,7 @@ def actualiza(t, k, PL):
     p = PLANO
     # fichas que se encienden una a una (gancho) / todas encendidas (tablero)
     n_on = int(27 * sm(0.3, 4.5, t)) if p == 'gancho' else (27 if p == 'tablero' else 0)
-    for i, (fi, _) in enumerate(FICHAS): fi.data.materials[0] = M_FICHA_ON if i < n_on else M_PAPEL
+    for i, (fi, _) in enumerate(FICHAS): poner_mat(fi, M_FICHA_ON if i < n_on else M_PAPEL)
     LISBOA.location = (0, 0, 0) if p in ('lisboa', 'telegrama', 'final') else FUERA
     FOCO.data.energy = 120 * (1 - sm(2.5, 4.2, t)) if p == 'final' else 120
     LUZ_TECHO.data.energy = 60 * (1 - sm(2.0, 4.0, t)) if p == 'final' else (25 if p in ('gancho', 'tablero', 'medallas') else 60)

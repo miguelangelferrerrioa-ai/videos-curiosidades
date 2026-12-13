@@ -48,6 +48,16 @@ for k, v in dict(taa_render_samples=16 if BORRADOR else 32, use_shadows=True, sh
 try:
     o = sc.eevee.ray_tracing_options; o.resolution_scale = '2'; o.use_denoise = True; o.screen_trace_quality = 0.4; o.trace_max_roughness = 0.6
 except Exception: pass
+# RAPIDO=1: preajuste que se ve casi igual y tarda menos (menos muestras de suavizado, GI y volumen a menos resolución,
+# 1 rayo de sombra, datos persistentes entre fotogramas para no reconstruir la escena). Se comprueba con comparar_render.py.
+if os.environ.get('RAPIDO', '0') == '1':
+    for k, v in dict(taa_render_samples=8, shadow_ray_count=1, shadow_step_count=6, fast_gi_resolution='4', fast_gi_step_count=4,
+                     volumetric_tile_size='16', volumetric_samples=24).items():
+        try: setattr(sc.eevee, k, v)
+        except Exception as e: print('AJUSTE', k, e)
+    try: sc.eevee.ray_tracing_options.resolution_scale = '4'
+    except Exception: pass
+sc.render.use_persistent_data = os.environ.get('RAPIDO', '0') == '1'
 sc.render.film_transparent = False
 try: sc.render.filter_size = 1.2
 except Exception: pass
@@ -138,13 +148,23 @@ def obj(nombre, me, loc=(0, 0, 0), rz=0.0, s=(1, 1, 1)):
     o = bpy.data.objects.new(nombre, me); sc.collection.objects.link(o); o.location = loc; o.rotation_euler.z = rz; o.scale = s; return o
 def vacio(nombre, loc=(0, 0, 0), rz=0.0):
     o = bpy.data.objects.new(nombre, None); sc.collection.objects.link(o); o.location = loc; o.rotation_euler.z = rz; return o
+_CAJAS = {}
 def caja(nombre, c, s, m, rz=0.0, padre=None):
-    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
-    for v in bm.verts: v.co = Vector((v.co.x * s[0], v.co.y * s[1], v.co.z * s[2] + s[2] / 2))
-    me = bpy.data.meshes.new(nombre); bm.to_mesh(me); me.materials.append(m); o = obj(nombre, me, c, rz)
+    # mallas compartidas: todas las cajas del mismo tamaño y material usan UNA malla (instancias enlazadas)
+    clave = (round(s[0], 3), round(s[1], 3), round(s[2], 3), m.name)
+    me = _CAJAS.get(clave)
+    if me is None:
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+        for v in bm.verts: v.co = Vector((v.co.x * s[0], v.co.y * s[1], v.co.z * s[2] + s[2] / 2))
+        me = bpy.data.meshes.new(nombre); bm.to_mesh(me); me.materials.append(m); _CAJAS[clave] = me
+    o = obj(nombre, me, c, rz)
     bisel(o, min(s))
     if padre: o.parent = padre
     return o
+def poner_mat(o, m):
+    """Cambia el material de un objeto sin tocar la malla compartida (enlace al objeto)."""
+    if o.material_slots and o.material_slots[0].link != 'OBJECT': o.material_slots[0].link = 'OBJECT'
+    o.material_slots[0].material = m
 def bisel(o, tam):
     w = min(0.06, tam * 0.08)
     if w < 0.003: return
@@ -235,6 +255,58 @@ def composicion(bloom=0.6):
         t.links.new(rl.outputs['Image'], g.inputs['Image']); t.links.new(g.outputs['Image'], out.inputs[0])
     except Exception as e: print('COMPOSITOR omitido:', e)
 
+def optimizar(PL, paso, muestras=7, margen=0.15, px_sombra=4.0, px_fuera=1.0, grande=8.0, alcance=25.0):
+    """Optimiza la escena para ESTE plano sin cambiar lo que se ve:
+    - recorre el plano en `muestras` instantes (después de mover la escena) y proyecta la caja de cada objeto en la cámara;
+    - fuera del encuadre en todos los instantes: si es pequeño y está lejos del encuadre, se oculta del render; si es grande
+      (puede dar sombra dentro), se queda solo como sombra (sin cámara, reflejos ni luz indirecta);
+    - dentro pero diminuto (< px_sombra píxeles): deja de dar sombra y de verse en reflejos; < px_fuera: se oculta.
+    Se verifica con motor/comparar_render.py (PSNR y mapa de diferencias)."""
+    from bpy_extras.object_utils import world_to_camera_view
+    import time
+    t0 = time.time(); res_y = sc.render.resolution_y * sc.render.resolution_percentage / 100
+    objs = [o for o in sc.objects if o.type in ('MESH', 'CURVE') and o.name != 'niebla' and not o.hide_render]
+    info = {o.name: [False, 0.0, 1e9] for o in objs}   # visto, px máximo, distancia mínima al encuadre (en fracción)
+    n = max(2, muestras); dur = PL['dur']
+    for i in range(n):
+        tc = dur * i / (n - 1) * 0.999; f = int(round(tc * FPS)); sc.frame_set(f); paso(f); bpy.context.view_layer.update()
+        cpos = cam.matrix_world.translation
+        for o in objs:
+            if o.location.z < -5000 or (o.parent and o.parent.location.z < -5000): continue
+            mw = o.matrix_world; esq = [mw @ Vector(c) for c in o.bound_box]
+            diag = (esq[6] - esq[0]).length
+            centro = sum(esq, Vector()) / 8; dist = max(0.1, (centro - cpos).length)
+            px = diag * cam_d.lens / cam_d.sensor_height * res_y / dist
+            P = [world_to_camera_view(sc, cam, e) for e in esq]
+            delante = [p for p in P if p.z > 0]
+            if not delante: continue
+            if len(delante) < 8: vis, fuera = True, 0.0   # cruza el plano de la cámara: se considera visible
+            else:
+                x0, x1 = min(p.x for p in P), max(p.x for p in P); y0, y1 = min(p.y for p in P), max(p.y for p in P)
+                fuera = max(0.0, x0 - 1, -x1, y0 - 1, -y1); vis = fuera <= margen
+            r = info[o.name]
+            if vis: r[0] = True; r[1] = max(r[1], px)
+            r[2] = min(r[2], fuera)
+    ocultos = sombra = finos = 0
+    for o in objs:
+        visto, px, fuera = info[o.name]
+        diag = max(o.dimensions) if o.type == 'MESH' else 1.0
+        if not visto:
+            if diag < grande and fuera > 0.5: o.hide_render = True; ocultos += 1
+            else:
+                for a in ('visible_camera', 'visible_glossy', 'visible_diffuse', 'visible_transmission'):
+                    try: setattr(o, a, False)
+                    except Exception: pass
+                sombra += 1
+        elif px < px_fuera: o.hide_render = True; ocultos += 1
+        elif px < px_sombra:
+            for a in ('visible_shadow', 'visible_glossy', 'visible_diffuse'):
+                try: setattr(o, a, False)
+                except Exception: pass
+            finos += 1
+    sc.frame_set(0); paso(0)
+    print(f'OPTIMIZAR {PLANO}: {len(objs)} objetos -> {ocultos} ocultos, {sombra} solo sombra, {finos} sin sombra ({time.time() - t0:.1f} s)')
+
 def renderizar(PLANOS, actualiza, mano=0.05):
     """PLANOS[nombre] = dict(dur=s, cam=lambda k, t: (pos, objetivo, lente[, giro])). actualiza(t, k, PL) mueve la escena."""
     PL = PLANOS[PLANO]
@@ -258,6 +330,7 @@ def renderizar(PLANOS, actualiza, mano=0.05):
         cam_d.dof.use_dof = PL.get('f', 5.6) > 0; cam_d.dof.focus_distance = PL.get('foco', (Vector(objv) - pos).length); cam_d.dof.aperture_fstop = max(0.5, PL.get('f', 5.6))
         for nz_, vel in ANIMADOS: nz_.inputs['W'].default_value = tc * vel
         actualiza(tc, k, PL)
+    if os.environ.get('OPTIMIZAR', '1') == '1': optimizar(PL, paso)
     bpy.app.handlers.frame_change_pre.append(lambda scene, *a: paso(scene.frame_current))
     print('OBJETOS', len(bpy.data.objects), 'PLANO', PLANO)
     os.makedirs(SALIDA, exist_ok=True); sc.render.image_settings.file_format = 'PNG'
