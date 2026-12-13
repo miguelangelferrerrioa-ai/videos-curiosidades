@@ -29,8 +29,10 @@ Ruta: `videos/<id>`. `<id>` = número con dos cifras (`"05"`, `"29"`, `"35"`); c
 | `actualizado` | texto | fecha-hora ISO del cambio |
 | `por` | texto | quién lo cambió: `"chat curiosidades"`, `"chat historias"`, `"chat YouTube largo"`, `"panel (móvil)"` |
 
-Qué significa cada estado: **listo** = `final_subir.mp4` + portada + `publicar.md` hechos; **programado** = él lo dejó
-programado en YouTube y TikTok; **publicado** = ya salió (en la app sale tachado). Reglas del canal: 1 vídeo al día, misma fecha
+Qué significa cada estado: **listo** = render final hecho, aún sin mandar; **programado** = ya subido y programado en YouTube
+y TikTok; **publicado** = ya salió (en la app sale tachado).
+**Regla del dueño (2026-12-13):** en cuanto le mandes el vídeo final + portada + `publicar.md`, ese vídeo YA está subido y
+programado por él: pon `estado: "programado"` en ese mismo momento, sin preguntarle ni pedirle confirmación. Reglas del canal: 1 vídeo al día, misma fecha
 y hora en YouTube y TikTok, curiosidades a las 15:00. Las fechas reales las pone él (o tú cuando te las diga).
 
 ## Ejemplos de `db_write`
@@ -54,5 +56,5 @@ Si `db_write` responde con conflicto de versión, vuelve a leer con `db_get` y r
 
 ## Carga inicial (2026-12-13)
 Desde `canal/temas.md` y las carpetas de `videos/`. 01–28 marcados como publicados (01–22 supuestos; 04, 12, 15 y 16 sin
-`publicar.md`: confirmar), 23 con fecha 9 dic 21:00 y enlace de YouTube; 29–33 **listos sin fecha**; 34 (largo) en escena y
-sus 7 cortes como idea con título provisional. Demos y pruebas (13, 14, 17) fuera. Fechas reales: pendientes de que él las diga.
+`publicar.md`: confirmar), 23 con fecha 9 dic 21:00 y enlace de YouTube; 29–33 programados (él lo confirmó); 34 (largo) en
+escena y sus 7 cortes como idea con título provisional. Demos y pruebas (13, 14, 17) fuera. Las fechas exactas no hace falta pedírselas.
