@@ -1,0 +1,133 @@
+{
+ "nombre": "enterrado5",
+ "titulo": "Enterrado vivo · Parte 5 (final, ganó la B)",
+ "modo": "anim",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sonido sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Anatomy_Act_1832",
+  "https://www.britannica.com/topic/body-snatching"
+ ],
+ "frases": [
+  {
+   "say": "«Saca primero al de mi izquierda», le dices.",
+   "show": "«Saca primero al de mi izquierda», le dices.",
+   "clave": "izquierda",
+   "color": "amarillo"
+  },
+  {
+   "say": "Ganó la B.",
+   "show": "Ganó la B.",
+   "clave": "B",
+   "color": "amarillo"
+  },
+  {
+   "say": "La cuerda sube. Y las paladas se alejan… hacia la tumba de al lado.",
+   "show": "La cuerda sube. Y las paladas se alejan… hacia la tumba de al lado.",
+   "clave": "al lado",
+   "color": "amarillo"
+  },
+  {
+   "say": "Oyes la madera romperse. Y luego, nada. Ni un grito. Ni un golpe.",
+   "show": "Oyes la madera romperse. Y luego, nada. Ni un grito. Ni un golpe.",
+   "clave": "nada",
+   "color": "amarillo"
+  },
+  {
+   "say": "La tumba de tu izquierda está vacía. Solo hay un móvil encendido… con vuestra conversación.",
+   "show": "La tumba de tu izquierda está vacía. Solo hay un móvil encendido… con vuestra conversación.",
+   "clave": "vacía|móvil",
+   "color": "amarillo"
+  },
+  {
+   "say": "Nunca hubo nadie a tu lado. Los mensajes eran suyos.",
+   "show": "Nunca hubo nadie a tu lado. Los mensajes eran suyos.",
+   "clave": "suyos",
+   "color": "amarillo"
+  },
+  {
+   "say": "Te mantenía vivo con el tubo porque un cuerpo fresco valía más.",
+   "show": "Te mantenía vivo con el tubo porque un cuerpo fresco valía más.",
+   "clave": "fresco",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero ahora te da la espalda. Y la cuerda sigue colgando sobre tu cara.",
+   "show": "Pero ahora te da la espalda. Y la cuerda sigue colgando sobre tu cara.",
+   "clave": "cuerda",
+   "color": "amarillo"
+  },
+  {
+   "say": "Tiras. Subes. Respiras aire de verdad. Y corres entre las lápidas sin mirar atrás.",
+   "show": "Tiras. Subes. Respiras aire de verdad. Y corres entre las lápidas sin mirar atrás.",
+   "clave": "corres",
+   "color": "amarillo"
+  },
+  {
+   "say": "En mil ochocientos treinta y dos, la Ley de Anatomía dejó a los médicos usar cuerpos no reclamados… y los ladrones de cuerpos desaparecieron casi de golpe.",
+   "show": "En 1832, la Ley de Anatomía dejó a los médicos usar cuerpos no reclamados… y los ladrones de cuerpos desaparecieron casi de golpe.",
+   "clave": "1832",
+   "color": "amarillo"
+  },
+  {
+   "say": "Fin. ¿Qué habrías hecho tú?",
+   "show": "Fin. ¿Qué habrías hecho tú?",
+   "clave": "tú",
+   "color": "amarillo"
+  }
+ ],
+ "serie": {
+  "nombre": "Enterrado vivo",
+  "parte": 5,
+  "voto_parte4": "B",
+  "final": true
+ },
+ "anim_sfx": {
+  "transiciones": [],
+  "golpes": [],
+  "eventos": [
+   [
+    0,
+    "saca",
+    "impacts/impact-deep-hard",
+    0.5,
+    -0.05
+   ],
+   [
+    1,
+    "b",
+    "interface/click-tap-soft",
+    0.45
+   ],
+   [
+    4,
+    "vacia",
+    "impacts/impact-deep-hard",
+    0.55
+   ],
+   [
+    5,
+    "suyos",
+    "booms-and-bass/bass-rumble-short",
+    0.55
+   ],
+   [
+    8,
+    "corres",
+    "whooshes/whoosh-fast-soft",
+    0.4
+   ],
+   [
+    9,
+    "1832",
+    "impacts/impact-medium-soft",
+    0.45
+   ]
+  ],
+  "series": [],
+  "silencios": []
+ }
+}
