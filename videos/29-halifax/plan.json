@@ -1,0 +1,78 @@
+{
+ "nombre": "halifax",
+ "titulo": "La explosión de Halifax (1917)",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental (estilo único de las curiosidades)",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sonido sintetizado: motor/sonido_halifax.py ampliado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://www.wikipedia.org/wiki/Halifax_Explosion",
+  "https://www.canada.ca/en/parks-canada/news/2016/07/the-halifax-explosion.html",
+  "https://thecanadianencyclopedia.ca/en/article/halifax-explosion"
+ ],
+ "frases": [
+  {
+   "say": "Esta es la mayor explosión de la historia antes de la bomba atómica.",
+   "show": "Esta es la mayor explosión de la historia antes de la bomba atómica.",
+   "clave": "explosión",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y empezó con un choque lento entre dos barcos.",
+   "show": "Y empezó con un choque lento entre dos barcos.",
+   "clave": "choque",
+   "color": "amarillo"
+  },
+  {
+   "say": "Halifax, Canadá, seis de diciembre de mil novecientos diecisiete.",
+   "show": "Halifax, Canadá, 6 de diciembre de 1917.",
+   "clave": "1917",
+   "color": "amarillo"
+  },
+  {
+   "say": "El Mont-Blanc, un barco francés cargado con casi tres mil toneladas de explosivos, choca en el estrecho del puerto y empieza a arder.",
+   "show": "El Mont-Blanc, un barco francés cargado con casi 3.000 toneladas de explosivos, choca en el estrecho del puerto y empieza a arder.",
+   "clave": "3.000",
+   "color": "amarillo"
+  },
+  {
+   "say": "Cientos de vecinos se asoman a las ventanas para ver el fuego.",
+   "show": "Cientos de vecinos se asoman a las ventanas para ver el fuego.",
+   "clave": "ventanas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Veinte minutos después, a las nueve y cuatro, estalla.",
+   "show": "20 minutos después, a las 9:04, estalla.",
+   "clave": "estalla",
+   "color": "amarillo"
+  },
+  {
+   "say": "La onda arrasa el barrio de Richmond, levanta un tsunami y lanza el ancla del barco a más de tres kilómetros.",
+   "show": "La onda arrasa el barrio de Richmond, levanta un tsunami y lanza el ancla del barco a más de 3 kilómetros.",
+   "clave": "ancla",
+   "color": "amarillo"
+  },
+  {
+   "say": "Mueren unas dos mil personas.",
+   "show": "Mueren unas 2.000 personas.",
+   "clave": "2.000",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y casi mil se hieren los ojos por los cristales… por mirar desde la ventana.",
+   "show": "Y casi 1.000 se hieren los ojos por los cristales… por mirar desde la ventana.",
+   "clave": "ojos",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Tú habrías salido a mirar?",
+   "show": "¿Tú habrías salido a mirar?",
+   "clave": "mirar",
+   "color": "amarillo"
+  }
+ ]
+}
