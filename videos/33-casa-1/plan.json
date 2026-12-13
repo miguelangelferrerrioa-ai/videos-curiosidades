@@ -1,0 +1,169 @@
+{
+ "nombre": "casa1",
+ "titulo": "Alguien vive en tu casa · Parte 1",
+ "serie": {
+  "nombre": "Alguien vive en tu casa",
+  "parte": 1
+ },
+ "modo": "anim",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://www.nbcnews.com/news/amp/wbna24889337",
+  "https://www.taipeitimes.com/News/world/archives/2008/05/31/2003413390",
+  "https://www.engadget.com/2008/06/01/security-cameras-and-a-mobile-phone-help-man-track-down-mysterio/"
+ ],
+ "frases": [
+  {
+   "say": "Vives solo. Pero desde hace semanas, en tu nevera falta comida.",
+   "show": "Vives solo. Pero desde hace semanas, en tu nevera falta comida.",
+   "clave": "comida",
+   "color": "amarillo"
+  },
+  {
+   "say": "Un yogur. Media barra de pan. Cosas que nadie notaría… menos tú.",
+   "show": "Un yogur. Media barra de pan. Cosas que nadie notaría… menos tú.",
+   "clave": "nadie",
+   "color": "amarillo"
+  },
+  {
+   "say": "Un día, la ducha está mojada. Y tú no te has duchado.",
+   "show": "Un día, la ducha está mojada. Y tú no te has duchado.",
+   "clave": "mojada",
+   "color": "amarillo"
+  },
+  {
+   "say": "Así que pones una cámara que te avisa al móvil.",
+   "show": "Así que pones una cámara que te avisa al móvil.",
+   "clave": "cámara",
+   "color": "amarillo"
+  },
+  {
+   "say": "Martes, once de la mañana. Estás en el trabajo. «Movimiento detectado: dormitorio.»",
+   "show": "Martes, once de la mañana. Estás en el trabajo. «Movimiento detectado: dormitorio.»",
+   "clave": "dormitorio",
+   "color": "amarillo"
+  },
+  {
+   "say": "Abres el vídeo. Tu armario se abre desde dentro.",
+   "show": "Abres el vídeo. Tu armario se abre desde dentro.",
+   "clave": "armario",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y sale alguien.",
+   "show": "Y sale alguien.",
+   "clave": "alguien",
+   "color": "amarillo"
+  },
+  {
+   "say": "No es una leyenda. En dos mil ocho, en Japón, a un hombre le pasó exactamente esto.",
+   "show": "No es una leyenda. En 2008, en Japón, a un hombre le pasó exactamente esto.",
+   "clave": "2008",
+   "color": "amarillo"
+  },
+  {
+   "say": "La policía encontró a una mujer de cincuenta y ocho años escondida en el altillo de su armario. Llevaba allí casi un año: tenía un colchón y se duchaba cuando él no estaba.",
+   "show": "La policía encontró a una mujer de 58 años escondida en el altillo de su armario. Llevaba allí casi un año: tenía un colchón y se duchaba cuando él no estaba.",
+   "clave": "58|año",
+   "color": "amarillo"
+  },
+  {
+   "say": "Esa noche vuelves a casa. Todo está en su sitio. Te metes en la cama.",
+   "show": "Esa noche vuelves a casa. Todo está en su sitio. Te metes en la cama.",
+   "clave": "cama",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y desde el armario… oyes una respiración que no es la tuya.",
+   "show": "Y desde el armario… oyes una respiración que no es la tuya.",
+   "clave": "respiración",
+   "color": "amarillo"
+  },
+  {
+   "say": "Opción A: abres el armario. Opción B: finges dormir y llamas a la policía en silencio.",
+   "show": "Opción A: abres el armario. Opción B: finges dormir y llamas a la policía en silencio.",
+   "clave": "A|B",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿A o B? Lo más votado decide la Parte 2.",
+   "show": "¿A o B? Lo más votado decide la Parte 2.",
+   "clave": "Parte",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {
+  "transiciones": [],
+  "golpes": [],
+  "eventos": [
+   [
+    0,
+    "comida",
+    "impacts/impact-medium-soft",
+    0.4
+   ],
+   [
+    2,
+    "mojada",
+    "impacts/impact-medium-soft",
+    0.4
+   ],
+   [
+    4,
+    "movimiento",
+    "notifications/notification-alert-clear",
+    0.5,
+    -0.1
+   ],
+   [
+    6,
+    "alguien",
+    "impacts/impact-deep-hard",
+    0.55
+   ],
+   [
+    7,
+    "2008",
+    "digital/digital-glitch-clear",
+    0.4,
+    -0.1
+   ],
+   [
+    8,
+    "58",
+    "impacts/impact-medium-soft",
+    0.45
+   ],
+   [
+    10,
+    "respiracion",
+    "booms-and-bass/bass-rumble-short",
+    0.5
+   ],
+   [
+    11,
+    "opcion",
+    "interface/click-tap-soft",
+    0.45
+   ],
+   [
+    11,
+    "b",
+    "interface/click-tap-soft",
+    0.45
+   ],
+   [
+    12,
+    "parte",
+    "booms-and-bass/bass-rumble-short",
+    0.45
+   ]
+  ],
+  "series": [],
+  "silencios": []
+ }
+}
