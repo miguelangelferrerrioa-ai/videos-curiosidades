@@ -1,0 +1,74 @@
+{
+ "nombre": "luna",
+ "titulo": "Las 96 bolsas de pis y caca que dejamos en la Luna",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sonido sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://www.space.com/weird-stuff-apollo-astronauts-left-moon.html",
+  "https://www.rmg.co.uk/stories/space-astronomy/strange-things-humans-have-left-on-moon",
+  "https://www.sciencefocus.com/space/why-is-there-poo-on-the-moon/",
+  "https://www.nasa.gov/prizes-challenges-and-crowdsourcing/centennial-challenges/lunarecycle/",
+  "https://www.space.com/nasa-moon-garbage-recycling-lunarecycle"
+ ],
+ "frases": [
+  {
+   "say": "En la Luna hay noventa y seis bolsas de pis y caca. Y son nuestras.",
+   "show": "En la Luna hay 96 bolsas de pis y caca. Y son nuestras.",
+   "clave": "96",
+   "color": "amarillo"
+  },
+  {
+   "say": "Las dejaron los astronautas de las misiones Apolo, entre mil novecientos sesenta y nueve y mil novecientos setenta y dos.",
+   "show": "Las dejaron los astronautas de las misiones Apolo, entre 1969 y 1972.",
+   "clave": "Apolo",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Por qué? Por el peso.",
+   "show": "¿Por qué? Por el peso.",
+   "clave": "peso",
+   "color": "amarillo"
+  },
+  {
+   "say": "Para volver a casa, cada kilo contaba. Así que tiraron lo que sobraba… y se trajeron rocas lunares en su lugar.",
+   "show": "Para volver a casa, cada kilo contaba. Así que tiraron lo que sobraba… y se trajeron rocas lunares en su lugar.",
+   "clave": "rocas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Seis alunizajes. Noventa y seis bolsas. Más de cincuenta años al sol, al frío y a la radiación.",
+   "show": "6 alunizajes. 96 bolsas. Más de 50 años al sol, al frío y a la radiación.",
+   "clave": "50 años",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y ahora, la ciencia quiere recuperarlas.",
+   "show": "Y ahora, la ciencia quiere recuperarlas.",
+   "clave": "recuperarlas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Porque si dentro sobrevivió algún microbio… sabríamos cuánto aguanta la vida fuera de la Tierra.",
+   "show": "Porque si dentro sobrevivió algún microbio… sabríamos cuánto aguanta la vida fuera de la Tierra.",
+   "clave": "microbio",
+   "color": "amarillo"
+  },
+  {
+   "say": "La NASA incluso ofrece tres millones de dólares a quien invente cómo reciclar la basura en la Luna. Para no dejar ni una bolsa más.",
+   "show": "La NASA incluso ofrece 3 millones de dólares a quien invente cómo reciclar la basura en la Luna. Para no dejar ni una bolsa más.",
+   "clave": "3 millones",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Irías tú a la Luna a buscarlas?",
+   "show": "¿Irías tú a la Luna a buscarlas?",
+   "clave": "¿tú?",
+   "color": "amarillo"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "nombre": "garbo",
+ "titulo": "Garbo: el español que engañó a Hitler con 27 espías inventados",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sonido sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Juan_Pujol_Garc%C3%ADa",
+  "https://www.mi5.gov.uk/agent-garbo",
+  "https://www.npr.org/2012/07/07/156189716/agent-garbo-the-spy-who-lied-about-d-day",
+  "https://www.nationalww2museum.org/war/articles/secret-agents-secret-armies-d-day-misfit-spies"
+ ],
+ "frases": [
+  {
+   "say": "Este español engañó a Hitler… con veintisiete espías que nunca existieron.",
+   "show": "Este español engañó a Hitler… con 27 espías que nunca existieron.",
+   "clave": "27",
+   "color": "amarillo"
+  },
+  {
+   "say": "Se llamaba Juan Pujol, era de Barcelona, y odiaba a los nazis.",
+   "show": "Se llamaba Juan Pujol, era de Barcelona, y odiaba a los nazis.",
+   "clave": "Pujol",
+   "color": "amarillo"
+  },
+  {
+   "say": "Se ofreció a los británicos para espiar… y le dijeron que no.",
+   "show": "Se ofreció a los británicos para espiar… y le dijeron que no.",
+   "clave": "no",
+   "color": "amarillo"
+  },
+  {
+   "say": "Así que se hizo espía de los alemanes, por su cuenta. Desde Lisboa, sin haber pisado Inglaterra, les mandaba informes sacados de guías y revistas.",
+   "show": "Así que se hizo espía de los alemanes, por su cuenta. Desde Lisboa, sin haber pisado Inglaterra, les mandaba informes sacados de guías y revistas.",
+   "clave": "Lisboa",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y los alemanes se lo creían todo.",
+   "show": "Y los alemanes se lo creían todo.",
+   "clave": "todo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Al final, los británicos lo ficharon. Con ellos montó una red falsa de veintisiete agentes: un venezolano en Glasgow, un sargento americano que hablaba demasiado…",
+   "show": "Al final, los británicos lo ficharon. Con ellos montó una red falsa de 27 agentes: un venezolano en Glasgow, un sargento americano que hablaba demasiado…",
+   "clave": "27",
+   "color": "amarillo"
+  },
+  {
+   "say": "En mil novecientos cuarenta y cuatro, convenció a Hitler de que el desembarco de Normandía era un engaño… y de que el ataque de verdad vendría por Calais.",
+   "show": "En 1944, convenció a Hitler de que el desembarco de Normandía era un engaño… y de que el ataque de verdad vendría por Calais.",
+   "clave": "Calais",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y los alemanes dejaron allí miles de soldados esperando.",
+   "show": "Y los alemanes dejaron allí miles de soldados esperando.",
+   "clave": "esperando",
+   "color": "amarillo"
+  },
+  {
+   "say": "Alemania le dio la Cruz de Hierro. Y Gran Bretaña, una medalla del rey.",
+   "show": "Alemania le dio la Cruz de Hierro. Y Gran Bretaña, una medalla del rey.",
+   "clave": "Hierro",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Se puede ganar una guerra… solo con mentiras?",
+   "show": "¿Se puede ganar una guerra… solo con mentiras?",
+   "clave": "¿mentiras?",
+   "color": "amarillo"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "nombre": "wojtek",
+ "titulo": "Wojtek, el oso que fue cabo del ejército polaco",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sonido sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Wojtek_(bear)",
+  "https://www.smithsonianmag.com/smart-news/meet-bear-who-earned-rank-corporal-polish-army-180956579/",
+  "https://time.com/4731787/wojtek-the-bear-history/",
+  "https://culture.pl/en/article/one-photo-one-story-wojtek-the-soldier-bear"
+ ],
+ "frases": [
+  {
+   "say": "Este oso fue cabo del ejército polaco… y cargó munición en plena batalla.",
+   "show": "Este oso fue cabo del ejército polaco… y cargó munición en plena batalla.",
+   "clave": "cabo",
+   "color": "amarillo"
+  },
+  {
+   "say": "En mil novecientos cuarenta y dos, en Irán, unos soldados polacos le compraron un osezno a un niño.",
+   "show": "En 1942, en Irán, unos soldados polacos le compraron un osezno a un niño.",
+   "clave": "osezno",
+   "color": "amarillo"
+  },
+  {
+   "say": "Lo llamaron Wojtek.",
+   "show": "Lo llamaron Wojtek.",
+   "clave": "Wojtek",
+   "color": "amarillo"
+  },
+  {
+   "say": "Creció con ellos: dormía en sus tiendas, luchaba en broma con ellos… y le daban cerveza y cigarrillos. Que a veces se comía.",
+   "show": "Creció con ellos: dormía en sus tiendas, luchaba en broma con ellos… y le daban cerveza y cigarrillos. Que a veces se comía.",
+   "clave": "cerveza",
+   "color": "amarillo"
+  },
+  {
+   "say": "Para poder subirlo a un barco hacia Italia, lo alistaron como soldado.",
+   "show": "Para poder subirlo a un barco hacia Italia, lo alistaron como soldado.",
+   "clave": "soldado",
+   "color": "amarillo"
+  },
+  {
+   "say": "En la batalla de Montecassino, en mil novecientos cuarenta y cuatro, cargó cajas de proyectiles de cuarenta y cinco kilos… sin dejar caer ni una.",
+   "show": "En la batalla de Montecassino, en 1944, cargó cajas de proyectiles de 45 kilos… sin dejar caer ni una.",
+   "clave": "45 kilos",
+   "color": "amarillo"
+  },
+  {
+   "say": "Lo ascendieron a cabo. Y su compañía lo puso en su escudo: un oso con un proyectil.",
+   "show": "Lo ascendieron a cabo. Y su compañía lo puso en su escudo: un oso con un proyectil.",
+   "clave": "escudo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Después de la guerra acabó en el zoo de Edimburgo, donde murió en mil novecientos sesenta y tres.",
+   "show": "Después de la guerra acabó en el zoo de Edimburgo, donde murió en 1963.",
+   "clave": "Edimburgo",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Qué animal crees tú que sería el mejor soldado?",
+   "show": "¿Qué animal crees tú que sería el mejor soldado?",
+   "clave": "¿soldado?",
+   "color": "amarillo"
+  }
+ ]
+}
