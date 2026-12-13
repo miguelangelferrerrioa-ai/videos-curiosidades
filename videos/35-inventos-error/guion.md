@@ -67,6 +67,8 @@ Visual: Antena de cuerno en un prado · palomas dentro · científicos limpiando
 Visual: Collage de los 16 inventos · logo del canal · «¿CUÁL TE HA SORPRENDIDO MÁS?».
 
 ## Fuentes
+- Slinky: Wikipedia «Slinky» y «Richard T. James»; PBS American Experience «Slinky»; TIME (2015).
+- Corn Flakes: History.com «The Kellogg brothers and the origins of breakfast cereal»; The Henry Ford «Kellogg's breakfast revolution»; Lemelson-MIT «Will Kellogg».
 - Play-Doh: Smithsonian Magazine «The accidental invention of Play-Doh»; Strong Museum of Play.
 - Vidrio laminado: Wikipedia «Laminated glass»; McGill Office for Science and Society.
 - Sacarina: Science History Institute «The pursuit of sweet»; American Heritage.
