@@ -5,7 +5,7 @@ import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {AMAR, SANS, MONO, sombra} from './d20/comun';
 
 export const Portada20: React.FC = () => <AbsoluteFill style={{background: '#000'}}>
-  <AbsoluteFill style={{transform: 'scale(1.08)', transformOrigin: '70% 50%'}}><Img src={staticFile('datos20/esc/01_b_h.jpg')} style={{width: 1920, height: 1080, objectFit: 'cover'}} /></AbsoluteFill>
+  <AbsoluteFill style={{transform: 'scale(1.08)', transformOrigin: '70% 50%'}}><Img src={staticFile('datos20/esc/01_a_h.jpg')} style={{width: 1920, height: 1080, objectFit: 'cover'}} /></AbsoluteFill>
   <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0) 70%)'}} />
   <div style={{position: 'absolute', left: 80, top: 120}}>
     <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 330, color: AMAR, lineHeight: 0.85, letterSpacing: -14, textShadow: sombra}}>20</div>

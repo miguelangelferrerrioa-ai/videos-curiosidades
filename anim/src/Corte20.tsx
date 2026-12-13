@@ -32,7 +32,7 @@ const SubV: React.FC<{ws: any[]; t: number}> = ({ws, t}) => {
   const x = g[k]; const e = interpolate(t - x[0].a, [-0.05, 0.12], [0.85, 1], {...cl, easing: OUT});
   return <div style={{position: 'absolute', left: 60, right: 60, top: 300, textAlign: 'center', transform: `scale(${e})`}}>
     {x.filter(w => t >= w.a - 0.05).map((w, j) => <span key={j} style={{fontFamily: SANS, fontWeight: 800, fontSize: 92, lineHeight: 1.1, color: /\d/.test(w.w) ? AMAR : '#fff',
-      textShadow: '0 6px 0 rgba(0,0,0,0.55), 0 0 30px rgba(0,0,0,0.7)', WebkitTextStroke: '3px rgba(0,0,0,0.35)', marginLeft: j ? 22 : 0, textTransform: 'uppercase'}}>{limpio(w.w) || w.w}</span>)}
+      textShadow: '0 6px 0 rgba(0,0,0,0.55), 0 0 30px rgba(0,0,0,0.7)', WebkitTextStroke: '3px rgba(0,0,0,0.35)', marginLeft: j ? 22 : 0, textTransform: 'uppercase'}}>{w.w.replace(/[,:;…?!¿¡«»"]|\.$/g, '') || w.w}</span>)}
   </div>;
 };
 
@@ -91,7 +91,7 @@ export const Corte20: React.FC<{ids: string[]; titulo: string}> = ({ids, titulo}
     </AbsoluteFill>}
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: 0.05, mixBlendMode: 'overlay'}}><filter id="gv"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 50} /></filter><rect width="1080" height="1920" filter="url(#gv)" /></svg>
     {voz && tr.filter(r => r.p.real).map((r, k) => <Sequence key={'v' + k} from={Math.round(r.ini * FPS)} durationInFrames={Math.round(r.d * FPS)}>
-      <Audio src={staticFile(`datos20/voz_b${r.p.bloque}.wav`)} startFrom={Math.round((r.p.a0 + (r.s0 - r.p.ini)) * FPS)} /></Sequence>)}
+      <Audio src={staticFile(`datos20/voz_b${r.p.bloque}.wav`)} startFrom={Math.round((r.p.a0 + (r.s0 - r.p.ini)) * FPS)} volume={(fr) => {const n = Math.round(r.d * FPS); return interpolate(fr, [0, 2, n - 2, n], [0, 1, 1, 0], cl);}} /></Sequence>)}
     <Loop durationInFrames={Math.round(71 * FPS)}><Audio src={staticFile('datos20/musica.wav')} volume={voz ? 0.16 : 0.4} /></Loop>
     {[[0, 'boom-hit-soft', 0.5], ...tr.slice(1).map(r => [r.ini - 0.2, 'whoosh-fast-medium', 0.6]), [fin, 'sting-bold-long', 0.5],
       ...tr.flatMap(r => DATOS[id2(r.p.id)].cifras.map(c => {const w = r.p.words.find(w => limpio(w.w) === limpio(c.w)); return w ? [w.a - r.s0 + r.ini - 0.15, 'boom-hit-soft', 0.45] : null;}).filter(Boolean))].map(([a, n, v], k) =>

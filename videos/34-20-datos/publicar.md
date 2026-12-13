@@ -1,7 +1,7 @@
 # Vídeo 34 · 20 datos que no sabías — publicar
 
 
-## YouTube (vídeo largo, 16:9, 9:51)
+## YouTube (vídeo largo, 16:9, 10:04)
 **Título:** 20 datos que no sabías (el nº 1 convierte animales en piedra)
 **Título B:** 20 curiosidades reales que parecen inventadas
 **Portada:** «20 DATOS QUE NO SABÍAS» + lago rojo / pájaro de piedra (portada.jpg)
@@ -13,25 +13,25 @@ Capítulos:
 0:00 Intro
 0:23 #20 La tormenta solar de 1859
 0:54 #19 El pueblo dentro de un edificio
-1:21 #18 La cucharadita de mil millones de toneladas
-1:45 #17 El animal que sobrevivió al espacio
-2:15 #16 El pollo que vivió sin cabeza
-2:43 #15 Los cuervos que no olvidan una cara
-3:10 #14 El pueblo partido por una frontera
-3:37 #13 El tiburón que vive 400 años
-4:09 #12 La guerra que ganaron los emús
-4:35 #11 Las abejas reconocen caras
-5:03 #10 El pueblo donde está prohibido morir
-5:32 #9 El sonido más misterioso del océano
-6:02 #8 El animal nacional es un unicornio
-6:35 #7 La ola de melaza de Boston
-7:02 #6 El bosque que es un solo ser vivo
-7:31 #5 Las huellas del koala
-7:56 #4 El hombre de 2.400 años
-8:24 #3 La estación para una sola pasajera
-8:52 #2 La isla más aislada del mundo
-9:19 #1 El lago que convierte en piedra
-9:44 ¿Cuál no te habrías creído?
+1:22 #18 La cucharadita de mil millones de toneladas
+1:46 #17 El animal que sobrevivió al espacio
+2:16 #16 El pollo que vivió sin cabeza
+2:44 #15 Los cuervos que no olvidan una cara
+3:11 #14 El pueblo partido por una frontera
+3:38 #13 El tiburón que vive 400 años
+4:11 #12 La guerra que ganaron los emús
+4:37 #11 Las abejas reconocen caras
+5:05 #10 El pueblo donde está prohibido morir
+5:35 #9 El sonido más misterioso del océano
+6:05 #8 El animal nacional es un unicornio
+6:37 #7 La ola de melaza de Boston
+7:05 #6 El bosque que es un solo ser vivo
+7:34 #5 Las huellas del koala
+8:00 #4 El hombre de 2.400 años
+8:28 #3 La estación para una sola pasajera
+8:56 #2 La isla más aislada del mundo
+9:24 #1 El lago que convierte en piedra
+9:48 ¿Cuál no te habrías creído?
 
 Fuentes:
 - 20 Carrington: NOAA Research (research.noaa.gov/?p=22740); History.com «A perfect solar superstorm: the 1859 Carrington Event»; Science History Institute «That time demons possessed the telegraph».

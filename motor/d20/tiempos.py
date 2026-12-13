@@ -10,7 +10,7 @@ FF = os.path.abspath('anim/node_modules/@remotion/compositor-win32-x64-msvc/ffmp
 PUB = 'anim/public/datos20'
 nz = lambda s: re.sub(r'[^a-z0-9ñ]', '', unicodedata.normalize('NFD', s.lower()).replace('n\u0303', 'ñ').encode('ascii', 'ignore').decode())
 toks = lambda s: [w for w in s.split() if nz(w)]
-INTRO, CORT, PAUSA = 6.5, 1.0, 0.45
+INTRO, CORT, PAUSA, FINAL = 6.5, 1.2, 0.75, 10.0   # FINAL: pantalla final (tarjetas de YouTube); el vídeo debe pasar de 10:00
 
 # ---------- números en letra → cifras (para los subtítulos) ----------
 U = {'cero': 0, 'un': 1, 'uno': 1, 'una': 1, 'dos': 2, 'tres': 3, 'cuatro': 4, 'cinco': 5, 'seis': 6, 'siete': 7, 'ocho': 8, 'nueve': 9, 'diez': 10, 'once': 11, 'doce': 12,
@@ -63,7 +63,7 @@ def whisper(nb, partes):
     mp3 = f'{D}/voz_eleven/bloque{nb}.mp3'; w16 = f'{D}/voz_eleven/b{nb}_16.wav'
     subprocess.run([FF, '-v', 'error', '-y', '-i', mp3, '-ar', '16000', '-ac', '1', w16], check=True)
     subprocess.run([FF, '-v', 'error', '-y', '-i', mp3, '-ar', '44100', '-ac', '2', f'{PUB}/voz_b{nb}.wav'], check=True)
-    subprocess.run([W + '/main.exe', '-m', W + '/ggml-medium.bin', '-l', 'es', '-ml', '1', '-sow', '-oj', '-of', f'{D}/voz_eleven/b{nb}', w16], check=True, capture_output=True)
+    if not os.path.exists(f'{D}/voz_eleven/b{nb}.json'): subprocess.run([W + '/main.exe', '-m', W + '/ggml-medium.bin', '-l', 'es', '-ml', '1', '-sow', '-oj', '-of', f'{D}/voz_eleven/b{nb}', w16], check=True, capture_output=True)
     J = json.load(open(f'{D}/voz_eleven/b{nb}.json', encoding='utf-8'))
     hw = [(x['text'].strip(), x['offsets']['from'] / 1000, x['offsets']['to'] / 1000) for x in J['transcription'] if nz(x['text'])]
     flat = [w for p in partes for w in toks(p['say'])]; A, B = [nz(w) for w in flat], [nz(h[0]) for h in hw]; got = [None] * len(flat)
@@ -88,17 +88,31 @@ for b in G:
     nb = b['bloque']; real = os.path.exists(f'{D}/voz_eleven/bloque{nb}.mp3')
     ws_partes, dur = whisper(nb, b['partes']) if real else provisional(b['partes'])
     if real: audios.append(f'datos20/voz_b{nb}.wav')
-    for p, ws in zip(b['partes'], ws_partes):
+    # cortes entre partes: en el punto más silencioso del hueco entre la última palabra de una y la primera de la siguiente
+    # (si no, el tramo de un dato se lleva el «Número…» del siguiente y suena cortado)
+    cortes = []
+    if real:
+        import wave, array, math
+        wv = wave.open(f'{PUB}/voz_b{nb}.wav'); sr = wv.getframerate(); ch = wv.getnchannels(); x = array.array('h', wv.readframes(wv.getnframes()))
+        hop = int(sr * 0.01); rms = [math.sqrt(sum(v * v for v in x[i * ch:(i + hop) * ch:ch * 4]) / max(1, len(x[i * ch:(i + hop) * ch:ch * 4]))) for i in range(0, len(x) // ch - hop, hop)]
+        for k in range(len(ws_partes) - 1):
+            lo, hi = ws_partes[k][-1][1] - 0.2, ws_partes[k + 1][0][2] + 0.4
+            i0, i1 = int(lo * 100), int(hi * 100)
+            # ventana de 80 ms más silenciosa entre el final de una parte y el principio de la siguiente
+            best = min(range(i0, max(i0 + 1, i1 - 8)), key=lambda i: sum(rms[i:i + 8]))
+            cortes.append((best + 4) / 100)
+    for j, (p, ws) in enumerate(zip(b['partes'], ws_partes)):
         es_dato = p['id'].isdigit()
         if es_dato: t += CORT                                   # cortinilla (la voz «Número X» entra al final de la cortinilla)
-        a0 = max(0.0, ws[0][1] - 0.12); a1 = ws[-1][2] + 0.25   # tramo de la voz del bloque
+        a0 = cortes[j - 1] if real and j > 0 else max(0.0, ws[0][1] - 0.12)
+        a1 = cortes[j] if real and j < len(cortes) else ws[-1][2] + 0.35     # tramo de la voz del bloque
         off = t - a0
         words = [(w, round(a + off, 3), round(bb + off, 3)) for w, a, bb in ws]
         partes_out.append({'id': p['id'], 'bloque': nb, 'ini': round(t, 3), 'fin': round(t + a1 - a0, 3), 'a0': round(a0, 3), 'a1': round(a1, 3), 'real': real,
                            'words': [{'w': w, 'a': a, 'b': bb} for w, a, bb in cifras(words)]})
         t += a1 - a0 + PAUSA
         if p['id'] == 'gancho': t += INTRO
-total = round(t + 2.0, 2)
+total = round(t + FINAL, 2)
 json.dump({'fps': 30, 'total': total, 'intro': INTRO, 'cort': CORT, 'audios': audios, 'partes': partes_out}, open('anim/src/datos20.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('ok anim/src/datos20.json total', total, 's =', f'{int(total // 60)}:{int(total % 60):02d}')
 for p in partes_out: print(f"{p['id']:>10} {p['ini']:7.1f} {p['fin']:7.1f}  {' '.join(w['w'] for w in p['words'])[:90]}")

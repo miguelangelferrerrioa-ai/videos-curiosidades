@@ -51,7 +51,7 @@ export const DATOS: Record<string, {tema: string; zona: string; lugar?: [number,
   '02': {tema: 'La isla más aislada del mundo', zona: 'ATLÁNTICO SUR', lugar: [3.35, -54.42, 'ISLA BOUVET'], esc: ['a', 'b'],
     fotos: [{src: '02_1.jpg', pie: 'BOUVET DESDE LA ESTACIÓN ESPACIAL', cred: 'NASA · dominio público'}, {src: '02_0.jpg', pie: 'LA ISLA EN 1898', cred: 'C. Chun · dominio público'}], cifras: [{w: '1.600', sub: 'KM HASTA LA TIERRA MÁS CERCANA', num: 1600, pre: '+'}]},
   '01': {tema: 'El lago que convierte en piedra', zona: 'TANZANIA', lugar: [36.0, -2.4, 'LAGO NATRON · TANZANIA'], esc: ['a', 'c', 'b'],
-    fotos: [{src: '01_0.jpg', pie: 'EL LAGO NATRON DESDE EL ESPACIO', cred: 'NASA · dominio público'}, {src: '01_1.jpg', pie: 'EL LAGO Y EL VOLCÁN', cred: 'NASA/METI/AIST · dominio público'}], cifras: [{w: '60', sub: 'GRADOS · AGUA QUE QUEMA', txt: '60 °C'}]},
+    fotos: [{src: '01_0.jpg', pie: 'EL LAGO NATRON DESDE EL ESPACIO', cred: 'NASA · dominio público'}, {src: '01_1.jpg', pie: 'EL LAGO Y EL VOLCÁN', cred: 'NASA/METI/AIST · dominio público'}], cifras: [{w: '60', sub: 'AGUA QUE QUEMA', txt: '60 °C'}]},
 };
 const GANCHO = ['19_a', '06_a', '16_a', '01_c', '01_b'];
 
@@ -148,7 +148,7 @@ export const Datos20: React.FC = () => {
       {actual && actual.id === 'cierre' && <Cierre p={actual} t={t} />}
       {datos.map((p, k) => {const c0 = p.ini - PRE - 1.0; const prev = k ? parseInt(datos[k - 1].id) : 21;
         return t >= c0 && t < c0 + 1.3 ? <Cortinilla key={p.id} t={t - c0} de={prev} a={parseInt(p.id)} titulo={DATOS[id2(p.id)].tema} zona={DATOS[id2(p.id)].zona} v={k % 2} /> : null;})}
-      {actual && actual.id !== 'cierre' && !(t >= iI && t < iF) && <Subs p={actual} t={t} />}
+      {actual && actual.id !== 'cierre' && actual.id !== 'gancho_ret' && !(t >= iI && t < iF) && <Subs p={actual} t={t} />}
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%)'}} />
     <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, opacity: 0.05, mixBlendMode: 'overlay'}}><filter id="gg"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 50} /></filter><rect width="1920" height="1080" filter="url(#gg)" /></svg>
@@ -157,8 +157,8 @@ export const Datos20: React.FC = () => {
     {/* intro del canal tras el gancho */}
     <Sequence from={Math.round(iI * FPS)} durationInFrames={Math.round(T.intro * FPS)}><Intro20 /></Sequence>
     {/* voz (bloques de ElevenLabs, recortados por partes) */}
-    {voz && P.filter(p => p.real).map((p, k) => <Sequence key={'v' + k} from={Math.round(p.ini * FPS)} durationInFrames={Math.round((p.a1 - p.a0) * FPS) + 2}>
-      <Audio src={staticFile(`datos20/voz_b${p.bloque}.wav`)} startFrom={Math.round(p.a0 * FPS)} /></Sequence>)}
+    {voz && P.filter(p => p.real).map((p, k) => <Sequence key={'v' + k} from={Math.round(p.ini * FPS)} durationInFrames={Math.round((p.a1 - p.a0) * FPS)}>
+      <Audio src={staticFile(`datos20/voz_b${p.bloque}.wav`)} startFrom={Math.round(p.a0 * FPS)} volume={(fr) => {const n = Math.round((p.a1 - p.a0) * FPS); return interpolate(fr, [0, 2, n - 2, n], [0, 1, 1, 0], cl);}} /></Sequence>)}
     {/* música: baja con la voz, sube en cortinillas; se calla en la intro */}
     <Loop durationInFrames={Math.round(71 * FPS)}><Audio src={staticFile('datos20/musica.wav')} volume={(fr) => {const tt = f / FPS;
       if (tt >= iI - 0.3 && tt < iF) return 0; const en = P.some(p => tt >= p.ini && tt < p.fin); return voz ? (en ? 0.16 : 0.4) : 0.4;}} /></Loop>
