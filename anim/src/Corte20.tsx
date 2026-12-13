@@ -27,11 +27,11 @@ export const durCorte = (ids: string[]) => {const tr = tramos(ids); const u = tr
 const SubV: React.FC<{ws: any[]; t: number}> = ({ws, t}) => {
   // grupos de 1–3 palabras, arriba; la que suena, más grande
   const g = []; let cur = [];
-  ws.forEach((w, k) => {cur.push(w); if (cur.length >= 3 || /[.,:;…?!]$/.test(w.w) || k === ws.length - 1) {g.push(cur); cur = [];}});
+  ws.forEach((w, k) => {cur.push(w); if (cur.length >= 3 || (cur.length >= 2 && w.w.length > 9) || /[.,:;…?!]$/.test(w.w) || k === ws.length - 1) {g.push(cur); cur = [];}});
   const k = g.findIndex((x, i) => t >= x[0].a - 0.05 && t < (g[i + 1] ? g[i + 1][0].a - 0.05 : x[x.length - 1].b + 0.5)); if (k < 0) return null;
   const x = g[k]; const e = interpolate(t - x[0].a, [-0.05, 0.12], [0.85, 1], {...cl, easing: OUT});
-  return <div style={{position: 'absolute', left: 60, right: 60, top: 300, textAlign: 'center', transform: `scale(${e})`}}>
-    {x.filter(w => t >= w.a - 0.05).map((w, j) => <span key={j} style={{fontFamily: SANS, fontWeight: 800, fontSize: 92, lineHeight: 1.1, color: /\d/.test(w.w) ? AMAR : '#fff',
+  return <div style={{position: 'absolute', left: 50, right: 50, top: 590, textAlign: 'center', transform: `scale(${e})`}}>
+    {x.map((w, j) => <span key={j} style={{fontFamily: SANS, fontWeight: 800, fontSize: 88, lineHeight: 1.1, color: /\d/.test(w.w) || (t >= w.a - 0.05 && t < w.b + 0.05) ? AMAR : '#fff', display: 'inline-block',
       textShadow: '0 6px 0 rgba(0,0,0,0.55), 0 0 30px rgba(0,0,0,0.7)', WebkitTextStroke: '3px rgba(0,0,0,0.35)', marginLeft: j ? 22 : 0, textTransform: 'uppercase'}}>{w.w.replace(/[,:;…?!¿¡«»"]|\.$/g, '') || w.w}</span>)}
   </div>;
 };
@@ -54,7 +54,7 @@ const Bloque: React.FC<{r: any; t: number; n: number}> = ({r, t, n}) => {
     {/* foto real a mitad */}
     {D.fotos.slice(0, 1).map((f, k) => {const a = r.d * 0.42, v = u - a, du = 5.0; if (v < 0 || v > du) return null;
       const e = interpolate(v, [0, 0.5], [0, 1], {...cl, easing: OUT}), s = interpolate(v, [du - 0.35, du], [1, 0], cl);
-      return <div key={k} style={{position: 'absolute', left: 140, top: 820, width: 800, opacity: Math.min(e * 2, s), transform: `translateY(${(1 - e) * 120}px) rotate(${-2 + (1 - e) * 4}deg)`}}>
+      return <div key={k} style={{position: 'absolute', left: 140, top: 800, width: 800, opacity: Math.min(e * 2, s), transform: `translateY(${(1 - e) * 120}px) rotate(${-2 + (1 - e) * 4}deg)`}}>
         <div style={{background: '#fff', padding: 12, borderRadius: 6, boxShadow: '0 24px 60px rgba(0,0,0,0.6)'}}>
           <Img src={staticFile('datos20/' + f.src)} style={{width: 776, height: 560, objectFit: 'cover'}} />
           <div style={{display: 'flex', justifyContent: 'space-between', padding: '10px 4px 0'}}><span style={{fontFamily: SANS, fontWeight: 800, fontSize: 30, color: '#111'}}>{f.pie}</span></div>
@@ -80,7 +80,7 @@ export const Corte20: React.FC<{ids: string[]; titulo: string}> = ({ids, titulo}
   return <AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{filter: 'contrast(1.06) saturate(1.08)'}}>{tr.map((r, k) => <Bloque key={k} r={r} t={t} n={k + 1} />)}</AbsoluteFill>
     {/* titular del principio (fotograma 0 lleno: escena + titular) */}
-    {tit > 0 && <div style={{position: 'absolute', left: 50, right: 50, top: 520, textAlign: 'center', opacity: tit}}>
+    {tit > 0 && <div style={{position: 'absolute', left: 50, right: 50, top: 330, textAlign: 'center', opacity: tit}}>
       <div style={{display: 'inline-block', background: AMAR, color: '#111', fontFamily: SANS, fontWeight: 800, fontSize: 70, lineHeight: 1.08, padding: '14px 26px 10px', borderRadius: 10, boxShadow: '0 20px 50px rgba(0,0,0,0.5)'}}>{titulo}</div>
     </div>}
     {/* llamada al vídeo largo */}
@@ -92,7 +92,7 @@ export const Corte20: React.FC<{ids: string[]; titulo: string}> = ({ids, titulo}
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: 0.05, mixBlendMode: 'overlay'}}><filter id="gv"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 50} /></filter><rect width="1080" height="1920" filter="url(#gv)" /></svg>
     {voz && tr.filter(r => r.p.real).map((r, k) => <Sequence key={'v' + k} from={Math.round(r.ini * FPS)} durationInFrames={Math.round(r.d * FPS)}>
       <Audio src={staticFile(`datos20/voz_b${r.p.bloque}.wav`)} startFrom={Math.round((r.p.a0 + (r.s0 - r.p.ini)) * FPS)} volume={(fr) => {const n = Math.round(r.d * FPS); return interpolate(fr, [0, 2, n - 2, n], [0, 1, 1, 0], cl);}} /></Sequence>)}
-    <Loop durationInFrames={Math.round(71 * FPS)}><Audio src={staticFile('datos20/musica.wav')} volume={voz ? 0.16 : 0.4} /></Loop>
+    <Audio src={staticFile('datos20/musica.wav')} startFrom={(15 + (CORTES.findIndex(c => c.ids.join() === ids.join()) * 25) % 150) * FPS} volume={(fr) => interpolate(fr, [0, 15], [0, voz ? 0.16 : 0.4], cl)} />
     {[[0, 'boom-hit-soft', 0.5], ...tr.slice(1).map(r => [r.ini - 0.2, 'whoosh-fast-medium', 0.6]), [fin, 'sting-bold-long', 0.5],
       ...tr.flatMap(r => DATOS[id2(r.p.id)].cifras.map(c => {const w = r.p.words.find(w => limpio(w.w) === limpio(c.w)); return w ? [w.a - r.s0 + r.ini - 0.15, 'boom-hit-soft', 0.45] : null;}).filter(Boolean))].map(([a, n, v], k) =>
       <Sequence key={k} from={Math.max(0, Math.round(a * FPS))} durationInFrames={Math.round(4 * FPS)}><Audio src={staticFile(`datos20/sfx/${n}.wav`)} volume={v} /></Sequence>)}

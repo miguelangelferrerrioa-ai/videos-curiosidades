@@ -160,8 +160,8 @@ export const Datos20: React.FC = () => {
     {voz && P.filter(p => p.real).map((p, k) => <Sequence key={'v' + k} from={Math.round(p.ini * FPS)} durationInFrames={Math.round((p.a1 - p.a0) * FPS)}>
       <Audio src={staticFile(`datos20/voz_b${p.bloque}.wav`)} startFrom={Math.round(p.a0 * FPS)} volume={(fr) => {const n = Math.round((p.a1 - p.a0) * FPS); return interpolate(fr, [0, 2, n - 2, n], [0, 1, 1, 0], cl);}} /></Sequence>)}
     {/* música: baja con la voz, sube en cortinillas; se calla en la intro */}
-    <Loop durationInFrames={Math.round(71 * FPS)}><Audio src={staticFile('datos20/musica.wav')} volume={(fr) => {const tt = f / FPS;
-      if (tt >= iI - 0.3 && tt < iF) return 0; const en = P.some(p => tt >= p.ini && tt < p.fin); return voz ? (en ? 0.16 : 0.4) : 0.4;}} /></Loop>
+    <Loop durationInFrames={210 * FPS}><Audio src={staticFile('datos20/musica.wav')} startFrom={15 * FPS} volume={(fr) => {const tt = f / FPS; const LM = 210 * FPS; const sm = interpolate(fr % LM, [0, 12, LM - 12, LM], [0, 1, 1, 0], cl);
+      if (tt >= iI - 0.3 && tt < iF) return 0; const en = P.some(p => tt >= p.ini && tt < p.fin); return sm * (voz ? (en ? 0.16 : 0.4) : 0.4);}} /></Loop>
     {datos.map((p, k) => {const c0 = p.ini - PRE - 1.0; const D = DATOS[id2(p.id)]; const fx = [[c0 - 0.05, 'whoosh-fast-medium', 0.6], [c0 + 0.25, k % 2 ? 'cinematic-metal-big' : 'cinematic-drum-big', 0.45], [c0 + 1.0, 'whoosh-medium-medium', 0.4]];
       if (D.lugar) fx.push([p.ini + 0.0, 'reverse-whoosh-medium-soft', 0.4], [p.ini + 1.75, 'impact-deep-hard', 0.4]);
       const d = p.fin - p.ini + 0.45; D.fotos.forEach((_, j) => fx.push([p.ini + d * (j ? 0.64 : 0.32), 'swipe-fast-soft', 0.35]));
