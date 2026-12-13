@@ -49,13 +49,13 @@ main{padding-top:12px}
 .tp{display:inline-flex;align-items:center;gap:6px}
 .tp i,.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
 .st{color:var(--ink)}
-.st.pr{color:var(--ac)}
+.st.pr{color:var(--lar)}
 .st.pu{color:var(--ok)}
 .warn{color:var(--ac)}
 .prog{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:4px}
 .prog s{height:4px;border-radius:2px;background:var(--ln);text-decoration:none}
 .prog s.on{background:var(--ink)}
-.prog.pr s.on{background:var(--ac)}
+.prog.pr s.on{background:var(--lar)}
 .prog.pu s.on{background:var(--ok)}
 h2{font-size:15px;font-weight:600;margin:18px 0 8px;color:var(--mu)}
 .wk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
@@ -158,7 +158,7 @@ const lab=r=>r.num||r.id;
 const tipoTxt=r=>{const t=TIP[r.tipo]||["Otro","var(--mu)"];let s=t[0];if(r.tipo==="pov"&&r.serie)s=r.serie+(r.parte?" · P"+r.parte:"");if(r.tipo==="corte"&&r.parte)s="Corte "+r.parte;return[s,t[1]]};
 const prog=r=>{const i=ei(r.estado);const c=r.estado==="publicado"?"pu":r.estado==="programado"?"pr":"";return`<div class="prog ${c}" aria-label="Progreso ${i+1} de 8">${EST.map((_,j)=>`<s class="${j<=i?"on":""}"></s>`).join("")}</div>`};
 const when=r=>{
-  if(!r.yt_fecha&&!r.tt_fecha)return r.estado==="publicado"?"":`<span class="${ei(r.estado)>=5?"warn":""}">Sin fecha</span>`;
+  if(!r.yt_fecha&&!r.tt_fecha)return r.estado==="listo"?`<span class="warn">Sin fecha</span>`:"";
   const y=r.yt_fecha?`YT ${fdate(r.yt_fecha)}${r.yt_hora?" "+esc(r.yt_hora):""}`:"YT —";
   const same=r.yt_fecha===r.tt_fecha&&r.yt_hora===r.tt_hora;
   const t=same?" · TikTok igual":(" · TT "+(r.tt_fecha?fdate(r.tt_fecha)+(r.tt_hora?" "+esc(r.tt_hora):""):"—"));
@@ -172,7 +172,7 @@ function kpis(){
   const pro=rows.filter(r=>r.estado==="programado").length;
   const pub=rows.filter(r=>r.estado==="publicado").length;
   const w0=monday(new Date());let hu=0;for(let i=0;i<7;i++){const d=new Date(w0);d.setDate(d.getDate()+i);const s=iso(d);if(s>=today&&!rows.some(r=>r.yt_fecha===s))hu++}
-  const K=[[prod,"En producción"],[lis,"Listos sin programar",lis>0],[pro,"Programados"],[pub,"Publicados"],[hu,"Huecos esta semana",hu>0]];
+  const K=[[prod,"En producción"],[lis,"Listos sin programar",lis>0],[pro,"Programados"],[pub,"Publicados"],[hu,"Días libres esta semana"]];
   $("kpis").innerHTML=K.map(k=>`<div class="k ${k[2]?"hot":""}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
   const next=rows.filter(r=>r.yt_fecha&&r.yt_fecha>=today&&r.estado!=="publicado").sort((a,b)=>(a.yt_fecha+a.yt_hora).localeCompare(b.yt_fecha+b.yt_hora))[0];
   $("sub").innerHTML=`${rows.length} vídeos · 1 al día · curiosidades a las 15:00`+(next?` · Próximo: <b>${esc(next.titulo)}</b>, ${fdate(next.yt_fecha)}`:"");
@@ -207,7 +207,7 @@ function vCal(){
   h+="</div>";
   const its=L.filter(r=>r.yt_fecha===st.sel||r.tt_fecha===st.sel);
   h+=`<h2>${fdate(st.sel)}</h2><div class="items" style="display:grid;gap:6px">${its.length?its.map(r=>mini(r,r.yt_hora)).join(""):(st.sel>=today?`<button class="gap" data-gap="${st.sel}">Hueco: sin vídeo · asignar uno</button>`:`<div class="note">Nada este día.</div>`)}</div>`;
-  const sin=L.filter(r=>!r.yt_fecha&&r.estado!=="publicado"&&ei(r.estado)>=5);
+  const sin=L.filter(r=>!r.yt_fecha&&r.estado==="listo");
   if(sin.length)h+=`<h2>Listos sin fecha · ${sin.length}</h2><div class="list">${sin.map(card).join("")}</div>`;
   return h;
 }
