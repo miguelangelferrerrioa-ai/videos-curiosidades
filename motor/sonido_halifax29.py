@@ -30,17 +30,17 @@ def estallido(tb, k=1.0):
     crack = (bp(rng.standard_normal(N), 300, 7000) * np.exp(-ec / 0.12) * 1.5 + lo(rng.standard_normal(N), 90) * np.exp(-ec / 0.8)) * (t >= tb + 0.8)
     ret = lo(rng.standard_normal(N), 70) * sm(tb, tb + 0.5, t) * np.exp(-e / 5) * on
     esc = bp(rng.standard_normal(N) * (rng.random(N) < 0.01), 1500, 8000) * sm(tb + 1.2, tb + 2, t) * np.exp(-np.clip(t - tb - 2, 0, None) / 3) * on
-    return (nrm(bum, -9) + nrm(crack, -14) + nrm(ret, -18) + nrm(esc, -27)) * k
-def golpe(tb, db=-15):   # golpe grave en las cifras
+    return (nrm(bum, -17) + nrm(crack, -22) + nrm(ret, -26) + nrm(lo(esc, 2500), -40)) * k
+def golpe(tb, db=-22):   # golpe grave en las cifras
     e = np.clip(t - tb, 0, None); return nrm((np.sin(2 * np.pi * np.cumsum(45 + 80 * np.exp(-e / 0.05)) / SR) * np.exp(-e / 0.5)) * (t >= tb), db)
 def metal(tb):           # el choque de los cascos: chirrido metálico grave
     e = np.clip(t - tb, 0, None); on = t >= tb
     x = sum(np.sin(2 * np.pi * f * t) * np.exp(-e / d) for f, d in ((97, 1.2), (163, 0.9), (241, 0.7), (389, 0.5))) * on
-    return nrm(x + 0.5 * bp(rng.standard_normal(N), 200, 1500) * np.exp(-e / 0.6) * on, -16)
+    return nrm(x + 0.5 * bp(rng.standard_normal(N), 200, 1500) * np.exp(-e / 0.6) * on, -22)
 cifras = [kw(2, '1917'), kw(3, '3.000'), kw(5, '9:04'), kw(6, 'ancla'), kw(7, '2.000'), kw(8, '1.000')]
-efectos = estallido(G, 0.8) + estallido(EX) + metal(CHOQUE) + sum(golpe(c - 0.1) for c in cifras) + nrm(fuego, -30)
+efectos = estallido(G, 0.8) + estallido(EX) + metal(CHOQUE) + sum(golpe(c - 0.1) for c in cifras) + nrm(lo(fuego, 1200), -42)
 silencio = 1 - 0.85 * sm(EX - 0.35, EX - 0.05, t) * (1 - sm(EX - 0.02, EX, t))
-fondo_m = (nrm(fondo, -26) + nrm(viento, -32)) * silencio
+fondo_m = (nrm(fondo, -28) + nrm(lo(viento, 500), -40)) * silencio
 # voz
 voz = np.zeros(N); mp3 = 'videos/29-halifax/voz_eleven/narracion.mp3'
 if os.path.exists(mp3):
@@ -48,8 +48,11 @@ if os.path.exists(mp3):
     raw = subprocess.run([ff, '-v', 'error', '-i', mp3, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     v = np.frombuffer(raw, np.float32)[:N]; voz[:len(v)] = v; voz = nrm(voz, -16)
     env = np.convolve(np.abs(voz), np.ones(4410) / 4410, 'same'); duck = 1 - 0.45 * np.clip(env / (env.max() * 0.3), 0, 1)
-    fondo_m *= duck
+    fondo_m *= duck; efectos *= 0.4 + 0.6 * duck
+# nivel: la voz manda (≈ -15 dBFS RMS mientras habla) y un limitador suave para los estallidos
 mix = fondo_m + efectos + voz
-mix = np.tanh(mix / np.abs(mix).max() * 1.5) * 0.89
+habla = np.abs(voz) > 1e-4
+g = 10 ** (-15 / 20) / (np.sqrt(np.mean(voz[habla] ** 2)) + 1e-9) if habla.any() else 0.5 / np.abs(mix).max()
+mix = np.tanh(mix * g / 0.9) * 0.9
 os.makedirs('anim/public/halifax29', exist_ok=True)
 sf.write('anim/public/halifax29/mezcla.wav', np.stack([mix, mix], 1).astype(np.float32), SR); print('ok', round(TOT, 2), 's, voz:', os.path.exists(mp3))
