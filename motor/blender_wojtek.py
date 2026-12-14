@@ -55,12 +55,9 @@ def oso(nombre, de_pie=True, escala=1.0, caja_brazos=False):
     esfera('nariz', (0, yc - 0.27 if de_pie else -1.2, (1.86 if de_pie else 0.64)), 0.07, M_NARIZ, 2).parent = o
     for s in (-1, 1): esfera('ojo', (s * 0.14, yc + 0.05, zc + 0.12), 0.04, M_OJO, 2).parent = o
     o.scale = (escala,) * 3; return o
-def soldado(c, rz=0.0, m=None):
-    r = vacio('soldado', c, rz); m = m or M_UNIF
-    cilindro('piernas', (0, 0, 0), 0.17, 0.9, m, 10, r, r2=0.15); cilindro('torso', (0, 0, 0.9), 0.2, 0.62, m, 12, r, r2=0.23)
-    esfera('cabeza', (0, 0, 1.68), 0.12, M_CARA, 2).parent = r; esfera('casco', (0, 0, 1.74), 0.15, M_CASCO, 2, (1, 1, 0.6)).parent = r
-    for s in (-1, 1): b = cilindro('brazo', (s * 0.27, 0, 0.95), 0.06, 0.6, m, 8, r); b.rotation_euler.y = s * 0.15
-    return r
+def soldado(c, rz=0.0, m=None, gorro='casco', pose=None):
+    # cuerpo orgánico (motor/blender_base.figura) con botas, cinturón y casco
+    return figura('soldado', c, rz, m or M_UNIF, M_CARA, gorro, M_CASCO, rnd.choice((0, 0, 1)) if pose is None else pose)
 def caja_municion(c, rz=0.0, padre=None):
     r = vacio('caja_mun', c, rz)
     caja('madera', (0, 0, 0), (0.8, 0.45, 0.4), M_MADERA, padre=r); caja('fleje', (0.3, 0, 0.0), (0.05, 0.47, 0.41), M_METAL, padre=r); caja('fleje', (-0.3, 0, 0), (0.05, 0.47, 0.41), M_METAL, padre=r)
@@ -107,14 +104,14 @@ for k in range(5): modelo('Barrel_01', (-12 + rnd.uniform(-2, 2), 30 + k * 1.2, 
 OSO = oso('wojtek', True, 1.0, caja_brazos=True)
 CAJA_OSO = caja_municion((0, -0.62, 1.25), 0); CAJA_OSO.parent = OSO
 OSO_LIBRE = oso('wojtek_libre', True, 1.0, caja_brazos=False)
-LUCHADOR = soldado((0, 0, 0))
+LUCHADOR = soldado((0, 0, 0), pose=2)
 
 # ---------- Irán (x=600): camino polvoriento, el niño y el osezno ----------
 IX = 600
 caja('camino_i', (IX, 0, 0.04), (6, 300, 0.1), M_POLVO)
 for k in range(18): modelo(rnd.choice(('rock_07', 'rock_09', 'boulder_01')), (IX + rnd.uniform(-60, 60), rnd.uniform(-40, 120), alt(IX, 0) - 0.3), (0, 0, rnd.uniform(0, 6)), rnd.uniform(1, 4))
 CRIA = oso('osezno', False, 0.45)
-NINO = soldado((IX - 0.9, 0.4, alt(IX, 0)), -0.4, mat('ropa_nino', '#8a6a4a', 0.9)); NINO.scale = (0.7, 0.7, 0.7)
+NINO = soldado((IX - 0.9, 0.4, alt(IX, 0)), -0.4, mat('ropa_nino', '#8a6a4a', 0.9), gorro=None); NINO.scale = (0.7, 0.7, 0.7)
 for k in range(3): soldado((IX + 1.4 + k * 0.7, 1.2 + k * 0.4, alt(IX, 0)), 2.6)
 camion((IX + 7, 10, alt(IX + 7, 10)), math.pi / 2)
 
@@ -126,7 +123,7 @@ BARCO = vacio('barco', (PX, 58, 0.6))
 caja('casco', (0, 0, -2), (90, 14, 9), M_CASCO_B, padre=BARCO); caja('cubierta', (0, 0, 7), (88, 13.6, 0.3), M_MADERA, padre=BARCO)
 caja('puente', (10, 0, 7.3), (14, 10, 8), mat('blanco_b', '#d8d4c8', 0.6), padre=BARCO); cilindro('chimenea', (12, 0, 15), 2.2, 9, mat('chim', '#2a2a2a', 0.6), 16, BARCO)
 for k in range(2): cilindro('mastil', (-25 + k * 50, 0, 7.3), 0.3, 20, M_METAL, 8, BARCO)
-for k in range(40): soldado((PX + rnd.uniform(-40, 40), rnd.uniform(10, 32), 1.6), rnd.uniform(0, 6.3))
+for k in range(40): soldado((PX + rnd.uniform(-40, 40), rnd.uniform(10, 32), 1.6), rnd.uniform(0, 6.3))['asentar'] = 0   # están sobre el muelle
 
 # ---------- zoo de Edimburgo (x=1200) ----------
 ZX = 1200

@@ -301,6 +301,85 @@ def edificio(nombre, c, ancho, fondo, plantas, m_muro, m_vidrio, m_marco, m_corn
     caja(nombre + '_zocalo', (0, 0, -0.6), (ancho + 0.4, fondo + 0.4, 1.4), zocalo or m_cornisa, padre=E)
     return E
 
+_FIGURAS = {}
+def figura(nombre, c, rz=0.0, m_ropa=None, m_piel=None, gorro='casco', m_gorro=None, pose=0, alto=1.75, padre=None):
+    """Persona de cuerpo orgánico (metabolas → malla, sin cilindros ni cajas): piernas, cadera, torso, hombros, brazos,
+    cuello, cabeza y gorro ('casco' militar, 'sombrero' de ala, 'gorra' o None). pose 0 = de pie, 1 = andando,
+    2 = brazos delante (carga). La malla del cuerpo se hace UNA vez por pose y se comparte (miles de figuras baratas)."""
+    m_ropa = m_ropa or mat('ropa_fig', '#4c4f3a', 0.9); m_piel = m_piel or mat('piel_fig', '#c49a78', 0.6)
+    m_gorro = m_gorro or mat('gorro_fig', '#3d4234', 0.5, 0.15)
+    clave = ('cuerpo', pose)
+    if clave not in _FIGURAS:
+        mb = bpy.data.metaballs.new('fig'); mb.resolution = 0.03; mb.render_resolution = 0.02; mb.threshold = 0.3
+        def e(p, r, s_=(1, 1, 1)):
+            el = mb.elements.new(); el.type = 'ELLIPSOID'; el.co = p; el.radius = r; el.size_x, el.size_y, el.size_z = s_
+        def cadena(a, b, r0, r1, n=7):
+            for j in range(n):
+                u = j / (n - 1); e(tuple(a[i] + (b[i] - a[i]) * u for i in range(3)), r0 + (r1 - r0) * u)
+        pa = 0.16 if pose == 1 else 0.0; br = (0.0, -0.3, 1.0) if pose == 2 else None
+        e((0, 0, 0.98), 0.245, (1, 0.75, 0.7)); e((0, 0, 1.12), 0.24, (1, 0.72, 0.8)); e((0, 0, 1.26), 0.26, (1.02, 0.7, 0.8)); e((0, 0, 1.38), 0.27, (1.1, 0.7, 0.7))   # cadera, vientre, pecho
+        e((0, 0, 1.55), 0.105); e((0, 0, 1.61), 0.092)   # cuello
+        for s_ in (-1, 1):
+            cadena((s_ * 0.1, 0, 0.92), (s_ * 0.11, s_ * pa, 0.1), 0.15, 0.1, 18)                 # pierna
+            e((s_ * 0.2, 0, 1.43), 0.125, (1.1, 0.9, 0.8))                                                               # hombro
+            fin = (s_ * 0.17, br[1], br[2]) if br else (s_ * 0.27, -s_ * pa * 0.8, 0.86)
+            cadena((s_ * 0.22, 0, 1.43), fin, 0.095, 0.07, 18)                                          # brazo
+        t = bpy.data.objects.new('fig_tmp', mb); sc.collection.objects.link(t)
+        for x in bpy.context.selected_objects: x.select_set(False)
+        bpy.context.view_layer.objects.active = t; t.select_set(True); bpy.ops.object.convert(target='MESH'); t = bpy.context.object
+        bm = bmesh.new(); bm.from_mesh(t.data)
+        for _ in range(3): bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)   # quita los bultos de las bolas
+        bm.to_mesh(t.data); bm.free()
+        for v in t.data.vertices: v.co += v.normal * 0.004 * noise.noise(v.co * 18)   # pliegues de la ropa
+        for f in t.data.polygons: f.use_smooth = True
+        me = t.data; bpy.data.objects.remove(t); _FIGURAS[clave] = me
+        bm = bmesh.new()
+        for s_ in (-1, 1):
+            r_ = bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=0.07)['verts']
+            for v in r_: v.co = Vector((v.co.x * 1.0 + s_ * 0.11, v.co.y * 1.9 + s_ * pa - 0.05, max(0.0, v.co.z * 0.9) + 0.0))
+            r_ = bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=0.085, radius2=0.09, depth=0.22)['verts']
+            for v in r_: v.co = Vector((v.co.x + s_ * 0.11, v.co.y + s_ * pa, v.co.z + 0.13))
+        bo = bpy.data.meshes.new('botas_fig'); bm.to_mesh(bo); bm.free()
+        for f in bo.polygons: f.use_smooth = True
+        _FIGURAS[('botas', pose)] = bo
+        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.118)
+        for v in bm.verts: v.co.y *= 1.1; v.co.z *= 1.18
+        cab = bpy.data.meshes.new('cabeza_fig'); bm.to_mesh(cab); bm.free()
+        for f in cab.polygons: f.use_smooth = True
+        _FIGURAS['cabeza'] = cab
+        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=8, radius=0.135)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.01], context='VERTS')
+        for v in bm.verts: v.co.z *= 0.75
+        r = bmesh.ops.create_circle(bm, cap_ends=True, segments=20, radius=0.17)['verts']
+        for v in r: v.co.z = 0.0
+        cas = bpy.data.meshes.new('casco_fig'); bm.to_mesh(cas); bm.free()
+        for f in cas.polygons: f.use_smooth = True
+        _FIGURAS['casco'] = cas
+        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=20, radius1=0.2, radius2=0.2, depth=0.012)
+        r = bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=0.11, radius2=0.1, depth=0.12)['verts']
+        for v in r: v.co.z += 0.06
+        som = bpy.data.meshes.new('sombrero_fig'); bm.to_mesh(som); bm.free(); _FIGURAS['sombrero'] = som
+        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=0.115, radius2=0.12, depth=0.07)
+        for v in bm.verts:
+            if v.co.y < -0.08: v.co.z -= 0.0
+        gor = bpy.data.meshes.new('gorra_fig'); bm.to_mesh(gor); bm.free(); _FIGURAS['gorra'] = gor
+    if 'cinto' not in _FIGURAS:
+        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=20, radius1=0.225, radius2=0.225, depth=0.06)
+        cin = bpy.data.meshes.new('cinto_fig'); bm.to_mesh(cin); bm.free()
+        for v in cin.vertices: v.co.y *= 0.76
+        _FIGURAS['cinto'] = cin
+    R = vacio(nombre, c, rz); R['asentar'] = 0 if padre else 1
+    if padre: R.parent = padre
+    def pieza(me, m, loc=(0, 0, 0)):
+        o = bpy.data.objects.new(nombre + '_p', me); sc.collection.objects.link(o); o.parent = R; o.location = loc
+        if not me.materials: me.materials.append(m)
+        poner_mat(o, m); return o
+    m_cuero = mat('cuero_fig', '#1e1712', 0.5)
+    pieza(_FIGURAS[clave], m_ropa); pieza(_FIGURAS[('botas', pose)], m_cuero); pieza(_FIGURAS['cinto'], m_cuero, (0, 0, 1.0)); pieza(_FIGURAS['cabeza'], m_piel, (0, -0.01, 1.68))
+    if gorro: pieza(_FIGURAS[gorro], m_gorro, (0, 0, 1.73 if gorro == 'casco' else 1.77))
+    R.scale = (alto / 1.75,) * 3
+    return R
+
 def bosque(ids, zona, n, altura_fn, rnd, escala=(0.8, 1.3), evita=None, max_alt=1e9, lod=120000):
     """Árboles REALES (modelos), nunca conos: cada uno es una copia con la malla compartida (barato en memoria y render)."""
     (x0, x1), (y0, y1) = zona; hechos = 0; tries = 0

@@ -10,6 +10,10 @@ Linux en la nube: en este PC no hace falta.
 
 ## ⭐⭐ FLUJO DEFINITIVO (desde 2026-12-05): 3D low-poly en su PC Windows — SIEMPRE así
 Él lo fijó con el vídeo 20 (`videos/20-surtsey`, `anim/src/SurtseyTres.tsx` = plantilla de referencia). Máquina: Windows, RTX 2060.
+0. **NORMA OBLIGATORIA (él, 2026-12-14): ninguna curiosidad puede repetir un vídeo ya hecho** (largos, Shorts, cortes, series,
+   datos sueltos de los vídeos de «N datos»). Antes de proponer temas y antes de escribir cada guion:
+   `python motor/tema_repetido.py <palabras clave>` (busca en `canal/temas.md` y en guiones, listas, voces y publicar de todos
+   los vídeos) y descartar lo que salga. Al terminar un vídeo, apuntarlo en `canal/temas.md` (también cada dato de los vídeos de datos).
 1. **Leer `canal/aprendizajes.md` y aplicarlo.** **Tema poco visto** (nada de lo básico ni lo que ya ha hecho mucha gente; `/tendencias` solo como señal) → 4 opciones con
    AskUserQuestion; él elige. Datos comprobados con WebSearch y fuentes en `guion.md`.
 2. **Guion** (`canal/plantilla_guion.md`): ~170 palabras (Dan a 1.0 → 65–68 s), gancho fuerte, cierre con pregunta abierta sin bucle.

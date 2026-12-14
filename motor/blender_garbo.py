@@ -148,11 +148,11 @@ for dx in (-0.7, 0.7): caja('via_tranvia', (BX + dx, 0, 0.05), (0.1, 300, 0.04),
 TRANVIA = vacio('tranvia', (BX, -40, 0.1))
 caja('caja_t', (0, 0, 0.5), (2.4, 9, 2.6), mat('tranvia', '#c9a227', 0.5), padre=TRANVIA); caja('techo_t', (0, 0, 3.1), (2.6, 9.4, 0.25), M_HIERRO, padre=TRANVIA)
 for k in range(5): caja('vent_t', (1.22, -3.4 + k * 1.7, 1.6), (0.04, 1.2, 0.9), M_VIDRIO, padre=TRANVIA)
-def persona(nombre, c, m=M_UNIF, alto=1.75, sombrero=True):
-    r = vacio(nombre, c)
-    cilindro('cuerpo', (0, 0, 0.0), 0.2, alto * 0.82, m, 10, r, r2=0.16); esfera('cabeza', (0, 0, alto * 0.9), 0.12, M_CARA, 2).parent = r
-    if sombrero: cilindro('sombrero', (0, 0, alto * 0.97), 0.16, 0.08, M_HIERRO if m is not M_UNIF else M_CASCO, 12, r)
-    return r
+def persona(nombre, c, m=M_UNIF, alto=1.75, sombrero=True, rz=None, pose=None):
+    # cuerpo orgánico (motor/blender_base.figura): soldados con casco, civiles con sombrero de ala
+    mil = m is M_UNIF
+    return figura(nombre, c, rnd.uniform(0, 6.28) if rz is None else rz, m, M_CARA, 'casco' if mil else ('sombrero' if sombrero else None),
+                  M_CASCO if mil else M_HIERRO, rnd.choice((0, 1)) if pose is None else pose, alto)
 for k in range(14): persona('peaton', (BX + rnd.uniform(-13, 13), rnd.uniform(-90, 60), 0), mat(f'abrigo{k}', rnd.choice(('#2a2a2a', '#4a3a2a', '#3a3a4a', '#5a4a3a')), 0.9))
 
 # ---------- la embajada (x=600): la puerta que se cierra ----------
