@@ -92,9 +92,9 @@ export const Corte20: React.FC<{ids: string[]; titulo: string}> = ({ids, titulo}
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: 0.05, mixBlendMode: 'overlay'}}><filter id="gv"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 50} /></filter><rect width="1080" height="1920" filter="url(#gv)" /></svg>
     {voz && tr.filter(r => r.p.real).map((r, k) => <Sequence key={'v' + k} from={Math.round(r.ini * FPS)} durationInFrames={Math.round(r.d * FPS)}>
       <Audio src={staticFile(`datos20/voz_b${r.p.bloque}.wav`)} startFrom={Math.round((r.p.a0 + (r.s0 - r.p.ini)) * FPS)} volume={(fr) => {const n = Math.round(r.d * FPS); return interpolate(fr, [0, 2, n - 2, n], [0, 1, 1, 0], cl);}} /></Sequence>)}
-    <Audio src={staticFile('datos20/musica.wav')} startFrom={(15 + (CORTES.findIndex(c => c.ids.join() === ids.join()) * 25) % 150) * FPS} volume={(fr) => interpolate(fr, [0, 15], [0, voz ? 0.16 : 0.4], cl)} />
-    {[[0, 'boom-hit-soft', 0.5], ...tr.slice(1).map(r => [r.ini - 0.2, 'whoosh-fast-medium', 0.6]), [fin, 'sting-bold-long', 0.5],
-      ...tr.flatMap(r => DATOS[id2(r.p.id)].cifras.map(c => {const w = r.p.words.find(w => limpio(w.w) === limpio(c.w)); return w ? [w.a - r.s0 + r.ini - 0.15, 'boom-hit-soft', 0.45] : null;}).filter(Boolean))].map(([a, n, v], k) =>
+    <Audio src={staticFile('datos20/musica_v2.wav')} startFrom={Math.round(Math.max(0, tr[0].p.ini - 1) * FPS)} volume={(fr) => interpolate(fr, [0, 15], [0, voz ? 0.07 : 0.4], cl)} />   {/* música de Pixabay del bloque de ese dato */}
+    {[[0, 'boom-hit-soft', 0.5], [0.05, 'px_subboom', 0.35], ...tr.slice(1).flatMap(r => [[r.ini - 0.25, 'px_whoosh1', 0.5], [r.ini - 0.2, 'whoosh-fast-medium', 0.4], [r.ini + 0.1, 'px_impact1', 0.35]]), [fin, 'sting-bold-long', 0.5], [fin + 0.05, 'px_braam', 0.25],
+      ...tr.flatMap(r => DATOS[id2(r.p.id)].cifras.map(c => {const w = r.p.words.find(w => limpio(w.w) === limpio(c.w)); return w ? [[w.a - r.s0 + r.ini - 0.15, 'boom-hit-soft', 0.45], [w.a - r.s0 + r.ini - 0.12, 'px_subdrop', 0.3]] : null;}).filter(Boolean).flat())].map(([a, n, v], k) =>
       <Sequence key={k} from={Math.max(0, Math.round(a * FPS))} durationInFrames={Math.round(4 * FPS)}><Audio src={staticFile(`datos20/sfx/${n}.wav`)} volume={v} /></Sequence>)}
   </AbsoluteFill>;
 };
