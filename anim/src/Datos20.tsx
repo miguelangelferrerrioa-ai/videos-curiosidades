@@ -204,7 +204,7 @@ export const Datos20: React.FC = () => {
     <Audio src={staticFile('datos20/musica_v2.wav')} volume={() => {const tt = f / FPS;
       if (tt >= iI - 0.3 && tt < iF) return interpolate(tt, [iI - 0.3, iI, iF - 0.4, iF], [1, 0, 0, 1], cl) * 0.4;
       const en = Math.max(0, ...P.map(p => interpolate(tt, [p.ini - 0.35, p.ini, p.fin, p.fin + 0.35], [0, 1, 1, 0], cl)));
-      return voz ? 0.4 - 0.31 * en : 0.4;}} />
+      return voz ? 0.4 - 0.34 * en : 0.4;}} />
     {datos.map((p, k) => {const c0 = p.ini - PRE - 1.0; const D = DATOS[id2(p.id)]; const fx = [[c0 - 0.1, 'px_whoosh1', 0.5], [c0 - 0.05, 'whoosh-fast-medium', 0.35], [c0 + 0.25, ['cinematic-drum-big', 'cinematic-metal-big', 'px_impact1'][k % 3], 0.45], [c0 + 0.3, 'px_subboom', 0.3], [c0 + 1.0, 'whoosh-medium-medium', 0.4]];
       const M = MODO[id2(p.id)] || {m: 'L'}; const globo = D.lugar && (M.m === 'L' || M.globo); const g0 = globo ? 2.4 : 0;
       if (globo) fx.push([p.ini + 0.0, 'reverse-whoosh-medium-soft', 0.4], [p.ini + 1.75, 'impact-deep-hard', 0.4]);
@@ -221,7 +221,7 @@ export const Datos20: React.FC = () => {
     {/* ambiente de fondo por dato (Pixabay, sin atribución): espacio, mar o viento, muy bajo y con fundidos */}
     {datos.map((p) => {const amb = AMB[id2(p.id)]; if (!amb) return null; const a = p.ini - 0.5, b = p.fin + 0.8, n = Math.round((b - a) * FPS);
       return <Sequence key={'amb' + p.id} from={Math.round(a * FPS)} durationInFrames={n}><Audio src={staticFile(`datos20/sfx/px_${amb}.wav`)} startFrom={Math.round((parseInt(p.id) * 7 % 60) * FPS)} loop
-        volume={(fr) => interpolate(fr, [0, FPS, n - FPS, n], [0, 1, 1, 0], cl) * (voz ? 0.12 : 0.3)} /></Sequence>;})}
+        volume={(fr) => interpolate(fr, [0, FPS, n - FPS, n], [0, 1, 1, 0], cl) * (voz ? 0.07 : 0.3)} /></Sequence>;})}
     {/* subidas antes de las frases de retención y del cierre; glitch al entrar */}
     {P.filter(p => p.id === 'gancho_ret' || p.id === 'cierre').map((p, k) => <React.Fragment key={'rs' + k}>
       <Sequence from={Math.max(0, Math.round((p.ini - 3.6) * FPS))} durationInFrames={Math.round(4 * FPS)}><Audio src={staticFile('datos20/sfx/px_riser.wav')} volume={0.35} /></Sequence>
