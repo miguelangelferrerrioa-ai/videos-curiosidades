@@ -79,8 +79,8 @@ h2{font-size:15px;font-weight:600;margin:18px 0 8px;color:var(--mu)}
 .cell.sel{background:var(--p2);border-color:var(--ink)}
 .cell .n{font-size:13px;font-weight:500}
 .cell .tags{display:flex;flex-wrap:wrap;gap:2px}
-.cell .tags em{font-style:normal;font-size:11px;line-height:1;padding:3px 4px;border-radius:5px;background:var(--p2);font-variant-numeric:tabular-nums}
-.cell .tags em.pub{text-decoration:line-through;opacity:.6}
+.cell .tags em{width:9px;height:9px;border-radius:50%;display:block}
+.cell .tags em.pub{opacity:.35}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;background:var(--ac);color:#140800;border:0;border-radius:18px;min-height:56px;padding:0 20px;font-weight:600;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10;display:none}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--p);border-top:1px solid var(--ln);border-radius:20px 20px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(100%);transition:transform .22s ease;padding:8px 16px calc(20px + env(safe-area-inset-bottom))}
@@ -159,12 +159,10 @@ const tipoTxt=r=>{const t=TIP[r.tipo]||["Otro","var(--mu)"];let s=t[0];if(r.tipo
 const prog=r=>{const i=ei(r.estado);const c=r.estado==="publicado"?"pu":r.estado==="programado"?"pr":"";return`<div class="prog ${c}" aria-label="Progreso ${i+1} de 8">${EST.map((_,j)=>`<s class="${j<=i?"on":""}"></s>`).join("")}</div>`};
 const when=r=>{
   if(!r.yt_fecha&&!r.tt_fecha)return r.estado==="listo"?`<span class="warn">Sin fecha</span>`:"";
-  const y=r.yt_fecha?`YT ${fdate(r.yt_fecha)}${r.yt_hora?" "+esc(r.yt_hora):""}`:"YT —";
-  const same=r.yt_fecha===r.tt_fecha&&r.yt_hora===r.tt_hora;
-  const t=same?" · TikTok igual":(" · TT "+(r.tt_fecha?fdate(r.tt_fecha)+(r.tt_hora?" "+esc(r.tt_hora):""):"—"));
-  return `<span class="${same?"":"warn"}">${y}${t}</span>`};
+  if(!r.tt_fecha||(r.yt_fecha===r.tt_fecha&&r.yt_hora===r.tt_hora))return"";
+  return `<span>TikTok ${fdate(r.tt_fecha)}${r.tt_hora?" "+esc(r.tt_hora):""}</span>`};
 const card=r=>{const [tt,tc]=tipoTxt(r);const s=r.estado||"idea";const sc=s==="publicado"?"pu":s==="programado"?"pr":"";
-  return`<button class="card ${s==="publicado"?"pub":""}" data-id="${esc(r.id)}"><span class="num">${r.yt_fecha?`${parse(r.yt_fecha).getDate()}<small>${MES[parse(r.yt_fecha).getMonth()]}${r.yt_hora?" "+esc(r.yt_hora):""}</small>`:`<small class="nd">sin<br>fecha</small>`}</span><span class="ti">${esc(r.titulo||"Sin título")}</span><span class="meta"><span>nº ${esc(lab(r))}</span><span class="tp"><i style="background:${tc}"></i>${esc(tt)}</span><span class="st ${sc}">${esc(EST[ei(s)][1])}</span>${when(r)}</span>${prog(r)}</button>`};
+  return`<button class="card ${s==="publicado"?"pub":""}" data-id="${esc(r.id)}"><span class="num">${r.yt_fecha?`${parse(r.yt_fecha).getDate()}<small>${MES[parse(r.yt_fecha).getMonth()]}${r.yt_hora?" "+esc(r.yt_hora):""}</small>`:`<small class="nd">—</small>`}</span><span class="ti">${esc(r.titulo||"Sin título")}</span><span class="meta"><span class="tp"><i style="background:${tc}"></i>${esc(tt)}</span><span class="st ${sc}">${esc(EST[ei(s)][1])}</span>${when(r)}</span>${prog(r)}</button>`};
 
 function kpis(){
   const prod=rows.filter(r=>ei(r.estado)<5).length;
@@ -175,7 +173,7 @@ function kpis(){
   const K=[[prod,"En producción"],[lis,"Listos sin programar",lis>0],[pro,"Programados"],[pub,"Publicados"],[hu,"Días libres esta semana"]];
   $("kpis").innerHTML=K.map(k=>`<div class="k ${k[2]?"hot":""}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
   const next=rows.filter(r=>r.yt_fecha&&r.yt_fecha>=today&&r.estado!=="publicado").sort((a,b)=>(a.yt_fecha+a.yt_hora).localeCompare(b.yt_fecha+b.yt_hora))[0];
-  $("sub").innerHTML=`${rows.length} vídeos · curiosidades 15:00 · largos el lunes 17:00 · sus 7 cortes, uno al día a las 17:00`+(next?` · Próximo: <b>${esc(next.titulo)}</b>, ${fdate(next.yt_fecha)}`:"");
+  $("sub").innerHTML=next?`Próximo: <b>${esc(next.titulo)}</b> · ${fdate(next.yt_fecha)}${next.yt_hora?" "+esc(next.yt_hora):""}`:`${rows.length} vídeos`;
 }
 function chips(){
   const C=[["todos","Todos",""],...Object.entries(TIP).map(([k,v])=>[k,v[0],v[1]])];
@@ -190,7 +188,7 @@ function vLista(){
   const sec=(t,a)=>a.length?`<h2>${t} · ${a.length}</h2><div class="list">${a.map(card).join("")}</div>`:"";
   return sec("Próximos por fecha",prox)+sec("Sin fecha (toca uno para ponérsela)",sin)+sec("Publicados",pub);
 }
-function mini(r,h){return`<button class="mini ${r.estado==="publicado"?"pub":""}" data-id="${esc(r.id)}"><span class="dot" style="background:${(TIP[r.tipo]||[0,"var(--mu)"])[1]}"></span><span class="h">${esc(h||"")}</span><span class="t">${esc(lab(r))} · ${esc(r.titulo||"")}</span></button>`}
+function mini(r,h){return`<button class="mini ${r.estado==="publicado"?"pub":""}" data-id="${esc(r.id)}"><span class="dot" style="background:${(TIP[r.tipo]||[0,"var(--mu)"])[1]}"></span><span class="h">${esc(h||"")}</span><span class="t">${esc(r.titulo||"")}</span></button>`}
 function vSemana(){
   const w=st.wk,e=new Date(w);e.setDate(e.getDate()+6);
   let h=`<div class="wk-h"><button class="nav" id="wp" aria-label="Semana anterior">‹</button><b>${w.getDate()} ${MES[w.getMonth()]} – ${e.getDate()} ${MES[e.getMonth()]}</b><button class="nav" id="wn" aria-label="Semana siguiente">›</button></div>`;
@@ -206,7 +204,7 @@ function vCal(){
   let h=`<div class="wk-h"><button class="nav" id="mp" aria-label="Mes anterior">‹</button><b>${MESL[m.getMonth()]} ${m.getFullYear()}</b><button class="nav" id="mn" aria-label="Mes siguiente">›</button></div><div class="cal">${DS.map(d=>`<div class="wd">${d}</div>`).join("")}`;
   for(let i=0;i<42;i++){const d=new Date(first);d.setDate(d.getDate()+i);if(i===35&&d.getMonth()!==m.getMonth())break;const s=iso(d);
     const its=L.filter(r=>r.yt_fecha===s||r.tt_fecha===s);
-    h+=`<button class="cell ${d.getMonth()!==m.getMonth()?"out":""} ${s===today?"today":""} ${s===st.sel?"sel":""}" data-day="${s}"><span class="n">${d.getDate()}</span><span class="tags">${its.map(r=>`<em class="${r.estado==="publicado"?"pub":""}" style="color:${(TIP[r.tipo]||[0,"var(--ink)"])[1]}">${esc(lab(r))}</em>`).join("")}</span></button>`}
+    h+=`<button class="cell ${d.getMonth()!==m.getMonth()?"out":""} ${s===today?"today":""} ${s===st.sel?"sel":""}" data-day="${s}"><span class="n">${d.getDate()}</span><span class="tags">${its.map(r=>`<em class="${r.estado==="publicado"?"pub":""}" style="background:${(TIP[r.tipo]||[0,"var(--ink)"])[1]}"></em>`).join("")}</span></button>`}
   h+="</div>";
   const its=L.filter(r=>r.yt_fecha===st.sel||r.tt_fecha===st.sel);
   h+=`<h2>${fdate(st.sel)}</h2><div class="items" style="display:grid;gap:6px">${its.length?its.map(r=>mini(r,r.yt_hora)).join(""):(st.sel>=today?`<button class="gap" data-gap="${st.sel}">Hueco: sin vídeo · asignar uno</button>`:`<div class="note">Nada este día.</div>`)}</div>`;
@@ -229,7 +227,7 @@ function openSheet(r,isNew){
   const same=!cur.tt_fecha&&!cur.tt_hora||(cur.yt_fecha===cur.tt_fecha&&cur.yt_hora===cur.tt_hora);
   const lk=[["yt_url","YouTube"],["tt_url","TikTok"]].filter(([k])=>/^https:\/\//.test(cur[k]||"")).map(([k,n])=>`<a href="${esc(cur[k])}" target="_blank" rel="noopener">Abrir en ${n} ↗</a>`).join("");
   $("shin").innerHTML=`<div class="grab"></div>
-<h3 id="shT">${isNew?"Nuevo vídeo":esc(lab(cur))+" · "+esc(cur.titulo||"")}</h3>${lk?`<div class="links">${lk}</div>`:""}
+<h3 id="shT">${isNew?"Nuevo vídeo":esc(cur.titulo||"")}</h3>${lk?`<div class="links">${lk}</div>`:""}
 <label>Estado</label><div class="sts" id="sts">${EST.map(([k,n])=>`<button type="button" data-e="${k}" aria-pressed="${cur.estado===k}">${n}</button>`).join("")}</div>
 <label for="f-ti">Título</label><input id="f-ti" value="${esc(cur.titulo)}">
 <div class="row"><div><label for="f-tp">Tipo</label><select id="f-tp">${Object.entries(TIP).map(([k,v])=>`<option value="${k}" ${cur.tipo===k?"selected":""}>${v[0]}</option>`).join("")}</select></div><div><label for="f-nu">Nº</label><input id="f-nu" value="${esc(cur.num||"")}" ${isNew?"":"readonly"} inputmode="text" placeholder="35"></div></div>
