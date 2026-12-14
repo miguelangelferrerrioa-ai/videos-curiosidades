@@ -157,9 +157,10 @@ def caja(nombre, c, s, m, rz=0.0, padre=None):
     if me is None:
         bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
         for v in bm.verts: v.co = Vector((v.co.x * s[0], v.co.y * s[1], v.co.z * s[2] + s[2] / 2))
-        me = bpy.data.meshes.new(nombre); bm.to_mesh(me); me.materials.append(m); _CAJAS[clave] = me
+        w = min(0.06, min(s) * 0.08)   # bisel hecho en la malla compartida: no hay un modificador por objeto que evaluar
+        if w >= 0.003: bmesh.ops.bevel(bm, geom=list(bm.edges), offset=w, segments=2, affect='EDGES', profile=0.5)
+        me = bpy.data.meshes.new(nombre); bm.to_mesh(me); bm.free(); me.materials.append(m); _suavizar(me, 40); _CAJAS[clave] = me
     o = obj(nombre, me, c, rz)
-    bisel(o, min(s))
     if padre: o.parent = padre
     return o
 def poner_mat(o, m):
@@ -173,21 +174,32 @@ def bisel(o, tam):
     try: b.harden_normals = True
     except Exception: pass
     o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons))
+def _suavizar(me, ang):
+    me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
+    try: me.set_sharp_from_angle(angle=math.radians(ang))   # tapas planas, laterales redondos (Blender 4.1+)
+    except Exception: pass
+_PRIMS = {}
 def cilindro(nombre, c, r, h, m, v=16, padre=None, r2=None):
-    if r2 is None: bpy.ops.mesh.primitive_cylinder_add(vertices=v, radius=r, depth=h, location=(c[0], c[1], c[2] + h / 2))
-    else: bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r, radius2=r2, depth=h, location=(c[0], c[1], c[2] + h / 2))
-    o = bpy.context.object; o.name = nombre; o.data.materials.append(m)
-    if v >= 10:   # suavizado por ángulo: tapas planas, laterales redondos
-        try: o.data.shade_auto_smooth(angle=math.radians(35))
-        except Exception:
-            try: bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
-            except Exception: pass
+    """Cilindro (o cono con r2) con bmesh y malla compartida: sin bpy.ops, que se vuelve lento con muchos objetos."""
+    clave = ('cil', round(r, 4), round(h, 4), v, None if r2 is None else round(r2, 4), m.name)
+    me = _PRIMS.get(clave)
+    if me is None:
+        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=v, radius1=r, radius2=r if r2 is None else r2, depth=h)
+        me = bpy.data.meshes.new(nombre); bm.to_mesh(me); bm.free(); me.materials.append(m)
+        if v >= 10: _suavizar(me, 35)
+        _PRIMS[clave] = me
+    o = obj(nombre, me, (c[0], c[1], c[2] + h / 2))
     if padre: o.parent = padre
     return o
 def esfera(nombre, c, r, m, sub=3, s=(1, 1, 1), suave=True):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=r, location=c); o = bpy.context.object; o.name = nombre; o.scale = s; o.data.materials.append(m)
-    if suave: o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons))
-    return o
+    clave = ('esf', round(r, 4), sub, suave, m.name)
+    me = _PRIMS.get(clave)
+    if me is None:
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r)
+        me = bpy.data.meshes.new(nombre); bm.to_mesh(me); bm.free(); me.materials.append(m)
+        if suave: me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
+        _PRIMS[clave] = me
+    o = obj(nombre, me, c); o.scale = s; return o
 def suave(o):
     o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons)); return o
 def tejado_dos_aguas(nombre, c, ancho, fondo, alto, m, rz=0.0, vuelo=0.4, padre=None):
@@ -563,7 +575,12 @@ def modelo_ruta(i):
 def modelo(i, loc=(0, 0, 0), rot=(0, 0, 0), escala=1.0, nombre=None, padre=None, asentar=True):
     """Modelo real (glTF de Poly Haven). La primera vez se importa; luego se copia con la malla compartida."""
     if i not in _MODELOS:
-        antes = set(bpy.data.objects); ruta = modelo_ruta(i)
+        antes = set(bpy.data.objects); ruta = modelo_ruta(i); _guardar = None
+        # caché: el primer import (glTF/FBX/OBJ, hasta 50 s en los árboles) se guarda como .blend y luego se carga en ~1 s
+        bc = os.path.join(PH, 'blend', ('assets_' if ruta.startswith(ASSETS) else '') + i + '.blend')
+        if ruta.endswith('.blend'): pass
+        elif os.path.exists(bc) and os.path.getmtime(bc) >= os.path.getmtime(ruta): ruta = bc
+        else: _guardar = bc
         if ruta.endswith('.blend'):
             with bpy.data.libraries.load(ruta, link=False) as (src, dst): dst.objects = list(src.objects)
             for o in dst.objects:
@@ -572,6 +589,9 @@ def modelo(i, loc=(0, 0, 0), rot=(0, 0, 0), escala=1.0, nombre=None, padre=None,
         elif ruta.endswith('.obj'): bpy.ops.wm.obj_import(filepath=ruta)
         else: bpy.ops.import_scene.gltf(filepath=ruta)
         nuevos = [o for o in bpy.data.objects if o not in antes]
+        if _guardar and not ruta.endswith('.blend'):
+            os.makedirs(os.path.dirname(_guardar), exist_ok=True)
+            bpy.data.libraries.write(_guardar, set(nuevos), path_remap='ABSOLUTE', fake_user=True); print('CACHE modelo', i)
         raiz = [o for o in nuevos if o.parent is None or o.parent not in nuevos]
         e = bpy.data.objects.new(f'base_{i}', None); sc.collection.objects.link(e)
         for o in raiz: o.parent = e
