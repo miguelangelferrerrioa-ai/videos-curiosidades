@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "blender-animation": {
+      "commit": "a2634b588e80265e796aa53f8ab178d75105c2af",
+      "computedHash": "968f0de2677e4ce9911b1bdc65abe474250ac9a17d1cf1109a6e6e2e12d22b54",
+      "skillPath": "plugin/skills/blender-animation/SKILL.md",
+      "source": "RobLe3/cc-blender-skill",
+      "sourceType": "github"
+    },
+    "blender-materials": {
+      "commit": "a2634b588e80265e796aa53f8ab178d75105c2af",
+      "computedHash": "0e2b8347d3b30222a90646c19930846ec1ae40082830c06da4c8924812ebe444",
+      "skillPath": "plugin/skills/blender-materials/SKILL.md",
+      "source": "RobLe3/cc-blender-skill",
+      "sourceType": "github"
+    },
+    "blender-modeling": {
+      "commit": "a2634b588e80265e796aa53f8ab178d75105c2af",
+      "computedHash": "f3586d7918fc2f3795aaec3b7e4bc2704df0a6a755dd0659104626dc7dd75cbd",
+      "skillPath": "plugin/skills/blender-modeling/SKILL.md",
+      "source": "RobLe3/cc-blender-skill",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "5a6667828c196eb777dd1dc55189464b6f08a333",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "short-form-video-script": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "e9c86bee46801139b7271ccb382687db14a5e41de446f63dfe151fc8b9e4ddfd",
+      "skillPath": "skills/short-form-video-script/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "youtube-seo": {
+      "commit": "1fd979a0d04d8f99c257526f42d4545343c6285f",
+      "computedHash": "07ff8c83fe779c33891bf7e34bc8747feedae0b5d4d68dbf37f15c645cff4aba",
+      "skillPath": "skills/platforms/youtube/SKILL.md",
+      "source": "kostja94/marketing-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
