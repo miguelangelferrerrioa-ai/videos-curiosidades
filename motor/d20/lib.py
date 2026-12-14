@@ -25,6 +25,23 @@ def nueva(seed=1):
     try: sc.eevee.ray_tracing_options.resolution_scale = '1'
     except Exception: pass
     sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 93
+    sc.render.use_persistent_data = True
+    if os.environ.get('MOTOR') == 'cycles':   # modo híbrido (2026-12-14): fijos en Cycles 16 muestras + denoiser en la GPU
+        sc.render.engine = 'CYCLES'; cy = sc.cycles
+        try:
+            pr = bpy.context.preferences.addons['cycles'].preferences
+            for tipo in ('OPTIX', 'CUDA'):
+                try: pr.compute_device_type = tipo; pr.get_devices(); break
+                except Exception: pass
+            for d in pr.devices: d.use = d.type != 'CPU'
+            cy.device = 'GPU'
+        except Exception as e: print('CYCLES sin GPU:', e)
+        cy.samples = int(os.environ.get('MUESTRAS', '16')); cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
+        cy.use_denoising = True
+        try: cy.denoiser = 'OPTIX'
+        except Exception: cy.denoiser = 'OPENIMAGEDENOISE'
+        cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.volume_bounces = 0
+        cy.volume_step_rate = 8.0; cy.volume_max_steps = 128; cy.caustics_reflective = cy.caustics_refractive = False
     return sc
 
 # ---------- cielo ----------

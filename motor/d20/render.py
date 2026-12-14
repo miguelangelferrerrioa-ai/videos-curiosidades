@@ -15,15 +15,16 @@ ESC = float(args[4]) if len(args) > 4 else 1.0
 
 for d in [f'{int(x):02d}' for x in DATOS]:
     mod = importlib.import_module(f'd{d}'); importlib.reload(mod)
-    t0 = time.time(); lib._mats.clear(); estado = mod.build() or {}
+    t0 = time.time(); lib._mats.clear(); lib._modelos.clear(); estado = mod.build() or {}
     print(f'dato {d}: escena en {time.time() - t0:.1f} s', flush=True)
     for sh in mod.SHOTS:
         if SOLO and sh['n'] != SOLO: continue
         if sh.get('pre'): sh['pre'](estado)
         for o in ORI:
             sc = bpy.context.scene
-            if o == 'h': sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
-            else: sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
+            k2 = 4 / 3 if os.environ.get('RES') == '2k' else 1   # RES=2k: 2560x1440 / 1440x2560 exactos
+            if o == 'h': sc.render.resolution_x, sc.render.resolution_y = round(1920 * k2), round(1080 * k2)
+            else: sc.render.resolution_x, sc.render.resolution_y = round(1080 * k2), round(1920 * k2)
             sc.render.resolution_percentage = int(100 * ESC)
             cam = sh.get('v' + 'cam') if o == 'v' and sh.get('vcam') else sh['cam']
             mira = sh.get('vmira') if o == 'v' and sh.get('vmira') else sh['mira']

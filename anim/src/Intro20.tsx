@@ -6,7 +6,8 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
 import '@fontsource/montserrat/600.css';
 
-const FPS = 30, N = 195, SANS = 'Montserrat';
+const FPS = 24, N = 195, FPS_PNG = 30,  // la secuencia de Blender está a 30: se elige el fotograma por tiempo
+  SANS = 'Montserrat';
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const OUT = Easing.bezier(0.16, 1, 0.3, 1);
 export const INTRO_DUR = 6.5;
@@ -15,7 +16,7 @@ const GOLPES = [1.30, 1.47, 1.64, 1.81, 1.98, 2.15, 2.32, 2.49, 2.66, 2.83], LOC
 
 export const Intro20: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS;
-  const src = staticFile(`datos20/intro_final/${String(Math.min(f, N - 1)).padStart(4, '0')}.png`);
+  const src = staticFile(`datos20/intro_final/${String(Math.min(Math.round(t * FPS_PNG), N - 1)).padStart(4, '0')}.png`);
   const st = {position: 'absolute', inset: 0, width: 1920, height: 1080};
   const lema = interpolate(t, [5.45, 6.0], [0, 1], {...cl, easing: OUT});
   const fuera = interpolate(t, [INTRO_DUR - 0.4, INTRO_DUR], [1, 0], cl);

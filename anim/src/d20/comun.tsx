@@ -10,7 +10,8 @@ import '@fontsource/montserrat/600.css';
 import '@fontsource/montserrat/800.css';
 import '@fontsource/jetbrains-mono/800.css';
 
-export const FPS = 30, AMAR = '#FFD23F', AZUL = '#0c1220', SANS = 'Montserrat', MONO = 'JetBrains Mono';
+export const FPS = 24;   // base del canal desde el 2026-12-14 (antes 30)
+export const AMAR = '#FFD23F', AZUL = '#0c1220', SANS = 'Montserrat', MONO = 'JetBrains Mono';
 export const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const IO = Easing.bezier(0.77, 0, 0.18, 1), OUT = Easing.bezier(0.16, 1, 0.3, 1), BACK = Easing.bezier(0.34, 1.4, 0.64, 1);
 export const sombra = '0 4px 24px rgba(0,0,0,0.75)';
