@@ -10,7 +10,7 @@ H = {'gancho': ('dry_cracked_lake', 0.5, (12, 250, 4.5, (1.0, 0.78, 0.5))), 'ira
      'osezno': ('dry_cracked_lake', 0.6, (25, 200, 4.5, (1.0, 0.88, 0.7))), 'campamento': ('aarfontein_pan', 0.6, (30, 160, 4.0, (1.0, 0.9, 0.78))),
      'barco': ('petit_port', 0.6, (20, 140, 4.0, (1.0, 0.9, 0.78))), 'cassino': ('dry_cracked_lake', 0.35, (8, 260, 4.0, (1.0, 0.66, 0.4))),
      'camion': ('aarfontein_pan', 0.6, (30, 160, 4.0, (1.0, 0.9, 0.78))), 'zoo': ('misty_pines', 0.7, (20, 150, 2.5, (1.0, 0.92, 0.85))),
-     'final': ('dikhololo_sunset', 0.5, (4, 270, 3.5, (1.0, 0.6, 0.35)))}[PLANO]
+     'final': ('dikhololo_sunset', 0.5, (4, 270, 3.5, (1.0, 0.6, 0.35)))}[{'portada': 'gancho'}.get(PLANO, PLANO)]
 hdri(H[0], H[1], rot=1.0, sol=H[2])
 niebla(0.0025 if PLANO != 'cassino' else 0.006, '#c9b9a0' if PLANO != 'zoo' else '#b0b8b8')
 
@@ -138,6 +138,9 @@ modelo('painted_wooden_bench', (ZX - 4, -13, 0), (0, 0, 0), 1.0)
 # ---------- planos ----------
 OZ = lambda x, y: alt(x, y)
 PLANOS = {
+    # portada (skill portada-youtube-3d): cerca, contraluz con contorno, fondo desenfocado, oso a un tercio
+    'portada':  dict(dur=1.0, cam=lambda k, t: (V(1.6, -4.6, 2.3), V(0, -0.3, 2.15), 40), sol_rel=150, f=1.2, contorno=6.0,
+                     shift=(-0.18, 0.0) if os.environ.get('FORMATO') == 'h' else (0.0, 0.14), mano=0.0),
     'gancho':   dict(dur=6.5, cam=lambda k, t: (V(3.2, -6.5, 0.9).lerp(V(2.4, -5.0, 1.0), k), V(0, 0, 1.5), 32), sol_rel=130, f=2.8),
     'iran':     dict(dur=6.0, cam=lambda k, t: (V(IX + 4, -9, 1.6).lerp(V(IX + 3, -7, 1.5), k), V(IX, 0.5, 0.6), 35), sol_rel=60, f=4.0),
     'osezno':   dict(dur=1.0, cam=lambda k, t: (V(IX + 0.6, -1.9, 0.55), V(IX, -0.3, 0.4), 55), sol_rel=50, f=2.0),
@@ -152,7 +155,7 @@ def actualiza(t, k, PL):
     p = PLANO
     oz = alt(0, 0)
     OSO.location = FUERA; OSO_LIBRE.location = FUERA; LUCHADOR.location = FUERA; CRIA.location = FUERA
-    if p in ('gancho', 'cassino', 'final'):
+    if p in ('gancho', 'portada', 'cassino', 'final'):
         OSO.location = (0, 2 * t / 7 if p == 'cassino' else 0, oz); OSO.rotation_euler = (0.08 * math.sin(t * 3), 0, math.pi if p == 'final' else 0.25)
     elif p == 'campamento':   # lucha en broma con un soldado
         OSO_LIBRE.location = (6, 2, alt(6, 2)); OSO_LIBRE.rotation_euler = (0.15 * math.sin(t * 2.2), 0, math.pi / 2)

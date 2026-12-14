@@ -23,7 +23,8 @@ def hx(h):
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-sc.render.resolution_x, sc.render.resolution_y = 1080, 1920; sc.render.resolution_percentage = int(round(100 * ESC)); sc.render.fps = FPS
+sc.render.resolution_x, sc.render.resolution_y = (1920, 1080) if os.environ.get('FORMATO') == 'h' else (1080, 1920);  # FORMATO=h: portada/vídeo largo 16:9
+sc.render.resolution_percentage = int(round(100 * ESC)); sc.render.fps = FPS
 _eng = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items]
 sc.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in _eng else 'BLENDER_EEVEE'
 if os.environ.get('LOOK', 'agx') == 'agx':
@@ -196,12 +197,14 @@ def tejado_dos_aguas(nombre, c, ancho, fondo, alto, m, rz=0.0, vuelo=0.4, padre=
     me = bpy.data.meshes.new(nombre); bm.to_mesh(me); me.materials.append(m); o = obj(nombre, me, c, rz)
     if padre: o.parent = padre
     return o
+SUELOS = []   # superficies sobre las que se asientan los objetos (terreno(), suelo())
+def suelo(o): SUELOS.append(o); return o
 def terreno(nombre, tam, subdiv, altura_fn, m, loc=(0, 0, 0)):
     """Malla de rejilla con altura z = altura_fn(x, y) (coordenadas del mundo)."""
     bpy.ops.mesh.primitive_grid_add(x_subdivisions=subdiv, y_subdivisions=subdiv, size=tam, location=loc); o = bpy.context.object; o.name = nombre
     for v in o.data.vertices:
         x, y = v.co.x + loc[0], v.co.y + loc[1]; v.co.z = altura_fn(x, y)
-    o.data.materials.append(m); suave(o); return o
+    o.data.materials.append(m); suave(o); SUELOS.append(o); return o
 def ventanas(padre, ancho, alto, cara_y, filas, cols, m_marco, m_vidrio, m_luz=None, p_luz=0.0, z0=1.0, paso_z=3.0, w=1.0, h=1.4, rnd=None, eje='y', x0=0.0):
     """Rejilla de ventanas en una fachada (plano y = cara_y, o x = cara_y si eje='x')."""
     rnd = rnd or random
@@ -224,6 +227,106 @@ def arbol_simple(nombre, c, alto, m_tronco, m_copa, rnd=None, forma='redondo'):
             o = esfera('copa', (rnd.uniform(-1, 1) * alto * 0.12, rnd.uniform(-1, 1) * alto * 0.12, alto * rnd.uniform(0.55, 0.8)), r, m_copa, 2, (1, 1, 0.8)); o.parent = raiz
             for v in o.data.vertices: v.co *= 1 + 0.25 * noise.noise(v.co * 2.1 + Vector((k, 0, 0)))
     return raiz
+
+# ---------- arquitectura con detalle (regla del 2026-12-14: nada de edificios-caja) ----------
+_MODULOS = {}
+def modulo_ventana(w, h, vw, vh, fondo, m_muro, m_vidrio, m_marco, z_vent=None):
+    """Malla de un módulo de fachada w x h (plano XZ, mira a -Y) con un hueco de ventana vw x vh HUNDIDO `fondo` m
+    (jambas, dintel y alféizar con su grosor) y un marco que sobresale. Una malla por tamaño: se instancia miles de veces."""
+    clave = (w, h, vw, vh, fondo, m_muro.name, m_vidrio.name, m_marco.name, z_vent)
+    if clave in _MODULOS: return _MODULOS[clave]
+    bm = bmesh.new(); zv = (h - vh) / 2 + 0.15 if z_vent is None else z_vent
+    x0, x1, z0, z1 = -vw / 2, vw / 2, zv, zv + vh
+    def quad(p, mi):
+        f = bm.faces.new([bm.verts.new(v) for v in p]); f.material_index = mi; f.smooth = False
+    W2 = w / 2
+    # muro alrededor del hueco (4 piezas) en y = 0
+    quad([(-W2, 0, 0), (W2, 0, 0), (W2, 0, z0), (-W2, 0, z0)], 0); quad([(-W2, 0, z1), (W2, 0, z1), (W2, 0, h), (-W2, 0, h)], 0)
+    quad([(-W2, 0, z0), (x0, 0, z0), (x0, 0, z1), (-W2, 0, z1)], 0); quad([(x1, 0, z0), (W2, 0, z0), (W2, 0, z1), (x1, 0, z1)], 0)
+    # mochetas (el grosor del hueco hacia dentro)
+    quad([(x0, 0, z0), (x0, fondo, z0), (x0, fondo, z1), (x0, 0, z1)], 0); quad([(x1, fondo, z0), (x1, 0, z0), (x1, 0, z1), (x1, fondo, z1)], 0)
+    quad([(x0, 0, z1), (x0, fondo, z1), (x1, fondo, z1), (x1, 0, z1)], 0); quad([(x1, 0, z0), (x1, fondo, z0), (x0, fondo, z0), (x0, 0, z0)], 0)
+    # vidrio al fondo, con travesaño y parteluz del marco
+    quad([(x0, fondo, z0), (x1, fondo, z0), (x1, fondo, z1), (x0, fondo, z1)], 1)
+    def barra(cx, cz, sx, sz, sy, y):
+        r = bmesh.ops.create_cube(bm, size=1.0)['verts']
+        for v in r: v.co = Vector((cx + v.co.x * sx, y + v.co.y * sy, cz + v.co.z * sz))
+        for f in {f for v in r for f in v.link_faces}: f.material_index = 2
+    t_ = 0.06
+    barra(0, (z0 + z1) / 2, t_, vh, 0.06, fondo - 0.04); barra(0, z0 + vh * 0.62, vw, t_, 0.06, fondo - 0.04)
+    barra(0, z0 - 0.04, vw + 0.24, 0.08, fondo + 0.18, fondo / 2 - 0.08)   # alféizar que vuela hacia fuera
+    me = bpy.data.meshes.new('modulo'); bm.to_mesh(me); bm.free()
+    for m in (m_muro, m_vidrio, m_marco): me.materials.append(m)
+    _MODULOS[clave] = me; return me
+
+def edificio(nombre, c, ancho, fondo, plantas, m_muro, m_vidrio, m_marco, m_cornisa=None, alto_planta=3.0, modulo=3.0,
+             rz=0.0, m_luz=None, p_luz=0.0, rnd=None, zocalo=None, padre=None):
+    """Edificio de verdad: fachadas de módulos con ventanas hundidas en las 4 caras, cornisa en cada 4 plantas y arriba,
+    zócalo en planta baja, alféizares y marcos. m_luz/p_luz: ventanas encendidas al azar (noche)."""
+    rnd = rnd or random.Random(len(nombre)); m_cornisa = m_cornisa or m_marco
+    E = vacio(nombre, c, rz)
+    if padre: E.parent = padre
+    else: E['asentar'] = 1
+    caja(nombre + '_nucleo', (0, 0, 0), (ancho - 1.4, fondo - 1.4, plantas * alto_planta), m_muro, padre=E)   # interior oscuro
+    for cara, (lx, ly, rot, largo) in enumerate(((0, -fondo / 2, 0, ancho), (0, fondo / 2, math.pi, ancho),
+                                                   (ancho / 2, 0, math.pi / 2, fondo), (-ancho / 2, 0, -math.pi / 2, fondo))):
+        n = max(1, round(largo / modulo)); mw = largo / n
+        for p in range(plantas):
+            z = p * alto_planta
+            for k in range(n):
+                u = -largo / 2 + (k + 0.5) * mw
+                vid = m_luz if (m_luz and rnd.random() < p_luz) else m_vidrio
+                me = modulo_ventana(round(mw, 3), alto_planta, round(min(1.7, mw * 0.55), 3), 1.45, 0.28, m_muro, vid, m_marco)
+                o = obj(nombre + '_mod', me, (0, 0, 0)); o.parent = E
+                d = Matrix.Rotation(rot, 4, 'Z'); o.matrix_parent_inverse = Matrix()
+                o.location = d @ Vector((u, 0, z)) + Vector((lx, ly, 0)); o.rotation_euler.z = rot
+        for p in range(4, plantas, 4):   # impostas cada 4 plantas (vuelan 12 cm)
+            q = Matrix.Rotation(rot, 4, 'Z') @ Vector((0, -0.12, p * alto_planta - 0.12)) + Vector((lx, ly, 0))
+            caja(nombre + '_imposta', tuple(q), (largo + 0.3, 0.3, 0.24), m_cornisa, rz=rot, padre=E)
+    caja(nombre + '_cornisa', (0, 0, plantas * alto_planta), (ancho + 0.9, fondo + 0.9, 0.55), m_cornisa, padre=E)
+    caja(nombre + '_peto', (0, 0, plantas * alto_planta + 0.55), (ancho + 0.3, fondo + 0.3, 0.7), m_muro, padre=E)
+    caja(nombre + '_zocalo', (0, 0, -0.6), (ancho + 0.4, fondo + 0.4, 1.4), zocalo or m_cornisa, padre=E)
+    return E
+
+def bosque(ids, zona, n, altura_fn, rnd, escala=(0.8, 1.3), evita=None, max_alt=1e9):
+    """Árboles REALES (modelos), nunca conos: cada uno es una copia con la malla compartida (barato en memoria y render)."""
+    (x0, x1), (y0, y1) = zona; hechos = 0; tries = 0
+    while hechos < n and tries < n * 20:
+        tries += 1; x, y = rnd.uniform(x0, x1), rnd.uniform(y0, y1)
+        if evita and evita(x, y): continue
+        z = altura_fn(x, y)
+        if z > max_alt: continue
+        modelo(rnd.choice(ids), (x, y, z), (0, 0, rnd.uniform(0, 6.28)), rnd.uniform(*escala)); hechos += 1
+
+def asentar_todo():
+    """Ningún objeto flota: ray_cast hacia abajo desde encima de cada objeto marcado ('asentar') contra SUELOS y se baja
+    (o sube) hasta que su punto más bajo toque la superficie (+ se hunde 2 cm para no dejar rendija de luz)."""
+    if not SUELOS: return
+    dg = bpy.context.evaluated_depsgraph_get(); n = 0
+    for e in [o for o in sc.objects if o.get('asentar') and o.location.z > -999]:
+        hijos = [e] + [h for h in e.children_recursive]
+        zs = [(h.matrix_world @ Vector(v)).z for h in hijos if h.type == 'MESH' for v in h.bound_box]
+        if not zs: continue
+        zmin = min(zs); x, y = e.matrix_world.translation.x, e.matrix_world.translation.y; mejor = None
+        for s in SUELOS:
+            inv = s.matrix_world.inverted(); o_ = inv @ Vector((x, y, 10000)); d_ = (inv.to_3x3() @ Vector((0, 0, -1))).normalized()
+            ok, loc, *_ = s.ray_cast(o_, d_)
+            if ok:
+                z = (s.matrix_world @ loc).z; mejor = z if mejor is None else max(mejor, z)
+        if mejor is not None and abs(zmin - mejor) > 0.01:
+            e.location.z += mejor - zmin - 0.02; n += 1
+    print('ASENTADOS', n)
+
+def delante(PL, i, dist=3.0, lado=0.4, baja=0.0, escala=1.0, rz=None):
+    """Elemento en PRIMER PLANO (rama, valla, farola…) a `dist` m de la cámara del inicio del plano, desplazado `lado`
+    (fracción a la derecha, negativo = izquierda): con el desenfoque da profundidad. Devuelve el objeto."""
+    r = PL['cam'](0.0, 0.0); c, o = Vector(r[0]), Vector(r[1]); d = (o - c); d.z = 0; d.normalize()
+    der = Vector((d.y, -d.x, 0)); p = c + d * dist + der * dist * lado
+    z = p.z - 1.6 - baja
+    if SUELOS:
+        s = SUELOS[0]; ok, loc, *_ = s.ray_cast(s.matrix_world.inverted() @ Vector((p.x, p.y, 10000)), Vector((0, 0, -1)))
+        if ok: z = (s.matrix_world @ loc).z - baja
+    return modelo(i, (p.x, p.y, z), (0, 0, rz if rz is not None else math.atan2(d.y, d.x)), escala, asentar=False)
 
 # ---------- cámara ----------
 cam_d = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_d); sc.collection.objects.link(cam); sc.camera = cam
@@ -319,6 +422,33 @@ def renderizar(PLANOS, actualiza, mano=0.05):
         az = yaw + math.radians(PL.get('sol_rel', 55)) + math.pi   # dirección DESDE la que llega la luz
         dd = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))
         SOL.rotation_euler = (-dd).to_track_quat('-Z', 'Y').to_euler()
+    # duración real de la voz (skill elevenlabs-remotion-sync): DURACIONES=videos/NN/duraciones.json {plano: s}
+    if os.environ.get('DURACIONES') and not PL.get('fija'):
+        import json
+        dd = json.load(open(os.environ['DURACIONES'], encoding='utf-8'))
+        if PLANO in dd: print('DUR', PLANO, PL['dur'], '->', dd[PLANO]); PL['dur'] = dd[PLANO]
+    # portada (skill portada-youtube-3d): sujeto a un tercio con desplazamiento de lente (no cambia la perspectiva)
+    cam_d.shift_x, cam_d.shift_y = PL.get('shift', (0.0, 0.0))
+    if PL.get('contorno'):  # luz de contorno detrás del sujeto, opuesta a la cámara: separa el sujeto del fondo
+        r0 = PL['cam'](0.0, 0.0); c0, o0 = Vector(r0[0]), Vector(r0[1]); d = o0 - c0; d.z = 0; d.normalize()
+        ld = bpy.data.lights.new('contorno', 'AREA'); ld.energy = PL['contorno'] * 100 * max(1, (o0 - c0).length / 4) ** 2
+        ld.size = PL.get('contorno_tam', 1.5); ld.color = PL.get('contorno_color', (1.0, 0.86, 0.68))
+        lo = bpy.data.objects.new('contorno', ld); sc.collection.objects.link(lo)
+        lo.location = o0 + d * PL.get('contorno_dist', 2.5) + Vector((0, 0, PL.get('contorno_alto', 1.2)))
+        lo.rotation_euler = (o0 - lo.location).to_track_quat('-Z', 'Y').to_euler()
+    # reglas del 2026-12-14: atmósfera siempre, HDRI real, nada flotando, planos cerrados
+    if not any(o.name.startswith('niebla') for o in sc.objects): niebla(PL.get('niebla', 0.0015), PL.get('niebla_color', '#aab4bf'))
+    elif 'niebla' in PL:   # densidad/color de la niebla por plano
+        for o in sc.objects:
+            if o.name.startswith('niebla'):
+                v = o.data.materials[0].node_tree.nodes['Principled Volume']; v.inputs['Density'].default_value = PL['niebla']
+                if 'niebla_color' in PL: v.inputs['Color'].default_value = (*hx(PL['niebla_color']), 1)
+    if not (sc.world and any(n.bl_idname == 'ShaderNodeTexEnvironment' for n in sc.world.node_tree.nodes)):
+        print('AVISO: sin HDRI real (usa hdri(...) en vez de cielo())')
+    asentar_todo()
+    r0 = PL['cam'](0.0, 0.0); dcam = (Vector(r0[1]) - Vector(r0[0])).length
+    if dcam > 60 and not PL.get('general'):
+        print(f'AVISO plano lejano: la cámara está a {dcam:.0f} m del objetivo. Acércala (altura humana o contrapicado) o marca general=True')
     composicion(PL.get('bloom', 0.6))
     sc.frame_start = 0; sc.frame_end = max(0, int(round(PL['dur'] * FPS)) - 1)
     def paso(frame):
@@ -327,7 +457,7 @@ def renderizar(PLANOS, actualiza, mano=0.05):
         m = PL.get('mano', mano)
         pos = Vector(pos) + V(ruido(tc, 1.1, 1), ruido(tc, 0.9, 2), ruido(tc, 0.7, 3)) * m
         mira(pos, objv, giro); cam_d.lens = lente
-        cam_d.dof.use_dof = PL.get('f', 5.6) > 0; cam_d.dof.focus_distance = PL.get('foco', (Vector(objv) - pos).length); cam_d.dof.aperture_fstop = max(0.5, PL.get('f', 5.6))
+        cam_d.dof.use_dof = PL.get('f', 2.8) > 0; cam_d.dof.focus_distance = PL.get('foco', (Vector(objv) - pos).length); cam_d.dof.aperture_fstop = max(0.5, PL.get('f', 2.8))
         for nz_, vel in ANIMADOS: nz_.inputs['W'].default_value = tc * vel
         actualiza(tc, k, PL)
     if os.environ.get('OPTIMIZAR', '1') == '1': optimizar(PL, paso)
@@ -419,11 +549,28 @@ def variar(m, escala=4.0, manchas=0.18, rugos=0.18, suciedad=0.35):
     L.new(k3.outputs['Result'], ad.inputs[1]); L.new(ad.outputs[0], r)
     return m
 
-def modelo(i, loc=(0, 0, 0), rot=(0, 0, 0), escala=1.0, nombre=None, padre=None):
+ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'models')
+def modelo_ruta(i):
+    """Busca el modelo primero en assets/models/ (los suyos: .blend .glb .gltf .fbx .obj, sueltos o en una carpeta con su
+    nombre) y después en la caché de Poly Haven (~/ph_cache/model/<id>)."""
+    for base in (ASSETS, os.path.join(ASSETS, i)):
+        for ext in ('.blend', '.glb', '.gltf', '.fbx', '.obj'):
+            for f in ([os.path.join(base, i + ext)] + ([os.path.join(base, x) for x in os.listdir(base) if x.endswith(ext)] if base.endswith(i) and os.path.isdir(base) else [])):
+                if os.path.exists(f): return f
+    d = os.path.join(PH, 'model', i)
+    if os.path.isdir(d): return os.path.join(d, [x for x in os.listdir(d) if x.endswith('.gltf')][0])
+    raise SystemExit(f'FALTA el modelo {i}: ponlo en assets/models/ o bájalo con python motor/d20/ph.py model {i}')
+def modelo(i, loc=(0, 0, 0), rot=(0, 0, 0), escala=1.0, nombre=None, padre=None, asentar=True):
     """Modelo real (glTF de Poly Haven). La primera vez se importa; luego se copia con la malla compartida."""
     if i not in _MODELOS:
-        d = os.path.join(PH, 'model', i); f = [x for x in os.listdir(d) if x.endswith('.gltf')][0]
-        antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(d, f))
+        antes = set(bpy.data.objects); ruta = modelo_ruta(i)
+        if ruta.endswith('.blend'):
+            with bpy.data.libraries.load(ruta, link=False) as (src, dst): dst.objects = list(src.objects)
+            for o in dst.objects:
+                if o: sc.collection.objects.link(o)
+        elif ruta.endswith('.fbx'): bpy.ops.import_scene.fbx(filepath=ruta)
+        elif ruta.endswith('.obj'): bpy.ops.wm.obj_import(filepath=ruta)
+        else: bpy.ops.import_scene.gltf(filepath=ruta)
         nuevos = [o for o in bpy.data.objects if o not in antes]
         raiz = [o for o in nuevos if o.parent is None or o.parent not in nuevos]
         e = bpy.data.objects.new(f'base_{i}', None); sc.collection.objects.link(e)
@@ -437,6 +584,7 @@ def modelo(i, loc=(0, 0, 0), rot=(0, 0, 0), escala=1.0, nombre=None, padre=None)
     for o in objs: mapa[o].parent = mapa.get(o.parent, e)
     e.location = loc; e.rotation_euler = rot; e.scale = (escala,) * 3 if isinstance(escala, (int, float)) else escala
     if padre: e.parent = padre
+    elif asentar: e['asentar'] = 1
     return e
 
 def mat_ladera(roca='aerial_rocks_02', nieve='snow_02', esc_roca=30.0, esc_nieve=6.0, umbral=0.78, tinte_roca='#8a8680', nombre='ladera'):

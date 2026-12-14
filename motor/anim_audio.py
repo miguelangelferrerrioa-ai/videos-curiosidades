@@ -1,6 +1,6 @@
 # Mezcla de audio para la animación Remotion: voz unida + música (con ducking) + efectos CC0 reales.
 # Uso: python motor/anim_audio.py videos/NN-tema   (eventos en plan.json -> "anim_sfx": {"golpes": [[frase, "palabra"], ...], "etiquetas": [...],
-#   "transiciones": [frases con barrido], "eventos": [[frase, "palabra", "categoria/sonido", ganancia, desfase, duración máx. opcional]],
+#   "transiciones": [frases con barrido], "musica": volumen sin voz (.30), "duck": cuánto baja al hablar (.20), "eventos": [[frase, "palabra", "categoria/sonido", ganancia, desfase, duración máx. opcional]],
 #   "series": [[frase, "palabra", "categoria/sonido", ganancia, [desfases]]], "silencios": [[frase, "palabra", segundos]]})
 # La mezcla dura lo que el vídeo (total de anim/src/<nombre>.json): la música sigue tras la última palabra y se funde al final.
 import json, glob, os, subprocess, sys, unicodedata, re, numpy as np, soundfile as sf, soxr
@@ -48,7 +48,7 @@ def suave(x, n):  # media móvil centrada (rápida, con suma acumulada)
     c = np.concatenate([[0], np.cumsum(x)]); h = n // 2; i = np.arange(len(x))
     return (c[np.minimum(i + n - h, len(x))] - c[np.maximum(i - h, 0)]) / n
 env = suave((np.abs(np.pad(vo, (0, len(sfx) - len(vo)))) > .02).astype(float), int(.3 * SR)).clip(0, 1)
-mix = np.pad(vo, (0, len(sfx) - len(vo))) + bed / np.abs(bed).max() * (.30 - .20 * env) + sfx * .7
+mix = np.pad(vo, (0, len(sfx) - len(vo))) + bed / np.abs(bed).max() * (C.get('musica', .30) - C.get('duck', .20) * env) + sfx * .7
 mix = mix[:L]; mix /= max(1, np.abs(mix).max() / .95)
 try:  # volumen de redes (-14 LUFS) con limitador de picos a -1 dBFS (mira 5 ms por delante, sin clics)
     import pyloudnorm as pyln

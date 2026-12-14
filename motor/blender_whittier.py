@@ -9,11 +9,11 @@ random.seed(272)
 NOCHE = PLANO in ('noche', 'final')
 EPOCA = PLANO == 'cuartel'
 if NOCHE:
-    hdri('rogland_clear_night', 0.5, rot=1.0); niebla(0.0003, '#22304a')
+    hdri('rogland_clear_night', 1.0, rot=1.0); niebla(0.0012, '#22304a')
 else:
     L_ = {'gancho': (9, 150, 3.4, (1.0, 0.85, 0.7)), 'boca': (14, 100, 3.6, (1.0, 0.86, 0.72)), 'montana': (14, 100, 3.6, (1.0, 0.86, 0.72))}.get(PLANO, (16, 170, 3.6, (1.0, 0.92, 0.84)))
     hdri('rural_winter_roadside', 0.8, rot=1.5, sol=L_)
-    niebla(0.0003, '#c9d4de')
+    niebla(0.0012, '#c9d4de')
 
 M_NIEVE = pbr('snow_02', 4, respaldo='#e6ecf3')
 M_ROCA = mat_ladera('aerial_rocks_02', 'snow_02', 40.0, 6.0, 0.72)
@@ -49,12 +49,9 @@ caja('llano_nieve', (100, -15, -0.2), (1300, 150, 0.25), M_NIEVE)
 caja('carretera', (-180, -40, 0.06), (900, 7, 0.06), M_ASF); caja('calle', (0, -22, 0.06), (220, 6, 0.06), M_ASF)
 for dy in (-1.0, 1.0): caja('carril', (-180, -48 + dy * 0.75, 0.1), (900, 0.12, 0.12), M_VIA)
 rnd = random.Random(5)
-for k in range(220):   # abetos en las laderas bajas
-    x = rnd.uniform(-900, 900); y = rnd.uniform(-420, -90)
-    if alt(x, y) > 380: continue
-    if k < 30 and abs(x) < 300 and QUE != 'todos': modelo('fir_tree_01', (x, y, alt(x, y) - 0.5), (0, 0, rnd.uniform(0, 6.3)), rnd.uniform(0.7, 1.3)); continue
-    a = rnd.uniform(6, 12); r = vacio('abeto', (x, y, alt(x, y) - 0.5))
-    cilindro('t', (0, 0, 0), a * 0.04, a * 0.25, M_TRONCO, 6, r); cilindro('c', (0, 0, a * 0.15), a * 0.22, a * 0.85, M_ABETO, 7, r, r2=0.02)
+# árboles REALES (regla 2026-12-14: nada de conos): abetos y pinos de Poly Haven con la malla compartida
+bosque(('fir_tree_01', 'pine_tree_01', 'fir_sapling'), ((-900, 900), (-420, -90)), 220 if QUE != 'todos' else 140, alt, rnd, (0.8, 1.4), max_alt=380)
+bosque(('fir_tree_01', 'pine_tree_01'), ((-120, 120), (-85, -66)), 18, alt, rnd, (0.9, 1.2))
 
 # ---------- la torre Begich: 14 plantas, una losa con dos alas escalonadas ----------
 PLANTA = 3.0; NP = 14
@@ -82,15 +79,21 @@ def ala(x0, ancho, fondo, plantas):
         CAPAS.append((p, objs))
     CAPAS[-1][1].append(caja('cubierta', (x0, 0, 0.4 + plantas * PLANTA), (ancho + 0.4, fondo + 0.4, 0.5), M_AZULT, padre=TORRE))
     CAPAS[-1][1].append(caja('franja', (x0, -fondo / 2 - 0.2, 0.4 + plantas * PLANTA - 0.6), (ancho, 0.1, 0.6), M_AZULT, padre=TORRE))
-ala(0, 33, 17, NP); ala(-27, 21, 15, 11); ala(24, 15, 14, 8)
+M_MARCO = mat('marco', '#2c3440', 0.45, 0.6); M_CORNISA = pbr('concrete', 3, tinte='#b8bcc0', respaldo='#b0b0b0')
+if PLANO in ('cuartel', 'corte'):
+    ala(0, 33, 17, NP); ala(-27, 21, 15, 11); ala(24, 15, 14, 8)
+else:   # fachadas con ventanas hundidas, marcos, alféizares, impostas y cornisa (motor/blender_base.edificio)
+    for nom, x0, an, fo, pl in (('torre_c', 0, 33, 17, NP), ('torre_o', -27, 21, 15, 11), ('torre_e', 24, 15, 14, 8)):
+        edificio(nom, (x0, 0, 0.4), an, fo, pl, M_HORM, M_VIDRIO, M_MARCO, M_CORNISA, PLANTA, 3.0, m_luz=M_LUZV, p_luz=0.55 if NOCHE else 0.0, rnd=rnd, padre=TORRE)
+        caja(nom + '_franja', (x0, -fo / 2 - 0.5, 0.4 + pl * PLANTA - 0.2), (an + 0.9, 0.12, 0.75), M_AZULT, padre=TORRE)
 caja('zocalo', (-3, 0, 0), (82, 19, 0.5), M_HORM2, padre=TORRE)
 # colegio enfrente (al sur), unido por un túnel enterrado
 COLE = vacio('colegio', (0, -62, 0))
-caja('cole', (0, 0, 0), (46, 20, 7), M_HORM2, padre=COLE); caja('cole_tej', (0, 0, 7), (47, 21, 0.6), M_AZULT, padre=COLE)
-for c in range(10): caja('vent', (-20.7 + c * 4.6, 10.1, 2.6), (2.6, 0.08, 1.6), M_LUZV if NOCHE else M_VIDRIO, padre=COLE)
+edificio('cole', (0, 0, 0), 46, 20, 2, M_HORM2, M_VIDRIO, M_MARCO, M_CORNISA, 3.4, 4.0, m_luz=M_LUZV, p_luz=0.8 if NOCHE else 0, rnd=rnd, padre=COLE)
 TUNEL_COL = caja('tunel_colegio', (0, -31, 0.15), (3.0, 44, 0.2), M_TUNEL)   # el recorrido brilla en el plano «colegio»
 # puerto y otros edificios (el Buckner abandonado, naves)
-caja('buckner', (330, -30, 0), (70, 22, 20), M_HORM2); caja('nave', (150, 30, 0), (40, 18, 9), M_HORM2); caja('nave2', (210, 34, 0), (30, 16, 8), M_AZULT)
+edificio('buckner', (330, -30, 0), 70, 22, 6, M_HORM2, M_NEGRO, M_MARCO, M_CORNISA, 3.3, 3.5, rnd=rnd)
+edificio('nave', (150, 30, 0), 40, 18, 2, M_HORM2, M_VIDRIO, M_MARCO, M_CORNISA, 4.5, 5.0, rnd=rnd); edificio('nave2', (210, 34, 0), 30, 16, 2, M_HORM2, M_VIDRIO, M_MARCO, M_AZULT, 4.0, 5.0, rnd=rnd)
 for k in range(14): caja('muelle', (60 + k * 12, 58, -0.6), (8, 22, 1.2), M_HORM2)
 for k in range(8):
     b = vacio('barco', (80 + k * 20, 78 + rnd.uniform(-3, 3), 0), rnd.uniform(-0.1, 0.1))
@@ -147,7 +150,7 @@ for k in range(4):
 def orbita(c, r, a0, a1, z0, z1):
     return lambda k, t: (V(c[0] + math.cos(a0 + (a1 - a0) * k) * r, c[1] + math.sin(a0 + (a1 - a0) * k) * r, z0 + (z1 - z0) * k), V(c[0], c[1], 18), 30)
 PLANOS = {
-    'gancho':  dict(dur=6.5, cam=lambda k, t: (V(260, 420, 170).lerp(V(140, 210, 70), k), V(-10, -10, 20), 28), mano=0.25),
+    'gancho':  dict(dur=6.5, cam=lambda k, t: (V(-44, -38, 1.6).lerp(V(-36, -30, 1.8), k), V(0, -4, 20 + 4 * k), 24), f=2.2, foco=48),
     'torre':   dict(dur=6.0, cam=lambda k, t: (V(-78, -70, 1.8).lerp(V(-62, -58, 2.2), k), V(0, 0, 16 + 8 * k), 30), sol_rel=60, f=4.0),
     'cuartel': dict(dur=6.5, cam=lambda k, t: (V(-95, -90, 14).lerp(V(-85, -96, 16), k), V(0, 0, 14), 30)),
     'corte':   dict(dur=6.5, cam=orbita((0, 0), 85, -1.75, -1.35, 25, 30)),
@@ -155,7 +158,7 @@ PLANOS = {
     'montana': dict(dur=5.5, cam=lambda k, t: (V(-200, 40, 6), V(-560, -200, 120 + 260 * k), 24)),
     'boca':    dict(sol_rel=50, dur=7.0, cam=lambda k, t: (V(BX + 75, -16, 3.0).lerp(V(BX + 62, -20, 3.2), k), V(BX + 6, -44, 14), 26)),
     'noche':   dict(dur=6.5, cam=lambda k, t: (V(BX + 48, -22, 2.4).lerp(V(BX + 42, -25, 2.5), k), V(BX + 10, -42, 4), 28)),
-    'final':   dict(dur=1.0, cam=lambda k, t: (V(-150, 260, 40), V(0, -20, 30), 30)),
+    'final':   dict(dur=1.0, cam=lambda k, t: (V(-36, -33, 1.7), V(0, -4, 24), 24), f=2.0, foco=46, niebla=0.0025, niebla_color='#2a3850'),
 }
 def actualiza(t, k, PL):
     p = PLANO
@@ -181,4 +184,8 @@ def actualiza(t, k, PL):
         if p in ('boca', 'gancho', 'colegio'): c.location = (BX + 40 + i * 18 + (6 * t if p == 'boca' else 0), -38.5, 0.1)
         elif p == 'noche': c.location = (BX + 30 - 9 * sm(0, 1.8, t), -38.5, 0.1) if i == 0 else FUERA
         else: c.location = FUERA
+# primer plano desenfocado (rama de abeto y farola) en los planos cercanos
+if PLANO in ('gancho', 'final'):
+    delante(PLANOS[PLANO], 'fir_tree_01', dist=6.0, lado=-0.8, baja=5.0, escala=1.0)
+    delante(PLANOS[PLANO], 'street_lamp_02', dist=7.0, lado=0.5, escala=1.0)
 renderizar(PLANOS, actualiza)

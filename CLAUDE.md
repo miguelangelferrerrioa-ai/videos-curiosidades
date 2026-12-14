@@ -22,7 +22,12 @@ Linux en la nube: en este PC no hace falta.
    cámara que vuela entre escenas, cielo en degradado, niebla, luces y sombras que cambian por escena, miles de objetos con InstancedMesh,
    subtítulos palabra a palabra arriba (clave en amarillo #FFD23F) y cifras grandes abajo. Fotograma 0 lleno.
    **Estilo único (desde 2026-12-12): 3D realista y oscuro en Blender** (como «Enterrado vivo», `motor/blender_enterrado*.py`),
-   cámara documental, sin preguntar estilo. Borrador rápido y final solo tras su sí (ver memoria render-rapido). Revisar un fotograma de
+   cámara documental, sin preguntar estilo.
+   **Reglas de escena (él las fijó el 2026-12-14):** nada de primitivas para arquitectura ni naturaleza: edificios con
+   `edificio()` (ventanas hundidas, marcos, impostas, cornisa) o modelos de `assets/models/` / Poly Haven con `modelo()`;
+   árboles con `bosque()`. Siempre niebla de volumen y HDRI real; nada flota (`asentar_todo()` con ray_cast, automático).
+   Planos cerrados a altura humana o en contrapicado, con primer plano desenfocado (`delante()`, `f` 2–2,8); `renderizar`
+   avisa de los planos a más de 60 m. Ejemplo: `motor/blender_whittier.py`. Borrador rápido y final solo tras su sí (ver memoria render-rapido). Revisar un fotograma de
    cada escena y corregir antes de renderizar: `cd anim && node hoja.mjs <Id> ../videos/NN/pruebas 0.4 <seg1> <seg2> …` (muchos de una vez).
 5. **Música** en Colab, por el navegador de la app: `python3 motor/celdas.py videos/NN fase1` (con `timeline.json` {"total": s} para
    la duración; quitar los \r) → pegar la celda codificada en base64 dentro de `get_ipython().run_cell(...)` (escrita tal cual, el
