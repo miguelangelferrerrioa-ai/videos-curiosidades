@@ -12,15 +12,15 @@ const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const nz = (s: string) => s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** Inicio/fin de cada plano: 0,3 s antes de su primera palabra (igual que motor/duraciones_planos.py). */
-export const planosVoz = (D, planos: Record<string, [number, number]>) => {
+export const planosVoz = (D, planos: Record<string, [number, number]>, M?: Record<string, {tipo: string}>) => {
   const F = D.frases, S = (i: number) => (i === 0 ? 0 : i >= F.length ? D.total : F[i].words[0].a - 0.3);
-  const n = Object.keys(planos);
-  return n.map((p, k) => ({p, a: S(planos[p][0]), b: k < n.length - 1 ? S(planos[p][1] + 1) : D.total}));
+  const n = Object.keys(planos);   // M = public/<nombre>/planos.json de motor/montar_planos.py: marca los planos fijos
+  return n.map((p, k) => ({p, a: S(planos[p][0]), b: k < n.length - 1 ? S(planos[p][1] + 1) : D.total, fija: M?.[p]?.tipo === 'fija'}));
 };
 
 /** Plano de Blender (mp4) o imagen fija (jpg). Si dura más de `lento` s, o q.zoom, zoom suave 1 → 1.06 con easing.
  *  clip: duración real del mp4 (s); si no coincide con el hueco, se ajusta la velocidad entre 0,8 y 1,25 (no se nota). */
-export const PlanoSync: React.FC<{q: any; carpeta: string; clip?: number; lento?: number; fija?: boolean}> = ({q, carpeta, clip, lento = 4, fija}) => {
+export const PlanoSync: React.FC<{q: any; carpeta: string; clip?: number; lento?: number; fija?: boolean}> = ({q, carpeta, clip, lento = 4, fija = q.fija}) => {
   const f = useCurrentFrame(), {fps, width, height} = useVideoConfig(), dur = q.b - q.a, k = Math.min(1, f / fps / dur);
   const zoom = q.zoom ?? (dur >= lento || fija);
   const [s0, s1] = Array.isArray(zoom) ? zoom : zoom ? [1.0, 1.06] : [1, 1];

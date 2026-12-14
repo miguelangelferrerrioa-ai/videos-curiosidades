@@ -27,7 +27,11 @@ Linux en la nube: en este PC no hace falta.
    `edificio()` (ventanas hundidas, marcos, impostas, cornisa) o modelos de `assets/models/` / Poly Haven con `modelo()`;
    árboles con `bosque()`. Siempre niebla de volumen y HDRI real; nada flota (`asentar_todo()` con ray_cast, automático).
    Planos cerrados a altura humana o en contrapicado, con primer plano desenfocado (`delante()`, `f` 2–2,8); `renderizar`
-   avisa de los planos a más de 60 m. Ejemplo: `motor/blender_whittier.py`. Borrador rápido y final solo tras su sí (ver memoria render-rapido). Revisar un fotograma de
+   avisa de los planos a más de 60 m. Ejemplo: `motor/blender_whittier.py`.
+   **Fotogramas (desde 2026-12-14):** base **24 fps** y Persistent Data siempre. `renderizar` en modo `todos` clasifica cada
+   plano: si es estático/descriptivo renderiza UN fotograma (Remotion lo mueve en 2D con `PlanoSync`); si tiene movimiento 3D,
+   `frame_step 2` (12 reales). Forzar con `tipo='fija'|'anim'`. Después `python motor/montar_planos.py <carpeta_blender> <nombre>`
+   (interpola a 24 fps y escribe `public/<nombre>/planos.json`). Composiciones de Remotion a 24 fps. Borrador rápido y final solo tras su sí (ver memoria render-rapido). Revisar un fotograma de
    cada escena y corregir antes de renderizar: `cd anim && node hoja.mjs <Id> ../videos/NN/pruebas 0.4 <seg1> <seg2> …` (muchos de una vez).
 5. **Música** en Colab, por el navegador de la app: `python3 motor/celdas.py videos/NN fase1` (con `timeline.json` {"total": s} para
    la duración; quitar los \r) → pegar la celda codificada en base64 dentro de `get_ipython().run_cell(...)` (escrita tal cual, el

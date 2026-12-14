@@ -10,7 +10,8 @@ SALIDA = os.path.abspath(args[0]) if args else 'C:/tmp/escena'
 QUE = args[1] if len(args) > 1 else '0'
 ESC = float(args[2]) if len(args) > 2 else 0.5
 BORRADOR = os.environ.get('CALIDAD', 'borrador') != 'final'
-FPS = 12 if BORRADOR else 30
+FPS = 24   # base del canal desde el 2026-12-14 (antes 30). Los planos con movimiento se renderizan con frame_step 2 (12 reales)
+           # y motor/montar_planos.py los interpola a 24; los estáticos, un fotograma (ver clasificar()). Borrador = escala 0,5.
 PLANO = os.environ.get('PLANO', 'gancho')
 V = lambda *a: Vector(a)
 FUERA = Vector((0, 0, -9999))
@@ -58,7 +59,7 @@ if os.environ.get('RAPIDO', '0') == '1':
         except Exception as e: print('AJUSTE', k, e)
     try: sc.eevee.ray_tracing_options.resolution_scale = '4'
     except Exception: pass
-sc.render.use_persistent_data = os.environ.get('RAPIDO', '0') == '1'
+sc.render.use_persistent_data = os.environ.get('PERSISTENTE', '1') == '1'   # siempre (PERSISTENTE=0 solo para medir): no recarga la escena en cada fotograma
 sc.render.film_transparent = False
 try: sc.render.filter_size = 1.2
 except Exception: pass
@@ -300,7 +301,7 @@ def edificio(nombre, c, ancho, fondo, plantas, m_muro, m_vidrio, m_marco, m_corn
     caja(nombre + '_zocalo', (0, 0, -0.6), (ancho + 0.4, fondo + 0.4, 1.4), zocalo or m_cornisa, padre=E)
     return E
 
-def bosque(ids, zona, n, altura_fn, rnd, escala=(0.8, 1.3), evita=None, max_alt=1e9):
+def bosque(ids, zona, n, altura_fn, rnd, escala=(0.8, 1.3), evita=None, max_alt=1e9, lod=120000):
     """Árboles REALES (modelos), nunca conos: cada uno es una copia con la malla compartida (barato en memoria y render)."""
     (x0, x1), (y0, y1) = zona; hechos = 0; tries = 0
     while hechos < n and tries < n * 20:
@@ -308,7 +309,7 @@ def bosque(ids, zona, n, altura_fn, rnd, escala=(0.8, 1.3), evita=None, max_alt=
         if evita and evita(x, y): continue
         z = altura_fn(x, y)
         if z > max_alt: continue
-        modelo(rnd.choice(ids), (x, y, z), (0, 0, rnd.uniform(0, 6.28)), rnd.uniform(*escala)); hechos += 1
+        modelo(rnd.choice(ids), (x, y, z), (0, 0, rnd.uniform(0, 6.28)), rnd.uniform(*escala), lod=lod); hechos += 1
 
 def asentar_todo():
     """Ningún objeto flota: ray_cast hacia abajo desde encima de cada objeto marcado ('asentar') contra SUELOS y se baja
@@ -329,7 +330,7 @@ def asentar_todo():
             e.location.z += mejor - zmin - 0.02; n += 1
     print('ASENTADOS', n)
 
-def delante(PL, i, dist=3.0, lado=0.4, baja=0.0, escala=1.0, rz=None):
+def delante(PL, i, dist=3.0, lado=0.4, baja=0.0, escala=1.0, rz=None, lod=500000):
     """Elemento en PRIMER PLANO (rama, valla, farola…) a `dist` m de la cámara del inicio del plano, desplazado `lado`
     (fracción a la derecha, negativo = izquierda): con el desenfoque da profundidad. Devuelve el objeto."""
     r = PL['cam'](0.0, 0.0); c, o = Vector(r[0]), Vector(r[1]); d = (o - c); d.z = 0; d.normalize()
@@ -338,7 +339,7 @@ def delante(PL, i, dist=3.0, lado=0.4, baja=0.0, escala=1.0, rz=None):
     if SUELOS:
         s = SUELOS[0]; ok, loc, *_ = s.ray_cast(s.matrix_world.inverted() @ Vector((p.x, p.y, 10000)), Vector((0, 0, -1)))
         if ok: z = (s.matrix_world @ loc).z - baja
-    return modelo(i, (p.x, p.y, z), (0, 0, rz if rz is not None else math.atan2(d.y, d.x)), escala, asentar=False)
+    return modelo(i, (p.x, p.y, z), (0, 0, rz if rz is not None else math.atan2(d.y, d.x)), escala, asentar=False, lod=lod)
 
 # ---------- cámara ----------
 cam_d = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_d); sc.collection.objects.link(cam); sc.camera = cam
@@ -422,6 +423,28 @@ def optimizar(PL, paso, muestras=7, margen=0.15, px_sombra=4.0, px_fuera=1.0, gr
     sc.frame_set(0); paso(0)
     print(f'OPTIMIZAR {PLANO}: {len(objs)} objetos -> {ocultos} ocultos, {sombra} solo sombra, {finos} sin sombra ({time.time() - t0:.1f} s)')
 
+def clasificar(PL, paso, n=7, parallax=0.03, giro=2.0, mueve=0.02):
+    """'fija' si el plano es descriptivo/estático: la cámara (sin el temblor de mano) apenas se desplaza respecto a la
+    distancia al sujeto (< 3 %: no hay paralaje que un zoom 2D no imite), gira < 2° y ningún objeto visible se mueve > 2 cm.
+    'anim' si no. PL['tipo'] = 'fija' | 'anim' lo fuerza (p. ej. agua o humo que deben moverse)."""
+    if PL.get('tipo') in ('fija', 'anim'): return PL['tipo'], 'forzado'
+    if PL.get('fija'): return 'fija', 'fija'
+    cams, objs = [], []
+    for j in range(n):
+        tc = PL['dur'] * j / (n - 1); f = int(round(tc * FPS)); sc.frame_set(f); paso(f)
+        r = PL['cam'](sm(0, PL['dur'], tc), tc); cams.append((Vector(r[0]), Vector(r[1]), r[2]))
+        objs.append({o.name: o.matrix_world.translation.copy() for o in sc.objects if o.type in ('MESH', 'EMPTY', 'LIGHT') and not o.hide_render})
+    d0 = max(0.1, (cams[0][1] - cams[0][0]).length)
+    desp = max((c[0] - cams[0][0]).length for c in cams) / d0
+    ang = max(math.degrees((c[1] - c[0]).angle(cams[0][1] - cams[0][0], 0)) for c in cams)
+    lente = max(abs(c[2] - cams[0][2]) for c in cams)
+    mov = max(((o[k] - objs[0][k]).length if (o[k].z > -999) == (objs[0][k].z > -999) else 99.0 for o in objs for k in o if k in objs[0]), default=0)   # aparecer/desaparecer = movimiento
+    if ANIMADOS and PL.get('agua_mueve'): return 'anim', 'agua/sombreado animado'
+    if desp > parallax: return 'anim', f'cámara se desplaza {desp * 100:.1f} % de la distancia'
+    if ang > giro: return 'anim', f'cámara gira {ang:.1f}°'
+    if mov > mueve: return 'anim', f'objetos se mueven {mov:.2f} m'
+    return 'fija', f'estático (desplazamiento {desp * 100:.1f} %, giro {ang:.1f}°, zoom de lente {lente:.0f} mm → zoom 2D)'
+
 def renderizar(PLANOS, actualiza, mano=0.05):
     """PLANOS[nombre] = dict(dur=s, cam=lambda k, t: (pos, objetivo, lente[, giro])). actualiza(t, k, PL) mueve la escena."""
     PL = PLANOS[PLANO]
@@ -477,7 +500,16 @@ def renderizar(PLANOS, actualiza, mano=0.05):
     print('OBJETOS', len(bpy.data.objects), 'PLANO', PLANO)
     os.makedirs(SALIDA, exist_ok=True); sc.render.image_settings.file_format = 'PNG'
     if QUE == 'todos':
-        sc.render.filepath = os.path.join(SALIDA, ''); bpy.ops.render.render(animation=True)
+        import json
+        tipo, motivo = clasificar(PL, paso)
+        meta = dict(plano=PLANO, tipo=tipo, motivo=motivo, dur=PL['dur'], fps=FPS)
+        if tipo == 'fija':   # descriptivo/estático: UN fotograma en calidad final; Remotion le da el movimiento de cámara 2D
+            tf = PL.get('t_fija', PL['dur'] * 0.5); f = int(round(tf * FPS)); sc.frame_set(f); paso(f)
+            sc.render.filepath = os.path.join(SALIDA, 'fija.png'); bpy.ops.render.render(write_still=True); meta['fotogramas'] = 1
+        else:                # movimiento 3D: 12 fotogramas reales por segundo (frame_step 2 sobre 24 fps)
+            sc.frame_step = PL.get('paso', 2); sc.render.filepath = os.path.join(SALIDA, '')
+            bpy.ops.render.render(animation=True); meta['fotogramas'] = len(range(sc.frame_start, sc.frame_end + 1, sc.frame_step)); meta['paso'] = sc.frame_step
+        json.dump(meta, open(os.path.join(SALIDA, 'plano.json'), 'w'), indent=1); print('PLANO', meta)
     else:
         for s in [float(x) for x in QUE.split(',')]:
             f = int(round(s * FPS)); sc.frame_set(f); paso(f)
@@ -572,12 +604,15 @@ def modelo_ruta(i):
     d = os.path.join(PH, 'model', i)
     if os.path.isdir(d): return os.path.join(d, [x for x in os.listdir(d) if x.endswith('.gltf')][0])
     raise SystemExit(f'FALTA el modelo {i}: ponlo en assets/models/ o bájalo con python motor/d20/ph.py model {i}')
-def modelo(i, loc=(0, 0, 0), rot=(0, 0, 0), escala=1.0, nombre=None, padre=None, asentar=True):
+def modelo(i, loc=(0, 0, 0), rot=(0, 0, 0), escala=1.0, nombre=None, padre=None, asentar=True, lod=None):
     """Modelo real (glTF de Poly Haven). La primera vez se importa; luego se copia con la malla compartida."""
-    if i not in _MODELOS:
+    """lod = caras máximas (p. ej. 150000): versión simplificada para lo que se ve lejos. Los árboles de Poly Haven tienen
+    7–17 millones de caras: cientos de copias a tamaño completo ahogan la GPU de 6 GB (2 min por fotograma)."""
+    clave_m = i if not lod else f'{i}@{lod}'
+    if clave_m not in _MODELOS:
         antes = set(bpy.data.objects); ruta = modelo_ruta(i); _guardar = None
         # caché: el primer import (glTF/FBX/OBJ, hasta 50 s en los árboles) se guarda como .blend y luego se carga en ~1 s
-        bc = os.path.join(PH, 'blend', ('assets_' if ruta.startswith(ASSETS) else '') + i + '.blend')
+        bc = os.path.join(PH, 'blend', ('assets_' if ruta.startswith(ASSETS) else '') + i + (f'_lod{lod}' if lod else '') + '.blend')
         if ruta.endswith('.blend'): pass
         elif os.path.exists(bc) and os.path.getmtime(bc) >= os.path.getmtime(ruta): ruta = bc
         else: _guardar = bc
@@ -589,14 +624,24 @@ def modelo(i, loc=(0, 0, 0), rot=(0, 0, 0), escala=1.0, nombre=None, padre=None,
         elif ruta.endswith('.obj'): bpy.ops.wm.obj_import(filepath=ruta)
         else: bpy.ops.import_scene.gltf(filepath=ruta)
         nuevos = [o for o in bpy.data.objects if o not in antes]
+        if lod and _guardar:   # simplificar una vez (colapso de aristas) y guardar esa versión en la caché
+            mallas = [o for o in nuevos if o.type == 'MESH']; caras = sum(len(o.data.polygons) for o in mallas)
+            if caras > lod:
+                r = max(0.002, lod / caras); dg = bpy.context.evaluated_depsgraph_get()
+                for o in mallas:
+                    md = o.modifiers.new('lod', 'DECIMATE'); md.ratio = r; md.use_collapse_triangulate = True
+                dg.update()
+                for o in mallas:
+                    me2 = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data = me2
+                print('LOD', i, caras, '->', sum(len(o.data.polygons) for o in mallas))
         if _guardar and not ruta.endswith('.blend'):
             os.makedirs(os.path.dirname(_guardar), exist_ok=True)
             bpy.data.libraries.write(_guardar, set(nuevos), path_remap='ABSOLUTE', fake_user=True); print('CACHE modelo', i)
         raiz = [o for o in nuevos if o.parent is None or o.parent not in nuevos]
         e = bpy.data.objects.new(f'base_{i}', None); sc.collection.objects.link(e)
         for o in raiz: o.parent = e
-        e.location = (0, 0, -10000); _MODELOS[i] = (e, nuevos)
-    base, objs = _MODELOS[i]
+        e.location = (0, 0, -10000); _MODELOS[clave_m] = (e, nuevos)
+    base, objs = _MODELOS[clave_m]
     e = bpy.data.objects.new(nombre or i, None); sc.collection.objects.link(e)
     mapa = {base: e}
     for o in objs:
