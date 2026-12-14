@@ -70,6 +70,7 @@ h2{font-size:15px;font-weight:600;margin:18px 0 8px;color:var(--mu)}
 .mini{display:flex;gap:10px;align-items:center;background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:9px 12px;width:100%;text-align:left;min-height:44px}
 .mini .h{font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums;flex:none}
 .mini .t{flex:1;font-size:15px;line-height:1.25}
+.mini.pend{background:none;border-style:dashed;color:var(--mu)}.mini .sb{flex:none;font-size:12px;color:var(--ac)}
 .mini.pub .t{text-decoration:line-through;color:var(--mu)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal .wd{font-size:12px;color:var(--mu);text-align:center;padding:2px 0}
@@ -80,7 +81,7 @@ h2{font-size:15px;font-weight:600;margin:18px 0 8px;color:var(--mu)}
 .cell .n{font-size:13px;font-weight:500}
 .cell .tags{display:flex;flex-wrap:wrap;gap:2px}
 .cell .tags em{width:9px;height:9px;border-radius:50%;display:block}
-.cell .tags em.pub{opacity:.35}
+.cell .tags em.pub{opacity:.35}.cell .tags em.pend{background:none!important;border:1.5px solid var(--mu)}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;background:var(--ac);color:#140800;border:0;border-radius:18px;min-height:56px;padding:0 20px;font-weight:600;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10;display:none}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--p);border-top:1px solid var(--ln);border-radius:20px 20px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(100%);transition:transform .22s ease;padding:8px 16px calc(20px + env(safe-area-inset-bottom))}
@@ -188,7 +189,7 @@ function vLista(){
   const sec=(t,a)=>a.length?`<h2>${t} · ${a.length}</h2><div class="list">${a.map(card).join("")}</div>`:"";
   return sec("Subidos y programados",prox)+sec("En producción (aún no subidos)",sin)+sec("Publicados",pub);
 }
-function mini(r,h){return`<button class="mini ${r.estado==="publicado"?"pub":""}" data-id="${esc(r.id)}"><span class="dot" style="background:${(TIP[r.tipo]||[0,"var(--mu)"])[1]}"></span><span class="h">${esc(h||"")}</span><span class="t">${esc(r.titulo||"")}</span></button>`}
+function mini(r,h){const pd=ei(r.estado)<6;return`<button class="mini ${r.estado==="publicado"?"pub":""} ${pd?"pend":""}" data-id="${esc(r.id)}"><span class="dot" style="background:${(TIP[r.tipo]||[0,"var(--mu)"])[1]}"></span><span class="h">${esc(h||"")}</span><span class="t">${esc(r.titulo||"")}</span>${pd?`<span class="sb">sin subir</span>`:""}</button>`}
 function vSemana(){
   const w=st.wk,e=new Date(w);e.setDate(e.getDate()+6);
   let h=`<div class="wk-h"><button class="nav" id="wp" aria-label="Semana anterior">‹</button><b>${w.getDate()} ${MES[w.getMonth()]} – ${e.getDate()} ${MES[e.getMonth()]}</b><button class="nav" id="wn" aria-label="Semana siguiente">›</button></div>`;
@@ -204,7 +205,7 @@ function vCal(){
   let h=`<div class="wk-h"><button class="nav" id="mp" aria-label="Mes anterior">‹</button><b>${MESL[m.getMonth()]} ${m.getFullYear()}</b><button class="nav" id="mn" aria-label="Mes siguiente">›</button></div><div class="cal">${DS.map(d=>`<div class="wd">${d}</div>`).join("")}`;
   for(let i=0;i<42;i++){const d=new Date(first);d.setDate(d.getDate()+i);if(i===35&&d.getMonth()!==m.getMonth())break;const s=iso(d);
     const its=L.filter(r=>r.yt_fecha===s||r.tt_fecha===s);
-    h+=`<button class="cell ${d.getMonth()!==m.getMonth()?"out":""} ${s===today?"today":""} ${s===st.sel?"sel":""}" data-day="${s}"><span class="n">${d.getDate()}</span><span class="tags">${its.map(r=>`<em class="${r.estado==="publicado"?"pub":""}" style="background:${(TIP[r.tipo]||[0,"var(--ink)"])[1]}"></em>`).join("")}</span></button>`}
+    h+=`<button class="cell ${d.getMonth()!==m.getMonth()?"out":""} ${s===today?"today":""} ${s===st.sel?"sel":""}" data-day="${s}"><span class="n">${d.getDate()}</span><span class="tags">${its.map(r=>`<em class="${r.estado==="publicado"?"pub":""} ${ei(r.estado)<6?"pend":""}" style="background:${(TIP[r.tipo]||[0,"var(--ink)"])[1]}"></em>`).join("")}</span></button>`}
   h+="</div>";
   const its=L.filter(r=>r.yt_fecha===st.sel||r.tt_fecha===st.sel);
   h+=`<h2>${fdate(st.sel)}</h2><div class="items" style="display:grid;gap:6px">${its.length?its.map(r=>mini(r,r.yt_hora)).join(""):(st.sel>=today?`<button class="gap" data-gap="${st.sel}">Hueco: sin vídeo · asignar uno</button>`:`<div class="note">Nada este día.</div>`)}</div>`;
