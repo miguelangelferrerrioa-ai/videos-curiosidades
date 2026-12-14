@@ -33,7 +33,10 @@ Qué significa cada estado: **listo** = render final hecho, aún sin mandar; **p
 y TikTok; **publicado** = ya salió (en la app sale tachado).
 **Regla del dueño (2026-12-13):** en cuanto le mandes el vídeo final + portada + `publicar.md`, ese vídeo YA está subido y
 programado por él: pon `estado: "programado"` en ese mismo momento, sin preguntarle ni pedirle confirmación. Reglas del canal: 1 vídeo al día, misma fecha
-y hora en YouTube y TikTok, curiosidades a las 15:00. Las fechas reales las pone él (o tú cuando te las diga).
+y hora en YouTube y TikTok, curiosidades a las 15:00, historias POV a las 21:00.
+**Panel SIEMPRE al día (él lo pidió el 2026-12-14):** fila al empezar un vídeo, cambio de estado al avanzar, `programado` al entregar.
+**Vídeos largos (2026-12-14):** se suben los LUNES a las 17:00; cada largo tiene 7 cortes verticales (`<nº>-c1` … `-c7`),
+uno cada día de esa semana (lunes a domingo) a las 17:00 en YouTube y TikTok. Crea las 7 filas con sus fechas al empezar el largo.
 
 ## Ejemplos de `db_write`
 Cambiar el estado de uno que ya existe (leer antes su versión con `db_get` y pasarla en `ifVersion`):

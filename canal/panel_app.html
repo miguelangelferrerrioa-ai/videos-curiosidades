@@ -175,7 +175,7 @@ function kpis(){
   const K=[[prod,"En producción"],[lis,"Listos sin programar",lis>0],[pro,"Programados"],[pub,"Publicados"],[hu,"Días libres esta semana"]];
   $("kpis").innerHTML=K.map(k=>`<div class="k ${k[2]?"hot":""}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
   const next=rows.filter(r=>r.yt_fecha&&r.yt_fecha>=today&&r.estado!=="publicado").sort((a,b)=>(a.yt_fecha+a.yt_hora).localeCompare(b.yt_fecha+b.yt_hora))[0];
-  $("sub").innerHTML=`${rows.length} vídeos · 1 al día · curiosidades a las 15:00`+(next?` · Próximo: <b>${esc(next.titulo)}</b>, ${fdate(next.yt_fecha)}`:"");
+  $("sub").innerHTML=`${rows.length} vídeos · curiosidades 15:00 · largos el lunes 17:00 · sus 7 cortes, uno al día a las 17:00`+(next?` · Próximo: <b>${esc(next.titulo)}</b>, ${fdate(next.yt_fecha)}`:"");
 }
 function chips(){
   const C=[["todos","Todos",""],...Object.entries(TIP).map(([k,v])=>[k,v[0],v[1]])];
@@ -222,8 +222,8 @@ function render(){
 
 // ---- editor ----
 let cur=null,pickDay=null;
-const free=(from)=>{const d=from?parse(from):new Date();if(iso(d)<today)d.setTime(parse(today).getTime());for(let i=0;i<400;i++){const s=iso(d);if(!rows.some(r=>r.yt_fecha===s&&(!cur||r.id!==cur.id)))return s;d.setDate(d.getDate()+1)}return today};
-const defH=t=>t==="curiosidad"||t==="corte"?"15:00":"21:00";
+const free=(from,tipo)=>{const d=from?parse(from):new Date();if(iso(d)<today)d.setTime(parse(today).getTime());const same=r=>tipo==="largo"?r.tipo==="largo":(tipo==="corte"?r.tipo==="corte":r.tipo!=="largo"&&r.tipo!=="corte");for(let i=0;i<400;i++){const s=iso(d);if((tipo!=="largo"||d.getDay()===1)&&!rows.some(r=>r.yt_fecha===s&&same(r)&&(!cur||r.id!==cur.id)))return s;d.setDate(d.getDate()+1)}return today};
+const defH=t=>t==="curiosidad"?"15:00":t==="pov"?"21:00":"17:00";
 function openSheet(r,isNew){
   cur=r?{...r}:{id:"",titulo:"",tipo:"curiosidad",estado:"idea",yt_fecha:pickDay||"",yt_hora:pickDay?"15:00":"",tt_fecha:pickDay||"",tt_hora:pickDay?"15:00":"",notas:""};
   const same=!cur.tt_fecha&&!cur.tt_hora||(cur.yt_fecha===cur.tt_fecha&&cur.yt_hora===cur.tt_hora);
@@ -279,7 +279,7 @@ document.addEventListener("click",async ev=>{
   if(t.id==="fab"){openSheet(null,true);return}
   if(t.id==="shbg"||t.id==="f-x"){closeSheet();return}
   if(t.dataset.e&&cur){cur.estado=t.dataset.e;for(const b of $("sts").children)b.setAttribute("aria-pressed",b.dataset.e===cur.estado);return}
-  if(t.id==="f-free"){const s=free();$("f-yd").value=s;if(!$("f-yh").value)$("f-yh").value=defH($("f-tp").value);toast("Primer día libre: "+fdate(s));return}
+  if(t.id==="f-free"){const s=free(null,$("f-tp").value);$("f-yd").value=s;if(!$("f-yh").value)$("f-yh").value=defH($("f-tp").value);toast("Primer día libre: "+fdate(s));return}
   if(t.id==="f-ok"){persist();return}
   if(t.id==="f-pro"){persist({estado:"programado"});return}
   if(t.id==="f-pub"){persist({estado:"publicado"});return}
