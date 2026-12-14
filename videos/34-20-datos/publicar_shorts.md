@@ -1,7 +1,7 @@
 # Vídeo 34 · Shorts / TikTok de «20 datos que no sabías»
 
-Archivos: `corte_a_2k.mp4` … `corte_g_2k.mp4` (1440×2560, 50–56 s). Uno al día a las **15:00**, YouTube y TikTok el mismo día.
-Al subir: marcar **contenido generado con IA** (voz y música de IA). En YouTube Shorts, enlazar el vídeo largo con «Vídeo relacionado».
+Archivos: `shorts_entregar/NN_nombre.mp4` con su `NN_nombre_portada.jpg` y `NN_nombre_texto.txt` (1080×1920, 50–56 s). Uno al día a las **15:00**, YouTube y TikTok el mismo día.
+Al subir: marcar **contenido generado con IA** (voz de IA). En YouTube Shorts, enlazar el vídeo largo con «Vídeo relacionado».
 Orden recomendado (los más fuertes primero): b → g → e → a → c → d → f.
 
 ---
