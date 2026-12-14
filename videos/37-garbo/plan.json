@@ -5,7 +5,7 @@
  "estilo": "Blender cine, cámara documental",
  "imagenes": [],
  "musica": {
-  "prompt": "(sonido sintetizado)",
+  "prompt": "Pixabay: detective_doc",
   "elegida": "m_0"
  },
  "fuentes": [
@@ -75,5 +75,88 @@
    "clave": "¿mentiras?",
    "color": "amarillo"
   }
+ ],
+ "planos": {
+  "gancho": [
+   0,
+   0
+  ],
+  "barcelona": [
+   1,
+   1
+  ],
+  "embajada": [
+   2,
+   2
+  ],
+  "lisboa": [
+   3,
+   3
+  ],
+  "telegrama": [
+   4,
+   4
+  ],
+  "tablero": [
+   5,
+   5
+  ],
+  "mapa": [
+   6,
+   6
+  ],
+  "calais": [
+   7,
+   7
+  ],
+  "medallas": [
+   8,
+   8
+  ],
+  "final": [
+   9,
+   9
+  ]
+ },
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "27"
+   ],
+   [
+    5,
+    "27"
+   ],
+   [
+    7,
+    "Calais"
+   ],
+   [
+    8,
+    "Hierro"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "Pujol"
+   ],
+   [
+    3,
+    "Lisboa"
+   ],
+   [
+    4,
+    "todo"
+   ]
+  ],
+  "musica": 0.28,
+  "duck": 0.2
+ },
+ "anim": [
+  "gancho",
+  "embajada",
+  "mapa"
  ]
 }

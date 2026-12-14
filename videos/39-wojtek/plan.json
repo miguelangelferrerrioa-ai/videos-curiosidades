@@ -5,7 +5,7 @@
  "estilo": "Blender cine, cámara documental",
  "imagenes": [],
  "musica": {
-  "prompt": "(sonido sintetizado)",
+  "prompt": "Pixabay: cinematic_doc",
   "elegida": "m_0"
  },
  "fuentes": [
@@ -69,5 +69,83 @@
    "clave": "¿soldado?",
    "color": "amarillo"
   }
+ ],
+ "planos": {
+  "gancho": [
+   0,
+   0
+  ],
+  "iran": [
+   1,
+   1
+  ],
+  "osezno": [
+   2,
+   2
+  ],
+  "campamento": [
+   3,
+   3
+  ],
+  "barco": [
+   4,
+   4
+  ],
+  "cassino": [
+   5,
+   5
+  ],
+  "camion": [
+   6,
+   6
+  ],
+  "zoo": [
+   7,
+   7
+  ],
+  "final": [
+   8,
+   8
+  ]
+ },
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "cabo"
+   ],
+   [
+    4,
+    "soldado"
+   ],
+   [
+    5,
+    "45"
+   ],
+   [
+    7,
+    "Edimburgo"
+   ]
+  ],
+  "etiquetas": [
+   [
+    2,
+    "Wojtek"
+   ],
+   [
+    3,
+    "cerveza"
+   ],
+   [
+    6,
+    "escudo"
+   ]
+  ],
+  "musica": 0.28,
+  "duck": 0.2
+ },
+ "anim": [
+  "campamento",
+  "cassino"
  ]
 }

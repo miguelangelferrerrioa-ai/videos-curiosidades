@@ -1,0 +1,193 @@
+{
+ "nombre": "monowi",
+ "titulo": "Monowi: el pueblo con una sola vecina",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental",
+ "imagenes": [],
+ "musica": {
+  "prompt": "Pixabay: atmosphere_doc",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Monowi,_Nebraska",
+  "https://en.wikipedia.org/wiki/Elsie_Eiler",
+  "https://www.guinnessworldrecords.com/news/2025/5/inside-the-town-with-lowest-population-where-one-woman-is-mayor-librarian-and-bartender",
+  "https://www.cbsnews.com/news/monowi-neb-population-1",
+  "https://magazine.outdoornebraska.gov/?p=79617",
+  "https://www.atlasobscura.com/places/monowi-nebraska"
+ ],
+ "frases": [
+  {
+   "say": "Este pueblo tiene una sola vecina. Y lo gobierna ella sola.",
+   "show": "Este pueblo tiene una sola vecina. Y lo gobierna ella sola.",
+   "clave": "vecina",
+   "color": "amarillo"
+  },
+  {
+   "say": "Monowi, Nebraska, Estados Unidos.",
+   "show": "Monowi, Nebraska, Estados Unidos.",
+   "clave": "Monowi",
+   "color": "amarillo"
+  },
+  {
+   "say": "Hacia mil novecientos treinta vivían aquí unas ciento cincuenta personas: había tren, silos de grano, escuelas e iglesias.",
+   "show": "Hacia 1930 vivían aquí unas 150 personas: había tren, silos de grano, escuelas e iglesias.",
+   "clave": "150",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero poco a poco, la gente se fue marchando a las ciudades.",
+   "show": "Pero poco a poco, la gente se fue marchando a las ciudades.",
+   "clave": "marchando",
+   "color": "amarillo"
+  },
+  {
+   "say": "En el año dos mil solo quedaban dos: Elsie Eiler y su marido, Rudy.",
+   "show": "En el año 2000 solo quedaban dos: Elsie Eiler y su marido, Rudy.",
+   "clave": "dos",
+   "color": "amarillo"
+  },
+  {
+   "say": "En dos mil cuatro, Rudy murió.",
+   "show": "En 2004, Rudy murió.",
+   "clave": "2004",
+   "color": "amarillo"
+  },
+  {
+   "say": "Desde entonces, Elsie es la alcaldesa, la secretaria, la tesorera… y la camarera del único bar.",
+   "show": "Desde entonces, Elsie es la alcaldesa, la secretaria, la tesorera… y la camarera del único bar.",
+   "clave": "alcaldesa",
+   "color": "amarillo"
+  },
+  {
+   "say": "Cada año cuelga el cartel de elecciones… y se vota a sí misma.",
+   "show": "Cada año cuelga el cartel de elecciones… y se vota a sí misma.",
+   "clave": "sí misma",
+   "color": "amarillo"
+  },
+  {
+   "say": "Ella misma firma la licencia para vender alcohol en su propio bar.",
+   "show": "Ella misma firma la licencia para vender alcohol en su propio bar.",
+   "clave": "licencia",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y convirtió los cinco mil libros de Rudy en una biblioteca, para un pueblo de una persona.",
+   "show": "Y convirtió los 5.000 libros de Rudy en una biblioteca, para un pueblo de una persona.",
+   "clave": "5.000",
+   "color": "amarillo"
+  },
+  {
+   "say": "Lo más curioso: en el censo de dos mil veinte apareció un segundo vecino… que no existe.",
+   "show": "Lo más curioso: en el censo de 2020 apareció un segundo vecino… que no existe.",
+   "clave": "no existe",
+   "color": "amarillo"
+  },
+  {
+   "say": "Lo añadieron para proteger su privacidad.",
+   "show": "Lo añadieron para proteger su privacidad.",
+   "clave": "privacidad",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Tú te quedarías a vivir en un pueblo vacío?",
+   "show": "¿Tú te quedarías a vivir en un pueblo vacío?",
+   "clave": "¿vacío?",
+   "color": "amarillo"
+  }
+ ],
+ "planos": {
+  "gancho": [
+   0,
+   0
+  ],
+  "pueblo": [
+   1,
+   1
+  ],
+  "antes": [
+   2,
+   2
+  ],
+  "vacio": [
+   3,
+   3
+  ],
+  "dos": [
+   4,
+   4
+  ],
+  "silla": [
+   5,
+   5
+  ],
+  "bar": [
+   6,
+   6
+  ],
+  "elecciones": [
+   7,
+   7
+  ],
+  "licencia": [
+   8,
+   8
+  ],
+  "biblioteca": [
+   9,
+   9
+  ],
+  "censo": [
+   10,
+   11
+  ],
+  "final": [
+   12,
+   12
+  ]
+ },
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "sola"
+   ],
+   [
+    2,
+    "150"
+   ],
+   [
+    5,
+    "murió"
+   ],
+   [
+    10,
+    "existe"
+   ]
+  ],
+  "etiquetas": [
+   [
+    6,
+    "alcaldesa"
+   ],
+   [
+    7,
+    "misma"
+   ],
+   [
+    8,
+    "licencia"
+   ],
+   [
+    9,
+    "5.000"
+   ]
+  ],
+  "musica": 0.28,
+  "duck": 0.2
+ },
+ "anim": [
+  "antes",
+  "elecciones"
+ ]
+}

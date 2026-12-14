@@ -1,0 +1,35 @@
+{
+ "gancho": {
+  "tipo": "fija"
+ },
+ "mapa": {
+  "tipo": "fija"
+ },
+ "bolsas": {
+  "tipo": "fija"
+ },
+ "microbio": {
+  "tipo": "fija"
+ },
+ "base": {
+  "tipo": "fija"
+ },
+ "final": {
+  "tipo": "fija"
+ },
+ "apolo": {
+  "tipo": "anim",
+  "paso": 3,
+  "dur_anim": 6.92
+ },
+ "despegue": {
+  "tipo": "anim",
+  "paso": 3,
+  "dur_anim": 2.23
+ },
+ "rocas": {
+  "tipo": "anim",
+  "paso": 3,
+  "dur_anim": 7.43
+ }
+}

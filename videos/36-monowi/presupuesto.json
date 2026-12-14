@@ -1,0 +1,42 @@
+{
+ "gancho": {
+  "tipo": "fija"
+ },
+ "pueblo": {
+  "tipo": "fija"
+ },
+ "vacio": {
+  "tipo": "fija"
+ },
+ "dos": {
+  "tipo": "fija"
+ },
+ "silla": {
+  "tipo": "fija"
+ },
+ "bar": {
+  "tipo": "fija"
+ },
+ "licencia": {
+  "tipo": "fija"
+ },
+ "biblioteca": {
+  "tipo": "fija"
+ },
+ "censo": {
+  "tipo": "fija"
+ },
+ "final": {
+  "tipo": "fija"
+ },
+ "antes": {
+  "tipo": "anim",
+  "paso": 3,
+  "dur_anim": 8.32
+ },
+ "elecciones": {
+  "tipo": "anim",
+  "paso": 3,
+  "dur_anim": 4.52
+ }
+}

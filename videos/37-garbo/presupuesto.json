@@ -1,0 +1,38 @@
+{
+ "barcelona": {
+  "tipo": "fija"
+ },
+ "lisboa": {
+  "tipo": "fija"
+ },
+ "telegrama": {
+  "tipo": "fija"
+ },
+ "tablero": {
+  "tipo": "fija"
+ },
+ "calais": {
+  "tipo": "fija"
+ },
+ "medallas": {
+  "tipo": "fija"
+ },
+ "final": {
+  "tipo": "fija"
+ },
+ "gancho": {
+  "tipo": "anim",
+  "paso": 4,
+  "dur_anim": 5.86
+ },
+ "embajada": {
+  "tipo": "anim",
+  "paso": 4,
+  "dur_anim": 4.0
+ },
+ "mapa": {
+  "tipo": "anim",
+  "paso": 4,
+  "dur_anim": 8.8
+ }
+}

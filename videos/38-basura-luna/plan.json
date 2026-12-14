@@ -5,7 +5,7 @@
  "estilo": "Blender cine, cámara documental",
  "imagenes": [],
  "musica": {
-  "prompt": "(sonido sintetizado)",
+  "prompt": "Pixabay: science_doc",
   "elegida": "m_0"
  },
  "fuentes": [
@@ -70,5 +70,80 @@
    "clave": "¿tú?",
    "color": "amarillo"
   }
+ ],
+ "planos": {
+  "gancho": [
+   0,
+   0
+  ],
+  "apolo": [
+   1,
+   1
+  ],
+  "despegue": [
+   2,
+   2
+  ],
+  "rocas": [
+   3,
+   3
+  ],
+  "mapa": [
+   4,
+   4
+  ],
+  "bolsas": [
+   5,
+   5
+  ],
+  "microbio": [
+   6,
+   6
+  ],
+  "base": [
+   7,
+   7
+  ],
+  "final": [
+   8,
+   8
+  ]
+ },
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "96"
+   ],
+   [
+    4,
+    "50"
+   ],
+   [
+    6,
+    "microbio"
+   ],
+   [
+    7,
+    "millones"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "Apolo"
+   ],
+   [
+    3,
+    "rocas"
+   ]
+  ],
+  "musica": 0.28,
+  "duck": 0.2
+ },
+ "anim": [
+  "apolo",
+  "despegue",
+  "rocas"
  ]
 }

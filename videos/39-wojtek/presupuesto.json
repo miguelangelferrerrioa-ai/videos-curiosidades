@@ -1,0 +1,33 @@
+{
+ "gancho": {
+  "tipo": "fija"
+ },
+ "iran": {
+  "tipo": "fija"
+ },
+ "osezno": {
+  "tipo": "fija"
+ },
+ "barco": {
+  "tipo": "fija"
+ },
+ "camion": {
+  "tipo": "fija"
+ },
+ "zoo": {
+  "tipo": "fija"
+ },
+ "final": {
+  "tipo": "fija"
+ },
+ "campamento": {
+  "tipo": "anim",
+  "paso": 3,
+  "dur_anim": 8.46
+ },
+ "cassino": {
+  "tipo": "anim",
+  "paso": 3,
+  "dur_anim": 9.08
+ }
+}

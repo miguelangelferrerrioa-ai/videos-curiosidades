@@ -9,7 +9,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe'
 ESCENA, D, N = sys.argv[1], os.path.abspath(sys.argv[2]), sys.argv[3]
 FMT = sys.argv[4] if len(sys.argv) > 4 else 'h2k'
-W, H = (2560, 1440) if FMT == 'h2k' else (1440, 2560)
+W, H = {'h2k': (2560, 1440), 'v': (1080, 1920)}.get(FMT, (1440, 2560))   # v = Short vertical 1080p
 PRES = os.path.join(D, 'presupuesto.json'); P = json.load(open(PRES, encoding='utf-8'))
 OUT = os.path.join(D, 'blender_hibrido'); os.makedirs(OUT, exist_ok=True)
 env0 = dict(os.environ, PRESUPUESTO=PRES, FORMATO=FMT, CALIDAD='final', DURACIONES=os.path.join(D, 'duraciones.json'))
