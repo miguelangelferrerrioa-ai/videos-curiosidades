@@ -31,8 +31,9 @@ Ruta: `videos/<id>`. `<id>` = número con dos cifras (`"05"`, `"29"`, `"35"`); c
 
 Qué significa cada estado: **listo** = render final hecho, aún sin mandar; **programado** = ya subido y programado en YouTube
 y TikTok; **publicado** = ya salió (en la app sale tachado).
-**Regla del dueño (corregida el 2026-12-14):** al mandarle el vídeo final + portada + `publicar.md` pon `estado: "listo"`
-(hecho y mandado, AÚN NO subido). Solo pasa a `programado` cuando él diga que lo ha subido/programado (o lo marque él en el panel). Reglas del canal: 1 vídeo al día, misma fecha
+**Regla del dueño (2026-12-13, confirmada el 14):** en cuanto le mandes el vídeo final + portada + `publicar.md`, él lo descarga,
+lo sube y lo programa: pon `estado: "programado"` en ese momento, sin preguntar. Lo que aún no se le ha mandado NO va como
+programado aunque tenga fecha prevista (en la vista semanal sale punteado, «sin subir»). Reglas del canal: 1 vídeo al día, misma fecha
 y hora en YouTube y TikTok, curiosidades a las 15:00, historias POV a las 21:00.
 **Panel SIEMPRE al día (él lo pidió el 2026-12-14):** fila al empezar un vídeo, cambio de estado al avanzar, `programado` al entregar.
 **Vídeos largos (2026-12-14):** se suben los LUNES a las 17:00; cada largo tiene 7 cortes verticales (`<nº>-c1` … `-c7`),
