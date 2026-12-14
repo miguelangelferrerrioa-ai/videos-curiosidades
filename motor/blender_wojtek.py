@@ -29,21 +29,21 @@ M_HIERBA = pbr('leafy_grass', 3, respaldo='#5a7a3a'); M_ROCA = pbr('rock_wall_08
 
 # ---------- el oso (metabolas → malla) ----------
 def oso(nombre, de_pie=True, escala=1.0, caja_brazos=False):
-    mb = bpy.data.metaballs.new(nombre); mb.resolution = 0.06; mb.render_resolution = 0.05; o = bpy.data.objects.new(nombre, mb); sc.collection.objects.link(o)
+    mb = bpy.data.metaballs.new(nombre); mb.resolution = 0.06; mb.render_resolution = 0.04; mb.threshold = 0.35; o = bpy.data.objects.new(nombre, mb); sc.collection.objects.link(o)
     def e(p, r, s=(1, 1, 1)):
         el = mb.elements.new(); el.type = 'ELLIPSOID'; el.co = p; el.radius = r; el.size_x, el.size_y, el.size_z = s
     if de_pie:
         e((0, 0, 1.1), 0.62, (0.85, 0.75, 1.25)); e((0, -0.05, 0.55), 0.58, (0.95, 0.8, 0.8))          # tronco y vientre
         e((0, -0.12, 1.9), 0.38, (1, 1, 0.95)); e((0, -0.45, 1.85), 0.2, (0.8, 1.3, 0.75))             # cabeza y hocico
         for s in (-1, 1):
-            e((s * 0.25, 0.02, 2.2), 0.12, (1, 0.6, 1)); e((s * 0.28, 0, 0.12), 0.24, (0.9, 1.3, 0.7)); e((s * 0.27, 0, 0.35), 0.24, (1, 1, 1.4))   # orejas y patas
+            e((s * 0.22, 0.0, 2.12), 0.17, (1, 0.6, 1)); e((s * 0.28, 0, 0.12), 0.24, (0.9, 1.3, 0.7)); e((s * 0.27, 0, 0.35), 0.24, (1, 1, 1.4))   # orejas y patas
             if caja_brazos: e((s * 0.42, -0.38, 1.25), 0.2, (0.8, 1.6, 0.8))
             else: e((s * 0.5, -0.05, 1.05), 0.2, (0.8, 0.8, 1.7))
     else:
         e((0, 0, 0.55), 0.55, (0.8, 1.45, 0.75)); e((0, -0.78, 0.7), 0.34); e((0, -1.05, 0.62), 0.17, (0.8, 1.3, 0.75))
         for s in (-1, 1):
-            e((s * 0.22, -0.72, 0.98), 0.1, (1, 0.6, 1))
-            for yy in (-0.45, 0.45): e((s * 0.3, yy, 0.22), 0.18, (0.9, 0.9, 1.4))
+            e((s * 0.18, -0.74, 0.95), 0.14, (1, 0.6, 1))
+            for yy in (-0.42, 0.42): e((s * 0.26, yy, 0.3), 0.24, (0.9, 0.9, 1.5))
     bpy.context.view_layer.objects.active = o; o.select_set(True)
     for x in bpy.context.selected_objects:
         if x is not o: x.select_set(False)
@@ -90,7 +90,9 @@ def alt(x, y):
 terreno('terreno', 4000, 280, alt, M_TIERRA)
 caja('camino', (0, 40, 0.05), (8, 400, 0.12), M_POLVO)
 MON = vacio('monasterio', (150, 900, alt(150, 900) - 6))
-for k in range(8): caja('muro_m', (rnd.uniform(-40, 40), rnd.uniform(-30, 30), 0), (rnd.uniform(10, 30), rnd.uniform(8, 20), rnd.uniform(6, 22)), M_PIEDRA, rnd.uniform(0, 0.2), padre=MON)
+M_VACIO = mat('hueco', '#0c0a08', 0.9)
+for k, (dx, dy, an, fo, pl) in enumerate(((0, 0, 60, 40, 4), (-45, 10, 26, 24, 3), (40, -12, 30, 20, 2), (10, 30, 20, 18, 5))):
+    edificio(f'monasterio{k}', (dx, dy, 0), an, fo, pl, M_PIEDRA, M_VACIO, M_PIEDRA, M_PIEDRA, 4.0, 4.0, rnd=rnd, padre=MON)
 CAMIONES = [camion((-9 + (k % 3) * 1, -10 + k * 12, alt(-9, -10 + k * 12)), math.pi / 2 + rnd.uniform(-0.1, 0.1)) for k in range(5)]
 TIENDAS = [tienda((16 + (k % 3) * 7, -8 + (k // 3) * 8, alt(16, -8 + (k // 3) * 8)), rnd.uniform(-0.2, 0.2)) for k in range(6)]
 PILA = vacio('pila', (-3, 2, alt(-3, 2)))
@@ -142,13 +144,13 @@ PLANOS = {
     'portada':  dict(dur=1.0, cam=lambda k, t: (V(1.6, -4.6, 2.3), V(0, -0.3, 2.15), 40), sol_rel=150, f=1.2, contorno=6.0,
                      shift=(-0.18, 0.0) if os.environ.get('FORMATO') == 'h' else (0.0, 0.14), mano=0.0),
     'gancho':   dict(dur=6.5, cam=lambda k, t: (V(3.2, -6.5, 0.9).lerp(V(2.4, -5.0, 1.0), k), V(0, 0, 1.5), 32), sol_rel=130, f=2.8),
-    'iran':     dict(dur=6.0, cam=lambda k, t: (V(IX + 4, -9, 1.6).lerp(V(IX + 3, -7, 1.5), k), V(IX, 0.5, 0.6), 35), sol_rel=60, f=4.0),
+    'iran':     dict(dur=6.0, cam=lambda k, t: (V(IX + 4, -9, 1.6).lerp(V(IX + 3, -7, 1.5), k), V(IX, 0.5, 0.6), 35), sol_rel=60, f=2.8),
     'osezno':   dict(dur=1.0, cam=lambda k, t: (V(IX + 0.6, -1.9, 0.55), V(IX, -0.3, 0.4), 55), sol_rel=50, f=2.0),
-    'campamento': dict(dur=6.5, cam=lambda k, t: (V(14, -12, 1.7).lerp(V(12, -10, 1.7), k), V(6, 2, 1.2), 30), sol_rel=70, f=4.0),
+    'campamento': dict(dur=6.5, cam=lambda k, t: (V(14, -12, 1.7).lerp(V(12, -10, 1.7), k), V(6, 2, 1.2), 30), sol_rel=70, f=2.8),
     'barco':    dict(dur=6.5, cam=lambda k, t: (V(PX - 50, -10, 3).lerp(V(PX - 40, -6, 3), k), V(PX, 50, 8), 30), sol_rel=60),
-    'cassino':  dict(dur=7.0, cam=lambda k, t: (V(4.5, -7, 0.8).lerp(V(3, -5.5, 0.9), k), V(0, 2 + 2 * k, 1.6), 28), sol_rel=150, f=4.0),
+    'cassino':  dict(dur=7.0, cam=lambda k, t: (V(4.5, -7, 0.8).lerp(V(3, -5.5, 0.9), k), V(0, 2 + 2 * k, 1.6), 28), sol_rel=150, f=2.8),
     'camion':   dict(dur=1.0, cam=lambda k, t: (V(-4.5, -3, 1.6), V(-9, -10, 1.6), 30), sol_rel=60, f=4.0),
-    'zoo':      dict(dur=6.0, cam=lambda k, t: (V(ZX - 2, -16, 1.6).lerp(V(ZX - 1, -14, 1.6), k), V(ZX + 1, 6, 0.8), 40), sol_rel=60, f=4.0),
+    'zoo':      dict(dur=6.0, cam=lambda k, t: (V(ZX - 2, -16, 1.6).lerp(V(ZX - 1, -14, 1.6), k), V(ZX + 1, 6, 0.8), 40), sol_rel=60, f=2.8),
     'final':    dict(dur=1.0, cam=lambda k, t: (V(-3, -9, 0.6), V(0, 20, 6), 30), sol_rel=170, f=0),
 }
 def actualiza(t, k, PL):
@@ -163,4 +165,9 @@ def actualiza(t, k, PL):
     elif p in ('iran', 'osezno'): CRIA.location = (IX, 0, alt(IX, 0)); CRIA.rotation_euler.z = 0.5 + 0.2 * math.sin(t)
     elif p == 'barco': OSO_LIBRE.location = (PX + 4, 58, 7.75); OSO_LIBRE.scale = (1, 1, 1); OSO_LIBRE.rotation_euler = (0, 0, math.pi)
     elif p == 'zoo': OSO_LIBRE.location = (ZX + 1, 8, 0); OSO_LIBRE.rotation_euler = (0, 0, math.pi + 0.3 * math.sin(t * 0.5))
+# primer plano desenfocado (regla de escena)
+if PLANO in ('gancho', 'cassino'): delante(PLANOS[PLANO], 'shrub_01', dist=2.0, lado=-0.6, escala=1.0)
+if PLANO == 'campamento': delante(PLANOS[PLANO], 'Barrel_01', dist=2.4, lado=0.55)
+if PLANO == 'iran': delante(PLANOS[PLANO], 'rock_07', dist=2.5, lado=-0.5, escala=0.6)
+if PLANO == 'zoo': delante(PLANOS[PLANO], 'shrub_02', dist=2.0, lado=0.6)
 renderizar(PLANOS, actualiza)

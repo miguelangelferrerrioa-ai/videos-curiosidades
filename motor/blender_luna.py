@@ -8,6 +8,7 @@ from blender_base import *
 random.seed(1969); rnd = random.Random(96)
 SOL = cielo('plano', 9, 250, 0.0, 9.0, (1.0, 0.97, 0.92), '#000000')   # sol duro y bajo, sin atmósfera: sombras negras
 SOL.data.angle = math.radians(0.6)
+niebla(0.0, '#000000')   # en la Luna no hay aire: niebla a cero (si no, la base pone una por defecto y el cielo sale gris)
 bpy.ops.object.light_add(type='SUN'); REB = bpy.context.object; REB.rotation_euler = (math.radians(80), 0, math.radians(70)); REB.data.energy = 0.25; REB.data.color = (0.8, 0.85, 1.0)   # luz de rebote del suelo (muy débil)
 REB.data.use_shadow = False
 
@@ -72,12 +73,26 @@ for k in range(26):
     for v in b.data.vertices: v.co *= 1 + 0.12 * noise.noise(v.co * 4 + Vector((k, 0, 0)))
 # astronauta
 def astronauta(c, rz=0.0):
+    """Traje abultado con metabolas (forma orgánica de verdad), visor dorado, mochila PLSS y botas."""
     r = vacio('astronauta', c, rz)
-    cilindro('torso', (0, 0, 0.95), 0.27, 0.7, M_TRAJE, 16, r); caja('mochila', (0, 0.33, 0.9), (0.55, 0.3, 0.75), M_TRAJE, padre=r)
-    esfera('casco', (0, 0, 1.85), 0.24, M_TRAJE, 3).parent = r; esfera('visera', (0, -0.08, 1.85), 0.215, M_VISOR, 3, (1, 0.9, 1)).parent = r
+    mb = bpy.data.metaballs.new('traje'); mb.resolution = 0.05; mb.render_resolution = 0.035; mb.threshold = 0.25
+    def e(p, rad, s_=(1, 1, 1)):
+        el = mb.elements.new(); el.type = 'ELLIPSOID'; el.co = p; el.radius = rad; el.size_x, el.size_y, el.size_z = s_
+    e((0, 0, 1.15), 0.42, (0.9, 0.7, 1.2)); e((0, 0, 0.82), 0.36, (0.95, 0.75, 0.7))
     for s_ in (-1, 1):
-        cilindro('pierna', (s_ * 0.13, 0, 0.05), 0.12, 0.9, M_TRAJE, 12, r); caja('bota', (s_ * 0.13, -0.05, 0), (0.2, 0.32, 0.14), M_GRIS, padre=r)
-        b_ = cilindro('brazo', (s_ * 0.36, 0, 0.85), 0.09, 0.62, M_TRAJE, 12, r); b_.rotation_euler.x = 0.35; b_.name = f'brazo{s_}'
+        e((s_ * 0.16, 0, 0.5), 0.2, (0.9, 0.9, 1.5)); e((s_ * 0.17, 0, 0.18), 0.18, (0.9, 0.9, 1.4))
+        for j in range(9):   # brazo continuo: hombro → codo → guante (cadena de bolas solapadas)
+            u = j / 8; e((s_ * (0.26 + 0.18 * min(1, u * 2)), -0.02 - 0.18 * u, 1.36 - 0.6 * u), 0.15 - 0.04 * u)
+        e((s_ * 0.26, 0, 1.36), 0.19)
+    t = bpy.data.objects.new('traje', mb); sc.collection.objects.link(t)
+    bpy.context.view_layer.objects.active = t
+    for x in bpy.context.selected_objects: x.select_set(False)
+    t.select_set(True); bpy.ops.object.convert(target='MESH'); t = bpy.context.object
+    for v in t.data.vertices: v.co += v.normal * 0.012 * noise.noise(v.co * 14)   # arrugas de la tela
+    suave(t); t.data.materials.append(M_TRAJE); t.parent = r
+    esfera('casco', (0, 0.02, 1.72), 0.23, M_TRAJE, 3).parent = r; esfera('visera', (0, -0.07, 1.72), 0.205, M_VISOR, 3, (1, 0.92, 1)).parent = r
+    caja('mochila', (0, 0.32, 0.95), (0.55, 0.3, 0.8), M_TRAJE, padre=r); caja('mochila_t', (0, 0.32, 1.75), (0.4, 0.26, 0.12), M_GRIS, padre=r)
+    for s_ in (-1, 1): caja('bota', (s_ * 0.17, -0.04, 0), (0.22, 0.34, 0.14), M_GRIS, padre=r)
     return r
 ASTRO = astronauta((-3.5, -4.5, alt(-3.5, -4.5)), 0.6)
 RECOGE = [modelo(f'moon_rock_0{k + 1}', (-2.9 + k * 0.3, -5.2, alt(-3, -5.2) + 0.02), (0, 0, k), 0.15) for k in range(3)]
@@ -115,7 +130,7 @@ for k in range(70):
 LMZ = alt(0, 0) + 0.2
 PLANOS = {
     'gancho':  dict(dur=6.5, cam=lambda k, t: (V(9, -11, 1.3).lerp(V(7.0, -8.5, 1.0), k), V(2.5, -2.6, 0.6 + 1.5 * (1 - k)), 30), sol_rel=115, f=4.0),
-    'apolo':   dict(dur=6.5, cam=lambda k, t: (V(-26, -30, 3), V(0, 0, 3 + 12 * (1 - sm(0, 1, k))), 40), sol_rel=100),
+    'apolo':   dict(dur=6.5, cam=lambda k, t: (V(-20, -24, 1.4), V(0, 0, LMZ + 2.0 + 30 * (1 - sm(0, 6.0, t)) ** 1.6), 32), sol_rel=100, f=0),
     'despegue': dict(dur=6.0, cam=lambda k, t: (V(14, -16, 2.0), V(0, 0, 4 + 10 * sm(0.3, 1, k)), 30), sol_rel=110),
     'rocas':   dict(dur=6.5, cam=lambda k, t: (V(-1.0, -8.6, 1.2).lerp(V(-1.6, -7.8, 1.1), k), V(-3.3, -4.8, 1.0), 40), sol_rel=70, f=2.8),
     'mapa':    dict(dur=7.0, cam=lambda k, t: (GX + V(0, -260, 40), GX, 40), sol_rel=50, mano=0.0),
@@ -139,4 +154,6 @@ def actualiza(t, k, PL):
             if o.name.startswith('brazo'): o.rotation_euler.x = 0.35 + 0.5 * math.sin(t * 1.3)
         ASTRO.rotation_euler.x = 0.25 * math.sin(t * 0.9) ** 2
     ROVER.location.x = BX + 20 + 2.5 * t if p == 'base' else BX + 20
+# primer plano desenfocado: una roca lunar delante en los planos cercanos (en la Luna no hay niebla: no hay aire)
+if PLANO in ('gancho', 'bolsas', 'rocas'): delante(PLANOS[PLANO], 'moon_rock_03', dist=1.6, lado=-0.5, escala=0.25)
 renderizar(PLANOS, actualiza)

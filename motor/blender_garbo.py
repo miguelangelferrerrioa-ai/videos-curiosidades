@@ -9,13 +9,13 @@ random.seed(1944); rnd = random.Random(27)
 if PLANO == 'calais':
     hdri('misty_farm_road', 0.9, rot=1.0); niebla(0.003, '#9aa5ae')
 elif PLANO == 'barcelona':
-    hdri('cobblestone_parish_road', 0.8, rot=2.0, sol=(38, 130, 3.2, (1.0, 0.9, 0.76)))
+    hdri('cobblestone_parish_road', 0.8, rot=2.0, sol=(38, 130, 3.2, (1.0, 0.9, 0.76))); niebla(0.004, '#d8c8b0')
 elif PLANO == 'embajada':
-    hdri('cedar_bridge_sunset_1', 0.7, rot=0.5, sol=(10, 250, 2.6, (1.0, 0.72, 0.5)))
+    hdri('cedar_bridge_sunset_1', 0.7, rot=0.5, sol=(10, 250, 2.6, (1.0, 0.72, 0.5))); niebla(0.006, '#c8a888')
 elif PLANO in ('lisboa', 'telegrama'):
     hdri('petit_port', 0.35, rot=3.0, sol=(24, 92, 6.0, (1.0, 0.82, 0.6))); niebla(0.012, '#fff4e0', ancho=11)
 else:
-    hdri('old_hall', 0.06, fondo='#0b0d12', fondo_fuerza=1.0)
+    hdri('old_hall', 0.06, fondo='#0b0d12', fondo_fuerza=1.0); niebla(0.02, '#3a3026', ancho=14)
 
 M_MADERA = pbr('brown_planks_05', 1.0, tinte='#8a6440', respaldo='#5a3a22')
 M_PARED = pbr('damaged_plaster', 2.5, tinte='#b8a68a', respaldo='#6e6553')
@@ -101,7 +101,8 @@ LISBOA = vacio('lisboa', (0, 0, 0))
 for k in range(140):
     x = rnd.uniform(14, 160); y = rnd.uniform(-60, 60); z = -8 - x * 0.12
     w_, d_ = rnd.uniform(5, 10), rnd.uniform(5, 9); h_ = rnd.uniform(6, 12)
-    caja('casa_l', (x, y, z), (w_, d_, h_), M_FACH[k % 4], padre=LISBOA); tejado_dos_aguas('tej_l', (x, y, z + h_), w_, d_, 1.6, M_TEJA, padre=LISBOA)
+    pl = max(2, int(h_ // 3)); edificio('casa_l', (x, y, z), w_, d_, pl, M_FACH[k % 4], M_VIDRIO, M_BLANCO, M_FACH[(k + 1) % 4], 3.0, 2.6, rnd=rnd, padre=LISBOA)
+    tejado_dos_aguas('tej_l', (x, y, z + pl * 3.0 + 1.25), w_ + 0.6, d_ + 0.6, 1.6, M_TEJA, padre=LISBOA)
 bpy.ops.mesh.primitive_plane_add(size=2000, location=(1180, 0, -30)); TAJO = bpy.context.object; TAJO.data.materials.append(M_AGUA); TAJO.parent = LISBOA
 
 # ---------- la mesa-mapa del Canal de la Mancha (x=-300) ----------
@@ -137,16 +138,12 @@ caja('calle_bcn', (BX, 0, 0), (30, 300, 0.05), M_ADOQUIN)
 for lado in (-1, 1):
     for k in range(9):
         y = -120 + k * 30; h = rnd.choice((17, 20, 23))
-        r = vacio('edificio', (BX + lado * 18, y, 0))
-        caja('cuerpo', (0, 0, 0), (12, 26, h), M_FACH[(k + (lado > 0)) % 4], padre=r)
-        caja('cornisa', (-lado * 0.3, 0, h), (12.8, 26.4, 0.6), M_FACH[2], padre=r)
-        for p_ in range(5):
+        r = edificio('edif_bcn', (BX + lado * 18, y, 0), 12, 26, h // 3 - 1, M_FACH[(k + (lado > 0)) % 4], M_VIDRIO, M_HIERRO, M_FACH[2], 3.4, 4.2, rnd=rnd, zocalo=M_HORM)
+        for p_ in range(1, h // 3 - 1):
             for c in range(6):
-                yy = -10.5 + c * 4.2; z = 3.5 + p_ * 3.4
-                caja('vent', (-lado * 6.02, yy, z), (0.06, 1.3, 2.2), M_VIDRIO, padre=r)
-                if p_ > 0:
-                    caja('balcon', (-lado * 6.5, yy, z - 0.15), (1.0, 1.9, 0.12), M_FACH[2], padre=r)
-                    caja('baranda', (-lado * 6.95, yy, z - 0.05), (0.04, 1.9, 0.9), M_HIERRO, padre=r)
+                yy = -10.5 + c * 4.2 + 2.1; z = p_ * 3.4 + 0.45
+                caja('balcon', (-lado * 6.55, yy, z), (1.0, 1.9, 0.12), M_FACH[2], padre=r)
+                caja('baranda', (-lado * 7.0, yy, z + 0.1), (0.04, 1.9, 0.9), M_HIERRO, padre=r)
 for dx in (-0.7, 0.7): caja('via_tranvia', (BX + dx, 0, 0.05), (0.1, 300, 0.04), M_METAL)
 TRANVIA = vacio('tranvia', (BX, -40, 0.1))
 caja('caja_t', (0, 0, 0.5), (2.4, 9, 2.6), mat('tranvia', '#c9a227', 0.5), padre=TRANVIA); caja('techo_t', (0, 0, 3.1), (2.6, 9.4, 0.25), M_HIERRO, padre=TRANVIA)
@@ -160,7 +157,8 @@ for k in range(14): persona('peaton', (BX + rnd.uniform(-13, 13), rnd.uniform(-9
 
 # ---------- la embajada (x=600): la puerta que se cierra ----------
 EX = 600
-caja('fachada_e', (EX, 6, 0), (30, 4, 14), mat_ruido('piedra_e', '#bfb7a6', '#d3ccbd', 2, 0.85, 0.2))
+M_PIEDRA_E = pbr('castle_brick_07', 3, tinte='#e0d8c8', respaldo='#bfb7a6')
+edificio('embajada', (EX, 12, 0), 30, 16, 4, M_PIEDRA_E, M_VIDRIO, M_BLANCO, M_PIEDRA_E, 3.6, 3.75, m_luz=mat_luz('vent_e', '#ffcf8a', 1.5), p_luz=0.3, rnd=rnd)
 caja('escalon', (EX, 3.4, 0), (6, 1.6, 0.4), M_HORM)
 caja('marco_p', (EX, 3.95, 0.4), (3.2, 0.2, 4.4), M_BLANCO)
 PUERTA = vacio('puerta', (EX - 1.3, 3.9, 0.4))
@@ -216,13 +214,13 @@ for x in (-12, 12): modelo('street_lamp_01', (BX + x, -60, 0), (0, 0, 0), 1.0)
 # ---------- planos ----------
 PLANOS = {
     'gancho':   dict(dur=6.5, cam=lambda k, t: (V(-0.4, 0.2, 1.45).lerp(V(-0.9, 1.6, 1.6), k), V(-1.6, 3.85, 1.75), 26), mano=0.01, f=2.8),
-    'barcelona': dict(dur=6.0, cam=lambda k, t: (V(BX + 3, -90, 1.7).lerp(V(BX + 3, -70, 1.7), k), V(BX - 2, 40, 9), 26)),
-    'embajada': dict(dur=6.0, cam=lambda k, t: (V(EX - 2.2, -5, 1.6).lerp(V(EX - 1.6, -3.4, 1.6), k), V(EX, 4, 2.0), 28)),
+    'barcelona': dict(dur=6.0, cam=lambda k, t: (V(BX + 5, -64, 1.6).lerp(V(BX + 5, -56, 1.6), k), V(BX - 6, -20, 7), 28), f=2.8, sol_rel=60),
+    'embajada': dict(dur=6.0, cam=lambda k, t: (V(EX - 2.2, -5, 1.5).lerp(V(EX - 1.6, -3.4, 1.5), k), V(EX, 4, 2.2), 30), f=2.4, sol_rel=140),
     'lisboa':   dict(dur=6.5, cam=lambda k, t: (V(-1.8, -2.4, 1.7).lerp(V(-1.2, -1.6, 1.5), k), V(2.0, 0.6, 1.4), 24), mano=0.01, sol_rel=None, f=2.8),
     'telegrama': dict(dur=1.0, cam=lambda k, t: (V(0.95, -0.55, 1.15), V(0.55, 0.45, 0.85), 32), sol_rel=None, f=2.0),
-    'tablero':  dict(dur=6.5, cam=lambda k, t: (V(-2.6, 2.6, 1.9).lerp(V(-0.6, 2.7, 1.8), k), V(-1.6 + 0.6 * (k - 0.5), 3.85, 1.85), 24), mano=0.01),
-    'mapa':     dict(dur=7.0, cam=lambda k, t: (V(MX - 0.8, MY - 2.6, 2.6).lerp(V(MX + 0.2, MY - 1.6, 2.2), k), V(MX + 0.4, MY + 0.5, 0.86), 28), mano=0.01),
-    'calais':   dict(dur=6.5, cam=lambda k, t: (V(CX - 22, 12, 1.6).lerp(V(CX - 14, 16, 1.7), k), V(CX + 40, 42, 2.0), 30), sol_rel=140),
+    'tablero':  dict(dur=6.5, cam=lambda k, t: (V(-2.6, 2.6, 1.9).lerp(V(-0.6, 2.7, 1.8), k), V(-1.6 + 0.6 * (k - 0.5), 3.85, 1.85), 24), mano=0.01, f=2.8),
+    'mapa':     dict(dur=7.0, cam=lambda k, t: (V(MX - 0.8, MY - 2.6, 2.6).lerp(V(MX + 0.2, MY - 1.6, 2.2), k), V(MX + 0.4, MY + 0.5, 0.86), 28), mano=0.01, f=2.4),
+    'calais':   dict(dur=6.5, cam=lambda k, t: (V(CX - 22, 12, 1.6).lerp(V(CX - 14, 16, 1.7), k), V(CX + 40, 42, 2.0), 30), sol_rel=140, f=2.8, foco=60),
     'medallas': dict(f=2.0, dur=1.0, cam=lambda k, t: (V(-0.28, -0.42, 1.05), V(-0.0, -0.13, 0.78), 45)),
     'final':    dict(sol_rel=None, f=2.8, dur=5.0, cam=lambda k, t: (V(0.0, -0.75, 1.15).lerp(V(0.0, -0.5, 1.08), k), V(0.0, 0.3, 0.9), 30), mano=0.006),
 }
@@ -244,4 +242,8 @@ def actualiza(t, k, PL):
     FLECHA_N.scale.x = max(0.01, sm(0.3, 1.6, t)) if p == 'mapa' else 1
     for j, f in enumerate([FLECHA_C] + FLECHAS_F): f.scale.x = max(0.01, sm(2.2 + j * 0.5, 3.4 + j * 0.5, t)) if p == 'mapa' else 1
     for j, d in enumerate(DIVS): d.scale = (1, 1, max(0.01, sm(4.0 + j * 0.15, 4.4 + j * 0.15, t))) if p == 'mapa' else (1, 1, 1)
+# primer plano desenfocado en los exteriores (regla de escena: planos cerrados con algo delante)
+if PLANO == 'barcelona': delante(PLANOS[PLANO], 'street_lamp_01', dist=4.0, lado=-0.5)
+if PLANO == 'embajada': delante(PLANOS[PLANO], 'street_lamp_01', dist=2.2, lado=0.7)
+if PLANO == 'calais': delante(PLANOS[PLANO], 'concrete_road_barrier', dist=3.0, lado=-0.4, escala=1.0)
 renderizar(PLANOS, actualiza)
