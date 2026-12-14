@@ -31,7 +31,11 @@ Linux en la nube: en este PC no hace falta.
    **Fotogramas (desde 2026-12-14):** base **24 fps** y Persistent Data siempre. `renderizar` en modo `todos` clasifica cada
    plano: si es estático/descriptivo renderiza UN fotograma (Remotion lo mueve en 2D con `PlanoSync`); si tiene movimiento 3D,
    `frame_step 2` (12 reales). Forzar con `tipo='fija'|'anim'`. Después `python motor/montar_planos.py <carpeta_blender> <nombre>`
-   (interpola a 24 fps y escribe `public/<nombre>/planos.json`). Composiciones de Remotion a 24 fps. Borrador rápido y final solo tras su sí (ver memoria render-rapido). Revisar un fotograma de
+   (interpola a 24 fps y escribe `public/<nombre>/planos.json`). Composiciones de Remotion a 24 fps.
+   **Vídeos largos (modo híbrido, 2026-12-14):** `plan.json` → `"anim": [planos con movimiento 3D real]`;
+   `python motor/presupuesto.py videos/NN 500` (techo de fotogramas + estimación) → `python motor/render_hibrido.py
+   motor/blender_<escena>.py videos/NN <nombre> h2k` (fijos: Cycles 16 muestras + denoiser; animados: EEVEE; 2560x1440)
+   → Remotion a 2560x1440. Medido: fijo 2K ≈ 24 s por plano en total; animado ≈ 6,3 s por fotograma. Borrador rápido y final solo tras su sí (ver memoria render-rapido). Revisar un fotograma de
    cada escena y corregir antes de renderizar: `cd anim && node hoja.mjs <Id> ../videos/NN/pruebas 0.4 <seg1> <seg2> …` (muchos de una vez).
 5. **Música** en Colab, por el navegador de la app: `python3 motor/celdas.py videos/NN fase1` (con `timeline.json` {"total": s} para
    la duración; quitar los \r) → pegar la celda codificada en base64 dentro de `get_ipython().run_cell(...)` (escrita tal cual, el

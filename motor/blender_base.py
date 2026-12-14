@@ -24,7 +24,7 @@ def hx(h):
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-sc.render.resolution_x, sc.render.resolution_y = (1920, 1080) if os.environ.get('FORMATO') == 'h' else (1080, 1920);  # FORMATO=h: portada/vídeo largo 16:9
+sc.render.resolution_x, sc.render.resolution_y = {'h': (1920, 1080), 'h2k': (2560, 1440), 'v2k': (1440, 2560)}.get(os.environ.get('FORMATO'), (1080, 1920));  # FORMATO=h|h2k|v2k (con escala 1)  # FORMATO=h: portada/vídeo largo 16:9
 sc.render.resolution_percentage = int(round(100 * ESC)); sc.render.fps = FPS
 _eng = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items]
 sc.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in _eng else 'BLENDER_EEVEE'
@@ -423,6 +423,28 @@ def optimizar(PL, paso, muestras=7, margen=0.15, px_sombra=4.0, px_fuera=1.0, gr
     sc.frame_set(0); paso(0)
     print(f'OPTIMIZAR {PLANO}: {len(objs)} objetos -> {ocultos} ocultos, {sombra} solo sombra, {finos} sin sombra ({time.time() - t0:.1f} s)')
 
+def usar_cycles(muestras=None):
+    """Planos de UN fotograma (modo híbrido, 2026-12-14): Cycles en la RTX 2060 (OptiX), muestreo adaptativo y denoiser.
+    Misma escena, materiales y luces que en EEVEE; la niebla de volumen se calcula con paso grande para que no se dispare."""
+    sc.render.engine = 'CYCLES'; cy = sc.cycles
+    try:
+        pr = bpy.context.preferences.addons['cycles'].preferences
+        for tipo in ('OPTIX', 'CUDA'):
+            try: pr.compute_device_type = tipo; pr.get_devices(); break
+            except Exception: pass
+        for d in pr.devices: d.use = d.type != 'CPU'
+        cy.device = 'GPU'
+    except Exception as e: print('CYCLES sin GPU:', e)
+    cy.samples = muestras or int(os.environ.get('MUESTRAS', '16'))   # 16 + denoiser = 42 dB frente a 96 (no se nota), 9 s en 2K; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
+    cy.use_denoising = True
+    try: cy.denoiser = 'OPTIX'
+    except Exception: cy.denoiser = 'OPENIMAGEDENOISE'
+    cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.volume_bounces = 0
+    cy.transparent_max_bounces = 8; cy.volume_step_rate = 8.0; cy.volume_max_steps = 128
+    cy.caustics_reflective = cy.caustics_refractive = False; cy.blur_glossy = 1.0
+    try: cy.use_light_tree = True
+    except Exception: pass
+
 def clasificar(PL, paso, n=7, parallax=0.03, giro=2.0, mueve=0.02):
     """'fija' si el plano es descriptivo/estático: la cámara (sin el temblor de mano) apenas se desplaza respecto a la
     distancia al sujeto (< 3 %: no hay paralaje que un zoom 2D no imite), gira < 2° y ningún objeto visible se mueve > 2 cm.
@@ -501,19 +523,30 @@ def renderizar(PLANOS, actualiza, mano=0.05):
     os.makedirs(SALIDA, exist_ok=True); sc.render.image_settings.file_format = 'PNG'
     if QUE == 'todos':
         import json
-        tipo, motivo = clasificar(PL, paso)
+        pres = json.load(open(os.environ['PRESUPUESTO'], encoding='utf-8')).get(PLANO) if os.environ.get('PRESUPUESTO') else None
+        if pres:   # techo de fotogramas del vídeo (motor/presupuesto.py): manda sobre la clasificación automática
+            tipo, motivo = pres['tipo'], 'presupuesto'
+            if tipo == 'anim':
+                PL['paso'] = pres.get('paso', 2)
+                if pres.get('dur_anim'): sc.frame_end = max(1, int(round(pres['dur_anim'] * FPS)) - 1)
+        else: tipo, motivo = clasificar(PL, paso)
         meta = dict(plano=PLANO, tipo=tipo, motivo=motivo, dur=PL['dur'], fps=FPS)
         if tipo == 'fija':   # descriptivo/estático: UN fotograma en calidad final; Remotion le da el movimiento de cámara 2D
+            if os.environ.get('HIBRIDO', '1') == '1': usar_cycles(); meta['motor'] = 'CYCLES'
             tf = PL.get('t_fija', PL['dur'] * 0.5); f = int(round(tf * FPS)); sc.frame_set(f); paso(f)
             sc.render.filepath = os.path.join(SALIDA, 'fija.png'); bpy.ops.render.render(write_still=True); meta['fotogramas'] = 1
         else:                # movimiento 3D: 12 fotogramas reales por segundo (frame_step 2 sobre 24 fps)
             sc.frame_step = PL.get('paso', 2); sc.render.filepath = os.path.join(SALIDA, '')
             bpy.ops.render.render(animation=True); meta['fotogramas'] = len(range(sc.frame_start, sc.frame_end + 1, sc.frame_step)); meta['paso'] = sc.frame_step
+            if pres and pres.get('dur_anim'): meta['dur_anim'] = pres['dur_anim']
         json.dump(meta, open(os.path.join(SALIDA, 'plano.json'), 'w'), indent=1); print('PLANO', meta)
     else:
+        import time
+        if os.environ.get('MOTOR') == 'cycles': usar_cycles()
         for s in [float(x) for x in QUE.split(',')]:
             f = int(round(s * FPS)); sc.frame_set(f); paso(f)
-            sc.render.filepath = os.path.join(SALIDA, f'still_{s:05.1f}.png'); bpy.ops.render.render(write_still=True)
+            sc.render.filepath = os.path.join(SALIDA, f'still_{s:05.1f}.png'); t1 = time.time(); bpy.ops.render.render(write_still=True)
+            print(f'TIEMPO_FOTOGRAMA {sc.render.engine} {sc.render.resolution_x * sc.render.resolution_percentage // 100}x{sc.render.resolution_y * sc.render.resolution_percentage // 100} {time.time() - t1:.2f} s')
 
 # ---------- recursos CC0 de Poly Haven (motor/d20/ph.py los baja a ~/ph_cache) ----------
 PH = os.path.expanduser('~/ph_cache'); _MATS = {}; _MODELOS = {}

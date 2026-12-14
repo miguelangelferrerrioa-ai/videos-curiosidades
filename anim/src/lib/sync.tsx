@@ -6,16 +6,16 @@
 //   {PL.map(q => <Sequence key={q.p} from={Math.round(q.a * FPS)} durationInFrames={...}><PlanoSync q={q} carpeta="wojtek" /></Sequence>)}
 //   <Subs2L D={D} t={t} />
 import React from 'react';
-import {AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing} from 'remotion';
+import {AbsoluteFill, Freeze, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing} from 'remotion';
 
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const nz = (s: string) => s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** Inicio/fin de cada plano: 0,3 s antes de su primera palabra (igual que motor/duraciones_planos.py). */
-export const planosVoz = (D, planos: Record<string, [number, number]>, M?: Record<string, {tipo: string}>) => {
+export const planosVoz = (D, planos: Record<string, [number, number]>, M?: Record<string, {tipo: string; dur_anim?: number}>) => {
   const F = D.frases, S = (i: number) => (i === 0 ? 0 : i >= F.length ? D.total : F[i].words[0].a - 0.3);
   const n = Object.keys(planos);   // M = public/<nombre>/planos.json de motor/montar_planos.py: marca los planos fijos
-  return n.map((p, k) => ({p, a: S(planos[p][0]), b: k < n.length - 1 ? S(planos[p][1] + 1) : D.total, fija: M?.[p]?.tipo === 'fija'}));
+  return n.map((p, k) => ({p, a: S(planos[p][0]), b: k < n.length - 1 ? S(planos[p][1] + 1) : D.total, fija: M?.[p]?.tipo === 'fija', dur_anim: M?.[p]?.dur_anim}));
 };
 
 /** Plano de Blender (mp4) o imagen fija (jpg). Si dura más de `lento` s, o q.zoom, zoom suave 1 → 1.06 con easing.
@@ -28,7 +28,9 @@ export const PlanoSync: React.FC<{q: any; carpeta: string; clip?: number; lento?
   const rate = clip ? Math.min(1.25, Math.max(0.8, clip / dur)) : 1;
   return <AbsoluteFill style={{transform: `scale(${s})`}}>
     {fija ? <Img src={staticFile(`${carpeta}/${q.p}.jpg`)} style={{width, height}} />
-      : <OffthreadVideo src={staticFile(`${carpeta}/${q.p}.mp4`)} muted playbackRate={rate} style={{width, height}} />}
+      : q.dur_anim && f >= Math.floor(q.dur_anim * fps) - 1   // tramo animado acabado (techo de fotogramas): último fotograma congelado + zoom
+        ? <Freeze frame={Math.floor(q.dur_anim * fps) - 2}><OffthreadVideo src={staticFile(`${carpeta}/${q.p}.mp4`)} muted style={{width, height}} /></Freeze>
+        : <OffthreadVideo src={staticFile(`${carpeta}/${q.p}.mp4`)} muted playbackRate={q.dur_anim ? 1 : rate} style={{width, height}} />}
   </AbsoluteFill>;
 };
 
