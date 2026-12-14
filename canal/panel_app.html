@@ -182,11 +182,11 @@ function chips(){
 function vLista(){
   const L=filt();if(!L.length)return`<div class="note">${loaded?"No hay vídeos con este filtro.":"Cargando…"}</div>`;
   const k=r=>(r.yt_fecha||"")+(r.yt_hora||"");
-  const prox=L.filter(r=>r.estado!=="publicado"&&r.yt_fecha).sort((a,b)=>k(a).localeCompare(k(b)));
-  const sin=L.filter(r=>r.estado!=="publicado"&&!r.yt_fecha).sort((a,b)=>ei(b.estado)-ei(a.estado)||(a.n||0)-(b.n||0));
+  const prox=L.filter(r=>r.estado==="programado").sort((a,b)=>(k(a)||"9").localeCompare(k(b)||"9"));
+  const sin=L.filter(r=>ei(r.estado)<6).sort((a,b)=>ei(b.estado)-ei(a.estado)||(k(a)||"9").localeCompare(k(b)||"9")||(a.n||0)-(b.n||0));
   const pub=L.filter(r=>r.estado==="publicado").sort((a,b)=>k(b).localeCompare(k(a))||(b.n||0)-(a.n||0));
   const sec=(t,a)=>a.length?`<h2>${t} · ${a.length}</h2><div class="list">${a.map(card).join("")}</div>`:"";
-  return sec("Próximos por fecha",prox)+sec("Sin fecha (toca uno para ponérsela)",sin)+sec("Publicados",pub);
+  return sec("Subidos y programados",prox)+sec("En producción (aún no subidos)",sin)+sec("Publicados",pub);
 }
 function mini(r,h){return`<button class="mini ${r.estado==="publicado"?"pub":""}" data-id="${esc(r.id)}"><span class="dot" style="background:${(TIP[r.tipo]||[0,"var(--mu)"])[1]}"></span><span class="h">${esc(h||"")}</span><span class="t">${esc(r.titulo||"")}</span></button>`}
 function vSemana(){
