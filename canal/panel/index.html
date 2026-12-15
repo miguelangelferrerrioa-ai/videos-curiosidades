@@ -100,6 +100,12 @@ h2 .n{background:var(--p2);border-radius:999px;padding:0 8px;font-size:12px;colo
 .rk .bx i{display:block;height:100%;background:var(--lar);border-radius:4px}
 .ret{font-size:12px;border-radius:6px;padding:0 6px;font-variant-numeric:tabular-nums;flex:none}
 .ret.g{color:var(--ok);background:rgba(61,220,132,.12)}.ret.a{color:var(--warn);background:rgba(255,176,32,.12)}.ret.r{color:var(--bad);background:rgba(255,107,107,.12)}
+.stx{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--mu);margin-top:5px;font-variant-numeric:tabular-nums}
+.stx b{font-weight:500;color:var(--ink)}.stx .pl{font-size:10.5px;font-weight:600;letter-spacing:.04em;padding:0 5px;border-radius:4px;background:var(--p3);color:var(--mu)}
+.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sg .k b{font-size:18px}.sg .pf{font-size:12px;color:var(--mu);font-weight:600;margin-bottom:4px}
+.sg .row4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.sg .row4 div{font-size:11px;color:var(--mu);line-height:1.2}.sg .row4 div b{display:block;font-size:17px;color:var(--ink);font-weight:600}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;background:var(--ac);color:#160700;border:0;border-radius:18px;min-height:56px;padding:0 20px;font-weight:600;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;display:none}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--p);border-top:1px solid var(--ln);border-radius:20px 20px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(100%);transition:transform .22s ease;padding:8px 16px calc(20px + env(safe-area-inset-bottom))}
@@ -183,7 +189,7 @@ const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
 const fdate=s=>{if(!s)return"";const d=parse(s);return d.getDate()+" "+MES[d.getMonth()]};
 const ei=e=>Math.max(0,EST.findIndex(x=>x[0]===e));
 const monday=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
-const fmt=n=>n==null||n===""?"—":Number(n).toLocaleString("es-ES");
+const fmt=n=>n==null||n===""?"—":String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g,".");
 
 let db=null,rows=[],loaded=false,TX={};
 const st={view:"hoy",tipo:"todos",ocultar:false,wk:monday(new Date()),mon:new Date(new Date().getFullYear(),new Date().getMonth(),1),sel:today};
@@ -199,8 +205,15 @@ const tipoTxt=r=>{const t=TIP[r.tipo]||["Otro","var(--mu)"];let s=t[0];if(r.tipo
 const badge=s=>`<span class="badge ${s==="publicado"?"pu":s==="programado"?"pr":s==="listo"?"li":""}">${esc(EST[ei(s)][1])}</span>`;
 const prog=r=>{const i=ei(r.estado);const c=r.estado==="publicado"?"pu":r.estado==="programado"?"pr":"";return`<div class="prog ${c}">${EST.map((_,j)=>`<s class="${j<=i?"on":""}"></s>`).join("")}</div>`};
 const whenBox=r=>{if(!r.yt_fecha)return`<span class="when">sin<br>fecha</span>`;const d=parse(r.yt_fecha);const dd=r.yt_fecha===today?"hoy":r.yt_fecha===addD(today,1)?"mañana":DS[(d.getDay()+6)%7];return`<span class="when"><b>${d.getDate()}</b>${dd} ${MES[d.getMonth()]}<br>${esc(r.yt_hora||"")}</span>`};
+const has=v=>v!=null&&v!=="";
+const stx=r=>{const yt=has(r.m_vistas)||has(r.yt_likes)||has(r.yt_coms),tt=has(r.tt_vistas)||has(r.tt_likes)||has(r.tt_coms);if(!yt&&!tt)return"";
+  const g=(v,l)=>has(v)?`<span><b>${fmt(v)}</b> ${l}</span>`:"";
+  return`<div class="stx">${yt?`<span class="pl">YT</span>${g(r.m_vistas,"vistas")}${g(r.yt_likes,"♥")}${g(r.yt_coms,"💬")}`:""}${tt?`<span class="pl">TT</span>${g(r.tt_vistas,"vistas")}${g(r.tt_likes,"♥")}${g(r.tt_coms,"💬")}`:""}</div>`};
+const statBox=r=>{const b=(t,v,l,c)=>`<div class="k"><div class="pf">${t}</div><div class="row4"><div><b>${fmt(v)}</b>vistas</div><div><b>${fmt(l)}</b>me gusta</div><div><b>${fmt(c)}</b>comentarios</div></div></div>`;
+  if(!(has(r.m_vistas)||has(r.tt_vistas)||has(r.yt_likes)||has(r.tt_likes)))return"";
+  return`<div class="sec"><b>Resultados${r.m_fecha?" · "+fdate(r.m_fecha):""}${has(r.m_ret)?" · se quedan a ver el "+String(r.m_ret).replace(".",",")+" %":""}</b><div class="sg">${b("YouTube",r.m_vistas,r.yt_likes,r.yt_coms)}${b("TikTok",r.tt_vistas,r.tt_likes,r.tt_coms)}</div></div>`};
 const card=(r,act)=>{const [tt,tc]=tipoTxt(r);const s=r.estado||"idea";
-  return`<div class="card ${s==="publicado"?"pub":""}" role="button" tabindex="0" data-id="${esc(r.id)}">${thumb(r)}<div><div class="ti">${esc(r.titulo||"Sin título")}</div><div class="meta"><span><i class="dot" style="background:${tc}"></i>${esc(tt)}</span>${badge(s)}</div>${prog(r)}</div>${act&&ei(s)<6?`<button class="act" data-up="${esc(r.id)}">Ya subido</button>`:whenBox(r)}</div>`};
+  return`<div class="card ${s==="publicado"?"pub":""}" role="button" tabindex="0" data-id="${esc(r.id)}">${thumb(r)}<div><div class="ti">${esc(r.titulo||"Sin título")}</div><div class="meta"><span><i class="dot" style="background:${tc}"></i>${esc(tt)}</span>${badge(s)}</div>${s==="publicado"&&stx(r)?stx(r):prog(r)}</div>${act&&ei(s)<6?`<button class="act" data-up="${esc(r.id)}">Ya subido</button>`:whenBox(r)}</div>`};
 const mini=(r,h)=>{const pd=ei(r.estado)<6;return`<button class="mini ${r.estado==="publicado"?"pub":""} ${pd?"pend":""}" data-id="${esc(r.id)}">${thumb(r)}<span class="h">${esc(h||"")}</span><span class="t">${esc(r.titulo||"")}</span>${pd?`<span class="sb">sin subir</span>`:""}</button>`};
 
 function kpis(){
@@ -265,18 +278,20 @@ function vCal(){
   return h;
 }
 function vMet(){
-  const M=rows.filter(r=>r.m_vistas!=null&&r.m_vistas!=="");
+  const M=rows.filter(r=>has(r.m_vistas)||has(r.tt_vistas));
   if(!M.length)return`<div class="note">Aún no hay métricas guardadas.</div>`;
-  const tot=M.reduce((a,r)=>a+Number(r.m_vistas||0),0);
-  const R=M.filter(r=>r.m_ret!=null&&r.m_ret!=="");const rm=R.length?R.reduce((a,r)=>a+Number(r.m_ret),0)/R.length:null;
-  const subs=M.reduce((a,r)=>a+Number(r.m_subs||0),0);
-  const mx=Math.max(...M.map(r=>Number(r.m_vistas||0)),1);
+  const sum=k=>M.reduce((a,r)=>a+Number(r[k]||0),0);
+  const R=M.filter(r=>has(r.m_ret));const rm=R.length?R.reduce((a,r)=>a+Number(r.m_ret),0)/R.length:null;
+  const tot=r=>Number(r.m_vistas||0)+Number(r.tt_vistas||0);
+  const mx=Math.max(...M.map(tot),1);
   const last=M.map(r=>r.m_fecha||"").sort().pop();
   const rc=v=>v>=60?"g":v>=50?"a":"r";
-  let h=`<div class="mt"><div class="k"><b>${fmt(tot)}</b><span>Vistas (YouTube)</span></div><div class="k"><b>${rm==null?"—":rm.toFixed(1).replace(".",",")+" %"}</b><span>Se quedan a ver (media)</span></div><div class="k"><b>+${fmt(subs)}</b><span>Suscriptores</span></div></div>`;
-  h+=`<h2>Ranking por vistas <span class="n">${M.length}</span></h2>`;
-  h+=M.sort((a,b)=>Number(b.m_vistas)-Number(a.m_vistas)).map((r,i)=>`<div class="rk" role="button" data-id="${esc(r.id)}"><span class="pos">${i+1}</span><div class="nm"><span>${esc(r.titulo)}</span><span>${fmt(r.m_vistas)} ${r.m_ret!=null&&r.m_ret!==""?`<span class="ret ${rc(Number(r.m_ret))}">${String(r.m_ret).replace(".",",")} %</span>`:""}</span></div><div class="bx"><i style="width:${(Number(r.m_vistas)/mx*100).toFixed(1)}%"></i></div></div>`).join("");
-  h+=`<div class="small">«Se quedan a ver»: verde desde 60 %, que es cuando YouTube empieza a enseñarlo a más gente. Datos del ${fdate(last)}.</div>`;
+  const box=(t,v,l,c)=>`<div class="k"><div class="pf">${t}</div><div class="row4"><div><b>${fmt(v)}</b>vistas</div><div><b>${fmt(l)}</b>me gusta</div><div><b>${fmt(c)}</b>comentarios</div></div></div>`;
+  let h=`<div class="sg" style="margin-top:12px">${box("YouTube",sum("m_vistas"),sum("yt_likes"),sum("yt_coms"))}${box("TikTok",sum("tt_vistas"),sum("tt_likes"),sum("tt_coms"))}</div>`;
+  if(rm!=null)h+=`<div class="small">Media de «se quedan a ver» en YouTube: <b style="color:var(--ink)">${rm.toFixed(1).replace(".",",")} %</b> (verde desde 60 %, cuando YouTube empieza a enseñarlo a más gente).</div>`;
+  h+=`<h2>Ranking por vistas totales <span class="n">${M.length}</span></h2>`;
+  h+=M.sort((a,b)=>tot(b)-tot(a)).map((r,i)=>`<div class="rk" role="button" data-id="${esc(r.id)}"><span class="pos">${i+1}</span><div class="nm"><span>${esc(r.titulo)}</span><span>${fmt(tot(r))} ${has(r.m_ret)?`<span class="ret ${rc(Number(r.m_ret))}">${String(r.m_ret).replace(".",",")} %</span>`:""}</span></div><div class="bx"><i style="width:${(tot(r)/mx*100).toFixed(1)}%"></i></div><div style="grid-column:2">${stx(r)}</div></div>`).join("");
+  h+=`<div class="small">Datos de YouTube Studio y TikTok Studio${last?" del "+fdate(last):""}. Se actualizan solos.</div>`;
   return h;
 }
 function render(){
@@ -320,7 +335,7 @@ function openSheet(r,isNew){
   $("shin").innerHTML=`<div class="grab"></div>
 <div class="shh">${isNew?"":thumb(cur)}<div><h3 id="shT">${isNew?"Nuevo vídeo":esc(cur.titulo||"")}</h3>${isNew?"":`<div class="meta"><span><i class="dot" style="background:${tc}"></i>${esc(tt)}</span>${badge(s)}${cur.yt_fecha?`<span>${fdate(cur.yt_fecha)} ${esc(cur.yt_hora||"")}</span>`:""}</div>`}${lk?`<div class="links">${lk}</div>`:""}</div></div>
 ${quick}
-${isNew?"":copyRows(cur)}
+${isNew?"":statBox(cur)}${isNew?"":copyRows(cur)}
 <div class="sec"><b>Planificar</b>
 <input type="hidden" id="f-tp" value="${esc(cur.tipo||"curiosidad")}">
 <label>Tipo</label><div class="chips wrapc" id="tipos"></div>

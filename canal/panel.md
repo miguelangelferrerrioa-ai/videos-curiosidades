@@ -70,3 +70,5 @@ escena y sus 7 cortes como idea con título provisional. Demos y pruebas (13, 14
   Cortes de un largo: salen de `publicar_shorts.md` (`## N · …`) y `shorts_entregar/NN_*_portada.jpg` → clave `<nº>-cN`.
 - Métricas por vídeo (pestaña «Métricas»): campos `m_vistas`, `m_ret` (% que se queda a ver), `m_subs`, `m_fecha` (AAAA-MM-DD).
   El chat jefe los rellena con db_write cuando revisa YouTube Studio.
+- Estadísticas por plataforma (las rellena la revisión horaria desde los Studios): `m_vistas`, `yt_likes`, `yt_coms` (YouTube) y
+  `tt_vistas`, `tt_likes`, `tt_coms` (TikTok). **Nunca abrir páginas de vídeo para leerlas: suenan en los cascos del dueño.**
