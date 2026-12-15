@@ -37,3 +37,10 @@ Revisión 2026-12-10 (vídeo 26, Parte 2, 62 s, a las ~11 h): YT 1.118 vistas y 
   3. **Shorts de 40–50 s**, con un giro o una revelación cada 5–7 s. Quitar las frases de relleno.
   4. **Nombre propio que se busca** (lugar, caso, persona) en el título, en la primera línea de la descripción y en un hashtag, porque la búsqueda trae la mitad de TikTok.
   5. Series: el A/B funciona (6 votos en la Parte 1 de YouTube). Mantenerlo y fijar el comentario con la pregunta.
+
+## Edición de los grandes canales de curiosidades (medido el 2026-12-15 en XpressTV, Supercurioso, Memorias de Pez, CdeCiencia)
+- Ninguno lleva subtítulos palabra a palabra en el vídeo largo: solo **palabras clave grandes** (Supercurioso), **rótulos con el nombre** de persona o lugar (XpressTV) y **cifras dibujadas en grande con comparaciones** (Memorias de Pez).
+- Duración de los planos medida: mediana de **4,3 s** (CdeCiencia) y **5,4 s** (XpressTV); ningún plano pasa de unos 10 s. Imágenes a pantalla completa con zoom lento.
+- **Número del dato fijo en una esquina** (Memorias de Pez); cada dato dura entre 8 y 25 s y se pasa al siguiente sin intro.
+- CdeCiencia abre en frío con una afirmación provocadora, deja bucles abiertos hablados («luego hablamos de…, ahí la cosa se pone interesantísima») y mete comentarios irónicos («pobres»).
+- Dross: solo para vídeos de curiosidades aterradoras.

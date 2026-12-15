@@ -14,14 +14,13 @@ const img = (s: string) => staticFile('datos20/' + s);
 const Plano: React.FC<{s: any; t: number}> = ({s, t}) => {
   const u = t - s.t; if (u < 0 || u >= s.d) return null;
   if (s.k === 'esc') return <AbsoluteFill style={{transform: `scale(${interpolate(u, [0, s.d], s.z, cl)})`, transformOrigin: s.o}}><Img src={img(s.src)} style={{width: 1920, height: 1080}} /></AbsoluteFill>;
-  if (s.k === 'foto') {
-    const e = interpolate(u, [0, 0.35], [0, 1], {...cl, easing: BACK});
+  if (s.k === 'foto') {   // foto a pantalla completa (fondo desenfocado + imagen entera) con zoom lento y etiqueta tipo píldora
+    const e = interpolate(u, [0, 0.4], [0, 1], {...cl, easing: OUT});
     return <AbsoluteFill style={{background: '#000'}}>
-      <AbsoluteFill style={{filter: 'blur(30px) brightness(0.45)', transform: 'scale(1.2)'}}><Img src={img(s.src)} style={{width: 1920, height: 1080, objectFit: 'cover'}} /></AbsoluteFill>
-      <div style={{position: 'absolute', left: 960, top: 520, transform: `translate(-50%,-50%) scale(${0.85 + 0.15 * e + u * 0.02}) rotate(${-3 + 2 * e}deg)`, background: '#f4f1ea', padding: '18px 18px 70px', boxShadow: '0 30px 80px rgba(0,0,0,0.7)'}}>
-        <Img src={img(s.src)} style={{height: 720, maxWidth: 1300, objectFit: 'contain', display: 'block'}} />
-        <div style={{position: 'absolute', left: 24, bottom: 18, fontFamily: SANS, fontWeight: 800, fontSize: 34, color: '#111'}}>{s.pie}</div>
-      </div></AbsoluteFill>;
+      <AbsoluteFill style={{filter: 'blur(40px) brightness(0.5)', transform: 'scale(1.25)'}}><Img src={img(s.src)} style={{width: 1920, height: 1080, objectFit: 'cover'}} /></AbsoluteFill>
+      <AbsoluteFill style={{transform: `scale(${1.02 + u * 0.025})`}}><Img src={img(s.src)} style={{width: 1920, height: 1080, objectFit: 'contain'}} /></AbsoluteFill>
+      <div style={{position: 'absolute', left: 90, bottom: 90, transform: `translateX(${(1 - e) * -40}px)`, opacity: e, background: AMAR, color: '#111', fontFamily: SANS, fontWeight: 800, fontSize: 36, padding: '10px 26px 6px', borderRadius: 40, letterSpacing: 1}}>{s.pie}</div>
+    </AbsoluteFill>;
   }
   if (s.k === 'mapa') return <AbsoluteFill style={{background: '#0b1626'}}><Globo t={u} d={s.d + 0.5} lon={s.lon} lat={s.lat} nombre={s.nombre} /></AbsoluteFill>;
   if (s.k === 'comp') return <AbsoluteFill style={{background: '#000'}}><Comparativa t={u} d={s.d} a={s.a} b={s.b} /></AbsoluteFill>;
@@ -44,6 +43,31 @@ const Subs: React.FC<{t: number}> = ({t}) => {
   return <div style={{position: 'absolute', left: 0, right: 0, bottom: 90, textAlign: 'center'}}>
     {g.map((w, k) => <span key={k} style={{fontFamily: SANS, fontWeight: 800, fontSize: 64, marginLeft: k ? 18 : 0, color: t >= w.a - 0.04 && t < w.b + 0.05 ? AMAR : '#fff', opacity: t >= w.a - 0.04 ? 1 : 0.35,
       textShadow: '0 5px 0 rgba(0,0,0,0.6), 0 0 26px rgba(0,0,0,0.8)', textTransform: 'uppercase'}}>{w.w.replace(/[,:;…]|\.$/g, '')}</span>)}
+  </div>;
+};
+
+const Pop: React.FC<{x: any; t: number}> = ({x, t}) => {   // palabra clave grande (estilo Supercurioso): blanco + clave en amarillo
+  const u = t - x.t; if (u < 0 || u > 2.4) return null;
+  const e = interpolate(u, [0, 0.22], [0, 1], {...cl, easing: BACK}), o = interpolate(u, [2.1, 2.4], [1, 0], cl);
+  return <div style={{position: 'absolute', left: 0, right: 0, bottom: 150, textAlign: 'center', opacity: o, transform: `scale(${0.7 + 0.3 * e})`, fontFamily: SANS, fontWeight: 800, lineHeight: 1, textShadow: '0 6px 0 rgba(0,0,0,0.55), 0 0 40px rgba(0,0,0,0.85)'}}>
+    <div style={{fontSize: 70, color: '#fff'}}>{x.l1}</div>
+    <div style={{fontSize: 120, color: AMAR, letterSpacing: -1, opacity: interpolate(u, [0.25, 0.4], [0, 1], cl)}}>{x.cl}</div>
+  </div>;
+};
+
+const Etiqueta: React.FC<{x: any; t: number}> = ({x, t}) => {   // rótulo de persona/lugar (estilo XpressTV)
+  const u = t - x.t; if (u < 0 || u > 3.2) return null;
+  const e = interpolate(u, [0, 0.3], [0, 1], {...cl, easing: OUT}), o = interpolate(u, [2.9, 3.2], [1, 0], cl);
+  return <div style={{position: 'absolute', left: 90, top: 140, opacity: o, clipPath: `inset(0 ${(1 - e) * 100}% 0 0)`, background: '#fff', color: '#111', fontFamily: SANS, fontWeight: 800, fontSize: 40, padding: '12px 28px 8px', borderLeft: '14px solid ' + AMAR}}>{x.txt}</div>;
+};
+
+const Badge: React.FC<{x: any; t: number}> = ({x, t}) => {   // número del invento: entra grande en el centro y se queda en la esquina (estilo Memorias de Pez)
+  const u = t - x.t; if (u < -0.6 || u > x.d) return null;
+  const k = interpolate(u, [-0.6, -0.4, 0.5, 0.9], [0, 1, 1, 0], {...cl, easing: OUT}), o = interpolate(u, [x.d - 0.3, x.d], [1, 0], cl);
+  const S = 0.32 + 0.68 * k;
+  return <div style={{position: 'absolute', left: 60 + (960 - 60 - 170) * k, top: 40 + (330 - 40) * k, transform: `scale(${S})`, transformOrigin: '0 0', opacity: o * interpolate(u, [-0.6, -0.45], [0, 1], cl)}}>
+    <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 300, color: AMAR, lineHeight: 0.9, textShadow: '0 10px 40px rgba(0,0,0,0.8)'}}>#{x.n}</div>
+    <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 52, color: '#fff', opacity: k, whiteSpace: 'nowrap', textShadow: sombra, marginLeft: -300}}>{x.tema}</div>
   </div>;
 };
 
@@ -99,7 +123,9 @@ export const Prueba35: React.FC = () => {
     {P.cifras.map((c, k) => <Cifra key={k} c={c} t={t} />)}
     {P.textos.map((x, k) => <Texto key={k} x={x} t={t} />)}
     {P.notas.map((n, k) => <Nota key={k} n={n} t={t} />)}
-    <Subs t={t} />
+    {P.pops.map((x, k) => <Pop key={k} x={x} t={t} />)}
+    {P.etiquetas.map((x, k) => <Etiqueta key={k} x={x} t={t} />)}
+    {P.badges.map((x, k) => <Badge key={k} x={x} t={t} />)}
     {P.cartas.map((c, k) => <Carta key={k} c={c} t={t} />)}
     {/* voz */}
     {P.clips.map((c, k) => <Sequence key={'v' + k} from={Math.round(c.t * FPS)} durationInFrames={Math.round(c.d * FPS)}>

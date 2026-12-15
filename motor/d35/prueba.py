@@ -8,11 +8,11 @@ T = json.load(open('anim/src/datos35.json', encoding='utf-8'))
 PART = {p['id']: p for p in T['partes']}
 nz = lambda w: re.sub(r'[^\wñáéíóú-]', '', w.lower())
 
-out = {'clips': [], 'shots': [], 'words': [], 'notas': [], 'textos': [], 'cartas': [], 'cifras': [], 'musica': [], 'sfx': [], 'silencios': []}
+out = {'clips': [], 'shots': [], 'words': [], 'notas': [], 'textos': [], 'cartas': [], 'cifras': [], 'musica': [], 'sfx': [], 'silencios': [], 'pops': [], 'etiquetas': [], 'badges': []}
 t = 0.0
 def sfx(at, n, v=0.5): out['sfx'].append({'t': round(at, 3), 'n': n, 'v': v})
 
-def voz(pid, g0, g1, gap_antes=(), pool=(), anclas=(), notas=(), textos=(), cifras=(), mus=None):
+def voz(pid, g0, g1, gap_antes=(), pool=(), anclas=(), notas=(), textos=(), cifras=(), mus=None, pops=(), etiquetas=(), badge=None):
     """Coloca la voz de la parte pid entre g0 y g1 (tiempo del largo) a partir de t, con huecos de silencio antes de
     las palabras de gap_antes; reparte planos del pool cada ~3 s; anclas = [(palabra, plano)] fijan un plano a una palabra."""
     global t
@@ -44,7 +44,7 @@ def voz(pid, g0, g1, gap_antes=(), pool=(), anclas=(), notas=(), textos=(), cifr
         a, b = bordes[i], bordes[i + 1]
         if i > 0:   # empieza con el plano anclado (dura hasta 3,4 s y luego sigue el pool)
             sh = fijos[i - 1][1]; d = min(b - a, sh.get('dur', 3.4)); out['shots'].append({**sh, 't': round(a, 3), 'd': round(d, 3)}); a += d
-        n = max(1, round((b - a) / 3.0)) if b - a > 0.6 else 0
+        n = max(1, round((b - a) / 4.2)) if b - a > 0.6 else 0
         for j in range(n):
             x = a + (b - a) * j / n; d = (b - a) / n
             out['shots'].append({**pool[k % len(pool)], 't': round(x, 3), 'd': round(d, 3)}); k += 1
@@ -54,6 +54,11 @@ def voz(pid, g0, g1, gap_antes=(), pool=(), anclas=(), notas=(), textos=(), cifr
         at = M(busca(pal)['a']); out['textos'].append({'t': round(at, 3), 'd': d, 'txt': txt}); sfx(at - 0.05, 'px_impact1', 0.5); sfx(at, 'px_subdrop', 0.35)
     for pal, txt, sub in cifras:
         at = M(busca(pal)['a']); out['cifras'].append({'t': round(at - 0.1, 3), 'txt': txt, 'sub': sub}); sfx(at - 0.12, 'boom-hit-soft', 0.45)
+    for pal, l1, cl in pops:
+        at = M(busca(pal)['a']); out['pops'].append({'t': round(at - 0.05, 3), 'l1': l1, 'cl': cl}); sfx(at - 0.08, 'px_whoosh2', 0.25)
+    for pal, txt in etiquetas:
+        at = M(busca(pal)['a']); out['etiquetas'].append({'t': round(at, 3), 'txt': txt}); sfx(at, 'px_clic', 0.3)
+    if badge: out['badges'].append({'t': round(seg0, 3), 'd': round(seg1 - seg0, 3), 'n': badge})
     if mus: out['musica'].append({'t': round(seg0, 3), 'd': round(seg1 - seg0, 3), **mus})
     for s in out['shots']:
         if s['t'] >= seg0 - 0.01 and s.get('k') == 'foto' and s['t'] < seg1: sfx(s['t'], 'px_camara', 0.25)
@@ -70,40 +75,44 @@ F = lambda src, pie: {'k': 'foto', 'src': src, 'pie': pie}
 voz('1', 549.85, 563.6, gap_antes={'no'},
     pool=[E('01', 'a', '50% 45%', (1.0, 1.15)), E('01', 'b', '40% 60%', (1.35, 1.2)), F('v35/01_1.jpg', 'LA ANTENA DE HOLMDEL'), E('01', 'a', '75% 30%', (1.6, 1.35)), E('01', 'b', '50% 50%', (1.05, 1.2))],
     anclas=[('era', E('01', 'b', '50% 40%', (1.0, 1.25)) | {'dur': 4.0})],
-    notas=[('dejan', '(Y LO DEJAN TODO PERDIDO)')], textos=[('eco', 'EL ECO DEL BIG BANG', 3.5)],
+    notas=[('dejan', '(Y LO DEJAN TODO PERDIDO)')], pops=[('zumbido', 'Y EL ZUMBIDO…', 'SIGUE')], textos=[('eco', 'EL ECO DEL BIG BANG', 3.5)],
     mus={'n': 'dark_doc', 'from': 40, 'v': 0.07})
 sfx(t - 0.4, 'px_riser', 0.3)
-carta('titulo', 3.4, l1='16 INVENTOS', l2='POR ERROR', loop='¿CÓMO LLEGARON AHÍ? LO VERÁS EN EL Nº1')
+carta('titulo', 2.4, l1='16 INVENTOS', l2='POR ERROR', loop='¿CÓMO LLEGARON AHÍ? LO VERÁS EN EL Nº1')
 sfx(out['cartas'][-1]['t'], 'px_braam', 0.5); sfx(out['cartas'][-1]['t'] + 1.6, 'px_whoosh1', 0.4)
 # 2 · el gancho del guion
 voz('gancho', 0.0, 21.75,
     pool=[E('05', 'a', '50% 50%', (1.0, 1.12)), E('05', 'b', '30% 60%', (1.3, 1.15)), E('12', 'a', '50% 40%', (1.05, 1.2)), E('12', 'b', '60% 50%', (1.3, 1.15)),
           E('01', 'a', '50% 50%', (1.0, 1.1)), F('v35/01_1.jpg', 'LA ANTENA DE HOLMDEL'), E('01', 'b', '40% 40%', (1.4, 1.2))],
-    notas=[('caca', '(SÍ, CACA DE PALOMA)')], mus={'n': 'suspense_doc', 'from': 0, 'v': 0.07})
+    notas=[('caca', '(SÍ, CACA DE PALOMA)')], pops=[('chocolatina', 'UNA CHOCOLATINA', 'DERRETIDA'), ('manos', 'SIN LAVARSE', 'LAS MANOS'), ('error', 'CAMBIARON EL MUNDO', 'POR ERROR')], mus={'n': 'suspense_doc', 'from': 0, 'v': 0.07})
 # 3 · tres inventos, de menos a más, cada uno con su música, mapa, fotos, escala y minigancho
 DAT = [
   ('16', 'EL MUELLE QUE BAJABA ESCALERAS', 'slinky', {'n': 'detective_doc', 'from': 8, 'v': 0.08},
    [E('16', 'a', '50% 50%', (1.0, 1.12)), E('16', 'a', '35% 60%', (1.45, 1.25)), E('16', 'b', '50% 50%', (1.05, 1.2)), F('v35/16_0.jpg', 'EL SLINKY'), E('16', 'b', '65% 55%', (1.5, 1.3)), E('16', 'a', '70% 40%', (1.3, 1.15))],
    [('filadelfia', {'k': 'mapa', 'lon': -75.16, 'lat': 39.95, 'nombre': 'FILADELFIA', 'dur': 2.8}), ('slinky', F('v35/16_1.jpg', 'SLINKY') | {'dur': 3.0}), ('vendieron', {'k': 'escala', 'n': 400, 'txt': '400 VENDIDOS', 'sub': 'EN 90 MINUTOS', 'dur': 3.6})],
    [('baja', 'BAJA LAS ESCALERAS MEJOR QUE YO')], [('slinky', 'SLINKY', 2.6)], [('1943', '1943', 'FILADELFIA')],
-   'Y EL SIGUIENTE EMPEZÓ CON UN DESAYUNO OLVIDADO…'),
+   'Y EL SIGUIENTE EMPEZÓ CON UN DESAYUNO OLVIDADO…',
+   [('muelle', 'UN MUELLE PARA', 'BARCOS'), ('escal', 'BAJA', 'ESCALÓN A ESCALÓN')], [('richard', 'RICHARD JAMES · INGENIERO NAVAL'), ('betty', 'BETTY JAMES')]),
   ('15', 'LOS COPOS QUE SALIERON DE UN DESCUIDO', 'corn', {'n': 'science_doc', 'from': 20, 'v': 0.08},
    [E('15', 'a', '50% 50%', (1.0, 1.12)), F('v35/15_1.jpg', 'EL BALNEARIO DE BATTLE CREEK'), E('15', 'b', '40% 50%', (1.2, 1.05)), E('15', 'a', '30% 60%', (1.5, 1.3)), E('15', 'b', '60% 40%', (1.45, 1.25)), F('v35/15_0.jpg', 'EL EDIFICIO, HOY')],
    [('battle', {'k': 'mapa', 'lon': -85.18, 'lat': 42.32, 'nombre': 'BATTLE CREEK', 'dur': 2.8}), ('corn', E('15', 'b', '50% 50%', (1.0, 1.2)) | {'dur': 3.0})],
    [('tirarlo', 'REGLA DE LOS 5 SEGUNDOS, VERSIÓN SIGLO XIX')], [('corn', 'CORN FLAKES', 2.6)], [],
-   'PERO LO MÁS RARO ESTÁ POR LLEGAR (Y EL Nº1 TAMBIÉN)'),
+   'PERO LO MÁS RARO ESTÁ POR LLEGAR (Y EL Nº1 TAMBIÉN)',
+   [('trigo', 'TRIGO COCIDO', 'OLVIDADO'), ('copos', 'EN VEZ DE MASA…', 'COPOS')], [('hermanos', 'HERMANOS KELLOGG')]),
   ('14', 'EL LIMPIADOR QUE ACABÓ EN JUGUETE', 'play-doh', {'n': 'cinematic_doc', 'from': 30, 'v': 0.08},
-   [E('14', 'a', '50% 50%', (1.0, 1.12)), E('14', 'a', '70% 40%', (1.4, 1.2)), E('14', 'b', '50% 50%', (1.05, 1.18)), F('v35/14_1.jpg', 'UN BOTE DE PLAY-DOH'), E('14', 'b', '35% 60%', (1.5, 1.3))],
+   [E('14', 'a', '50% 50%', (1.0, 1.12)), E('14', 'a', '70% 40%', (1.4, 1.2)), E('14', 'b', '50% 50%', (1.05, 1.18)), E('14', 'b', '35% 60%', (1.5, 1.3))],
    [('cincinnati', {'k': 'mapa', 'lon': -84.51, 'lat': 39.10, 'nombre': 'CINCINNATI', 'dur': 2.8}),
-    ('play-doh', {'k': 'comp', 'a': {'src': 'v35/esc/14_a_h.jpg', 'tit': 'ANTES', 'val': 'LIMPIAPAPEL'}, 'b': {'src': 'v35/14_0.jpg', 'tit': 'DESPUÉS', 'val': 'PLAY-DOH'}, 'dur': 4.0})],
+    ('1956', F('v35/14_1.jpg', 'UN BOTE DE PLAY-DOH') | {'dur': 2.6}), ('play-doh', {'k': 'comp', 'a': {'src': 'v35/esc/14_a_h.jpg', 'tit': 'ANTES', 'val': 'LIMPIAPAPEL'}, 'b': {'src': 'v35/14_0.jpg', 'tit': 'DESPUÉS', 'val': 'PLAY-DOH'}, 'dur': 4.0})],
    [('modelar', 'NIÑOS 1 · QUÍMICOS 0')], [], [('1956', '1956', 'SALE A LA VENTA')],
-   'CONTINUARÁ… QUEDAN 13 INVENTOS'),
+   'CONTINUARÁ… QUEDAN 13 INVENTOS',
+   [('holl', 'LIMPIABA', 'HOLLÍN'), ('hunden', 'LAS VENTAS', 'SE HUNDEN')], [('kutol', 'KUTOL · FÁBRICA DE LIMPIADORES'), ('kay', 'KAY ZUFALL · MAESTRA')]),
 ]
-for pid, tema, gap, mus, pool, anclas, notas, textos, cifras, mini in DAT:
+for pid, tema, gap, mus, pool, anclas, notas, textos, cifras, mini, pops, etiq in DAT:
     p = PART[pid]
-    carta('cort', 1.3, n=int(pid), tema=tema); sfx(out['cartas'][-1]['t'] - 0.1, 'px_whoosh1', 0.5); sfx(out['cartas'][-1]['t'] + 0.25, 'px_impact1', 0.35)
-    voz(pid, p['words'][0]['a'] - 0.1, p['words'][-1]['b'] + 0.3, gap_antes={gap}, pool=pool, anclas=anclas, notas=notas, textos=textos, cifras=cifras, mus=mus)
-    carta('mini', 2.2, txt=mini); sfx(out['cartas'][-1]['t'], 'px_glitch', 0.35)
+    sfx(t - 0.1, 'px_whoosh1', 0.45); sfx(t + 0.2, 'px_impact1', 0.35)
+    voz(pid, p['words'][0]['a'] - 0.1, p['words'][-1]['b'] + 0.3, gap_antes={gap}, pool=pool, anclas=anclas, notas=notas, textos=textos, cifras=cifras, mus=mus, pops=pops, etiquetas=etiq, badge=int(pid))
+    out['badges'][-1]['tema'] = tema
+    carta('mini', 1.8, txt=mini); sfx(out['cartas'][-1]['t'], 'px_glitch', 0.35)
 out['total'] = round(t + 0.3, 2)
 json.dump(out, open('anim/src/prueba35.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 
