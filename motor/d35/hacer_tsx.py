@@ -1,6 +1,28 @@
 # Genera anim/src/Inventos35.tsx a partir de Datos20.tsx (mismo montaje del vídeo 34) con el contenido del vídeo 35.
 import re
 s = open('anim/src/Datos20.tsx', encoding='utf-8').read()
+MODO = r'''const E = (id: string, s: string) => `v35/esc/${id}_${s}_h.jpg`;
+// ambiente de fondo de cada invento (archivos public/datos20/sfx/px_*.wav)
+const AMB: Record<string, string> = {'15': 'viento', '08': 'viento', '01': 'viento'};
+const MODO: Record<string, any> = {
+  '16': {m: 'A', foto: 0, anio: 1943, desde: 1850, marca: 'HOY'},
+  '15': {m: 'L'},
+  '14': {m: 'C', a: {src: E('14', 'a'), tit: 'ANTES', val: 'LIMPIAPAPEL'}, b: {src: 'v35/14_0.jpg', tit: '1956', val: 'PLAY-DOH'}},
+  '13': {m: 'D', lupa: {esc: 'a', fx: 0.5, fy: 0.55, txt: 'NO SALTÓ EN PEDAZOS'}, ficha: ['VIDRIO LAMINADO', [['INVENTOR', 'É. BÉNÉDICTUS'], ['AÑO', '1903'], ['HOY', 'CASI TODOS LOS PARABRISAS']]]},
+  '12': {m: 'C', a: {src: E('12', 'a'), tit: 'AZÚCAR', val: '×1'}, b: {src: 'v35/12_1.jpg', tit: 'SACARINA', val: '×300'}},
+  '11': {m: 'L'},
+  '10': {m: 'A', foto: 0, anio: 1856, desde: 1750, marca: 'HOY'},
+  '09': {m: 'D', lupa: {esc: 'b', fx: 0.5, fy: 0.5, txt: 'PEGA EN SEGUNDOS'}, ficha: ['SUPER GLUE', [['INVENTOR', 'HARRY COOVER'], ['BUSCABA', 'MIRAS DE FUSIL'], ['DESCARTADO', '9 AÑOS']]]},
+  '08': {m: 'C', a: {src: E('08', 'a'), tit: 'EL CARDO', val: 'GANCHOS'}, b: {src: E('08', 'b'), tit: 'EL VELCRO', val: 'GANCHO + BUCLE'}, vs: '='},
+  '07': {m: 'A', foto: 0, anio: 1839, desde: 1750, marca: 'HOY'},
+  '06': {m: 'D', lupa: {esc: 'a', fx: 0.5, fy: 0.5, txt: 'APENAS PEGA'}, ficha: ['PÓSIT', [['PEGAMENTO', '1968'], ['IDEA', 'UN CORO DE IGLESIA'], ['A LA VENTA', '1980']]]},
+  '05': {m: 'L'},
+  '04': {m: 'A', foto: 0, anio: 1895, desde: 1800, marca: '1901 · NOBEL'},
+  '03': {m: 'D', lupa: {esc: 'a', fx: 0.5, fy: 0.5, txt: 'LA RESISTENCIA EQUIVOCADA'}, ficha: ['MARCAPASOS', [['INVENTOR', 'W. GREATBATCH'], ['ERROR', '100 VECES MÁS GRANDE'], ['PULSO', 'UNO POR SEGUNDO']]]},
+  '02': {m: 'A', foto: 0, anio: 1928, desde: 1850, marca: 'HOY'},
+  '01': {m: 'L'},
+};
+'''
 DAT = r"""export const DATOS: Record<string, {tema: string; zona: string; lugar?: [number, number, string]; esc: string[]; fotos: Foto[]; cifras: Cf[]}> = {
   '16': {tema: 'El muelle que bajaba escaleras', zona: 'FILADELFIA · 1943', lugar: [-75.16, 39.95, 'FILADELFIA'], esc: ['a', 'b'],
     fotos: [{src: 'v35/16_0.jpg', pie: 'EL SLINKY', cred: 'R. McLassus · CC BY-SA 3.0'}, {src: 'v35/16_1.jpg', pie: 'UN SLINKY DE COLORES', cred: 'Fitrah 9131 · CC BY 4.0'}], cifras: [{w: '400', sub: 'VENDIDOS EN 90 MINUTOS', num: 400}]},
@@ -37,16 +59,19 @@ DAT = r"""export const DATOS: Record<string, {tema: string; zona: string; lugar?
 };
 const GANCHO = ['05_b', '15_b', '02_a', '01_a'];
 """
-a = s.index('export const DATOS'); b = s.index('const P = T.partes')
+a = s.index('const E = (id: string, s: string)'); b = s.index('const P = T.partes')
+s = s[:a] + MODO + '\n' + s[b:]
+MODO = None
+a = s.index('export const DATOS'); b = s.index('// ---------- puesta en escena')
 s = s[:a] + DAT + '\n' + s[b:]
 R = [("import T from './datos20.json';", "import T from './datos35.json';"),
      ("// Vídeo 34 «20 datos que no sabías» — formato largo 16:9 (~9:40). Tiempos en datos20.json (motor/d20/tiempos.py:",
       "// Vídeo 35 «16 inventos descubiertos por error» — formato largo 16:9 (~10:00). Generado con motor/d35/hacer_tsx.py a partir de Datos20.tsx. Tiempos en datos35.json (motor/d35/tiempos.py:"),
      (">20 DATOS</div>", ">16 INVENTOS</div>"), (">QUE NO SABÍAS</div>", ">DESCUBIERTOS POR ERROR</div>"),
      ("staticFile(`datos20/esc/${sig}_h.jpg`)", "staticFile(`datos20/v35/esc/${sig}_h.jpg`)"),
-     ("src={`esc/${id2(p.id)}_${s}_h.jpg`}", "src={`v35/esc/${id2(p.id)}_${s}_h.jpg`}"),
      ("src={`esc/${GANCHO[Math.min(k, GANCHO.length - 1)]}_h.jpg`}", "src={`v35/esc/${GANCHO[Math.min(k, GANCHO.length - 1)]}_h.jpg`}"),
      ("staticFile(`datos20/voz_b${p.bloque}.wav`)", "staticFile(`datos20/v35/voz_b${p.bloque}.wav`)"),
+     ("staticFile('datos20/musica_v2.wav')", "staticFile('datos20/v35/musica.wav')"),
      ("¿CUÁL NO TE HABRÍAS CREÍDO?", "¿CUÁL TE HA SORPRENDIDO MÁS?"),
      ("const prev = k ? parseInt(datos[k - 1].id) : 21;", "const prev = k ? parseInt(datos[k - 1].id) : 17;"),
      ("export const DUR20 = T.total;\nexport const Datos20: React.FC", "export const DUR35 = T.total;\nexport const Inventos35: React.FC"),

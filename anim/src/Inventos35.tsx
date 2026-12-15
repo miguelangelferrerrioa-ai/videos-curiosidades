@@ -6,6 +6,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpolate, Easing, Loop} from 'remotion';
 import {FPS, AMAR, AZUL, SANS, MONO, cl, IO, OUT, sombra, Escena, Tarjeta, Globo, Cifra, Hud, Cortinilla} from './d20/comun';
 import {Intro20} from './Intro20';
+import {Ficha, Lupa, Comparativa, Archivo} from './d20/variantes';
 import T from './datos35.json';
 
 // ---------- contenido de cada dato ----------
@@ -47,6 +48,31 @@ export const DATOS: Record<string, {tema: string; zona: string; lugar?: [number,
 };
 const GANCHO = ['05_b', '15_b', '02_a', '01_a'];
 
+// ---------- puesta en escena de cada dato (para que no se repita la misma plantilla) ----------
+// L = lugar (globo → escenas → fotos) · A = archivo (foto real a pantalla completa + línea temporal)
+// C = comparativa (pantalla partida A | B) · D = detalle (lupa sobre la escena + ficha técnica)
+const E = (id: string, s: string) => `v35/esc/${id}_${s}_h.jpg`;
+// ambiente de fondo de cada invento (archivos public/datos20/sfx/px_*.wav)
+const AMB: Record<string, string> = {'15': 'viento', '08': 'viento', '01': 'viento'};
+const MODO: Record<string, any> = {
+  '16': {m: 'A', foto: 0, anio: 1943, desde: 1850, marca: 'HOY'},
+  '15': {m: 'L'},
+  '14': {m: 'C', a: {src: E('14', 'a'), tit: 'ANTES', val: 'LIMPIAPAPEL'}, b: {src: 'v35/14_0.jpg', tit: '1956', val: 'PLAY-DOH'}},
+  '13': {m: 'D', lupa: {esc: 'a', fx: 0.5, fy: 0.55, txt: 'NO SALTÓ EN PEDAZOS'}, ficha: ['VIDRIO LAMINADO', [['INVENTOR', 'É. BÉNÉDICTUS'], ['AÑO', '1903'], ['HOY', 'CASI TODOS LOS PARABRISAS']]]},
+  '12': {m: 'C', a: {src: E('12', 'a'), tit: 'AZÚCAR', val: '×1'}, b: {src: 'v35/12_1.jpg', tit: 'SACARINA', val: '×300'}},
+  '11': {m: 'L'},
+  '10': {m: 'A', foto: 0, anio: 1856, desde: 1750, marca: 'HOY'},
+  '09': {m: 'D', lupa: {esc: 'b', fx: 0.5, fy: 0.5, txt: 'PEGA EN SEGUNDOS'}, ficha: ['SUPER GLUE', [['INVENTOR', 'HARRY COOVER'], ['BUSCABA', 'MIRAS DE FUSIL'], ['DESCARTADO', '9 AÑOS']]]},
+  '08': {m: 'C', a: {src: E('08', 'a'), tit: 'EL CARDO', val: 'GANCHOS'}, b: {src: E('08', 'b'), tit: 'EL VELCRO', val: 'GANCHO + BUCLE'}, vs: '='},
+  '07': {m: 'A', foto: 0, anio: 1839, desde: 1750, marca: 'HOY'},
+  '06': {m: 'D', lupa: {esc: 'a', fx: 0.5, fy: 0.5, txt: 'APENAS PEGA'}, ficha: ['PÓSIT', [['PEGAMENTO', '1968'], ['IDEA', 'UN CORO DE IGLESIA'], ['A LA VENTA', '1980']]]},
+  '05': {m: 'L'},
+  '04': {m: 'A', foto: 0, anio: 1895, desde: 1800, marca: '1901 · NOBEL'},
+  '03': {m: 'D', lupa: {esc: 'a', fx: 0.5, fy: 0.5, txt: 'LA RESISTENCIA EQUIVOCADA'}, ficha: ['MARCAPASOS', [['INVENTOR', 'W. GREATBATCH'], ['ERROR', '100 VECES MÁS GRANDE'], ['PULSO', 'UNO POR SEGUNDO']]]},
+  '02': {m: 'A', foto: 0, anio: 1928, desde: 1850, marca: 'HOY'},
+  '01': {m: 'L'},
+};
+
 const P = T.partes; const PRE = 0.3;   // la cortinilla empieza 1,0 s antes de la voz del dato
 const id2 = (id: string) => id.padStart(2, '0');
 const limpio = (w: string) => w.replace(/[.,:;…?!¿¡«»"]/g, '');
@@ -72,18 +98,28 @@ const Plano: React.FC<{src: string; t: number; d: number; k: number}> = ({src, t
 };
 
 const Dato: React.FC<{p: any; t: number}> = ({p, t}) => {
-  const D = DATOS[id2(p.id)]; const n = parseInt(p.id); const d = p.fin - p.ini + 0.45; const u = t - p.ini;
-  const g0 = D.lugar ? 2.4 : 0; const ini = 0.15 + g0, dd = (d - ini) / D.esc.length;
+  const D = DATOS[id2(p.id)]; const M = MODO[id2(p.id)] || {m: 'L'}; const n = parseInt(p.id); const d = p.fin - p.ini + 0.45; const u = t - p.ini;
+  const globo = D.lugar && (M.m === 'L' || M.globo); const g0 = globo ? 2.4 : 0;
+  const arch = M.m === 'A' ? Math.min(7.5, d * 0.32) : 0;              // archivo: la foto abre el dato
+  const ini = 0.15 + g0 + arch, dd = (d - ini) / D.esc.length;
   const cifras = D.cifras.map(c => ({...c, at: (p.words.find(w => limpio(w.w) === limpio(c.w)) || {a: p.ini + d * 0.5}).a - p.ini}));
   const lado = n % 2 ? 1 : -1;
+  const fotos = D.fotos.map((f, k) => ({...f, k})).filter(f => !(M.m === 'A' && f.k === M.foto));
+  const cA = d * 0.4, cD = Math.min(7, d * 0.3);                        // comparativa
+  const lA = d * ((M.lupa && M.lupa.t) || 0.18), lD = Math.min(5.5, d * 0.22), fA = d * (M.fichaT || 0.52), fD = Math.min(6.5, d * 0.28);   // lupa y ficha
+  const momFoto = (j) => M.m === 'L' ? d * (j ? 0.64 : 0.32) : M.m === 'A' ? d * (j ? 0.8 : 0.62) : M.m === 'C' ? d * (j ? 0.8 : 0.14) : d * 0.82;
   return <AbsoluteFill>
-    {D.esc.map((s, k) => <Plano key={k} src={`v35/esc/${id2(p.id)}_${s}_h.jpg`} t={u - ini - k * dd} d={dd} k={k + n} />)}
+    {D.esc.map((s, k) => <Plano key={k} src={E(id2(p.id), s)} t={u - ini - k * dd} d={dd} k={k + n} />)}
     <AbsoluteFill style={{background: `linear-gradient(${lado > 0 ? 90 : 270}deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 45%)`}} />
-    {D.lugar && <Globo t={u - 0.1} d={g0 + 0.3} lon={D.lugar[0]} lat={D.lugar[1]} nombre={D.lugar[2]} desde={[D.lugar[0] - 60, D.lugar[1] * 0.3 + 10]} />}
+    {globo && <Globo t={u - 0.1} d={g0 + 0.3} lon={D.lugar[0]} lat={D.lugar[1]} nombre={D.lugar[2]} desde={[D.lugar[0] - 60, D.lugar[1] * 0.3 + 10]} />}
+    {M.m === 'A' && <Archivo t={u - g0 - 0.1} d={arch + 0.4} src={D.fotos[M.foto].src} pie={D.fotos[M.foto].pie} cred={D.fotos[M.foto].cred} anio={M.anio} desde={M.desde} hasta={M.hasta} marca={M.marca} txt={M.txt} />}
+    {M.m === 'D' && M.lupa && <Lupa t={u - lA} d={lD} src={E(id2(p.id), M.lupa.esc)} fx={M.lupa.fx} fy={M.lupa.fy} x={lado > 0 ? 1450 : 470} y={470} txt={M.lupa.txt} />}
+    {M.m === 'D' && <Ficha t={u - fA} d={fD} titulo={M.ficha[0]} filas={M.ficha[1]} lado={lado as 1 | -1} />}
+    {M.m === 'C' && <Comparativa t={u - cA} d={cD} a={M.a} b={M.b} vs={M.vs} />}
     {u > g0 && <Hud n={n} tema={D.tema.toUpperCase()} />}
-    {D.fotos.map((f, k) => {const a = d * (k ? 0.64 : 0.32), du = Math.min(5.5, d * 0.27);
-      return <Tarjeta key={k} src={f.src} t={u - a} d={du} x={(k % 2 ? -lado : lado) > 0 ? 1160 : 150} y={170} w={600} h={400} pie={f.pie} cred={f.cred} lado={(k % 2 ? -lado : lado) as 1 | -1} rot={k % 2 ? 2 : -2} />;})}
-    {cifras.map((c, k) => <Cifra key={k} t={u - c.at + 0.2} d={4.2} txt={c.txt || ''} num={c.num} pre={c.pre} sub={c.sub} x={110} y={330} align={lado > 0 ? 'left' : 'right'} />)}
+    {fotos.slice(0, M.m === 'D' ? 1 : 2).map((f, j) => {const a = momFoto(j), du = Math.min(5.5, d * 0.2); const ld = M.m === 'D' ? -lado : (j % 2 ? -lado : lado);
+      return <Tarjeta key={j} src={f.src} t={u - a} d={du} x={ld > 0 ? 1160 : 150} y={170} w={600} h={400} pie={f.pie} cred={f.cred} lado={ld as 1 | -1} rot={j % 2 ? 2 : -2} />;})}
+    {M.m !== 'C' && cifras.map((c, k) => <Cifra key={k} t={u - c.at + 0.2} d={4.2} txt={c.txt || ''} num={c.num} pre={c.pre} sub={c.sub} x={110} y={330} align={lado > 0 ? 'left' : 'right'} />)}
   </AbsoluteFill>;
 };
 
@@ -152,12 +188,31 @@ export const Inventos35: React.FC = () => {
     {voz && P.filter(p => p.real).map((p, k) => <Sequence key={'v' + k} from={Math.round(p.ini * FPS)} durationInFrames={Math.round((p.a1 - p.a0) * FPS)}>
       <Audio src={staticFile(`datos20/v35/voz_b${p.bloque}.wav`)} startFrom={Math.round(p.a0 * FPS)} volume={(fr) => {const n = Math.round((p.a1 - p.a0) * FPS); return interpolate(fr, [0, 2, n - 2, n], [0, 1, 1, 0], cl);}} /></Sequence>)}
     {/* música: baja con la voz, sube en cortinillas; se calla en la intro */}
-    <Loop durationInFrames={210 * FPS}><Audio src={staticFile('datos20/musica.wav')} startFrom={15 * FPS} volume={(fr) => {const tt = f / FPS; const LM = 210 * FPS; const sm = interpolate(fr % LM, [0, 12, LM - 12, LM], [0, 1, 1, 0], cl);
-      if (tt >= iI - 0.3 && tt < iF) return 0; const en = P.some(p => tt >= p.ini && tt < p.fin); return sm * (voz ? (en ? 0.16 : 0.4) : 0.4);}} /></Loop>
-    {datos.map((p, k) => {const c0 = p.ini - PRE - 1.0; const D = DATOS[id2(p.id)]; const fx = [[c0 - 0.05, 'whoosh-fast-medium', 0.6], [c0 + 0.25, k % 2 ? 'cinematic-metal-big' : 'cinematic-drum-big', 0.45], [c0 + 1.0, 'whoosh-medium-medium', 0.4]];
-      if (D.lugar) fx.push([p.ini + 0.0, 'reverse-whoosh-medium-soft', 0.4], [p.ini + 1.75, 'impact-deep-hard', 0.4]);
-      const d = p.fin - p.ini + 0.45; D.fotos.forEach((_, j) => fx.push([p.ini + d * (j ? 0.64 : 0.32), 'swipe-fast-soft', 0.35]));
-      D.cifras.forEach(c => {const w = p.words.find(w => limpio(w.w) === limpio(c.w)); if (w) fx.push([w.a - 0.15, 'boom-hit-soft', 0.45]);});
-      return fx.map(([a, n, v], j) => <Sequence key={p.id + '_' + j} from={Math.max(0, Math.round(a * FPS))} durationInFrames={Math.round(4 * FPS)}><Audio src={staticFile(`datos20/sfx/${n}.wav`)} volume={v} /></Sequence>);})}
+    {/* música (musica_v2: 5 pistas de Pixabay, una por bloque, ya alineadas con la línea de tiempo): baja con la voz con rampas de 0,35 s, sube en cortinillas, calla en la intro */}
+    <Audio src={staticFile('datos20/v35/musica.wav')} volume={() => {const tt = f / FPS;
+      if (tt >= iI - 0.3 && tt < iF) return interpolate(tt, [iI - 0.3, iI, iF - 0.4, iF], [1, 0, 0, 1], cl) * 0.4;
+      const en = Math.max(0, ...P.map(p => interpolate(tt, [p.ini - 0.35, p.ini, p.fin, p.fin + 0.35], [0, 1, 1, 0], cl)));
+      return voz ? 0.4 - 0.34 * en : 0.4;}} />
+    {datos.map((p, k) => {const c0 = p.ini - PRE - 1.0; const D = DATOS[id2(p.id)]; const fx = [[c0 - 0.1, 'px_whoosh1', 0.5], [c0 - 0.05, 'whoosh-fast-medium', 0.35], [c0 + 0.25, ['cinematic-drum-big', 'cinematic-metal-big', 'px_impact1'][k % 3], 0.45], [c0 + 0.3, 'px_subboom', 0.3], [c0 + 1.0, 'whoosh-medium-medium', 0.4]];
+      const M = MODO[id2(p.id)] || {m: 'L'}; const globo = D.lugar && (M.m === 'L' || M.globo); const g0 = globo ? 2.4 : 0;
+      if (globo) fx.push([p.ini + 0.0, 'reverse-whoosh-medium-soft', 0.4], [p.ini + 1.75, 'impact-deep-hard', 0.4]);
+      fx.push([p.ini + g0 + 0.05, 'px_clic', 0.35]);   // rótulo del dato
+      const d = p.fin - p.ini + 0.45;
+      const momFoto = (j) => M.m === 'L' ? d * (j ? 0.64 : 0.32) : M.m === 'A' ? d * (j ? 0.8 : 0.62) : M.m === 'C' ? d * (j ? 0.8 : 0.14) : d * 0.82;
+      D.fotos.filter((_, j) => !(M.m === 'A' && j === M.foto)).slice(0, M.m === 'D' ? 1 : 2).forEach((_, j) => fx.push([p.ini + momFoto(j), 'swipe-fast-soft', 0.35]));
+      if (M.m === 'A') fx.push([p.ini + g0 + 0.1, 'whoosh-medium-medium', 0.35], [p.ini + g0 + 0.35, 'px_camara', 0.5], [p.ini + g0 + 0.5, 'px_reloj', 0.25], [p.ini + g0 + 1.6, 'mechanical-latch-light', 0.45]);
+      if (M.m === 'C') fx.push([p.ini + d * 0.4, 'whoosh-medium-hard', 0.4], [p.ini + d * 0.4 + 0.25, 'px_whoosh2', 0.4], [p.ini + d * 0.4 + 0.6, 'px_impact1', 0.4], [p.ini + d * 0.4 + 0.62, 'px_subdrop', 0.3]);
+      if (M.m === 'D') fx.push(...(M.lupa ? [[p.ini + d * (M.lupa.t || 0.18), 'reverse-whoosh-medium-soft', 0.35], [p.ini + d * (M.lupa.t || 0.18) + 0.15, 'px_clic_scifi', 0.35]] : []), [p.ini + d * (M.fichaT || 0.52), 'mechanical-ratchet-light', 0.4],
+        ...[0, 1, 2].map(i => [p.ini + d * (M.fichaT || 0.52) + 0.4 + i * 0.22, 'px_clic', 0.3]));
+      if (M.m !== 'C') D.cifras.forEach(c => {const w = p.words.find(w => limpio(w.w) === limpio(c.w)); if (w) fx.push([w.a - 0.15, 'boom-hit-soft', 0.45], [w.a - 0.12, 'px_subdrop', 0.3]);});
+      return fx.map(([a, n, v], j) => <Sequence key={p.id + '_' + j} from={Math.max(0, Math.round(a * FPS))} durationInFrames={Math.round((n === 'px_reloj' ? 2.2 : 4) * FPS)}><Audio src={staticFile(`datos20/sfx/${n}.wav`)} volume={n === 'px_reloj' ? (fr) => interpolate(fr, [0, Math.round(1.6 * FPS), Math.round(2.2 * FPS)], [v, v, 0], cl) : v} /></Sequence>);})}
+    {/* ambiente de fondo por dato (Pixabay, sin atribución): espacio, mar o viento, muy bajo y con fundidos */}
+    {datos.map((p) => {const amb = AMB[id2(p.id)]; if (!amb) return null; const a = p.ini - 0.5, b = p.fin + 0.8, n = Math.round((b - a) * FPS);
+      return <Sequence key={'amb' + p.id} from={Math.round(a * FPS)} durationInFrames={n}><Audio src={staticFile(`datos20/sfx/px_${amb}.wav`)} startFrom={Math.round((parseInt(p.id) * 7 % 60) * FPS)} loop
+        volume={(fr) => interpolate(fr, [0, FPS, n - FPS, n], [0, 1, 1, 0], cl) * (voz ? 0.07 : 0.3)} /></Sequence>;})}
+    {/* subidas antes de las frases de retención y del cierre; glitch al entrar */}
+    {P.filter(p => p.id === 'gancho_ret' || p.id === 'cierre').map((p, k) => <React.Fragment key={'rs' + k}>
+      <Sequence from={Math.max(0, Math.round((p.ini - 3.6) * FPS))} durationInFrames={Math.round(4 * FPS)}><Audio src={staticFile('datos20/sfx/px_riser.wav')} volume={0.35} /></Sequence>
+      <Sequence from={Math.round((p.ini - 0.05) * FPS)} durationInFrames={Math.round(3 * FPS)}><Audio src={staticFile(`datos20/sfx/${p.id === 'cierre' ? 'px_braam' : 'px_glitch'}.wav`)} volume={0.3} /></Sequence></React.Fragment>)}
   </AbsoluteFill>;
 };
