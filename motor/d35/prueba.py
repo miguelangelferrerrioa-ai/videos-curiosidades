@@ -84,7 +84,7 @@ def voz(pid, g0, g1, gap_antes=(), pool=(), anclas=(), notas=(), textos=(), cifr
         if sh is None: sh = pool[k % len(pool)]; k += 1
         out['shots'].append({**{x: y for x, y in sh.items() if x != 'dur'}, 't': round(c, 3), 'd': round(e - c, 3)})
     # rótulos: uno cada vez, por prioridad (revelación > cifra > nombre > humor > palabra clave)
-    ocup = [(seg0 - 0.6, seg0 + 1.0)] if badge else []
+    ocup = [(seg0, seg0 + 1.4)] if badge else []
     def libre(t0, d):
         if any(t0 < y + 0.4 and t0 + d > x - 0.4 for x, y in ocup): return False
         ocup.append((t0, t0 + d)); return True
@@ -156,7 +156,6 @@ for pid, tema, gap, mus, pool, anclas, notas, textos, cifras, mini, pops, etiq i
     sfx(t - 0.1, 'px_whoosh1', 0.45); sfx(t + 0.2, 'px_impact1', 0.35)
     voz(pid, p['words'][0]['a'] - 0.1, p['words'][-1]['b'] + 0.3, gap_antes={gap}, pool=pool, anclas=anclas, notas=notas, textos=textos, cifras=cifras, mus=mus, pops=pops, etiquetas=etiq, badge=int(pid))
     out['badges'][-1]['tema'] = tema
-    out['shots'][-1]['d'] = round(out['shots'][-1]['d'] + 1.8, 3)   # el último plano sigue detrás del minigancho
     carta('mini', 1.8, txt=mini); sfx(out['cartas'][-1]['t'], 'px_glitch', 0.35)
 # whisper va tarde al final del 15: la revelación CORN FLAKES (rótulo, plano y efectos) se pega al inicio real de «los Corn Flakes»
 c15 = next(c for c in out['clips'] if c['b'] == 1 and abs(c['src'] - 80.5) < 0.01); r = c15['t'] + 0.45
@@ -168,6 +167,12 @@ sh = sorted(out['shots'], key=lambda x: x['t'])
 for i in range(len(sh) - 1):
     g = sh[i + 1]['t'] - sh[i]['t']
     if g > 0 and (g < sh[i]['d'] or g - sh[i]['d'] < 1.0): sh[i]['d'] = round(g, 3)   # sin huecos ni solapes entre planos
+# los rótulos no cruzan un corte de plano (si no, queda un rastro medio transparente sobre la imagen siguiente)
+cuts = sorted(x['t'] for x in out['shots'])
+for lst, dd in ((out['notas'], 2.8), (out['pops'], 2.4), (out['etiquetas'], 3.2)):
+    for x in lst:
+        nxt = [c for c in cuts if c > x['t'] + 0.05]
+        if nxt and nxt[0] - x['t'] >= 1.3: x['d'] = round(min(dd, nxt[0] - x['t']), 3)
 out['total'] = round(t + 0.3, 2)
 json.dump(out, open('anim/src/prueba35.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 

@@ -55,8 +55,8 @@ const Subs: React.FC<{t: number}> = ({t}) => {
 };
 
 const Pop: React.FC<{x: any; t: number}> = ({x, t}) => {   // palabra clave grande (estilo Supercurioso): blanco + clave en amarillo
-  const u = t - x.t; if (u < 0 || u > 2.4) return null;
-  const e = interpolate(u, [0, 0.22], [0, 1], {...cl, easing: BACK}), o = interpolate(u, [2.1, 2.4], [1, 0], cl);
+  const D = x.d || 2.4; const u = t - x.t; if (u < 0 || u > D) return null;
+  const e = interpolate(u, [0, 0.22], [0, 1], {...cl, easing: BACK}), o = interpolate(u, [D - 0.25, D], [1, 0], cl);
   return <div style={{position: 'absolute', left: 0, right: 0, bottom: 150, textAlign: 'center', opacity: o, transform: `scale(${0.7 + 0.3 * e})`, fontFamily: SANS, fontWeight: 800, lineHeight: 1, textShadow: '0 6px 0 rgba(0,0,0,0.55), 0 0 40px rgba(0,0,0,0.85)'}}>
     <div style={{fontSize: 70, color: '#fff'}}>{x.l1}</div>
     <div style={{fontSize: 120, color: AMAR, letterSpacing: -1, opacity: interpolate(u, [0.25, 0.4], [0, 1], cl)}}>{x.cl}</div>
@@ -64,24 +64,25 @@ const Pop: React.FC<{x: any; t: number}> = ({x, t}) => {   // palabra clave gran
 };
 
 const Etiqueta: React.FC<{x: any; t: number}> = ({x, t}) => {   // rótulo de persona/lugar (estilo XpressTV)
-  const u = t - x.t; if (u < 0 || u > 3.2) return null;
-  const e = interpolate(u, [0, 0.3], [0, 1], {...cl, easing: OUT}), o = interpolate(u, [2.9, 3.2], [1, 0], cl);
+  const D = x.d || 3.2; const u = t - x.t; if (u < 0 || u > D) return null;
+  const e = interpolate(u, [0, 0.3], [0, 1], {...cl, easing: OUT}), o = interpolate(u, [D - 0.25, D], [1, 0], cl);
   return <div style={{position: 'absolute', left: 90, top: 140, opacity: o, clipPath: `inset(0 ${(1 - e) * 100}% 0 0)`, background: '#fff', color: '#111', fontFamily: SANS, fontWeight: 800, fontSize: 40, padding: '12px 28px 8px', borderLeft: '14px solid ' + AMAR}}>{x.txt}</div>;
 };
 
 const Badge: React.FC<{x: any; t: number}> = ({x, t}) => {   // número del invento: entra grande en el centro y se queda en la esquina (estilo Memorias de Pez)
-  const u = t - x.t; if (u < -0.6 || u > x.d) return null;
-  const k = interpolate(u, [-0.6, -0.4, 0.5, 0.9], [0, 1, 1, 0], {...cl, easing: OUT}), o = interpolate(u, [x.d - 0.3, x.d], [1, 0], cl);
+  const u = t - x.t; if (u < 0 || u > x.d) return null;
+  const k = interpolate(u, [0, 0.15, 0.9, 1.3], [0, 1, 1, 0], {...cl, easing: OUT}), o = interpolate(u, [x.d - 0.3, x.d], [1, 0], cl);
   const S = 0.32 + 0.68 * k;
-  return <div style={{position: 'absolute', left: 60 + (960 - 60 - 170) * k, top: 40 + (330 - 40) * k, transform: `scale(${S})`, transformOrigin: '0 0', opacity: o * interpolate(u, [-0.6, -0.45], [0, 1], cl)}}>
+  return <><AbsoluteFill style={{background: `rgba(5,6,10,${0.75 * k})`}} />
+  <div style={{position: 'absolute', left: 60 + (960 - 60 - 170) * k, top: 40 + (330 - 40) * k, transform: `scale(${S})`, transformOrigin: '0 0', opacity: o * interpolate(u, [0, 0.12], [0, 1], cl)}}>
     <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 300, color: AMAR, lineHeight: 0.9, textShadow: '0 10px 40px rgba(0,0,0,0.8)'}}>#{x.n}</div>
     <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 52, color: '#fff', opacity: k, whiteSpace: 'nowrap', textShadow: sombra, marginLeft: -300}}>{x.tema}</div>
-  </div>;
+  </div></>;
 };
 
 const Nota: React.FC<{n: any; t: number}> = ({n, t}) => {   // comentario irónico tipo pegatina
-  const u = t - n.t; if (u < 0 || u > 2.8) return null;
-  const e = interpolate(u, [0, 0.25], [0, 1], {...cl, easing: BACK}), s = interpolate(u, [2.5, 2.8], [1, 0], cl);
+  const D = n.d || 2.8; const u = t - n.t; if (u < 0 || u > D) return null;
+  const e = interpolate(u, [0, 0.25], [0, 1], {...cl, easing: BACK}), s = interpolate(u, [D - 0.25, D], [1, 0], cl);
   return <div style={{position: 'absolute', right: 110, top: 190, transform: `rotate(4deg) scale(${e})`, opacity: s, background: '#fff', color: '#111', fontFamily: SANS, fontWeight: 800, fontSize: 40,
     padding: '16px 26px 12px', borderRadius: 8, boxShadow: '0 14px 40px rgba(0,0,0,0.6)', maxWidth: 720, borderLeft: '12px solid ' + AMAR}}>{n.txt}</div>;
 };
@@ -116,7 +117,7 @@ const Carta: React.FC<{c: any; t: number}> = ({c, t}) => {
     <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 300, color: '#111', lineHeight: 0.9}}>#{c.n}</div>
     <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 56, color: '#111', letterSpacing: 2}}>{c.tema}</div>
   </AbsoluteFill>;
-  if (c.tipo === 'mini') return <AbsoluteFill style={{background: `rgba(5,6,10,${0.8 * e})`, alignItems: 'center', justifyContent: 'center', opacity: o}}>
+  if (c.tipo === 'mini') return <AbsoluteFill style={{background: '#07090d', alignItems: 'center', justifyContent: 'center', opacity: o}}>
     <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 78, color: '#fff', textAlign: 'center', maxWidth: 1500, lineHeight: 1.1, transform: `translateY(${(1 - e) * 40}px)`, textShadow: sombra}}>{c.txt}</div>
   </AbsoluteFill>;
   return null;

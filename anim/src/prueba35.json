@@ -245,7 +245,7 @@
 "txt": "400 VENDIDOS",
 "sub": "EN 90 MINUTOS",
 "t": 66.54,
-"d": 4.82
+"d": 3.02
 },
 {
 "k": "mapa",
@@ -324,7 +324,7 @@
 ],
 "from": 0.3,
 "t": 100.81,
-"d": 2.9
+"d": 0.7
 },
 {
 "k": "mapa",
@@ -411,7 +411,7 @@
 "val": "PLAY-DOH"
 },
 "t": 131.56,
-"d": 2.5
+"d": 0.7
 }
 ],
 "words": [
@@ -2084,11 +2084,13 @@
 "notas": [
 {
 "t": 2.88,
-"txt": "(Y LO DEJAN TODO PERDIDO)"
+"txt": "(Y LO DEJAN TODO PERDIDO)",
+"d": 1.44
 },
 {
 "t": 27.43,
-"txt": "(SÍ, CACA DE PALOMA)"
+"txt": "(SÍ, CACA DE PALOMA)",
+"d": 1.8
 },
 {
 "t": 53.76,
@@ -2427,12 +2429,14 @@
 {
 "t": 6.81,
 "l1": "Y EL ZUMBIDO…",
-"cl": "SIGUE"
+"cl": "SIGUE",
+"d": 2.17
 },
 {
 "t": 18.4,
 "l1": "UNA CHOCOLATINA",
-"cl": "DERRETIDA"
+"cl": "DERRETIDA",
+"d": 2.4
 },
 {
 "t": 23.43,
@@ -2447,31 +2451,37 @@
 {
 "t": 45.39,
 "l1": "UN MUELLE PARA",
-"cl": "BARCOS"
+"cl": "BARCOS",
+"d": 2.4
 },
 {
 "t": 82.63,
 "l1": "TRIGO COCIDO",
-"cl": "OLVIDADO"
+"cl": "OLVIDADO",
+"d": 2.4
 },
 {
 "t": 92.55,
 "l1": "EN VEZ DE MASA…",
-"cl": "COPOS"
+"cl": "COPOS",
+"d": 2.4
 }
 ],
 "etiquetas": [
 {
 "t": 76.59,
-"txt": "HERMANOS KELLOGG"
+"txt": "HERMANOS KELLOGG",
+"d": 3.2
 },
 {
 "t": 107.93,
-"txt": "KUTOL · FÁBRICA DE LIMPIADORES"
+"txt": "KUTOL · FÁBRICA DE LIMPIADORES",
+"d": 1.665
 },
 {
 "t": 119.47,
-"txt": "KAY ZUFALL · MAESTRA"
+"txt": "KAY ZUFALL · MAESTRA",
+"d": 1.48
 }
 ],
 "badges": [
