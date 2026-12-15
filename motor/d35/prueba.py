@@ -4,6 +4,17 @@
 # Escribe anim/src/prueba35.json (línea de tiempo ya resuelta) que pinta anim/src/Prueba35.tsx.
 # Uso: python motor/d35/prueba.py
 import json, re, os, wave, math, struct, random
+import numpy as np
+_W = {}
+def hueco(b, x0, x1):
+    """Instante más silencioso (ventanas de 20 ms) del audio del bloque b entre x0 y x1 (segundos del archivo)."""
+    if b not in _W:
+        w = wave.open(f'anim/public/datos20/v35/voz_b{b}.wav'); sr = w.getframerate(); ch = w.getnchannels()
+        a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32).reshape(-1, ch).mean(1); _W[b] = (a, sr)
+    a, sr = _W[b]; h = int(0.02 * sr); i0, i1 = max(0, int(x0 * sr)), min(len(a) - h, int(x1 * sr))
+    if i1 <= i0: return (x0 + x1) / 2
+    e = [np.abs(a[i:i + h]).mean() for i in range(i0, i1, h // 2)]
+    return (i0 + int(np.argmin(e)) * (h // 2) + h / 2) / sr
 T = json.load(open('anim/src/datos35.json', encoding='utf-8'))
 PART = {p['id']: p for p in T['partes']}
 nz = lambda w: re.sub(r'[^\wñáéíóú-]', '', w.lower())
@@ -17,9 +28,20 @@ def voz(pid, g0, g1, gap_antes=(), pool=(), anclas=(), notas=(), textos=(), cifr
     las palabras de gap_antes; reparte planos del pool cada ~3 s; anclas = [(palabra, plano)] fijan un plano a una palabra."""
     global t
     p = PART[pid]; ws = [w for w in p['words'] if g0 - 0.05 <= w['a'] < g1]
-    cortes = []   # (tiempo del largo, hueco)
-    for w in ws:
-        if nz(w['w']) in gap_antes: cortes.append((w['a'] - 0.08, 0.75))
+    # en el audio original las partes van pegadas: no pasar del final de la palabra anterior ni del inicio de la siguiente
+    S = lambda g: p['a0'] + g - p['ini']; G = lambda x: x - p['a0'] + p['ini']
+    todas = sorted(((q['a0'] + w['a'] - q['ini'], q['a0'] + w['b'] - q['ini']) for q in T['partes'] if q['bloque'] == p['bloque'] for w in q['words']))
+    s0, s1 = S(ws[0]['a']), S(ws[-1]['b'])
+    ant = [b for a, b in todas if a < s0 - 0.01]; sig = [a for a, b in todas if a > s1 - 0.01 and a > S(ws[-1]['a']) + 0.01]
+    if ant: g0 = G(hueco(p['bloque'], min(max(ant), s0) - 0.35, s0 + 0.05))
+    if sig: g1 = G(hueco(p['bloque'], min(sig) - 0.45, min(sig) + 0.12))
+    # whisper va ~0,5 s tarde al final del 15: cortes medidos a mano en el perfil de silencios del audio (bloque 1)
+    OVR = {('15', 'fin'): 81.9, ('14', 'ini'): 82.05}
+    if (pid, 'ini') in OVR: g0 = G(OVR[(pid, 'ini')])
+    if (pid, 'fin') in OVR: g1 = G(OVR[(pid, 'fin')])
+    cortes = []   # (tiempo del largo, hueco): corte entre palabras, sin comerse ninguna
+    for i, w in enumerate(ws):
+        if i and nz(w['w']) in gap_antes: cortes.append((G(80.5) if pid == '15' else G(hueco(p['bloque'], S(w['a']) - 0.4, S(w['a']) + 0.08)), 0.75))
     tramos = []; a = g0
     for c, h in cortes: tramos.append((a, c, 0)); a = c; tramos[-1] = tramos[-1][:2] + (h,)
     tramos.append((a, g1, 0))
@@ -53,8 +75,10 @@ def voz(pid, g0, g1, gap_antes=(), pool=(), anclas=(), notas=(), textos=(), cifr
         e = lim[i + 1] if i + 1 < len(lim) else seg1
         if e - c > 6.5: trozos += [(c, (c + e) / 2), ((c + e) / 2, e)]   # nada quieto más de ~6 s
         else: trozos.append((c, e))
+    if trozos and trozos[0][0] > seg0 + 0.01: trozos[0] = (seg0, trozos[0][1])   # el primer plano (aunque sea un ancla) empieza con la voz
     while len(trozos) > 1 and trozos[-1][1] - trozos[-1][0] < 2.0 and round(trozos[-1][0], 3) not in anc: trozos[-2:] = [(trozos[-2][0], trozos[-1][1])]
     fx = {round(f, 3): sh for f, sh in fijos}; k = 0
+    if fijos and round(fijos[0][0], 3) not in [round(c, 3) for c, _ in trozos] and abs(fijos[0][0] - seg0) < 2.4: fx[round(seg0, 3)] = fijos[0][1]
     for c, e in trozos:
         sh = fx.get(round(c, 3))
         if sh is None: sh = pool[k % len(pool)]; k += 1
@@ -134,6 +158,16 @@ for pid, tema, gap, mus, pool, anclas, notas, textos, cifras, mini, pops, etiq i
     out['badges'][-1]['tema'] = tema
     out['shots'][-1]['d'] = round(out['shots'][-1]['d'] + 1.8, 3)   # el último plano sigue detrás del minigancho
     carta('mini', 1.8, txt=mini); sfx(out['cartas'][-1]['t'], 'px_glitch', 0.35)
+# whisper va tarde al final del 15: la revelación CORN FLAKES (rótulo, plano y efectos) se pega al inicio real de «los Corn Flakes»
+c15 = next(c for c in out['clips'] if c['b'] == 1 and abs(c['src'] - 80.5) < 0.01); r = c15['t'] + 0.45
+tx = next(x for x in out['textos'] if x['txt'] == 'CORN FLAKES'); t_old = tx['t']; dlt = t_old - r
+for lst in (out['textos'], out['sfx'], out['shots']):
+    for x in lst:
+        if abs(x['t'] - t_old) < 0.35 or (lst is out['shots'] and x.get('src', '').endswith('9011537.mp4')): x['t'] = round(x['t'] - dlt, 3)
+sh = sorted(out['shots'], key=lambda x: x['t'])
+for i in range(len(sh) - 1):
+    g = sh[i + 1]['t'] - sh[i]['t']
+    if g > 0 and (g < sh[i]['d'] or g - sh[i]['d'] < 1.0): sh[i]['d'] = round(g, 3)   # sin huecos ni solapes entre planos
 out['total'] = round(t + 0.3, 2)
 json.dump(out, open('anim/src/prueba35.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 

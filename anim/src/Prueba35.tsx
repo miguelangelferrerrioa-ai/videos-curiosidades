@@ -9,6 +9,8 @@ import {Comparativa} from './d20/variantes';
 import P from './prueba35.json';
 
 export const DUR_PRUEBA35 = P.total;
+// duración máxima de cada efecto (con fundido): ninguno puede tapar la frase siguiente
+const MAXSFX: Record<string, number> = {px_braam: 2.2, px_subdrop: 1.6, px_glitch: 1.2, px_impact1: 1.2, px_riser: 0.5, px_whoosh1: 1.0, boom_hit: 1.0, 'boom-hit-soft': 1.0, px_camara: 0.9, px_clic: 0.5, px_whoosh2: 0.5, syn_boing: 0.6};
 const img = (s: string) => staticFile('datos20/' + s);
 
 const VidPlano: React.FC<{s: any}> = ({s}) => {   // vídeo real (Pexels, licencia libre) con zoom lento
@@ -135,15 +137,15 @@ export const Prueba35: React.FC = () => {
     {P.cartas.map((c, k) => <Carta key={k} c={c} t={t} />)}
     {/* voz */}
     {P.clips.map((c, k) => <Sequence key={'v' + k} from={Math.round(c.t * FPS)} durationInFrames={Math.round(c.d * FPS)}>
-      <Audio src={staticFile(`datos20/v35/voz_b${c.b}.wav`)} startFrom={Math.round(c.src * FPS)} /></Sequence>)}
+      <Audio src={staticFile(`datos20/v35/voz_b${c.b}.wav`)} startFrom={Math.round(c.src * FPS)} volume={(fr) => interpolate(fr, [0, 2, Math.round(c.d * FPS) - 2, Math.round(c.d * FPS)], [0, 1, 1, 0], cl)} /></Sequence>)}
     {/* música: una pista por tramo, según el tono; baja con la voz y se calla antes de cada revelación */}
-    {P.musica.map((m, k) => <Sequence key={'m' + k} from={Math.max(0, Math.round((m.t - 0.3) * FPS))} durationInFrames={Math.round((m.d + 2.6) * FPS)}>
+    {P.musica.map((m, k) => <Sequence key={'m' + k} from={Math.max(0, Math.round((m.t - 0.3) * FPS))} durationInFrames={Math.round((m.d + 1.8) * FPS)}>
       <Audio src={staticFile(`datos20/v35/mus/${m.n}.wav`)} startFrom={Math.round(m.from * FPS)} volume={(fr) => {const x = m.t - 0.3 + fr / FPS;
-        const env = interpolate(x, [m.t - 0.3, m.t + 0.2, m.t + m.d, m.t + m.d + 0.4, m.t + m.d + 2.0, m.t + m.d + 2.6], [0, 1, 1, 4, 4, 0], cl);
+        const env = interpolate(x, [m.t - 0.3, m.t + 0.2, m.t + m.d, m.t + m.d + 0.4, m.t + m.d + 1.2, m.t + m.d + 1.7], [0, 1, 1, 3, 3, 0], cl);
         return enSilencio(x) ? 0 : m.v * env;}} /></Sequence>)}
     {/* efectos */}
-    {P.sfx.map((s, k) => <Sequence key={'s' + k} from={Math.max(0, Math.round(s.t * FPS))} durationInFrames={Math.round(4 * FPS)}>
-      <Audio src={staticFile(`datos20/sfx/${s.n}.wav`)} volume={s.n === 'px_reloj' ? 0 : s.v} /></Sequence>)}
+    {P.sfx.map((s, k) => <Sequence key={'s' + k} from={Math.max(0, Math.round(s.t * FPS))} durationInFrames={Math.round((MAXSFX[s.n] || 1.5) * FPS)}>
+      <Audio src={staticFile(`datos20/sfx/${s.n}.wav`)} volume={(fr) => s.v * interpolate(fr / FPS, [(MAXSFX[s.n] || 1.5) - 0.4, MAXSFX[s.n] || 1.5], [1, 0], cl)} /></Sequence>)}
     <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, opacity: 0.04, mixBlendMode: 'overlay'}}><filter id="gp"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 50} /></filter><rect width="1920" height="1080" filter="url(#gp)" /></svg>
   </AbsoluteFill>;
 };
