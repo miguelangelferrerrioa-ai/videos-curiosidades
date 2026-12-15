@@ -164,6 +164,6 @@ for pid, tema, gap, mn, pool, anclas, notas, textos, cifras, mini, pops, etiq in
 p = PART['cierre']
 voz('cierre', p['words'][0]['a'] - 0.1, p['words'][-1]['b'] + 0.4,
     pool=[V(9808555), E('16', 'a', '50% 50%', (1.0, 1.12)), V(855397), E('01', 'a', '50% 50%', (1.0, 1.12)), V(27680151), E('05', 'b', '50% 50%', (1.0, 1.12))],
-    pops=[('piénsalo', 'PIÉNSALO', 'DOS VECES')], textos=[('cuál', '¿CUÁL TE HA SORPRENDIDO MÁS?', 3.4)], mus=mus('cinematic_doc', 22))
+    pops=[('piénsalo', 'PIÉNSALO', 'DOS VECES')], textos=[('cuál', '¿CUÁL TE HA SORPRENDIDO MÁS?', 3.4)], mus=mus('cinematic_doc', 40))
 carta('final', 14.0, l1='¿CUÁL TE HA SORPRENDIDO MÁS?', l2='TE LEO EN LOS COMENTARIOS')
 fin_edicion('anim/src/largo35.json')

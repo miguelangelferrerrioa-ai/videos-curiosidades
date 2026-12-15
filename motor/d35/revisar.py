@@ -46,6 +46,10 @@ for a, b in zip(sf, sf[1:]):
 for x in P['textos']:   # la revelación sale cuando vuelve la voz, no dentro del silencio
     for s in P['silencios']:
         if s['t'] + 0.3 < x['t'] < s['t'] + s['d'] - 0.05: err.append(f'texto «{x["txt"]}» en {x["t"]:.1f} sale dentro del silencio')
+LM = {'cinematic_doc': 172.0, 'dark_doc': 255.3, 'detective_doc': 110.0, 'science_doc': 156.0, 'suspense_doc': 236.9}
+for k, m in enumerate(mu):   # cada música suena hasta la siguiente (o hasta el final): el archivo tiene que dar para tanto
+    fin = mu[k + 1]['t'] + 0.6 if k + 1 < len(mu) else P['total']
+    if m['from'] + fin - (m['t'] - 0.3) > LM[m['n']] - 0.2: err.append(f'la música {m["n"]} de {m["t"]:.1f} se acaba antes de tiempo')
 if P['total'] < 600: err.append(f'dura {P["total"]:.1f} s: menos de 10 min')
 print(f'{P["total"]:.1f} s · {len(sh)} planos · {len(ov)} rótulos · {len(cl)} trozos de voz')
 print('\n'.join(err) if err else 'SIN ERRORES')

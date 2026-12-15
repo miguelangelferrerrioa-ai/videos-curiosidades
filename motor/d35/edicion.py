@@ -42,7 +42,7 @@ def voz(pid, g0, g1, gap_antes=(), pool=(), anclas=(), notas=(), textos=(), cifr
     cortes = []   # (tiempo del largo, hueco): corte entre palabras, sin comerse ninguna
     ult = {g: max([i for i, w in enumerate(ws) if nz(w['w']) == g] or [-1]) for g in gap_antes}
     for i, w in enumerate(ws):
-        if i and nz(w['w']) in gap_antes and ult[nz(w['w'])] == i: cortes.append((G(80.5) if pid == '15' else G(hueco(p['bloque'], S(w['a']) - 0.4, S(w['a']) + 0.08)), 0.75))
+        if i and nz(w['w']) in gap_antes and ult[nz(w['w'])] == i: cortes.append((G(80.5) if pid == '15' else G(hueco(p['bloque'], S(w['a']) - 0.4, S(w['a']) + 0.08)), 0.45))
     tramos = []; a = g0
     for c, h in cortes: tramos.append((a, c, 0)); a = c; tramos[-1] = tramos[-1][:2] + (h,)
     tramos.append((a, g1, 0))
@@ -52,7 +52,7 @@ def voz(pid, g0, g1, gap_antes=(), pool=(), anclas=(), notas=(), textos=(), cifr
         s0 = p['a0'] + (x - p['ini']); cut0 = max(0.0, -s0)   # el audio del bloque no tiene nada antes de 0
         out['clips'].append({'t': round(t + cut0, 3), 'b': p['bloque'], 'src': round(s0 + cut0, 3), 'd': round(y - x - cut0, 3)})
         mapa.append((x, y, t)); t += y - x
-        if h: out['silencios'].append({'t': round(t - 0.3, 3), 'd': round(h + 0.3, 3)}); t += h
+        if h: out['silencios'].append({'t': round(t - 0.3, 3), 'd': round(h + 0.3, 3)}); sfx(t - 0.15, 'reverse-whoosh-medium-soft', 0.3); t += h
     seg1 = t
     def M(g):
         for x, y, o in mapa:   # una palabra justo en un corte va al tramo siguiente (después del silencio), no al final del anterior

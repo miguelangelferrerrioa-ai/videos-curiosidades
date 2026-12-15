@@ -145,10 +145,15 @@ export const Edicion35: React.FC = () => {
     {P.clips.map((c, k) => <Sequence key={'v' + k} from={Math.round(c.t * FPS)} durationInFrames={Math.round(c.d * FPS)}>
       <Audio src={staticFile(`datos20/v35/voz_b${c.b}.wav`)} startFrom={Math.round(c.src * FPS)} volume={(fr) => interpolate(fr, [0, 2, Math.round(c.d * FPS) - 2, Math.round(c.d * FPS)], [0, 1, 1, 0], cl)} /></Sequence>)}
     {/* música: una pista por tramo, según el tono; baja con la voz y se calla antes de cada revelación */}
-    {P.musica.map((m, k) => <Sequence key={'m' + k} from={Math.max(0, Math.round((m.t - 0.3) * FPS))} durationInFrames={Math.round((m.d + 1.8) * FPS)}>
+    {/* sin silencios muertos: cada pista sigue (más baja) bajo el cartel del minigancho y se funde con la siguiente;
+        la última llega hasta el final; la pausa antes de una revelación es solo de voz (música y un efecto suave siguen) */}
+    {P.musica.map((m, k) => {const sig = P.musica[k + 1]; const fin = sig ? sig.t + 0.6 : P.total; const L = fin - (m.t - 0.3);
+      return <Sequence key={'m' + k} from={Math.max(0, Math.round((m.t - 0.3) * FPS))} durationInFrames={Math.round(L * FPS)}>
       <Audio src={staticFile(`datos20/v35/mus/${m.n}.wav`)} startFrom={Math.round(m.from * FPS)} volume={(fr) => {const x = m.t - 0.3 + fr / FPS;
-        const env = interpolate(x, [m.t - 0.3, m.t + 0.2, m.t + m.d, m.t + m.d + 0.4, m.t + m.d + 1.2, m.t + m.d + 1.7], [0, 1, 1, 3, 3, 0], cl);
-        return enSilencio(x) ? 0 : m.v * env;}} /></Sequence>)}
+        const sube = (a: number[]) => a.map((v, i) => i ? Math.max(v, a[i - 1] + 0.01 * i) : v);   // si la siguiente entra pronto, los puntos no se cruzan
+        const env = sig ? interpolate(x, sube([m.t - 0.3, m.t + 0.2, Math.min(m.t + m.d, sig.t - 1.0), Math.min(m.t + m.d + 0.4, sig.t - 0.8), Math.min(m.t + m.d + 1.2, sig.t - 0.4), sig.t - 0.3, fin]), [0, 1, 1, 2.6, 2.6, 1.6, 0], cl)
+                        : interpolate(x, sube([m.t - 0.3, m.t + 0.2, m.t + m.d, m.t + m.d + 0.8, fin - 2.5, fin]), [0, 1, 1, 2.2, 2.2, 0], cl);
+        return m.v * env;}} /></Sequence>;})}
     {/* efectos */}
     {P.sfx.map((s, k) => <Sequence key={'s' + k} from={Math.max(0, Math.round(s.t * FPS))} durationInFrames={Math.round((MAXSFX[s.n] || 1.5) * FPS)}>
       <Audio src={staticFile(`datos20/sfx/${s.n}.wav`)} volume={(fr) => s.v * interpolate(fr / FPS, [(MAXSFX[s.n] || 1.5) - 0.4, MAXSFX[s.n] || 1.5], [1, 0], cl)} /></Sequence>)}
