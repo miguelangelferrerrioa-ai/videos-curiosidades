@@ -6,7 +6,9 @@ import {PruebaPompeya} from './pruebas/Pompeya';
 import {AgujerosSVG, AgujerosPortada} from './AgujerosSVG';import AJ from './agujeros.json';
 import {DanakilSVG, DanakilPortada} from './DanakilSVG';import {DanakilTres} from './DanakilTres';import {PruebaTres} from './PruebaTres';import {SurtseyTres, SurtseyPortada} from './SurtseyTres';import SU from './surtsey.json';import {FantasmaTres, FantasmaPortada} from './FantasmaTres';import {CapgrasToon, CapgrasPortada} from './CapgrasToon';import CG from './capgras.json';import FA from './fantasma.json';import {HackeoComic, HackeoPortada} from './HackeoComic';import HK from './hackeo.json';import {GatoBlender, GatoPortada} from './GatoBlender';import {EnterradoBlender, EnterradoPortada} from './EnterradoBlender';import EN from './enterrado1.json';import {EnterradoBlender2, EnterradoPortada2} from './EnterradoBlender2';import EN2 from './enterrado2.json';import {EnterradoBlender3, EnterradoPortada3} from './EnterradoBlender3';import EN3 from './enterrado3.json';import {EnterradoBlender4, EnterradoPortada4} from './EnterradoBlender4';import EN4 from './enterrado4.json';import {EnterradoBlender5, EnterradoPortada5} from './EnterradoBlender5';import EN5 from './enterrado5.json';import {Casa1, CasaPortada1} from './Casa1';import CA1 from './casa1.json';import {Casa2, CasaPortada2, FPS2} from './Casa2';import CA2 from './casa2.json';import {Maqueta20} from './Maqueta20';import {Demo20} from './Demo20';import {Demo20b} from './Demo20b';import {Demo20c} from './Demo20c';import {Intro20} from './Intro20';import {Datos20, DUR20} from './Datos20';import {Corte20, CORTES, durCorte} from './Corte20';import {Portada20} from './Portada20';import {HalifaxPrueba} from './HalifaxPrueba';import {Halifax, HalifaxPortada} from './Halifax';import HX from './halifax.json';import {Centralia, CentraliaPortada} from './Centralia';import {Datos20_2K} from './Datos20_2K';import {SyncPrueba} from './SyncPrueba';import CEN from './centralia.json';import {Arbol, ArbolPortada} from './Arbol';import ARB from './arbol.json';import GT from './gato.json';import DK from './danakil.json';
 import {Inventos35, DUR35} from './Inventos35';import {Portada35} from './Portada35';
-import {PortadaCorte20, PORTADAS_CORTE} from './PortadaCorte20';
+import {PortadaCorte20, PORTADAS_CORTE, PORTADAS_CORTE35} from './PortadaCorte20';
+import {Corte35, CORTES as CORTES35, durCorte35} from './Corte35';
+import {Inventos35_2K} from './Inventos35_2K';
 import {PruebaSegundo} from './pruebas/PruebaSegundo';
 import {PruebaArboles} from './pruebas/PruebaArboles';
 import {PruebaFlamencos} from './pruebas/PruebaFlamencos';
@@ -89,6 +91,9 @@ export const Root:React.FC=()=><>
 <Composition id="Portada35" component={Portada35} durationInFrames={1} fps={30} width={1920} height={1080}/>
 {CORTES.map(c => <Composition key={c.id} id={c.id} component={Corte20} defaultProps={{ids: c.ids, titulo: c.titulo}} durationInFrames={Math.round(durCorte(c.ids)*24)} fps={24} width={1080} height={1920}/>)}
 {PORTADAS_CORTE.map(c => <Composition key={c.id} id={c.id} component={PortadaCorte20} defaultProps={{esc: c.esc, l1: c.l1, l2: c.l2}} durationInFrames={1} fps={24} width={1080} height={1920}/>)}
+{CORTES35.map(c => <Composition key={c.id} id={c.id} component={Corte35} defaultProps={{ids: c.ids, titulo: c.titulo}} durationInFrames={Math.round(durCorte35(c.ids)*24)} fps={24} width={1080} height={1920}/>)}
+{PORTADAS_CORTE35.map(c => <Composition key={c.id} id={c.id} component={PortadaCorte20} defaultProps={{esc: c.esc, l1: c.l1, l2: c.l2}} durationInFrames={1} fps={24} width={1080} height={1920}/>)}
+<Composition id="Inventos35-2K" component={Inventos35_2K} durationInFrames={Math.round(DUR35*24)} fps={24} width={2560} height={1440}/>
 <Composition id="EnterradoPortada4" component={EnterradoPortada4} durationInFrames={1} fps={30} width={1080} height={1920}/>
 <Composition id="GatoPortada" component={GatoPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>
 <Composition id="FantasmaPortada" component={FantasmaPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>

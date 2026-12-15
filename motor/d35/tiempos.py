@@ -36,7 +36,7 @@ def cifras(words):
     """words: [(w, a, b)] → agrupa números en letra en una sola palabra con cifras (no toca «un/una» sueltos)."""
     out, i = [], 0
     while i < len(words):
-        if es_num(words[i][0]):
+        if es_num(words[i][0]) and nz(words[i][0]) not in ('millon', 'millones'):   # «millones de personas» sin cifra delante: se deja en letra
             j = i
             while not re.search(r'[.,:;…?!]$', words[j][0]) and j + 1 < len(words) and (es_num(words[j + 1][0]) or (nz(words[j + 1][0]) == 'y' and j + 2 < len(words) and es_num(words[j + 2][0]) and nz(words[j][0]) in U and U[nz(words[j][0])] >= 30 and U[nz(words[j][0])] < 100)):
                 j += 1
