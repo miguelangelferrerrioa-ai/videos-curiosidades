@@ -1,6 +1,6 @@
 # Vídeo 35 · 16 inventos descubiertos por error — publicar
 
-## YouTube (vídeo largo, 16:9, 2K, 10:25)
+## YouTube (vídeo largo, 16:9, 4K, 10:25)
 **Título:** 16 inventos que se descubrieron por error (el nº 1 empezó con unas palomas)
 **Título B:** Errores que cambiaron el mundo: 16 inventos que nadie buscaba
 **Portada:** «16 INVENTOS POR ERROR» + microondas (portada.jpg)
