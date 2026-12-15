@@ -82,7 +82,10 @@ def main():
                     textos[f"{num}-c{partes[i]}"] = c
             ent = d / "shorts_entregar"
             for por in sorted(ent.glob("*_portada.jpg")) if ent.exists() else []:
-                n = int(por.name[:2])
+                m = re.match(r"(?:\d+-)?(\d+)_", por.name)
+                if not m:
+                    continue
+                n = int(m.group(1))
                 mini(por, OUT / "p" / f"{num}-c{n}.jpg")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "textos.json").write_text(json.dumps(textos, ensure_ascii=False, indent=0), encoding="utf-8")
