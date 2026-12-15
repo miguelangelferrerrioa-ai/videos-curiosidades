@@ -12,6 +12,7 @@ INTERIOR = PLANO in ('bar', 'elecciones', 'licencia', 'biblioteca')
 if NOCHE: hdri('dikhololo_night', 1.0, rot=1.0); niebla(0.004, '#1a2236')
 elif INTERIOR: hdri('rural_evening_road', 0.25, rot=2.0, sol=(8, 250, 3.0, (1.0, 0.7, 0.45))); niebla(0.02, '#3a2c20', ancho=40)
 elif EPOCA: hdri('countrytrax_midday', 0.9, rot=1.0, sol=(40, 150, 3.4, (1.0, 0.93, 0.82))); niebla(0.003, '#d8d0c0')
+elif PLANO == 'vacio': hdri('rural_evening_road', 1.1, rot=2.0, sol=(14, 20, 4.0, (1.0, 0.75, 0.5))); niebla(0.0035, '#d8b894')   # sol de frente: no a contraluz
 else: hdri('rural_evening_road', 0.8, rot=2.0, sol=(9, 250, 4.0, (1.0, 0.72, 0.46))); niebla(0.0035, '#d8b894')
 
 M_HIERBA = pbr('sparse_grass', 4, respaldo='#8a8a50'); M_TIERRA = pbr('farm_soil', 4, respaldo='#6a5040')
@@ -127,9 +128,10 @@ for k in range(5): caja('urna_c', (0, 0, 0), (0.42, 0.32, 0.38), mat('urna_v', '
 alpha(bpy.data.materials['urna_v'], 0.35); caja('ranura', (0, 0, 0.38), (0.44, 0.34, 0.02), M_NEGRO, padre=URNA)
 PAPELETA = caja('papeleta', (IX + 2.6, 1.2, 1.3), (0.14, 0.01, 0.1), M_PAPEL)
 # licencia sobre la barra
-LIC = vacio('licencia', (IX - 0.4, 1.1, 1.135))
+LIC = vacio('licencia', (IX - 0.4, 1.1, 1.162)); LIC['asentar'] = 0; LIC.scale = (1.4, 1.4, 1.4)   # sin asentar: se hundía en la barra
 caja('lic', (0, 0, 0), (0.32, 0.42, 0.003), M_PAPEL, padre=LIC); texto('LIQUOR LICENSE', (0, 0.15, 0.004), 0.032, M_NEGRO, padre=LIC, extr=0.0005).rotation_euler = (0, 0, 0)
 texto('Elsie Eiler', (0, -0.1, 0.004), 0.035, M_AZUL, padre=LIC, extr=0.0005).rotation_euler = (0, 0, 0)
+for h in LIC.children_recursive: h['asentar'] = 0   # los hijos tampoco: asentar_todo los hundía 2 cm en la barra
 modelo('vintage_stapler', (IX + 0.0, 1.0, 1.14), (0, 0, 0.6), 1.0, asentar=False); modelo('stationery_supplies', (IX - 1.0, 1.2, 1.14), (0, 0, 0.3), 1.0, asentar=False)
 ELSIE_BAR = figura('elsie_bar', (IX + 0.5, 2.1, 0), math.pi, M_ROPA_E, M_PIEL, None, pose=2, alto=1.62)
 BX2 = 340
@@ -160,7 +162,7 @@ PLANOS = {
     'silla':      dict(dur=2.5, cam=lambda k, t: (V(-6.0, -4.5, 1.0), V(-7.8, -1.6, 0.7), 40), sol_rel=160, f=1.8, fija=1),
     'bar':        dict(dur=6.0, cam=lambda k, t: (V(IX - 3.2, -2.6, 1.6).lerp(V(IX - 2.4, -2.0, 1.55), k), V(IX + 0.5, 2.1, 1.4), 28), sol_rel=None, f=2.4, mano=0.01),
     'elecciones': dict(dur=4.0, cam=lambda k, t: (V(IX + 1.2, -0.9, 1.45), V(IX + 4.6, 1.0, 1.55), 30), sol_rel=None, f=2.4, mano=0.01),
-    'licencia':   dict(dur=3.0, cam=lambda k, t: (V(IX - 0.55, 0.55, 1.6), V(IX - 0.4, 1.1, 1.13), 40), sol_rel=None, f=1.8, fija=1),
+    'licencia':   dict(dur=3.0, cam=lambda k, t: (V(IX - 0.5, 0.45, 1.75), V(IX - 0.4, 1.1, 1.16), 45), sol_rel=None, f=1.8, fija=1),
     'biblioteca': dict(dur=5.0, cam=lambda k, t: (V(BX2 - 1.6, -2.0, 1.5).lerp(V(BX2 + 1.0, -2.0, 1.5), k), V(BX2 + 0.2 * k, 2.2, 1.3), 26), sol_rel=None, f=2.4, mano=0.01),
     'censo':      dict(dur=6.0, cam=lambda k, t: (V(14, -24, 1.6).lerp(V(12, -21, 1.6), k), V(-6, 8, 2), 28), sol_rel=60, f=2.8),
     'final':      dict(dur=3.0, cam=lambda k, t: (V(13, -24.5, 1.4), V(8, -21.5, 1.7), 28), sol_rel=170, f=2.4, fija=1),

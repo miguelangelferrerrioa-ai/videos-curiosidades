@@ -35,6 +35,10 @@
 | 06 | La imagen más detallada del Sol | 2026-11-25 | Astrum 3,8M 10,6×; Inouye 20 km (Nature 2026) |
 | 05 | ¿Por qué se contagian los bostezos? | 2026-11-25 | ⭐ FORMATO APROBADO: animación SVG en Remotion |
 | 04 | ¿Qué pasaría si nunca durmieras? | 2026-11-24 | elegido; kurzgesagt 3M 2,3×; estilo "¿qué pasaría si?" |
+| 36 | Monowi (Nebraska): el pueblo con una sola vecina, Elsie Eiler | 2026-12-15 | alcaldesa que se vota a sí misma, licencia, biblioteca de Rudy, censo 2020 con 2 |
+| 37 | Juan Pujol «Garbo»: engañó a Hitler con 27 espías inventados | 2026-12-15 | Lisboa, MI5, Calais/Normandía, Cruz de Hierro + MBE |
+| 38 | Las 96 bolsas de residuos de las misiones Apolo en la Luna | 2026-12-15 | peso para traer rocas, microbios, LunaRecycle 3 M$ |
+| 39 | Wojtek, el oso cabo del ejército polaco | 2026-12-15 | Irán 1942, Montecassino 45 kg, escudo, zoo de Edimburgo 1963 |
 
 ## Mi canal
 https://www.youtube.com/@randomfacts.tv1

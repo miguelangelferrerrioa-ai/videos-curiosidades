@@ -130,7 +130,7 @@ for k in range(70):
 LMZ = alt(0, 0) + 0.2
 PLANOS = {
     'gancho':  dict(dur=6.5, cam=lambda k, t: (V(9, -11, 1.3).lerp(V(7.0, -8.5, 1.0), k), V(2.5, -2.6, 0.6 + 1.5 * (1 - k)), 30), sol_rel=115, f=4.0),
-    'apolo':   dict(dur=6.5, cam=lambda k, t: (V(-20, -24, 1.4), V(0, 0, LMZ + 2.0 + 30 * (1 - sm(0, 6.0, t)) ** 1.6), 32), sol_rel=100, f=0),
+    'apolo':   dict(dur=6.5, cam=lambda k, t: (V(9, -12, 1.4), V(0, 0, LMZ + 1.0 + 2.5 * (1 - sm(0, 6.0, t)) ** 1.6), 32), sol_rel=115, f=0),
     'despegue': dict(dur=6.0, cam=lambda k, t: (V(14, -16, 2.0), V(0, 0, 4 + 10 * sm(0.3, 1, k)), 30), sol_rel=110),
     'rocas':   dict(dur=6.5, cam=lambda k, t: (V(-1.0, -8.6, 1.2).lerp(V(-1.6, -7.8, 1.1), k), V(-3.3, -4.8, 1.0), 40), sol_rel=70, f=2.8),
     'mapa':    dict(dur=7.0, cam=lambda k, t: (GX + V(0, -260, 40), GX, 40), sol_rel=50, mano=0.0),
@@ -142,7 +142,7 @@ PLANOS = {
 def actualiza(t, k, PL):
     p = PLANO
     if p == 'apolo':   # baja el módulo entero con la tobera encendida
-        u = sm(0, 6.0, t); LM.location = (0, 0, LMZ + 30 * (1 - u) ** 1.6)
+        u = sm(0, 6.0, t); LM.location = (0, 0, LMZ + 3.5 * (1 - u) ** 1.6)
     elif p == 'despegue':
         u = sm(1.0, 6.0, t); LM.location = (0, 0, LMZ); ASC.location = (0, 0, 3.1 + 40 * u ** 2)
     else: LM.location = (0, 0, LMZ); ASC.location = (0, 0, 3.1)

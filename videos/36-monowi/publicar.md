@@ -11,10 +11,10 @@ Monowi (Nebraska, EE. UU.) es el único pueblo del país con un solo habitante: 
 
 Fuentes: Wikipedia (Monowi, Nebraska; Elsie Eiler), Guinness World Records, CBS News, Outdoor Nebraska, Atlas Obscura.
 
-**Hashtags:** #curiosidades #pueblos #estadosunidos #datoscuriosos #lugares #shorts
+**Hashtags:** #monowi #curiosidades #pueblos #estadosunidos #datoscuriosos #lugares #shorts
 
 **Comentario fijado:** Elsie se vota a sí misma cada año… y siempre gana. ¿Tú te quedarías a vivir en un pueblo vacío? 👇
 
-**TikTok:** Este pueblo tiene una sola vecina… y es la alcaldesa 🏚️ ¿Te quedarías? #curiosidades #pueblos #datoscuriosos #estadosunidos #lugares
+**TikTok:** Monowi: este pueblo tiene una sola vecina… y es la alcaldesa 🏚️ ¿Te quedarías? #monowi #curiosidades #pueblos #datoscuriosos #estadosunidos #lugares
 
 ⚠️ Al subir: **no está creado para niños**, y marcar **contenido alterado o sintético (IA)** (voz ElevenLabs).

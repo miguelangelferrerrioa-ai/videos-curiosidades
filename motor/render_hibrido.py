@@ -17,6 +17,8 @@ t0 = time.time(); fondo = []
 # primero los animados (EEVEE) para que su interpolación vaya a la vez que los fijos (Cycles)
 orden = [p for p in P if P[p]['tipo'] == 'anim'] + [p for p in P if P[p]['tipo'] != 'anim']
 for k, p in enumerate(orden):
+    if os.environ.get('CONTINUAR') == '1' and os.path.exists(os.path.join(OUT, p, 'plano.json')):   # retomar: no repetir lo hecho
+        print(f'[{k + 1}/{len(orden)}] {p:14s} ya hecho'); continue
     t1 = time.time(); sal = os.path.join(OUT, p); log = open(os.path.join(OUT, f'log_{p}.txt'), 'w')
     subprocess.run([B, '-b', '-P', os.path.join(RAIZ, ESCENA), '--', sal, 'todos', '1.0'], env=dict(env0, PLANO=p), stdout=log, stderr=subprocess.STDOUT)
     if not os.path.exists(os.path.join(sal, 'plano.json')): print('FALLO', p, '(ver log)'); continue
