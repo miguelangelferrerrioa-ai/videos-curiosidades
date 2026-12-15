@@ -97,6 +97,13 @@ textarea{min-height:84px;resize:vertical}
 .sts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .sts button{border:1px solid var(--ln);background:var(--bg);border-radius:10px;min-height:44px;font-size:14px;color:var(--mu)}
 .sts button[aria-pressed=true]{border-color:var(--ac);color:var(--ink);background:var(--p2)}
+.wrapc{flex-wrap:wrap;padding:0}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.dc{position:relative;border:1px solid var(--ln);background:var(--bg);border-radius:12px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;color:var(--ink)}
+.dc small{font-size:11px;color:var(--mu)}.dc b{font-size:18px;font-weight:600}
+.dc[aria-pressed=true]{border-color:var(--ac);background:var(--p2)}
+.dc.busy b{color:var(--mu)}.dc i{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--lar)}
+.more{margin-top:14px;border-top:1px solid var(--ln);padding-top:6px}.more summary{min-height:44px;display:flex;align-items:center;color:var(--mu);font-size:14px;cursor:pointer}
 .chk{display:flex;align-items:center;gap:10px;margin:12px 0 0;color:var(--ink);font-size:15px;min-height:44px}
 .chk input{width:22px;height:22px;min-height:0;accent-color:var(--ac)}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
@@ -225,29 +232,53 @@ function render(){
 let cur=null,pickDay=null;
 const free=(from,tipo)=>{const d=from?parse(from):new Date();if(iso(d)<today)d.setTime(parse(today).getTime());const same=r=>tipo==="largo"?r.tipo==="largo":(tipo==="corte"?r.tipo==="corte":r.tipo!=="largo"&&r.tipo!=="corte");for(let i=0;i<400;i++){const s=iso(d);if((tipo!=="largo"||d.getDay()===1)&&!rows.some(r=>r.yt_fecha===s&&same(r)&&(!cur||r.id!==cur.id)))return s;d.setDate(d.getDate()+1)}return today};
 const defH=t=>t==="curiosidad"?"15:00":t==="pov"?"21:00":"17:00";
+const nextNum=()=>String(Math.max(0,...rows.map(r=>Math.floor(r.n||0)))+1);
+const lastPov=()=>rows.filter(r=>r.tipo==="pov"&&r.serie).sort((a,b)=>(b.n||0)-(a.n||0))[0];
+function dayChips(){
+  const out=[];const d=parse(today);const tp=$("f-tp").value;const sel=$("f-yd").value;
+  for(let i=0;i<14;i++){const s=iso(d);const busy=rows.some(r=>r.yt_fecha===s&&r.id!==cur.id&&(tp==="largo"||tp==="corte"?r.tipo===tp:r.tipo!=="largo"&&r.tipo!=="corte"));
+    out.push(`<button type="button" class="dc ${busy?"busy":""}" data-dd="${s}" aria-pressed="${sel===s}"><small>${i===0?"hoy":i===1?"mañana":DS[(d.getDay()+6)%7]}</small><b>${d.getDate()}</b>${busy?"<i></i>":""}</button>`);d.setDate(d.getDate()+1)}
+  out.push(`<button type="button" class="dc" data-dd="" aria-pressed="${!sel}"><small>sin</small><b>—</b></button>`);
+  $("days").innerHTML=out.join("");
+}
+function hourChips(){const v=$("f-yh").value;$("hours").innerHTML=["15:00","17:00","21:00"].map(x=>`<button type="button" class="chip" data-hh="${x}" aria-pressed="${v===x}">${x}</button>`).join("")}
+function tipoChips(){const v=$("f-tp").value;$("tipos").innerHTML=Object.entries(TIP).map(([k,t])=>`<button type="button" class="chip" data-tp="${k}" aria-pressed="${v===k}"><i style="background:${t[1]}"></i>${t[0]}</button>`).join("")}
 function openSheet(r,isNew){
-  cur=r?{...r}:{id:"",titulo:"",tipo:"curiosidad",estado:"idea",yt_fecha:pickDay||"",yt_hora:pickDay?"15:00":"",tt_fecha:pickDay||"",tt_hora:pickDay?"15:00":"",notas:""};
+  cur=r?{...r}:{id:"",titulo:"",tipo:"curiosidad",estado:"guion",yt_fecha:pickDay||"",yt_hora:pickDay?"15:00":"",tt_fecha:"",tt_hora:"",notas:"",num:nextNum()};
   const same=!cur.tt_fecha&&!cur.tt_hora||(cur.yt_fecha===cur.tt_fecha&&cur.yt_hora===cur.tt_hora);
   const lk=[["yt_url","YouTube"],["tt_url","TikTok"]].filter(([k])=>/^https:\/\//.test(cur[k]||"")).map(([k,n])=>`<a href="${esc(cur[k])}" target="_blank" rel="noopener">Abrir en ${n} ↗</a>`).join("");
+  const quick=!isNew&&ei(cur.estado)<6?`<div class="btns"><button class="btn pri" id="f-pro">Ya lo he subido</button><button class="btn ok" id="f-pub">Ya ha salido</button></div>`:(!isNew&&cur.estado==="programado"?`<div class="btns"><button class="btn ok" id="f-pub">Ya ha salido</button><span></span></div>`:"");
   $("shin").innerHTML=`<div class="grab"></div>
 <h3 id="shT">${isNew?"Nuevo vídeo":esc(cur.titulo||"")}</h3>${lk?`<div class="links">${lk}</div>`:""}
+${quick}
+<input type="hidden" id="f-tp" value="${esc(cur.tipo||"curiosidad")}">
+<label>Tipo</label><div class="chips wrapc" id="tipos"></div>
+<label>Día (YouTube y TikTok)</label><div class="days" id="days"></div>
+<label>Hora</label><div class="chips wrapc" id="hours"></div>
 <label>Estado</label><div class="sts" id="sts">${EST.map(([k,n])=>`<button type="button" data-e="${k}" aria-pressed="${cur.estado===k}">${n}</button>`).join("")}</div>
-<label for="f-ti">Título</label><input id="f-ti" value="${esc(cur.titulo)}">
-<div class="row"><div><label for="f-tp">Tipo</label><select id="f-tp">${Object.entries(TIP).map(([k,v])=>`<option value="${k}" ${cur.tipo===k?"selected":""}>${v[0]}</option>`).join("")}</select></div><div><label for="f-nu">Nº</label><input id="f-nu" value="${esc(cur.num||"")}" ${isNew?"":"readonly"} inputmode="text" placeholder="35"></div></div>
-<div class="row"><div><label for="f-se">Serie (POV) / largo de origen</label><input id="f-se" value="${esc(cur.serie||"")}"></div><div><label for="f-pa">Parte / corte</label><input id="f-pa" type="number" inputmode="numeric" value="${esc(cur.parte||"")}"></div></div>
-<div class="row3"><div><label for="f-yd">YouTube · fecha</label><input id="f-yd" type="date" value="${esc(cur.yt_fecha||"")}"></div><div><label for="f-yh">Hora</label><input id="f-yh" type="time" value="${esc(cur.yt_hora||"")}"></div></div>
+<details class="more" ${isNew?"open":""}><summary>${isNew?"Título (opcional)":"Más opciones"}</summary>
+<label for="f-ti">Título</label><input id="f-ti" value="${esc(cur.titulo)}" placeholder="Si lo dejas vacío lo pongo yo">
+<div class="row"><div><label for="f-se">Serie / largo de origen</label><input id="f-se" value="${esc(cur.serie||"")}"></div><div><label for="f-pa">Parte</label><input id="f-pa" type="number" inputmode="numeric" value="${esc(cur.parte||"")}"></div></div>
+<div class="row3"><div><label for="f-yd">Otra fecha</label><input id="f-yd" type="date" value="${esc(cur.yt_fecha||"")}"></div><div><label for="f-yh">Otra hora</label><input id="f-yh" type="time" value="${esc(cur.yt_hora||"")}"></div></div>
 <label class="chk"><input type="checkbox" id="f-same" ${same?"checked":""}> TikTok, misma fecha y hora</label>
 <div class="row3" id="ttrow" style="display:${same?"none":"grid"}"><div><label for="f-td">TikTok · fecha</label><input id="f-td" type="date" value="${esc(cur.tt_fecha||"")}"></div><div><label for="f-th">Hora</label><input id="f-th" type="time" value="${esc(cur.tt_hora||"")}"></div></div>
-<button type="button" class="btn" id="f-free" style="width:100%;margin-top:10px">Primer día libre</button>
 <label for="f-yu">Enlace YouTube</label><input id="f-yu" type="url" inputmode="url" value="${esc(cur.yt_url||"")}" placeholder="https://youtube.com/shorts/…">
 <label for="f-tu">Enlace TikTok</label><input id="f-tu" type="url" inputmode="url" value="${esc(cur.tt_url||"")}" placeholder="https://www.tiktok.com/@…">
 <label for="f-no">Notas</label><textarea id="f-no">${esc(cur.notas||"")}</textarea>
-<div class="btns">${isNew?"":`<button class="btn ok" id="f-pro">Marcar programado</button><button class="btn ok" id="f-pub">Marcar publicado</button>`}
-<button class="btn" id="f-x">Cerrar</button><button class="btn pri" id="f-ok">Guardar</button></div>
 ${isNew?"":`<div class="btns"><button class="btn del" id="f-del">Borrar vídeo</button><span></span></div>`}
-<div class="small">${cur.carpeta?"Carpeta: "+esc(cur.carpeta)+" · ":""}${cur.actualizado?"Último cambio: "+esc(String(cur.actualizado).slice(0,16).replace("T"," "))+(cur.por?" ("+esc(cur.por)+")":""):""}</div>`;
+<div class="small">${cur.carpeta?"Carpeta: "+esc(cur.carpeta)+" · ":""}${cur.actualizado?"Último cambio: "+esc(String(cur.actualizado).slice(0,16).replace("T"," "))+(cur.por?" ("+esc(cur.por)+")":""):""}</div>
+</details>
+<div class="btns"><button class="btn" id="f-x">Cerrar</button><button class="btn pri" id="f-ok">Guardar</button></div>`;
   cur._new=!!isNew;
+  tipoChips();dayChips();hourChips();
   $("sh").className="open";
+}
+function setTipo(k){
+  $("f-tp").value=k;tipoChips();
+  if(!$("f-yh").value||["15:00","17:00","21:00"].includes($("f-yh").value))$("f-yh").value=defH(k);hourChips();
+  if(cur._new&&k==="pov"){const lp=lastPov();if(lp&&!$("f-se").value){$("f-se").value=lp.serie;$("f-pa").value=(lp.parte||0)+1}}
+  if(cur._new&&!$("f-yd").value){$("f-yd").value=free(null,k)}
+  dayChips();
 }
 function closeSheet(){$("sh").className="";cur=null;pickDay=null;render()}
 function readForm(){
@@ -260,8 +291,8 @@ async function persist(extra){
   if(!db){toast("Sin conexión con la base de datos");return}
   const o={...readForm(),...(extra||{}),actualizado:new Date().toISOString(),por:"panel (móvil)"};
   try{
-    if(cur._new){const num=v=>v.trim();const n=num($("f-nu").value);if(!n){toast("Pon un número");return}
-      const id=n.toLowerCase().replace(/[^a-z0-9-]/g,"-");if(rows.some(r=>r.id===id)){toast("Ese número ya existe");return}
+    if(cur._new){const n=cur.num||nextNum();const id=n;
+      if(!o.titulo)o.titulo=o.tipo==="pov"&&o.serie?o.serie+" · Parte "+(o.parte||1):"Vídeo "+n;
       await db.doc("videos/"+id).set({...o,num:n,n:parseFloat(n)||0,carpeta:""});
     }else await db.doc("videos/"+cur.id).update(o);
     toast("Guardado");closeSheet();
@@ -270,7 +301,7 @@ async function persist(extra){
 document.addEventListener("click",async ev=>{
   const t=ev.target.closest("button,.sheet-bg");if(!t)return;
   if(t.id==="v-lista"||t.id==="v-semana"||t.id==="v-cal"){st.view=t.id.slice(2);save();render();return}
-  if(t.dataset.t){st.tipo=t.dataset.t;save();render();return}
+  if(t.dataset.t&&!t.closest(".sheet")){st.tipo=t.dataset.t;save();render();return}
   if(t.id==="oc"){st.ocultar=!st.ocultar;save();render();return}
   if(t.id==="wp"||t.id==="wn"){st.wk.setDate(st.wk.getDate()+(t.id==="wn"?7:-7));render();return}
   if(t.id==="mp"||t.id==="mn"){st.mon=new Date(st.mon.getFullYear(),st.mon.getMonth()+(t.id==="mn"?1:-1),1);render();return}
@@ -280,13 +311,15 @@ document.addEventListener("click",async ev=>{
   if(t.id==="fab"){openSheet(null,true);return}
   if(t.id==="shbg"||t.id==="f-x"){closeSheet();return}
   if(t.dataset.e&&cur){cur.estado=t.dataset.e;for(const b of $("sts").children)b.setAttribute("aria-pressed",b.dataset.e===cur.estado);return}
-  if(t.id==="f-free"){const s=free(null,$("f-tp").value);$("f-yd").value=s;if(!$("f-yh").value)$("f-yh").value=defH($("f-tp").value);toast("Primer día libre: "+fdate(s));return}
+  if(t.dataset.tp&&cur){setTipo(t.dataset.tp);return}
+  if(t.dataset.dd!==undefined&&cur){$("f-yd").value=t.dataset.dd;if(t.dataset.dd&&!$("f-yh").value){$("f-yh").value=defH($("f-tp").value);hourChips()}if(t.dataset.dd&&ei(cur.estado)<5){}dayChips();return}
+  if(t.dataset.hh&&cur){$("f-yh").value=t.dataset.hh;hourChips();return}
   if(t.id==="f-ok"){persist();return}
   if(t.id==="f-pro"){persist({estado:"programado"});return}
   if(t.id==="f-pub"){persist({estado:"publicado"});return}
   if(t.id==="f-del"){if(t.dataset.sure){try{await db.doc("videos/"+cur.id).delete();toast("Borrado");closeSheet()}catch(e){toast("No se pudo borrar")}}else{t.dataset.sure="1";t.textContent="Pulsa otra vez para borrar"}return}
 });
-document.addEventListener("change",ev=>{if(ev.target.id==="f-same")$("ttrow").style.display=ev.target.checked?"none":"grid"});
+document.addEventListener("change",ev=>{if(ev.target.id==="f-same")$("ttrow").style.display=ev.target.checked?"none":"grid";if(ev.target.id==="f-yd"&&cur)dayChips();if(ev.target.id==="f-yh"&&cur)hourChips()});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&cur)closeSheet()});
 
 render();
