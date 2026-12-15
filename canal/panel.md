@@ -62,3 +62,11 @@ Si `db_write` responde con conflicto de versión, vuelve a leer con `db_get` y r
 Desde `canal/temas.md` y las carpetas de `videos/`. 01–28 marcados como publicados (01–22 supuestos; 04, 12, 15 y 16 sin
 `publicar.md`: confirmar), 23 con fecha 9 dic 21:00 y enlace de YouTube; 29–33 programados (él lo confirmó); 34 (largo) en
 escena y sus 7 cortes como idea con título provisional. Demos y pruebas (13, 14, 17) fuera. Las fechas exactas no hace falta pedírselas.
+
+## Desde el 15 dic: textos para copiar, portadas y métricas
+- La app vive ahora en `canal/panel/` (`index.html` + `textos.json` + `logo.png` + `p/<carpeta>.jpg`). `canal/panel_app.html` ya no se usa.
+- Al entregar un vídeo (con su `publicar.md` y `portada.jpg`): `python motor/panel_sync.py` y volver a publicar la carpeta
+  con publish_files (index.html, textos.json, y las miniaturas nuevas de `p/`). Así aparecen sus botones de «Copiar» y su portada.
+  Cortes de un largo: salen de `publicar_shorts.md` (`## N · …`) y `shorts_entregar/NN_*_portada.jpg` → clave `<nº>-cN`.
+- Métricas por vídeo (pestaña «Métricas»): campos `m_vistas`, `m_ret` (% que se queda a ver), `m_subs`, `m_fecha` (AAAA-MM-DD).
+  El chat jefe los rellena con db_write cuando revisa YouTube Studio.
