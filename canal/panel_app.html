@@ -194,6 +194,8 @@ function vSemana(){
   const w=st.wk,e=new Date(w);e.setDate(e.getDate()+6);
   let h=`<div class="wk-h"><button class="nav" id="wp" aria-label="Semana anterior">‹</button><b>${w.getDate()} ${MES[w.getMonth()]} – ${e.getDate()} ${MES[e.getMonth()]}</b><button class="nav" id="wn" aria-label="Semana siguiente">›</button></div>`;
   const L=filt();
+  const nd=L.filter(r=>r.estado==="programado"&&!r.yt_fecha);
+  if(nd.length)h+=`<h2>Programados sin fecha · toca para ponérsela</h2><div class="items" style="display:grid;gap:6px;margin-bottom:8px">${nd.map(r=>mini(r,r.yt_hora)).join("")}</div>`;
   for(let i=0;i<7;i++){const d=new Date(w);d.setDate(d.getDate()+i);const s=iso(d);
     const its=L.filter(r=>r.yt_fecha===s||r.tt_fecha===s).sort((a,b)=>(a.yt_hora||"").localeCompare(b.yt_hora||""));
     const body=its.length?its.map(r=>mini(r,(r.yt_fecha===s?r.yt_hora:r.tt_hora)+(r.yt_fecha!==r.tt_fecha?(r.yt_fecha===s?" YT":" TT"):""))).join(""):(s>=today?`<button class="gap" data-gap="${s}">Hueco: sin vídeo este día · asignar uno</button>`:`<div class="note" style="padding:8px 0;text-align:left">—</div>`);
@@ -293,7 +295,8 @@ const tm=setTimeout(()=>{if(!loaded){$("main").innerHTML='<div class="note">La b
   try{db=window.claude?await window.claude.use("db"):null}catch(e){db=null}
   if(!db){clearTimeout(tm);$("main").innerHTML='<div class="note">Inicia sesión en Claude para ver y cambiar los vídeos.</div>';$("sub").textContent="Sin conexión";return}
   db.collection("videos").onSnapshot(s=>{
-    rows=s.docs.map(d=>({id:d.id,...d.data()}));
+    const now=new Date(),nk=iso(now)+" "+pad(now.getHours())+":"+pad(now.getMinutes());
+    rows=s.docs.map(d=>{const r={id:d.id,...d.data()};if(r.estado==="programado"&&r.yt_fecha&&(r.yt_fecha+" "+(r.yt_hora||"23:59"))<=nk)r.estado="publicado";return r});
     if(!s.metadata.fromCache){loaded=true;clearTimeout(tm)}
     if(!cur)render();else kpis();
   },e=>{clearTimeout(tm);$("main").innerHTML='<div class="note">No se pudo leer la base de datos.</div>'});
