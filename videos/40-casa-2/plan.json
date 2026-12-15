@@ -1,0 +1,149 @@
+{
+ "nombre": "casa2",
+ "titulo": "Alguien vive en tu casa · Parte 2",
+ "serie": {
+  "nombre": "Alguien vive en tu casa",
+  "parte": 2
+ },
+ "modo": "anim",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://www.policeconduct.gov.uk/our-work/key-areas-of-work/silent-solution",
+  "https://fullfact.org/crime/dial-999-silent-call-hang-up/",
+  "https://www.mycwa.org.uk/helpful-resources/silent-solution-guide"
+ ],
+ "frases": [
+  {
+   "say": "Finges dormir. Pero alguien respira dentro de tu armario.",
+   "show": "Finges dormir. Pero alguien respira dentro de tu armario.",
+   "clave": "armario",
+   "color": "amarillo"
+  },
+  {
+   "say": "Bajo la sábana, marcas el número de emergencias.",
+   "show": "Bajo la sábana, marcas el número de emergencias.",
+   "clave": "emergencias",
+   "color": "amarillo"
+  },
+  {
+   "say": "Contestan. Y no puedes decir ni una palabra.",
+   "show": "Contestan. Y no puedes decir ni una palabra.",
+   "clave": "palabra",
+   "color": "amarillo"
+  },
+  {
+   "say": "Esto existe de verdad. En Reino Unido, si llamas al nueve nueve nueve y no puedes hablar, pulsas cinco cinco.",
+   "show": "Esto existe de verdad. En Reino Unido, si llamas al 999 y no puedes hablar, pulsas 55.",
+   "clave": "55",
+   "color": "amarillo"
+  },
+  {
+   "say": "Unas cincuenta llamadas al día llegan así a la policía.",
+   "show": "Unas 50 llamadas al día llegan así a la policía.",
+   "clave": "50",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pulsas. Cinco. Cinco.",
+   "show": "Pulsas. 5. 5.",
+   "clave": "5",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero la luz de la pantalla te ilumina la cara.",
+   "show": "Pero la luz de la pantalla te ilumina la cara.",
+   "clave": "luz",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y en el armario… la respiración se para.",
+   "show": "Y en el armario… la respiración se para.",
+   "clave": "para",
+   "color": "amarillo"
+  },
+  {
+   "say": "La puerta cruje. Pasos. Hasta tu cama.",
+   "show": "La puerta cruje. Pasos. Hasta tu cama.",
+   "clave": "cama",
+   "color": "amarillo"
+  },
+  {
+   "say": "Tu móvil vibra. Un número que no conoces: «Sé que no duermes.»",
+   "show": "Tu móvil vibra. Un número que no conoces: «Sé que no duermes.»",
+   "clave": "duermes",
+   "color": "amarillo"
+  },
+  {
+   "say": "Opción A: abres los ojos. Opción B: sales corriendo hacia la puerta.",
+   "show": "Opción A: abres los ojos. Opción B: sales corriendo hacia la puerta.",
+   "clave": "A|B",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿A o B? Lo más votado decide la Parte 3.",
+   "show": "¿A o B? Lo más votado decide la Parte 3.",
+   "clave": "Parte 3",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {
+  "transiciones": [],
+  "golpes": [],
+  "eventos": [
+   [
+    3,
+    "999",
+    "impacts/impact-medium-soft",
+    0.45
+   ],
+   [
+    3,
+    "55",
+    "impacts/impact-medium-soft",
+    0.45
+   ],
+   [
+    4,
+    "50",
+    "impacts/impact-medium-soft",
+    0.4
+   ],
+   [
+    7,
+    "para",
+    "booms-and-bass/bass-rumble-short",
+    0.5
+   ],
+   [
+    9,
+    "numero",
+    "notifications/notification-message-in-soft",
+    0.45
+   ],
+   [
+    10,
+    "abres",
+    "interface/click-tap-soft",
+    0.45
+   ],
+   [
+    10,
+    "sales",
+    "interface/click-tap-soft",
+    0.45
+   ],
+   [
+    11,
+    "parte",
+    "booms-and-bass/bass-rumble-short",
+    0.45
+   ]
+  ],
+  "series": [],
+  "silencios": []
+ }
+}
