@@ -9,6 +9,8 @@ import {Inventos35, DUR35} from './Inventos35';import {Portada35} from './Portad
 import {PortadaCorte20, PORTADAS_CORTE, PORTADAS_CORTE35} from './PortadaCorte20';
 import {Corte35, CORTES as CORTES35, durCorte35} from './Corte35';
 import {Prueba35, DUR_PRUEBA35} from './Prueba35';
+import {Edicion35, DUR_EDICION35} from './Edicion35';
+import {Edicion35_2K} from './Edicion35_2K';
 import {Inventos35_2K} from './Inventos35_2K';
 import {PruebaSegundo} from './pruebas/PruebaSegundo';
 import {PruebaArboles} from './pruebas/PruebaArboles';
@@ -96,6 +98,8 @@ export const Root:React.FC=()=><>
 {PORTADAS_CORTE35.map(c => <Composition key={c.id} id={c.id} component={PortadaCorte20} defaultProps={{esc: c.esc, l1: c.l1, l2: c.l2}} durationInFrames={1} fps={24} width={1080} height={1920}/>)}
 <Composition id="Inventos35-2K" component={Inventos35_2K} durationInFrames={Math.round(DUR35*24)} fps={24} width={2560} height={1440}/>
 <Composition id="Prueba35" component={Prueba35} durationInFrames={Math.round(DUR_PRUEBA35*24)} fps={24} width={1920} height={1080}/>
+<Composition id="Edicion35" component={Edicion35} durationInFrames={Math.round(DUR_EDICION35*24)} fps={24} width={1920} height={1080}/>
+<Composition id="Edicion35-2K" component={Edicion35_2K} durationInFrames={Math.round(DUR_EDICION35*24)} fps={24} width={2560} height={1440}/>
 <Composition id="EnterradoPortada4" component={EnterradoPortada4} durationInFrames={1} fps={30} width={1080} height={1920}/>
 <Composition id="GatoPortada" component={GatoPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>
 <Composition id="FantasmaPortada" component={FantasmaPortada} durationInFrames={1} fps={30} width={1080} height={1920}/>

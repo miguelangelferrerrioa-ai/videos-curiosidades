@@ -46,13 +46,13 @@ export const Circulo: React.FC<{t: number; x: number; y: number; r: number}> = (
   </svg>;
 };
 // globo terráqueo: gira desde lejos hasta el lugar y hace zoom; chincheta con nombre
-export const Globo: React.FC<{t: number; d: number; lon: number; lat: number; nombre: string; desde?: [number, number]}> = ({t, d, lon, lat, nombre, desde = [-20, 25]}) => {
+export const Globo: React.FC<{t: number; d: number; lon: number; lat: number; nombre: string; desde?: [number, number]; pinAntes?: number}> = ({t, d, lon, lat, nombre, desde = [-20, 25], pinAntes = 0.9}) => {
   if (t < 0 || t > d) return null;
   const u = interpolate(t, [0, d - 0.3], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
   const [cl0, cp0] = geoInterpolate(desde, [lon, lat])(u);
   const esc = interpolate(u, [0, 0.55, 1], [380, 470, 2600], cl);
   const pr = geoOrthographic().translate([960, 560]).scale(esc).rotate([-cl0, -cp0]).clipAngle(90); const p = geoPath(pr);
-  const [px, py] = pr([lon, lat]) || [960, 560]; const pin = interpolate(t, [d - 0.9, d - 0.6], [0, 1], {...cl, easing: BACK});
+  const [px, py] = pr([lon, lat]) || [960, 560]; const pin = interpolate(t, [d - pinAntes, d - pinAntes + 0.3], [0, 1], {...cl, easing: BACK});
   const o = interpolate(t, [0, 0.2, d - 0.15, d], [0, 1, 1, 0], cl);
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, #142238 0%, #05080f 70%)', opacity: o}}>
     <svg width={1920} height={1080}>

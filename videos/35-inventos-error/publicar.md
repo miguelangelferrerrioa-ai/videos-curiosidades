@@ -1,6 +1,6 @@
 # Vídeo 35 · 16 inventos descubiertos por error — publicar
 
-## YouTube (vídeo largo, 16:9, 2K, 10:01)
+## YouTube (vídeo largo, 16:9, 2K, 10:30)
 **Título:** 16 inventos que se descubrieron por error (el nº 1 empezó con unas palomas)
 **Título B:** Errores que cambiaron el mundo: 16 inventos que nadie buscaba
 **Portada:** «16 INVENTOS POR ERROR» + microondas (portada.jpg)
@@ -10,23 +10,23 @@ Una chocolatina derretida, un muelle que se cae, unas manos sin lavar y unas pal
 
 Capítulos:
 0:00 Intro
-0:29 #16 El muelle que bajaba escaleras
-1:01 #15 Los copos que salieron de un descuido
-1:33 #14 El limpiador que acabó en juguete
-2:03 #13 El cristal que no se deshace
-2:34 #12 Las manos sin lavar más dulces
-3:00 #11 El gas que se volvió sartén
-3:27 #10 El color que buscaba una medicina
-3:55 #9 El pegamento que nadie quería
-4:35 #8 Los cardos que inventaron el velcro
-5:12 #7 La estufa que hizo los neumáticos
-5:53 #6 El pegamento que no pegaba
-6:33 #5 La chocolatina derretida
-7:12 #4 La luz que atravesaba la piel
-7:53 #3 La pieza equivocada que salva vidas
-8:23 #2 El moho de las vacaciones
-8:54 #1 Las palomas y el Big Bang
-9:26 ¿Cuál te ha sorprendido más?
+0:38 #16 El muelle que bajaba escaleras
+1:12 #15 Los copos que salieron de un descuido
+1:45 #14 El limpiador que acabó en juguete
+2:17 #13 El cristal que no se deshace
+2:48 #12 Las manos sin lavar más dulces
+3:16 #11 El gas que se volvió sartén
+3:44 #10 El color que buscaba una medicina
+4:14 #9 El pegamento que nadie quería
+4:54 #8 Los cardos que inventaron el velcro
+5:34 #7 La estufa que hizo los neumáticos
+6:16 #6 El pegamento que no pegaba
+6:57 #5 La chocolatina derretida
+7:37 #4 La luz que atravesaba la piel
+8:21 #3 La pieza equivocada que salva vidas
+8:53 #2 El moho de las vacaciones
+9:25 #1 Las palomas y el Big Bang
+9:57 ¿Cuál te ha sorprendido más?
 
 Fuentes:
 - Slinky: Wikipedia «Slinky» y «Richard T. James»; PBS American Experience «Slinky»; TIME (2015).
