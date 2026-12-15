@@ -69,12 +69,13 @@ def carta(tipo, d, **kw):
     out['cartas'].append({'t': round(t, 3), 'd': d, 'tipo': tipo, **kw}); t += d
 
 E = lambda id, s, o='50% 50%', z=(1.0, 1.12): {'k': 'esc', 'src': f'v35/esc/{id}_{s}_h.jpg', 'o': o, 'z': list(z)}
+V = lambda id, o='50% 50%', z=(1.0, 1.08), fr=0.3: {'k': 'vid', 'src': f'v35/real/{id}.mp4', 'o': o, 'z': list(z), 'from': fr}   # vídeo real libre (Pexels)
 F = lambda src, pie: {'k': 'foto', 'src': src, 'pie': pie}
 
 # 1 · gancho en frío: el nº1 (palomas → eco del Big Bang), con silencio antes de la revelación
 voz('1', 549.85, 563.6, gap_antes={'no'},
-    pool=[E('01', 'a', '50% 45%', (1.0, 1.15)), E('01', 'b', '40% 60%', (1.35, 1.2)), F('v35/01_1.jpg', 'LA ANTENA DE HOLMDEL'), E('01', 'a', '75% 30%', (1.6, 1.35)), E('01', 'b', '50% 50%', (1.05, 1.2))],
-    anclas=[('era', E('01', 'b', '50% 40%', (1.0, 1.25)) | {'dur': 4.0})],
+    pool=[V(37965341), E('01', 'a', '50% 45%', (1.0, 1.15)), E('01', 'b', '40% 60%', (1.35, 1.2))],
+    anclas=[('era', V(27680151, z=(1.0, 1.15)) | {'dur': 4.5})],
     notas=[('dejan', '(Y LO DEJAN TODO PERDIDO)')], pops=[('zumbido', 'Y EL ZUMBIDO…', 'SIGUE')], textos=[('eco', 'EL ECO DEL BIG BANG', 3.5)],
     mus={'n': 'dark_doc', 'from': 40, 'v': 0.07})
 sfx(t - 0.4, 'px_riser', 0.3)
@@ -82,26 +83,25 @@ carta('titulo', 2.4, l1='16 INVENTOS', l2='POR ERROR', loop='¿CÓMO LLEGARON AH
 sfx(out['cartas'][-1]['t'], 'px_braam', 0.5); sfx(out['cartas'][-1]['t'] + 1.6, 'px_whoosh1', 0.4)
 # 2 · el gancho del guion
 voz('gancho', 0.0, 21.75,
-    pool=[E('05', 'a', '50% 50%', (1.0, 1.12)), E('05', 'b', '30% 60%', (1.3, 1.15)), E('12', 'a', '50% 40%', (1.05, 1.2)), E('12', 'b', '60% 50%', (1.3, 1.15)),
-          E('01', 'a', '50% 50%', (1.0, 1.1)), F('v35/01_1.jpg', 'LA ANTENA DE HOLMDEL'), E('01', 'b', '40% 40%', (1.4, 1.2))],
+    pool=[V(4458665), V(855397), V(34496323, fr=1.0), F('v35/01_1.jpg', 'LA ANTENA DE HOLMDEL'), E('01', 'b', '40% 40%', (1.0, 1.2))],
     notas=[('caca', '(SÍ, CACA DE PALOMA)')], pops=[('chocolatina', 'UNA CHOCOLATINA', 'DERRETIDA'), ('manos', 'SIN LAVARSE', 'LAS MANOS'), ('error', 'CAMBIARON EL MUNDO', 'POR ERROR')], mus={'n': 'suspense_doc', 'from': 0, 'v': 0.07})
 # 3 · tres inventos, de menos a más, cada uno con su música, mapa, fotos, escala y minigancho
 DAT = [
   ('16', 'EL MUELLE QUE BAJABA ESCALERAS', 'slinky', {'n': 'detective_doc', 'from': 8, 'v': 0.08},
-   [E('16', 'a', '50% 50%', (1.0, 1.12)), E('16', 'a', '35% 60%', (1.45, 1.25)), E('16', 'b', '50% 50%', (1.05, 1.2)), F('v35/16_0.jpg', 'EL SLINKY'), E('16', 'b', '65% 55%', (1.5, 1.3)), E('16', 'a', '70% 40%', (1.3, 1.15))],
-   [('filadelfia', {'k': 'mapa', 'lon': -75.16, 'lat': 39.95, 'nombre': 'FILADELFIA', 'dur': 2.8}), ('slinky', F('v35/16_1.jpg', 'SLINKY') | {'dur': 3.0}), ('vendieron', {'k': 'escala', 'n': 400, 'txt': '400 VENDIDOS', 'sub': 'EN 90 MINUTOS', 'dur': 3.6})],
+   [V(37166074), E('16', 'b', '50% 50%', (1.0, 1.15)), E('16', 'a', '70% 40%', (1.3, 1.15))],
+   [('filadelfia', {'k': 'mapa', 'lon': -75.16, 'lat': 39.95, 'nombre': 'FILADELFIA', 'dur': 2.8}), ('oleaje', V(35230426) | {'dur': 3.0}), ('cae', E('16', 'b', '65% 55%', (1.5, 1.3)) | {'dur': 2.6}), ('escal', E('16', 'a', '35% 60%', (1.15, 1.45)) | {'dur': 4.0}), ('almacenes', V(34735827) | {'dur': 2.6}), ('slinky', F('v35/16_1.jpg', 'SLINKY') | {'dur': 3.0}), ('vendieron', {'k': 'escala', 'n': 400, 'txt': '400 VENDIDOS', 'sub': 'EN 90 MINUTOS', 'dur': 3.6})],
    [('baja', 'BAJA LAS ESCALERAS MEJOR QUE YO')], [('slinky', 'SLINKY', 2.6)], [('1943', '1943', 'FILADELFIA')],
    'Y EL SIGUIENTE EMPEZÓ CON UN DESAYUNO OLVIDADO…',
    [('muelle', 'UN MUELLE PARA', 'BARCOS'), ('escal', 'BAJA', 'ESCALÓN A ESCALÓN')], [('richard', 'RICHARD JAMES · INGENIERO NAVAL'), ('betty', 'BETTY JAMES')]),
   ('15', 'LOS COPOS QUE SALIERON DE UN DESCUIDO', 'corn', {'n': 'science_doc', 'from': 20, 'v': 0.08},
-   [E('15', 'a', '50% 50%', (1.0, 1.12)), F('v35/15_1.jpg', 'EL BALNEARIO DE BATTLE CREEK'), E('15', 'b', '40% 50%', (1.2, 1.05)), E('15', 'a', '30% 60%', (1.5, 1.3)), E('15', 'b', '60% 40%', (1.45, 1.25)), F('v35/15_0.jpg', 'EL EDIFICIO, HOY')],
-   [('battle', {'k': 'mapa', 'lon': -85.18, 'lat': 42.32, 'nombre': 'BATTLE CREEK', 'dur': 2.8}), ('corn', E('15', 'b', '50% 50%', (1.0, 1.2)) | {'dur': 3.0})],
+   [F('v35/15_1.jpg', 'EL BALNEARIO DE BATTLE CREEK'), F('v35/15_0.jpg', 'EL EDIFICIO, HOY'), E('15', 'a', '50% 50%', (1.0, 1.15))],
+   [('battle', {'k': 'mapa', 'lon': -85.18, 'lat': 42.32, 'nombre': 'BATTLE CREEK', 'dur': 2.8}), ('trigo', V(5538178) | {'dur': 3.4}), ('rodillos', E('15', 'a', '30% 60%', (1.0, 1.3)) | {'dur': 2.6}), ('copos', E('15', 'b', '60% 40%', (1.05, 1.25)) | {'dur': 3.0}), ('maíz', V(28552795) | {'dur': 2.6}), ('corn', V(9011537) | {'dur': 3.4})],
    [('tirarlo', 'REGLA DE LOS 5 SEGUNDOS, VERSIÓN SIGLO XIX')], [('corn', 'CORN FLAKES', 2.6)], [],
    'PERO LO MÁS RARO ESTÁ POR LLEGAR (Y EL Nº1 TAMBIÉN)',
    [('trigo', 'TRIGO COCIDO', 'OLVIDADO'), ('copos', 'EN VEZ DE MASA…', 'COPOS')], [('hermanos', 'HERMANOS KELLOGG')]),
   ('14', 'EL LIMPIADOR QUE ACABÓ EN JUGUETE', 'play-doh', {'n': 'cinematic_doc', 'from': 30, 'v': 0.08},
-   [E('14', 'a', '50% 50%', (1.0, 1.12)), E('14', 'a', '70% 40%', (1.4, 1.2)), E('14', 'b', '50% 50%', (1.05, 1.18)), E('14', 'b', '35% 60%', (1.5, 1.3))],
-   [('cincinnati', {'k': 'mapa', 'lon': -84.51, 'lat': 39.10, 'nombre': 'CINCINNATI', 'dur': 2.8}),
+   [E('14', 'a', '50% 50%', (1.0, 1.15)), E('14', 'a', '30% 60%', (1.4, 1.2))],
+   [('cincinnati', {'k': 'mapa', 'lon': -84.51, 'lat': 39.10, 'nombre': 'CINCINNATI', 'dur': 2.8}), ('carbón', V(3769207) | {'dur': 3.0}), ('hunden', E('14', 'a', '70% 40%', (1.0, 1.3)) | {'dur': 2.6}), ('alumnos', V(8014402) | {'dur': 3.0}), ('colores', E('14', 'b', '35% 60%', (1.0, 1.3)) | {'dur': 2.6}),
     ('1956', F('v35/14_1.jpg', 'UN BOTE DE PLAY-DOH') | {'dur': 2.6}), ('play-doh', {'k': 'comp', 'a': {'src': 'v35/esc/14_a_h.jpg', 'tit': 'ANTES', 'val': 'LIMPIAPAPEL'}, 'b': {'src': 'v35/14_0.jpg', 'tit': 'DESPUÉS', 'val': 'PLAY-DOH'}, 'dur': 4.0})],
    [('modelar', 'NIÑOS 1 · QUÍMICOS 0')], [], [('1956', '1956', 'SALE A LA VENTA')],
    'CONTINUARÁ… QUEDAN 13 INVENTOS',

@@ -3,13 +3,19 @@
 // gancho en frío, bucle abierto, corte cada ~3 s (escenas con encuadres distintos, fotos, mapa, escala, comparativa),
 // notas de humor con «boing», silencio antes de cada revelación, música distinta por dato y minigancho al final de cada uno.
 import React from 'react';
-import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
 import {FPS, AMAR, SANS, MONO, cl, OUT, BACK, IO, sombra, Globo} from './d20/comun';
 import {Comparativa} from './d20/variantes';
 import P from './prueba35.json';
 
 export const DUR_PRUEBA35 = P.total;
 const img = (s: string) => staticFile('datos20/' + s);
+
+const VidPlano: React.FC<{s: any}> = ({s}) => {   // vídeo real (Pexels, licencia libre) con zoom lento
+  const u = useCurrentFrame() / FPS;
+  return <AbsoluteFill style={{transform: `scale(${interpolate(u, [0, s.d], s.z, cl)})`, transformOrigin: s.o}}>
+    <OffthreadVideo src={img(s.src)} startFrom={Math.round(s.from * FPS)} muted style={{width: 1920, height: 1080}} /></AbsoluteFill>;
+};
 
 const Plano: React.FC<{s: any; t: number}> = ({s, t}) => {
   const u = t - s.t; if (u < 0 || u >= s.d) return null;
@@ -118,7 +124,7 @@ export const Prueba35: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS;
   const enSilencio = (x: number) => P.silencios.some(s => x >= s.t && x < s.t + s.d);
   return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{filter: 'contrast(1.06) saturate(1.06)'}}>{P.shots.map((s, k) => <Plano key={k} s={s} t={t} />)}</AbsoluteFill>
+    <AbsoluteFill style={{filter: 'contrast(1.06) saturate(1.06)'}}>{P.shots.map((s, k) => s.k === 'vid' ? <Sequence key={k} from={Math.round(s.t * FPS)} durationInFrames={Math.max(1, Math.round(s.d * FPS))}><VidPlano s={s} /></Sequence> : <Plano key={k} s={s} t={t} />)}</AbsoluteFill>
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
     {P.cifras.map((c, k) => <Cifra key={k} c={c} t={t} />)}
     {P.textos.map((x, k) => <Texto key={k} x={x} t={t} />)}
