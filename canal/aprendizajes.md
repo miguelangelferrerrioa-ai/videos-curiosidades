@@ -27,3 +27,13 @@ Revisión 2026-12-10 (vídeo 26, Parte 2, 62 s, a las ~11 h): YT 1.118 vistas y 
 11. **El techo de ~1.100–1.500 vistas YT es el lote de prueba**: YouTube no lo amplía si «se quedaron viendo» < ~60–65 %.
     El único Short que pasó de 1.400 (agujeros negros) es el que tuvo 64 %. Prioridad absoluta: el SEGUNDO 1.
 12. **Probar 35–45 s** (en vez de 62 s): con ~19 s vistos de media, un vídeo de 40 s se ve casi al 50 % y el algoritmo lo premia.
+
+## Métricas 2026-12-15 (las revisa el chat jefe)
+- YouTube Shorts, últimos 28 días: 17,8 K vistas; **el 48,7 % desliza** y solo se queda el 51,3 %. La Parte 1 de «Casa» se ve de media al 55 %.
+- TikTok, últimos 7 días: 806 vistas (−12 %). **El 51 % llega por búsqueda** (sobre todo «monte oave isla»).
+- Reglas que salen de aquí:
+  1. **Primer segundo:** el fotograma 0 ya en movimiento, con el gancho en texto grande y la voz empezando antes de 0,3 s. Nada de logos, intros ni planos generales vacíos.
+  2. **Gancho en la primera frase**, en menos de 1,5 s, con una cifra o una imagen imposible. El contexto va después.
+  3. **Shorts de 40–50 s**, con un giro o una revelación cada 5–7 s. Quitar las frases de relleno.
+  4. **Nombre propio que se busca** (lugar, caso, persona) en el título, en la primera línea de la descripción y en un hashtag, porque la búsqueda trae la mitad de TikTok.
+  5. Series: el A/B funciona (6 votos en la Parte 1 de YouTube). Mantenerlo y fijar el comentario con la pregunta.
