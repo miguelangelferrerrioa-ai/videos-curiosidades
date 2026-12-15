@@ -157,12 +157,6 @@ for pid, tema, gap, mus, pool, anclas, notas, textos, cifras, mini, pops, etiq i
     voz(pid, p['words'][0]['a'] - 0.1, p['words'][-1]['b'] + 0.3, gap_antes={gap}, pool=pool, anclas=anclas, notas=notas, textos=textos, cifras=cifras, mus=mus, pops=pops, etiquetas=etiq, badge=int(pid))
     out['badges'][-1]['tema'] = tema
     carta('mini', 1.8, txt=mini); sfx(out['cartas'][-1]['t'], 'px_glitch', 0.35)
-# whisper va tarde al final del 15: la revelación CORN FLAKES (rótulo, plano y efectos) se pega al inicio real de «los Corn Flakes»
-c15 = next(c for c in out['clips'] if c['b'] == 1 and abs(c['src'] - 80.5) < 0.01); r = c15['t'] + 0.45
-tx = next(x for x in out['textos'] if x['txt'] == 'CORN FLAKES'); t_old = tx['t']; dlt = t_old - r
-for lst in (out['textos'], out['sfx'], out['shots']):
-    for x in lst:
-        if abs(x['t'] - t_old) < 0.35 or (lst is out['shots'] and x.get('src', '').endswith('9011537.mp4')): x['t'] = round(x['t'] - dlt, 3)
 sh = sorted(out['shots'], key=lambda x: x['t'])
 for i in range(len(sh) - 1):
     g = sh[i + 1]['t'] - sh[i]['t']
