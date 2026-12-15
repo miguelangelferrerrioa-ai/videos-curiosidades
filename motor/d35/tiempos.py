@@ -10,7 +10,7 @@ FF = os.path.abspath('anim/node_modules/@remotion/compositor-win32-x64-msvc/ffmp
 PUB = 'anim/public/datos20/v35'
 nz = lambda s: re.sub(r'[^a-z0-9ñ]', '', unicodedata.normalize('NFD', s.lower()).replace('n\u0303', 'ñ').encode('ascii', 'ignore').decode())
 toks = lambda s: [w for w in s.split() if nz(w)]
-INTRO, CORT, PAUSA, FINAL = 6.5, 1.2, 0.75, 10.0   # FINAL: pantalla final (tarjetas de YouTube); el vídeo debe pasar de 10:00
+INTRO, CORT, PAUSA, FINAL = 6.5, 1.2, 1.0, 15.0   # FINAL: pantalla final (tarjetas de YouTube); el vídeo debe pasar de 10:00
 
 # ---------- números en letra → cifras (para los subtítulos) ----------
 U = {'cero': 0, 'un': 1, 'uno': 1, 'una': 1, 'dos': 2, 'tres': 3, 'cuatro': 4, 'cinco': 5, 'seis': 6, 'siete': 7, 'ocho': 8, 'nueve': 9, 'diez': 10, 'once': 11, 'doce': 12,

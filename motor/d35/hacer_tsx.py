@@ -15,10 +15,10 @@ const MODO: Record<string, any> = {
   '09': {m: 'D', lupa: {esc: 'b', fx: 0.5, fy: 0.5, txt: 'PEGA EN SEGUNDOS'}, ficha: ['SUPER GLUE', [['INVENTOR', 'HARRY COOVER'], ['BUSCABA', 'MIRAS DE FUSIL'], ['DESCARTADO', '9 AÑOS']]]},
   '08': {m: 'C', a: {src: E('08', 'a'), tit: 'EL CARDO', val: 'GANCHOS'}, b: {src: E('08', 'b'), tit: 'EL VELCRO', val: 'GANCHO + BUCLE'}, vs: '='},
   '07': {m: 'A', foto: 0, anio: 1839, desde: 1750, marca: 'HOY'},
-  '06': {m: 'D', lupa: {esc: 'a', fx: 0.5, fy: 0.5, txt: 'APENAS PEGA'}, ficha: ['PÓSIT', [['PEGAMENTO', '1968'], ['IDEA', 'UN CORO DE IGLESIA'], ['A LA VENTA', '1980']]]},
+  '06': {m: 'D', lupa: {esc: 'a', fx: 0.34, fy: 0.38, txt: 'APENAS PEGA'}, ficha: ['PÓSIT', [['PEGAMENTO', '1968'], ['IDEA', 'UN CORO DE IGLESIA'], ['A LA VENTA', '1980']]]},
   '05': {m: 'L'},
   '04': {m: 'A', foto: 0, anio: 1895, desde: 1800, marca: '1901 · NOBEL'},
-  '03': {m: 'D', lupa: {esc: 'a', fx: 0.5, fy: 0.5, txt: 'LA RESISTENCIA EQUIVOCADA'}, ficha: ['MARCAPASOS', [['INVENTOR', 'W. GREATBATCH'], ['ERROR', '100 VECES MÁS GRANDE'], ['PULSO', 'UNO POR SEGUNDO']]]},
+  '03': {m: 'D', lupa: {esc: 'a', fx: 0.42, fy: 0.42, txt: 'LA RESISTENCIA EQUIVOCADA'}, ficha: ['MARCAPASOS', [['INVENTOR', 'W. GREATBATCH'], ['ERROR', '100 VECES MÁS GRANDE'], ['PULSO', 'UNO POR SEGUNDO']]]},
   '02': {m: 'A', foto: 0, anio: 1928, desde: 1850, marca: 'HOY'},
   '01': {m: 'L'},
 };
