@@ -85,6 +85,68 @@
   }
  ],
  "anim_sfx": {
-  "eventos": []
+  "transiciones": [],
+  "golpes": [],
+  "eventos": [
+   [
+    5,
+    "1854",
+    "impacts/impact-medium-soft",
+    0.45
+   ]
+  ]
+ },
+ "sonido": {
+  "base": "ascensor",
+  "fx": [
+   [
+    "zumbido",
+    0,
+    null,
+    11
+   ],
+   [
+    "arrastre",
+    0,
+    "tiras",
+    null
+   ],
+   [
+    "caida",
+    3,
+    "cae",
+    0
+   ],
+   [
+    "freno",
+    4,
+    "frena",
+    null
+   ],
+   [
+    "golpe",
+    4,
+    "frena",
+    null
+   ],
+   [
+    "pasos",
+    7,
+    "encima",
+    3
+   ],
+   [
+    "cruje",
+    8,
+    "trampilla",
+    null
+   ],
+   [
+    "latido",
+    7,
+    null,
+    11
+   ]
+  ]
  }
 }

@@ -84,6 +84,50 @@
   }
  ],
  "anim_sfx": {
-  "eventos": []
+  "transiciones": [],
+  "golpes": [],
+  "eventos": [
+   [
+    6,
+    "cuatro",
+    "impacts/impact-medium-soft",
+    0.45
+   ]
+  ]
+ },
+ "sonido": {
+  "base": "ascensor",
+  "fx": [
+   [
+    "latido",
+    0,
+    null,
+    4
+   ],
+   [
+    "cruje",
+    1,
+    "trampilla",
+    null
+   ],
+   [
+    "pasos",
+    2,
+    "guante",
+    2
+   ],
+   [
+    "sirena",
+    8,
+    "calle",
+    11
+   ],
+   [
+    "susurro",
+    9,
+    "voz",
+    null
+   ]
+  ]
  }
 }

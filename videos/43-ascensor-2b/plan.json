@@ -91,6 +91,62 @@
   }
  ],
  "anim_sfx": {
-  "eventos": []
+  "transiciones": [],
+  "golpes": [],
+  "eventos": [
+   [
+    4,
+    "1990",
+    "impacts/impact-medium-soft",
+    0.45
+   ]
+  ]
+ },
+ "sonido": {
+  "base": "ascensor",
+  "fx": [
+   [
+    "zumbido",
+    0,
+    null,
+    12
+   ],
+   [
+    "clic",
+    0,
+    "pulsando",
+    4
+   ],
+   [
+    "clic",
+    2,
+    "cerrar",
+    3
+   ],
+   [
+    "interfono",
+    6,
+    "interfono",
+    1.5
+   ],
+   [
+    "susurro",
+    7,
+    "muevas",
+    null
+   ],
+   [
+    "cruje",
+    9,
+    "trampilla",
+    null
+   ],
+   [
+    "latido",
+    7,
+    null,
+    12
+   ]
+  ]
  }
 }

@@ -36,7 +36,7 @@ cap['amb'] += amb
 for tipo, i, w, x in S.get('fx', []):
     a = kw(i, w)
     if tipo in ('latido', 'sirena', 'hum', 'zumbido'):
-        b = T(x) if isinstance(x, int) else a + float(x)
+        b = T(x) if isinstance(x, int) else a + float(x or 0)
         if tipo == 'latido':
             nxt = a
             while nxt < b:
