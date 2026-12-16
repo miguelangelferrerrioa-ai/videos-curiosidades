@@ -1,0 +1,96 @@
+{
+ "nombre": "ascensor2b",
+ "titulo": "Atrapado en el ascensor · Parte 2 (ganó la B: esperar)",
+ "serie": {
+  "nombre": "Atrapado en el ascensor",
+  "parte": 2
+ },
+ "modo": "anim",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://www.cbsnews.com/boston/news/door-close-elevator-button-dont-work-placebo",
+  "https://abc7news.com/elevator-buttons-does-the-close-door-button-work/3187917/",
+  "https://www.newser.com/story/233286/elevator-door-close-buttons-are-lies.html"
+ ],
+ "frases": [
+  {
+   "say": "Ganó la B: te quedas quieto y sigues pulsando la alarma.",
+   "show": "Ganó la B: te quedas quieto y sigues pulsando la alarma.",
+   "clave": "alarma",
+   "color": "amarillo"
+  },
+  {
+   "say": "Una vez. Diez. Cincuenta. Nada.",
+   "show": "Una vez. Diez. Cincuenta. Nada.",
+   "clave": "nada",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pruebas el botón de cerrar puertas. Tampoco hace nada.",
+   "show": "Pruebas el botón de cerrar puertas. Tampoco hace nada.",
+   "clave": "cerrar",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y eso no es una avería.",
+   "show": "Y eso no es una avería.",
+   "clave": "avería",
+   "color": "amarillo"
+  },
+  {
+   "say": "En muchos ascensores de Estados Unidos, ese botón no hace nada desde 1990: una ley obliga a dar tiempo para entrar.",
+   "show": "En muchos ascensores de Estados Unidos, ese botón no hace nada desde 1990: una ley obliga a dar tiempo para entrar.",
+   "clave": "1990",
+   "color": "amarillo"
+  },
+  {
+   "say": "Está ahí solo para que sientas que controlas algo.",
+   "show": "Está ahí solo para que sientas que controlas algo.",
+   "clave": "controlas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pasan las horas. Y de repente, el interfono se enciende.",
+   "show": "Pasan las horas. Y de repente, el interfono se enciende.",
+   "clave": "interfono",
+   "color": "amarillo"
+  },
+  {
+   "say": "Una voz, muy bajita: «No te muevas».",
+   "show": "Una voz, muy bajita: «No te muevas».",
+   "clave": "muevas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero el edificio está vacío.",
+   "show": "Pero el edificio está vacío.",
+   "clave": "vacío",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y encima de ti, la trampilla del techo… se mueve sola.",
+   "show": "Y encima de ti, la trampilla del techo… se mueve sola.",
+   "clave": "trampilla",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Qué haces? A: subes por la trampilla. B: te quedas quieto, en silencio.",
+   "show": "¿Qué haces? A: subes por la trampilla. B: te quedas quieto, en silencio.",
+   "clave": "A|B",
+   "color": "amarillo"
+  },
+  {
+   "say": "Comenta A o B. El final, en la parte tres.",
+   "show": "Comenta A o B. El final, en la parte tres.",
+   "clave": "comenta",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {
+  "eventos": []
+ }
+}

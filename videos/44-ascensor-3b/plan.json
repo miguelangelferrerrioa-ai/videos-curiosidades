@@ -1,0 +1,89 @@
+{
+ "nombre": "ascensor3b",
+ "titulo": "Atrapado en el ascensor · Parte 3 · final B (te quedas quieto)",
+ "serie": {
+  "nombre": "Atrapado en el ascensor",
+  "parte": 3
+ },
+ "modo": "anim",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://www.kone.in/news-and-references/stories/what-you-thought-you-knew-about-elevators-debunked.aspx",
+  "https://science.howstuffworks.com/transport/engines-equipment/elevator4.htm"
+ ],
+ "frases": [
+  {
+   "say": "Ganó la B: no te mueves. Ni respiras.",
+   "show": "Ganó la B: no te mueves. Ni respiras.",
+   "clave": "respiras",
+   "color": "amarillo"
+  },
+  {
+   "say": "La trampilla se abre despacio. Entra un haz de luz.",
+   "show": "La trampilla se abre despacio. Entra un haz de luz.",
+   "clave": "luz",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y una mano con guante.",
+   "show": "Y una mano con guante.",
+   "clave": "guante",
+   "color": "amarillo"
+  },
+  {
+   "say": "«Bomberos. Tranquilo, ya está.»",
+   "show": "«Bomberos. Tranquilo, ya está.»",
+   "clave": "bomberos",
+   "color": "amarillo"
+  },
+  {
+   "say": "Te sacan por el techo. Miras arriba: uno de los cables está roto.",
+   "show": "Te sacan por el techo. Miras arriba: uno de los cables está roto.",
+   "clave": "roto",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero nunca estuviste en peligro.",
+   "show": "Pero nunca estuviste en peligro.",
+   "clave": "peligro",
+   "color": "amarillo"
+  },
+  {
+   "say": "Un ascensor no cuelga de un cable: cuelga de varios, normalmente de cuatro a ocho.",
+   "show": "Un ascensor no cuelga de un cable: cuelga de varios, normalmente de cuatro a ocho.",
+   "clave": "cuatro|ocho",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y cada uno, por sí solo, puede sostener la cabina llena.",
+   "show": "Y cada uno, por sí solo, puede sostener la cabina llena.",
+   "clave": "solo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Ya en la calle, le preguntas al bombero quién les avisó.",
+   "show": "Ya en la calle, le preguntas al bombero quién les avisó.",
+   "clave": "avisó",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y te contesta: «Una voz. Desde dentro de tu ascensor».",
+   "show": "Y te contesta: «Una voz. Desde dentro de tu ascensor».",
+   "clave": "dentro",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Quién estaba ahí dentro contigo?",
+   "show": "¿Quién estaba ahí dentro contigo?",
+   "clave": "contigo",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {
+  "eventos": []
+ }
+}

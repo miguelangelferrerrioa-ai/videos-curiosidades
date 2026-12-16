@@ -1,0 +1,152 @@
+{
+ "nombre": "casa3a",
+ "titulo": "Alguien vive en tu casa · Parte 3 (final A)",
+ "serie": {
+  "nombre": "Alguien vive en tu casa",
+  "parte": 3
+ },
+ "modo": "anim",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Theodore_Edward_Coneys",
+  "https://history.denverlibrary.org/news/denver/tale-denver-spider-man",
+  "https://www.lawweekcolorado.com/?p=81330"
+ ],
+ "frases": [
+  {
+   "say": "Abres los ojos. Y ella está ahí, inclinada sobre tu cama.",
+   "show": "Abres los ojos. Y ella está ahí, inclinada sobre tu cama.",
+   "clave": "ojos",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero no te ataca. Se lleva un dedo a los labios.",
+   "show": "Pero no te ataca. Se lleva un dedo a los labios.",
+   "clave": "labios",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y señala el techo.",
+   "show": "Y señala el techo.",
+   "clave": "techo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Arriba, en el desván, algo se arrastra.",
+   "show": "Arriba, en el desván, algo se arrastra.",
+   "clave": "desván",
+   "color": "amarillo"
+  },
+  {
+   "say": "Ella no se escondía de ti. Se escondía de él.",
+   "show": "Ella no se escondía de ti. Se escondía de él.",
+   "clave": "él",
+   "color": "amarillo"
+  },
+  {
+   "say": "Esto también pasó de verdad. Denver, mil novecientos cuarenta y uno: un hombre vivió escondido en un hueco del desván de una casa ajena.",
+   "show": "Esto también pasó de verdad. Denver, 1941: un hombre vivió escondido en un hueco del desván de una casa ajena.",
+   "clave": "1941",
+   "color": "amarillo"
+  },
+  {
+   "say": "Casi un año sin que nadie lo viera. Le llamaron el Hombre Araña de Denver.",
+   "show": "Casi un año sin que nadie lo viera. Le llamaron el Hombre Araña de Denver.",
+   "clave": "Araña",
+   "color": "amarillo"
+  },
+  {
+   "say": "Fuera suenan sirenas: tu llamada funcionó.",
+   "show": "Fuera suenan sirenas: tu llamada funcionó.",
+   "clave": "sirenas",
+   "color": "amarillo"
+  },
+  {
+   "say": "La policía sube al desván. Solo encuentra un colchón… todavía caliente.",
+   "show": "La policía sube al desván. Solo encuentra un colchón… todavía caliente.",
+   "clave": "caliente",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y cuando bajan, ella tampoco está.",
+   "show": "Y cuando bajan, ella tampoco está.",
+   "clave": "tampoco",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Volverías a dormir en esa casa?",
+   "show": "¿Volverías a dormir en esa casa?",
+   "clave": "dormir",
+   "color": "amarillo"
+  }
+ ],
+ "sonido": {
+  "base": "casa",
+  "fx": [
+   [
+    "latido",
+    0,
+    null,
+    3
+   ],
+   [
+    "arrastre",
+    3,
+    "arrastra",
+    null
+   ],
+   [
+    "latido",
+    3,
+    "arrastra",
+    5
+   ],
+   [
+    "sirena",
+    7,
+    "sirenas",
+    10
+   ],
+   [
+    "pasos",
+    8,
+    "sube",
+    5
+   ],
+   [
+    "golpe",
+    8,
+    "caliente",
+    null
+   ],
+   [
+    "susurro",
+    1,
+    "labios",
+    null
+   ]
+  ]
+ },
+ "anim_sfx": {
+  "transiciones": [],
+  "golpes": [],
+  "eventos": [
+   [
+    5,
+    "1941",
+    "impacts/impact-medium-soft",
+    0.45
+   ],
+   [
+    6,
+    "casi",
+    "impacts/impact-medium-soft",
+    0.4
+   ]
+  ]
+ }
+}

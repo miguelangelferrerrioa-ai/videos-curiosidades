@@ -1,0 +1,92 @@
+{
+ "nombre": "casa3b",
+ "titulo": "Alguien vive en tu casa · Parte 3 (final B)",
+ "serie": {
+  "nombre": "Alguien vive en tu casa",
+  "parte": 3
+ },
+ "modo": "anim",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://www.aetv.com/real-crime/what-is-phrogging-and-is-it-real",
+  "https://allthatsinteresting.com/phrogging/2"
+ ],
+ "frases": [
+  {
+   "say": "Sales corriendo hacia la puerta. Y el pomo no gira.",
+   "show": "Sales corriendo hacia la puerta. Y el pomo no gira.",
+   "clave": "pomo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Alguien la ha cerrado por fuera.",
+   "show": "Alguien la ha cerrado por fuera.",
+   "clave": "fuera",
+   "color": "amarillo"
+  },
+  {
+   "say": "Detrás de ti, el suelo cruje. Una vez. Otra.",
+   "show": "Detrás de ti, el suelo cruje. Una vez. Otra.",
+   "clave": "cruje",
+   "color": "amarillo"
+  },
+  {
+   "say": "Golpeas la puerta con todas tus fuerzas…",
+   "show": "Golpeas la puerta con todas tus fuerzas…",
+   "clave": "golpeas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y se abre. Es la policía: tu llamada funcionó.",
+   "show": "Y se abre. Es la policía: tu llamada funcionó.",
+   "clave": "policía",
+   "color": "amarillo"
+  },
+  {
+   "say": "Registran toda la casa. El armario, el altillo, debajo de la cama.",
+   "show": "Registran toda la casa. El armario, el altillo, debajo de la cama.",
+   "clave": "armario",
+   "color": "amarillo"
+  },
+  {
+   "say": "Nada. Ella ha desaparecido.",
+   "show": "Nada. Ella ha desaparecido.",
+   "clave": "desaparecido",
+   "color": "amarillo"
+  },
+  {
+   "say": "Esto tiene nombre: frógguin. Vivir a escondidas en casas ajenas, saltando de una a otra, como las ranas.",
+   "show": "Esto tiene nombre: phrogging. Vivir a escondidas en casas ajenas, saltando de una a otra, como las ranas.",
+   "clave": "phrogging",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y hay casos documentados desde hace décadas.",
+   "show": "Y hay casos documentados desde hace décadas.",
+   "clave": "décadas",
+   "color": "amarillo"
+  },
+  {
+   "say": "En el altillo solo queda una libreta. La última página tiene tu dirección… tachada.",
+   "show": "En el altillo solo queda una libreta. La última página tiene tu dirección… tachada.",
+   "clave": "tachada",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y debajo, una dirección nueva.",
+   "show": "Y debajo, una dirección nueva.",
+   "clave": "nueva",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Y si la siguiente es la tuya?",
+   "show": "¿Y si la siguiente es la tuya?",
+   "clave": "tuya",
+   "color": "amarillo"
+  }
+ ]
+}

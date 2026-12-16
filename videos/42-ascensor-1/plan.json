@@ -1,0 +1,96 @@
+{
+ "nombre": "ascensor1",
+ "titulo": "Atrapado en el ascensor · Parte 1",
+ "serie": {
+  "nombre": "Atrapado en el ascensor",
+  "parte": 1
+ },
+ "modo": "anim",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://abc7ny.com/archive/6093485/",
+  "https://www.npr.org/sections/bryantpark/2008/04/bad_break_trapped_in_an_elevat.html",
+  "https://nowiknow.com/39-floors-41-hours/"
+ ],
+ "frases": [
+  {
+   "say": "Viernes, once de la noche. El edificio está vacío.",
+   "show": "Viernes, once de la noche. El edificio está vacío.",
+   "clave": "vacío",
+   "color": "amarillo"
+  },
+  {
+   "say": "Entras en el ascensor y pulsas la planta baja.",
+   "show": "Entras en el ascensor y pulsas la planta baja.",
+   "clave": "ascensor",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y entre dos pisos, se para en seco.",
+   "show": "Y entre dos pisos, se para en seco.",
+   "clave": "seco",
+   "color": "amarillo"
+  },
+  {
+   "say": "La luz parpadea. Pulsas la alarma… y no suena nada.",
+   "show": "La luz parpadea. Pulsas la alarma… y no suena nada.",
+   "clave": "alarma",
+   "color": "amarillo"
+  },
+  {
+   "say": "Tu móvil no tiene cobertura. Nadie vuelve hasta el lunes.",
+   "show": "Tu móvil no tiene cobertura. Nadie vuelve hasta el lunes.",
+   "clave": "lunes",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y esto le pasó de verdad a alguien.",
+   "show": "Y esto le pasó de verdad a alguien.",
+   "clave": "verdad",
+   "color": "amarillo"
+  },
+  {
+   "say": "Nueva York, 1999: Nicholas White se quedó atrapado en el ascensor de un rascacielos.",
+   "show": "Nueva York, 1999: Nicholas White se quedó atrapado en el ascensor de un rascacielos.",
+   "clave": "1999",
+   "color": "amarillo"
+  },
+  {
+   "say": "Cuarenta y una horas. Sin agua. Sin que nadie lo supiera.",
+   "show": "Cuarenta y una horas. Sin agua. Sin que nadie lo supiera.",
+   "clave": "cuarenta|una|horas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y lo sacaron porque, al fin, alguien miró las cámaras.",
+   "show": "Y lo sacaron porque, al fin, alguien miró las cámaras.",
+   "clave": "cámaras",
+   "color": "amarillo"
+  },
+  {
+   "say": "Ahora te toca a ti. ¿Qué haces?",
+   "show": "Ahora te toca a ti. ¿Qué haces?",
+   "clave": "ti",
+   "color": "amarillo"
+  },
+  {
+   "say": "A: fuerzas las puertas. B: esperas y sigues pulsando la alarma.",
+   "show": "A: fuerzas las puertas. B: esperas y sigues pulsando la alarma.",
+   "clave": "A|B",
+   "color": "amarillo"
+  },
+  {
+   "say": "Comenta A o B. Lo que gane pasa en la parte dos.",
+   "show": "Comenta A o B. Lo que gane pasa en la parte dos.",
+   "clave": "comenta",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {
+  "eventos": []
+ }
+}

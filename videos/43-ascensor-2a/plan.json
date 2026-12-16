@@ -1,0 +1,90 @@
+{
+ "nombre": "ascensor2a",
+ "titulo": "Atrapado en el ascensor · Parte 2 (ganó la A: forzar)",
+ "serie": {
+  "nombre": "Atrapado en el ascensor",
+  "parte": 2
+ },
+ "modo": "anim",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://www.pbs.org/wgbh/theymadeamerica/whomade/otis_hi.html",
+  "https://en.wikipedia.org/wiki/Elisha_Otis",
+  "https://www.guinnessworldrecords.com/world-records/72451-first-safety-elevator-lift"
+ ],
+ "frases": [
+  {
+   "say": "Ganó la A: metes los dedos entre las puertas y tiras.",
+   "show": "Ganó la A: metes los dedos entre las puertas y tiras.",
+   "clave": "tiras",
+   "color": "amarillo"
+  },
+  {
+   "say": "Ceden. Pero detrás no hay rellano: solo una pared de hormigón.",
+   "show": "Ceden. Pero detrás no hay rellano: solo una pared de hormigón.",
+   "clave": "hormigón",
+   "color": "amarillo"
+  },
+  {
+   "say": "Con un número pintado: treinta y nueve.",
+   "show": "Con un número pintado: treinta y nueve.",
+   "clave": "treinta|nueve",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y en ese momento, la cabina da un tirón… y cae.",
+   "show": "Y en ese momento, la cabina da un tirón… y cae.",
+   "clave": "cae",
+   "color": "amarillo"
+  },
+  {
+   "say": "Medio segundo. Y se frena en seco.",
+   "show": "Medio segundo. Y se frena en seco.",
+   "clave": "frena",
+   "color": "amarillo"
+  },
+  {
+   "say": "No es suerte. En 1854, Elisha Otis se subió a una plataforma delante de una multitud y mandó cortar la cuerda.",
+   "show": "No es suerte. En 1854, Elisha Otis se subió a una plataforma delante de una multitud y mandó cortar la cuerda.",
+   "clave": "1854",
+   "color": "amarillo"
+  },
+  {
+   "say": "La plataforma no cayó: su freno de seguridad la sujetó. Desde entonces, los ascensores lo llevan.",
+   "show": "La plataforma no cayó: su freno de seguridad la sujetó. Desde entonces, los ascensores lo llevan.",
+   "clave": "freno",
+   "color": "amarillo"
+  },
+  {
+   "say": "Respiras. Y entonces oyes algo encima de ti.",
+   "show": "Respiras. Y entonces oyes algo encima de ti.",
+   "clave": "encima",
+   "color": "amarillo"
+  },
+  {
+   "say": "La trampilla del techo… se mueve sola.",
+   "show": "La trampilla del techo… se mueve sola.",
+   "clave": "trampilla",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Qué haces? A: subes por la trampilla. B: te quedas quieto, en silencio.",
+   "show": "¿Qué haces? A: subes por la trampilla. B: te quedas quieto, en silencio.",
+   "clave": "A|B",
+   "color": "amarillo"
+  },
+  {
+   "say": "Comenta A o B. El final, en la parte tres.",
+   "show": "Comenta A o B. El final, en la parte tres.",
+   "clave": "comenta",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {
+  "eventos": []
+ }
+}

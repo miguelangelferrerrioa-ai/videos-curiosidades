@@ -1,0 +1,89 @@
+{
+ "nombre": "ascensor3a",
+ "titulo": "Atrapado en el ascensor · Parte 3 · final A (subes por la trampilla)",
+ "serie": {
+  "nombre": "Atrapado en el ascensor",
+  "parte": 3
+ },
+ "modo": "anim",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/1945_Empire_State_Building_B-25_crash",
+  "https://www.guinnessworldrecords.com/news/2023/10/how-an-elevator-attendant-survived-a-1-000-ft-fall-down-the-empire-state-building-759670"
+ ],
+ "frases": [
+  {
+   "say": "Ganó la A: empujas la trampilla y te subes al techo de la cabina.",
+   "show": "Ganó la A: empujas la trampilla y te subes al techo de la cabina.",
+   "clave": "trampilla",
+   "color": "amarillo"
+  },
+  {
+   "say": "Todo negro. Solo cables que suben hasta perderse.",
+   "show": "Todo negro. Solo cables que suben hasta perderse.",
+   "clave": "cables",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y arriba, muy arriba, algo se suelta.",
+   "show": "Y arriba, muy arriba, algo se suelta.",
+   "clave": "suelta",
+   "color": "amarillo"
+  },
+  {
+   "say": "La cabina cae. Contigo encima.",
+   "show": "La cabina cae. Contigo encima.",
+   "clave": "cae",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y esto también pasó de verdad.",
+   "show": "Y esto también pasó de verdad.",
+   "clave": "verdad",
+   "color": "amarillo"
+  },
+  {
+   "say": "En 1945, un avión chocó contra el Empire State. Betty Lou Oliver cayó en un ascensor setenta y cinco pisos… y sobrevivió.",
+   "show": "En 1945, un avión chocó contra el Empire State. Betty Lou Oliver cayó en un ascensor setenta y cinco pisos… y sobrevivió.",
+   "clave": "1945|setenta|cinco",
+   "color": "amarillo"
+  },
+  {
+   "say": "El aire atrapado en el hueco frenó la cabina como un cojín.",
+   "show": "El aire atrapado en el hueco frenó la cabina como un cojín.",
+   "clave": "cojín",
+   "color": "amarillo"
+  },
+  {
+   "say": "Despiertas en el sótano. Dolorido, pero vivo.",
+   "show": "Despiertas en el sótano. Dolorido, pero vivo.",
+   "clave": "vivo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Las puertas se abren. En el pasillo, alguien te espera con una linterna.",
+   "show": "Las puertas se abren. En el pasillo, alguien te espera con una linterna.",
+   "clave": "linterna",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y te susurra: «Te dije que no te movieras».",
+   "show": "Y te susurra: «Te dije que no te movieras».",
+   "clave": "movieras",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Quién crees que era?",
+   "show": "¿Quién crees que era?",
+   "clave": "quién",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {
+  "eventos": []
+ }
+}
