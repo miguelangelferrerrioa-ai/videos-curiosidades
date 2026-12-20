@@ -14,6 +14,7 @@ Actualizado 2026-12-20. Detalle de cada vídeo: `canal/temas.md` (tabla «Hechos
 | estilo visual de los largos (paleta, piezas) | `canal/estilo_largos.md` · `anim/src/lib/doc.tsx` |
 | reglas de los largos | memoria «Largos: edición fija» · `motor/d35/edicion.py` |
 | comentarios de YouTube | `motor/yt_comentarios.py` (`pendientes`, `responder`) |
+| efectos de sonido sin créditos | `python motor/openverse_sonidos.py "whoosh" <carpeta> [n] [max_seg]` (solo CC0/dominio público, nunca CC-BY) |
 
 ## Anatomía de `videos/NN-tema/`
 `guion.md` (con fuentes) · `plan.json` · `NN-tema_voz.txt` (texto de la voz) · `voz_eleven/narracion.mp3` · `musica/` ·
