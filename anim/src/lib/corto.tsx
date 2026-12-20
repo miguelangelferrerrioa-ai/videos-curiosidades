@@ -267,7 +267,7 @@ export const FotoDoc: React.FC<{f: number; dur: number; src: string; cred: strin
       <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.55) 100%)'}}/>
       {pie && <div style={{position: 'absolute', left: 30, bottom: 26, fontSize: 40, fontWeight: 800, color: C.txt, opacity: ap(f, 10, 10)}}><span style={{color: C.amb}}>● </span>{pie}</div>}
     </div>
-    <div style={{position: 'absolute', right: 66, top: 1480, fontSize: 22, fontWeight: 600, color: C.sec, opacity: 0.85}}>{cred}</div>
+    {cred ? <div style={{position: 'absolute', right: 66, top: 1480, fontSize: 22, fontWeight: 600, color: C.sec, opacity: 0.85}}>{cred}</div> : null}
   </AbsoluteFill>;
 };
 

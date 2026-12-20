@@ -17,5 +17,3 @@ Fuentes: https://en.wikipedia.org/wiki/Burger_King_(Mattoon,_Illinois), https://
 **TikTok:** Mattoon: el pueblo donde Burger King no puede abrir 🍔 #mattoon #burgerking #curiosidades #empresas
 
 ⚠️ Al subir: **no está creado para niños**, y marcar **contenido alterado o sintético (IA)** (voz ElevenLabs).
-
-Fotos (Wikimedia Commons): Steve Shook from Moscow, Idaho, USA, CC BY 2.0; Photofudge, CC BY-SA 3.0

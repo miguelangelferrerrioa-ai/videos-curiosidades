@@ -17,5 +17,3 @@ Fuentes: https://www.itv.com/news/wales/2025-01-09/bitcoin-miners-bid-to-recover
 **TikTok:** James Howells: 8.000 bitcoins en un vertedero 💾 #bitcoin #jameshowells #curiosidades #criptomonedas
 
 ⚠️ Al subir: **no está creado para niños**, y marcar **contenido alterado o sintético (IA)** (voz ElevenLabs).
-
-Fotos (Wikimedia Commons): Jacek Halicki, CC BY-SA 4.0

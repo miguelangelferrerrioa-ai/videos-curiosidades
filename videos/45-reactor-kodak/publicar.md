@@ -17,5 +17,3 @@ Fuentes: https://en.wikipedia.org/wiki/Californium_neutron_flux_multiplier, http
 **TikTok:** Kodak tuvo un reactor nuclear escondido en un sótano ☢️ #kodak #curiosidades #nuclear #empresas #datoscuriosos
 
 ⚠️ Al subir: **no está creado para niños**, y marcar **contenido alterado o sintético (IA)** (voz ElevenLabs).
-
-Fotos (Wikimedia Commons): Detroit Publishing Company, Public domain

@@ -17,5 +17,3 @@ Fuentes: https://en.wikipedia.org/wiki/Ryugyong_Hotel, https://www.cnn.com/style
 **TikTok:** Hotel Ryugyong: 105 plantas y ningún huésped 🏢 #ryugyong #coreadelnorte #curiosidades #edificios
 
 ⚠️ Al subir: **no está creado para niños**, y marcar **contenido alterado o sintético (IA)** (voz ElevenLabs).
-
-Fotos (Wikimedia Commons): Mark Scott Johnson, CC BY 2.0; Martin Cígler, CC BY-SA 3.0

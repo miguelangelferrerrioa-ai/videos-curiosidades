@@ -17,5 +17,3 @@ Fuentes: https://en.wikipedia.org/wiki/Balloonfest_%2786, https://case.edu/ech/a
 **TikTok:** Balloonfest 86: 1,5 millones de globos y un desastre 🎈 #balloonfest #cleveland #curiosidades #historia
 
 ⚠️ Al subir: **no está creado para niños**, y marcar **contenido alterado o sintético (IA)** (voz ElevenLabs).
-
-Fotos (Wikimedia Commons): Erik Drost, CC BY 2.0
