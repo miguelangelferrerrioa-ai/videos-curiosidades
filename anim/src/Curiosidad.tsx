@@ -54,7 +54,7 @@ export const CFG = {
     cifras: [[2, 'kilo', '1,6 KG', 'DE URANIO ENRIQUECIDO'], [3, '1975', '1975', 'LO INSTALAN'], [6, '2007', '2007', 'LO DESMONTAN'], [7, '2012', '2012', 'SE DESCUBRE']]},
   kongo: {D: J_kongo, P: P_kongo, M: M_kongo, tit: ['ESTA EMPRESA DURÓ', '1.428', 'AÑOS'], pie: 'KONGŌ GUMI · JAPÓN', sepia: null,
     v2: {rot: {japon: 'OSAKA · JAPÓN', templo: 'SHITENNŌ-JI', familia: 'UNA SOLA FAMILIA', ataudes: '1939–1945', burbuja: 'LOS AÑOS 80', cierre: '2006', hoy: 'HOY', final: 'KONGŌ GUMI'},
-      doc: {japon: (f, d) => <FotoDoc f={f} dur={d} src="kongo/fotos/1.jpg" pie="SHITENNŌ-JI · OSAKA" cred="Wikimedia Commons · CC0" lado={1} />, familia: (f, d) => <Siglos f={f} desde={578} hasta={2006} dur={d} titulo="LA MISMA FAMILIA" hitos={[[578, 'fundación'], [1945, 'ataúdes'], [2006, 'fin']]} />}},
+      doc: {final: (f, d) => <FotoDoc f={f} dur={d} src="kongo/fotos/0.jpg" pie="SHITENNŌ-JI, HOY" cred="Laitche · CC BY-SA 4.0" lado={-1} />, japon: (f, d) => <FotoDoc f={f} dur={d} src="kongo/fotos/1.jpg" pie="SHITENNŌ-JI · OSAKA" cred="Pufacz · CC0" lado={1} />, familia: (f, d) => <Siglos f={f} desde={578} hasta={2006} dur={d} titulo="LA MISMA FAMILIA" hitos={[[578, 'fundación'], [1945, 'ataúdes'], [2006, 'fin']]} />}},
     cifras: [[1, '578', '578', 'AÑO DE FUNDACIÓN'], [6, '2006', '2006', 'PIERDE SU INDEPENDENCIA']]},
   mattoon: {D: J_mattoon, P: P_mattoon, M: M_mattoon, tit: ['BURGER KING TIENE', 'PROHIBIDO', 'ABRIR AQUÍ'], pie: 'MATTOON · ILLINOIS', sepia: null,
     v2: {rot: {mattoon: 'MATTOON · ILLINOIS', registro: 'LA MARCA', llegada: '1968', juicio: 'EL JUICIO', mapa: 'LA FRONTERA', oferta: 'LA OFERTA', hoy: 'HOY', final: 'BURGER KING'},

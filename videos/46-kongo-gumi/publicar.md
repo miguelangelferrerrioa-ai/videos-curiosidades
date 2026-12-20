@@ -18,4 +18,4 @@ Fuentes: https://en.wikipedia.org/wiki/Kong%C5%8D_Gumi, https://www.amusingplane
 
 ⚠️ Al subir: **no está creado para niños**, y marcar **contenido alterado o sintético (IA)** (voz ElevenLabs).
 
-Fotos (Wikimedia Commons): Pufacz, CC0
+Fotos (Wikimedia Commons): Pufacz, CC0; Laitche, CC BY-SA 4.0

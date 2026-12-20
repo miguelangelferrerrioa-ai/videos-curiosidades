@@ -6,8 +6,11 @@ from cortos_comun import *
 
 random.seed(49); rnd = random.Random(49)
 NOCHE = PLANO in ('luces', 'final')
-GRIS = PLANO in ('obra', 'esqueleto')
-if PLANO == 'pasillo': hdri('abandoned_workshop', 0.5, rot=1.0); niebla(0.03, '#3a3a3a', ancho=60)
+GRIS = PLANO in ('obra', 'esqueleto', 'portada')
+if PLANO == 'portada':   # noche profunda, niebla azul oscura, contraluz ámbar y una luz cálida abajo
+    hdri('lakeside_night', 0.25, rot=0.6, fondo=FONDO, fondo_fuerza=1.0); niebla(0.0022, '#1a2a48')
+    sol_recorte((0.25, 1.0, 0.35), AMBAR, 5.0); luz_area((60, 120, 260), (0, 60, 160), AMBAR, 4.0e7, 120)
+elif PLANO == 'pasillo': hdri('abandoned_workshop', 0.5, rot=1.0); niebla(0.03, '#3a3a3a', ancho=60)
 elif PLANO == 'revista': hdri('cabin', 0.5, rot=1.0); niebla(0.02, '#2a2620', ancho=40)
 elif NOCHE: hdri('lakeside_night', 1.4, rot=0.6); niebla(0.004, '#1a2030')
 elif GRIS: hdri('misty_farm_road', 1.0, rot=0.3, sol=(25, 150, 1.4, (0.95, 0.95, 1.0))); niebla(0.0012, '#a8acb0')
@@ -22,11 +25,11 @@ M_PAPEL = mat_ruido('papel', '#e8e0cc', '#f2ecdc', 4, 0.9, 0.02); M_TINTA = mat(
 def mat_led():
     m = bpy.data.materials.new('led'); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
     out = N['Material Output']; N.remove(N['Principled BSDF'])
-    tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); wv = N.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 0.035
+    tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); wv = N.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 0.008
     wv.wave_type = 'BANDS'; wv.bands_direction = 'Z'; L.new(tc.outputs['Object'], mp.inputs['Vector']); L.new(mp.outputs['Vector'], wv.inputs['Vector'])
     cr = N.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (0.9, 0.05, 0.05, 1); cr.color_ramp.elements[1].color = (0.1, 0.35, 1.0, 1)
     cr.color_ramp.elements.new(0.5).color = (1.0, 0.85, 0.3, 1); L.new(wv.outputs['Fac'], cr.inputs['Fac'])
-    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 2.2; L.new(cr.outputs['Color'], em.inputs['Color'])
+    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.3; L.new(cr.outputs['Color'], em.inputs['Color'])
     gl = N.new('ShaderNodeBsdfPrincipled'); gl.inputs['Base Color'].default_value = (0.05, 0.06, 0.08, 1); gl.inputs['Roughness'].default_value = 0.1
     mx = N.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.75; L.new(gl.outputs['BSDF'], mx.inputs[1]); L.new(em.outputs['Emission'], mx.inputs[2])
     L.new(mx.outputs['Shader'], out.inputs['Surface']); return m, mp
@@ -96,11 +99,15 @@ PLANOS = {
     'luces':     dict(dur=5.0, cam=lambda k, t: (V(-80, -180, 1.7).lerp(V(-60, -160, 1.7), k), V(0, 60, 150), 28), sol_rel=None, f=0),
     'pasillo':   dict(dur=4.0, cam=lambda k, t: (V(PX, -18, 1.6), V(PX, 10, 1.4), 24), sol_rel=None, f=2.4, fija=1),
     'final':     dict(dur=4.0, cam=lambda k, t: (V(150, -330, 8), V(0, 60, 150), 30), sol_rel=None, f=0, fija=1),
+    'portada':   dict(dur=1.0, cam=lambda k, t: (V(-38, -42, 1.2), V(0, 60, 175), 17), sol_rel=None, f=0, fija=1, bloom=0.9),
 }
 def actualiza(t, k, PL):
     p = PLANO
-    for G in GRUAS: G.location.z = 0 if p in ('obra', 'esqueleto') else -9999
-    if p == 'luces': MAP_LED.inputs['Location'].default_value[2] = -t * 40
+    for G in GRUAS: G.location.z = 0 if p in ('obra', 'esqueleto', 'portada') else -9999
+    if p == 'luces': MAP_LED.inputs['Location'].default_value[2] = -t * 1.5  # lento y suave: sin parpadeos (fotosensibilidad)
 if PLANO in ('gancho', 'obra', 'cristal'): delante(PLANOS[PLANO], 'street_lamp_02', dist=3.0, lado=-0.45)
 if PLANO == 'esqueleto': delante(PLANOS[PLANO], 'dead_tree_trunk', dist=4.0, lado=0.5)
+if PLANO == 'portada':   # farola encendida en primer término: el único punto cálido en la oscuridad
+    FAR = delante(PLANOS[PLANO], 'street_lamp_02', dist=5.0, lado=0.42); bpy.context.view_layer.update()
+    luz_punto((FAR.location.x, FAR.location.y, tope(FAR) - 0.35), '#ffb060', 1500, 0.12)
 renderizar(PLANOS, actualiza)
