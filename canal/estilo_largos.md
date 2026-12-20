@@ -1,6 +1,7 @@
 # Estilo de los vídeos largos: documental moderno y dinámico (aprobado por el dueño el 2026-12-20)
 
-> **Solo para vídeos largos.** Cada tipo de vídeo sigue el estilo de su nicho: las series POV tienen el suyo (no usar esto) y las curiosidades cortas solo toman lo que encaje.
+> **Identidad común, adaptada a cada nicho (él, 2026-12-20):** la paleta (#0B1220, #F8FAFC, #94A3B8, ámbar #F59E0B, cian #38BDF8), Montserrat 800/600 y el subtítulo con la clave en ámbar van en TODOS los vídeos.
+> Las piezas documentales completas (mapas, líneas de tiempo, escalas) y las transiciones son de los largos; curiosidades cortas: rótulos, cifras y subtítulos con esta paleta sobre el 3D de Blender; POV: solo subtítulos/rótulos con esta paleta, sin gráficos que rompan la ficción.
 
 - **Tono:** cercano, ágil, inteligente y con ritmo de documental actual. Nada de sonar a enciclopedia ni a «top 20» genérico.
 - **Ritmo y retención:** micro-ganchos cada ~45–60 s; alternar momentos ágiles con pausas de tensión; cerrar cada bloque con una conclusión o un giro claro.
