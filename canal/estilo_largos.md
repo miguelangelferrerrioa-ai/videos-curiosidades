@@ -7,7 +7,10 @@
 - **Tipografía:** Montserrat 800 (títulos y subtítulos) y 600 (texto secundario). Rótulo (kicker) arriba a la izquierda con barra ámbar, subtítulo abajo centrado, barra de progreso en el borde inferior.
 - **Visuales:** priorizar comparaciones de escala, mapas, líneas de tiempo y diagramas claros frente a fondos decorativos vacíos.
 
-## Piezas listas (`anim/src/lib/doc.tsx`, ejemplos en `anim/src/EstiloDoc.tsx`)
+## Piezas listas y ANIMADAS (`anim/src/lib/doc.tsx`, ejemplos en `anim/src/EstiloDoc.tsx`)
+**Nada estático (él, 2026-12-20: «animaciones de verdad, no simples cortes»):** cámara con empuje lento, partículas, subtítulo palabra a palabra,
+cifras que cuentan, mapa con zoom y chinchetas que caen, línea de tiempo que se dibuja. Cada pieza arranca en su frame 0: envolver en `<Sequence from=…>`.
+Clip de referencia con todo unido: composición `DocReel` en `anim/src/Transiciones.tsx`.
 `Marco` (base) · `Gancho` (cifra enorme + frase) · `Escala` (1 grande frente a n pequeños) · `Mapa` (puntos con nombre y año, `lado`/`dy` para evitar solapes) ·
 `Tiempo` (2–5 eventos con tarjetas alternas) · `Amb` (palabra clave en ámbar). Todas reciben los datos por props; `progreso` (0–1) pinta la barra inferior.
 Vista previa: `cd anim && npx remotion still src/index.ts DocMapa salida.png --gl=angle` (también `DocGancho`, `DocEscala`, `DocTiempo`).

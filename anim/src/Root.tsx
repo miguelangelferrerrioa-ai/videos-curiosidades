@@ -1,4 +1,4 @@
-import {TrMatchCut,TrWhipPan,TrCortina,TrJCut,DUR_T,FPS_T} from './Transiciones';
+import {TrMatchCut,TrWhipPan,TrCortina,TrJCut,DocReel,REEL,DUR_T,FPS_T} from './Transiciones';
 import {Still} from 'remotion';import {DocGancho,DocEscala,DocMapa,DocTiempo} from './EstiloDoc';
 import {Curiosidad, CuriosidadPortada, durCur, FPS as FPS_CUR} from './Curiosidad';
 import React from 'react';import {Composition} from 'remotion';
@@ -152,4 +152,5 @@ export const Root:React.FC=()=><>
 <Composition id="TrWhipPan" component={TrWhipPan} durationInFrames={DUR_T} fps={FPS_T} width={2560} height={1440}/>
 <Composition id="TrCortina" component={TrCortina} durationInFrames={DUR_T} fps={FPS_T} width={2560} height={1440}/>
 <Composition id="TrJCut" component={TrJCut} durationInFrames={DUR_T} fps={FPS_T} width={2560} height={1440}/>
+<Composition id="DocReel" component={DocReel} durationInFrames={REEL} fps={FPS_T} width={2560} height={1440}/>
 </>;
