@@ -3,7 +3,8 @@
 # Para cada par de trozos seguidos del mismo bloque (el 2.º empieza justo donde acaba el 1.º en el audio) mueve la unión
 # al centro del tramo callado (≥40 ms) más cercano, entre −0,6 y +0,25 s. La línea de tiempo no cambia: el 2.º trozo se mueve lo mismo
 # en el audio y en el largo, así que cada palabra sigue sonando en el mismo instante.
-import json, wave, numpy as np
+import json, wave, re, numpy as np
+CORTAS = {'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'de', 'del', 'a', 'al', 'en', 'y', 'que', 'su', 'sus', 'con', 'por', 'para', 'lo'}
 P = json.load(open('anim/src/largo35.json', encoding='utf-8')); E = {}
 for b in range(1, 6):
     w = wave.open(f'videos/35-inventos-error/voz_eleven/b{b}_16.wav'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)
@@ -14,7 +15,13 @@ C = P['clips']; hechos = 0
 for i in range(len(C) - 1):
     c1, c2 = C[i], C[i + 1]
     if c1['b'] != c2['b'] or abs(c2['src'] - (c1['src'] + c1['d'])) > 0.02: continue
-    cut = c2['src']; e = E[c1['b']]; k0, k1 = int((cut - 0.6) * 100), int((cut + 0.25) * 100)
+    cut = c2['src']; e = E[c1['b']]
+    # la pausa nunca justo después de un artículo o preposición («los… pósits» suena trabado): pasa a antes de esa palabra
+    fin1 = c1['t'] + c1['d']; prev = [w for w in P['words'] if w['a'] < fin1 - 0.03 and w['a'] > c1['t']]
+    if prev and re.sub(r'[^\wáéíóúñ]', '', prev[-1]['w'].lower()) in CORTAS:
+        cut = c1['src'] + prev[-1]['a'] - c1['t']; print(f'  pausa movida antes de «{prev[-1]["w"]}» en {fin1:.2f}')
+        k0, k1 = int((cut - 0.25) * 100), int((cut + 0.12) * 100)
+    else: k0, k1 = int((cut - 0.6) * 100), int((cut + 0.25) * 100)
     runs, ini = [], None
     for k in range(k0, k1 + 1):
         q = e[k] < U
@@ -22,12 +29,18 @@ for i in range(len(C) - 1):
         if not q and ini is not None: runs.append((ini, k)); ini = None
     if ini is not None: runs.append((ini, k1))
     runs = [r for r in runs if r[1] - r[0] >= 4]
+    if not runs and prev and k1 - k0 < 50:   # antes del artículo no hay silencio largo: el punto más bajo entre palabras
+        m = k0 + int(np.argmin(e[k0:k1])); runs = [(m - 1, m + 1)]
     if not runs: print(f'  ¡sin silencio cerca de {c1["t"] + c1["d"]:.2f}!'); continue
     r = min(runs, key=lambda r: abs((r[0] + r[1]) / 2 - cut * 100) - min(r[1] - r[0], 30) * 0.2)   # el silencio más cercano
     # la unión, 90 ms antes de que vuelva la voz: el fundido de entrada del trozo (2 fotogramas) acaba antes de la palabra
     # (con la unión pegada a la palabra se comía la «p» de «pósits» y sonaba trabado)
-    nuevo = round(max(r[0] - 5, r[1] - 9) / 100, 3); dl = round(nuevo - cut, 3)
+    nuevo = round((r[0] if r[1] - r[0] <= 2 else max(r[0] - 5, r[1] - 9)) / 100, 3); dl = round(nuevo - c2['src'], 3)
     if abs(dl) < 0.02: continue
+    hueco_ = c2['t'] - (c1['t'] + c1['d'])   # palabras que pasan al otro lado de la pausa: sus subtítulos se mueven con ellas
+    for w in P['words']:
+        if dl < 0 and c1['t'] + c1['d'] + dl - 0.06 <= w['a'] < c1['t'] + c1['d']: w['a'] = round(w['a'] + hueco_, 3); w['b'] = round(w['b'] + hueco_, 3)
+        elif dl > 0 and c2['t'] <= w['a'] < c2['t'] + dl + 0.02: w['a'] = round(w['a'] - hueco_, 3); w['b'] = round(w['b'] - hueco_, 3)
     c1['d'] = round(c1['d'] + dl, 3); c2['src'] = nuevo; c2['t'] = round(c2['t'] + dl, 3); c2['d'] = round(c2['d'] - dl, 3); hechos += 1
     print(f'  unión en {c1["t"] + c1["d"] - dl:.2f} s del largo: {dl:+.2f} s → silencio de {(r[1] - r[0]) * 10} ms')
 json.dump(P, open('anim/src/largo35.json', 'w', encoding='utf-8'), ensure_ascii=False)
