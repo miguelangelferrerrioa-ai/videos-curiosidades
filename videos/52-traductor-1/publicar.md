@@ -1,6 +1,6 @@
 # Publicar — 52 El traductor de casas · Parte 1
 
-Un solo vídeo para YouTube y TikTok (`final_subir.mp4`, 53 s, 1080×1920) + `portada.jpg`. Historias POV: a las 21:00.
+Un solo vídeo para YouTube y TikTok (`final_subir.mp4`, 51 s, 1080×1920) + `portada.jpg`. Historias POV: a las 21:00.
 
 **Título:** «La casa dice tu nombre» 🏚️ El traductor de casas · Parte 1
 **Texto de portada:** LA CASA DICE / TU NOMBRE + «PARTE 1»

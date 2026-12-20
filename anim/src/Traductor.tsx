@@ -3,7 +3,7 @@
 // Planos fijos de Blender (motor/blender_casa3.py → public/casa3a/*.jpg) con movimiento de cámara 2D, subtítulos en mono,
 // el dato real (Denver 1941, «el Hombre Araña de Denver»), sirenas rojo/azul y pregunta abierta al final (sin votos).
 import React from 'react';
-import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
 import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/jetbrains-mono/800.css';
 import '@fontsource/montserrat/600.css';
@@ -69,6 +69,9 @@ const Grande: React.FC<{t: number; a: number; b: number; txt: React.ReactNode; y
     transform: `scale(${interpolate(t, [a, a + 0.22], [1.6, 1], {...cl, easing: BACK})})`}}>{txt}</div>;
 };
 const LUZ = 'contrast(1.08) brightness(1.75) saturate(0.8)';
+// brillo por plano (los fijos de Blender salen lineales y oscuros)
+const BRILLO: Record<string, number> = {pasillo: 1.25, hombro: 1.3, tuberia: 1.2, libreta: 1.2, duena: 1.25, duena2: 1.25, techo: 2.0, 'boli.mp4': 1.4, 'golpe.mp4': 1.2};
+const luzDe = (k: string) => `contrast(1.08) brightness(${BRILLO[k] ?? 1.75}) saturate(0.85)`;
 const Fija: React.FC<{src: string; a: number; b: number; t: number; z0?: number; z1?: number; ox?: number; oy?: number; filtro?: string}> = ({src, a, b, t, z0 = 1.03, z1 = 1.12, ox = 50, oy = 50, filtro = LUZ}) => {
   if (t < a || t > b + 0.05) return null;
   const z = interpolate(t, [a, b], [z0, z1], {...cl, easing: Easing.inOut(Easing.sin)});
@@ -117,15 +120,20 @@ const Nombre: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) => {
   </AbsoluteFill>;
 };
 
+const Clip: React.FC<{t: number; src: string; a: number; b: number}> = ({t, src, a, b}) => {
+  if (t < a || t > b) return null;
+  return <Sequence from={Math.round(a * FPS)} layout="none"><AbsoluteFill style={{filter: luzDe(src)}}><OffthreadVideo src={staticFile('traductor/' + src)} muted style={{width: W, height: H}} /></AbsoluteFill></Sequence>;
+};
+
 // ---- config de cada parte: plano por frase [img, z0, z1, ox, oy, sepia], textos grandes y final ----
 type Txt = {i: number; w: string; hasta?: number; cifra?: string; sub?: string; big?: React.ReactNode; color?: string; y?: number; size?: number};
-type Cfg = {D: any; hook: [string, string, string]; planos: any[]; txt: Txt[]; golpes: [number, string][]; dilema?: [string, string]; pregunta?: React.ReactNode; portada: [string, string, string, string]; libreta?: [number, number]; extra?: (t: number, F: any, S: (k: number) => number) => React.ReactNode};
+type Cfg = {D: any; hook: [string, string, string]; planos: any[]; txt: Txt[]; golpes: [number, string][]; dilema?: [string, string]; pregunta?: React.ReactNode; portada: [string, string, string, string]; libreta?: [number, number]; corte?: number; extra?: (t: number, F: any, S: (k: number) => number) => React.ReactNode};
 const P = (img: string, z0 = 1.0, z1 = 1.15, ox = 50, oy = 50, sep = 0) => [img, z0, z1, ox, oy, sep];
 const DIL_P = ['SUBES POR LA TRAMPILLA', 'TE QUEDAS QUIETO, EN SILENCIO'] as [string, string];
 export const CFG: Record<string, Cfg> = {
   '1': {D: J1, hook: ['PARTE 1 · EL TRADUCTOR DE CASAS', 'UNA CASA DICE', 'TU NOMBRE'],
-    planos: [P('pasillo', 1.0, 1.2, 50, 45), P('tuberia', 1.0, 1.15), P('techo', 1.0, 1.2), P('pasillo', 1.1, 1.25, 50, 40), P('pasillo', 1.2, 1.35, 50, 40), P('tuberia', 1.1, 1.3),
-      P('libreta', 1.0, 1.15), P('libreta', 1.15, 1.4), P('duena', 1.0, 1.15, 55, 55), P('techo', 1.1, 1.3), P('duena', 1.1, 1.2, 55, 55), P('duena', 1.2, 1.25, 55, 55)],
+    planos: [P('pasillo', 1.0, 1.2, 50, 45), P('tuberia', 1.0, 1.15), P('hombro', 1.0, 1.15), P('pasillo', 1.1, 1.25, 50, 40), P('hombro', 1.1, 1.25, 60, 40), P('tuberia', 1.1, 1.3),
+      P('libreta', 1.0, 1.15), P('libreta', 1.15, 1.4), P('duena', 1.0, 1.15, 55, 55), P('duena2', 1.0, 1.12, 55, 50), P('duena2', 1.12, 1.25, 55, 50), P('duena2', 1.25, 1.3, 55, 50)],
     txt: [],
     extra: (t, F, S) => <>
       <Onomato t={t} a={kw(F, 1, 'crujidos')} txt="CRRRK" x={90} y={1150} />
@@ -135,11 +143,13 @@ export const CFG: Record<string, Cfg> = {
       <Manual t={t} a={kw(F, 3, 'regla')} b={S(4) - 0.05} n="REGLA 2" txt="Tres noches repitiendo lo mismo: ya no es un mensaje. Es una cita." />
       <Vinetas t={t} a={S(5)} b={S(6)} ps={[['tuberia', kw(F, 5, 'crujido'), 'CRRRK'], ['pasillo', kw(F, 5, 'golpes'), 'TONK TONK'], ['techo', kw(F, 5, 'pasos'), 'TAP·TAP·TAP']]} />
       <Nombre t={t} a={kw(F, 7, 'nombre') - 0.1} b={S(8)} />
+      <Clip t={t} src="boli.mp4" a={kw(F, 6, 'cae') - 0.15} b={S(7)} />
+      <Clip t={t} src="golpe.mp4" a={kw(F, 9, 'golpea') - 0.35} b={S(10)} />
     </>,
     golpes: [[5, 'golpes'], [9, 'golpea']], dilema: ['LE CONTESTAS A LA CASA', 'LE MIENTES A LA DUEÑA Y TE VAS'],
-    portada: ['duena', 'LA CASA DICE', 'TU NOMBRE', 'PARTE 1'], libreta: [6, 8]},
+    portada: ['duena', 'LA CASA DICE', 'TU NOMBRE', 'PARTE 1'], libreta: [6, 8], corte: 10},
 };
-export const durTrad = (id: string) => Math.ceil(CFG[id].D.total * FPST);
+export const durTrad = (id: string) => {const C = CFG[id], F = C.D.frases; return Math.ceil((C.corte != null ? F[C.corte].words[F[C.corte].words.length - 1].b + 0.9 : C.D.total) * FPST);};
 
 export const Traductor: React.FC<{id: string; audio?: string}> = ({id, audio = ''}) => {
   const C = CFG[id], D = C.D, F = D.frases, f = useCurrentFrame(), t = f / FPS;
@@ -153,7 +163,7 @@ export const Traductor: React.FC<{id: string; audio?: string}> = ({id, audio = '
   return <AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{transform: `translate(${(hash(f, 1) - 0.5) * 22 * golpe}px, ${(hash(f, 2) - 0.5) * 14 * golpe}px)`, filter: `brightness(${emer})`}}>
       {pl.map(([img, z0, z1, ox, oy, sep], k) => <Fija key={k} src={img + '.jpg'} a={S(k)} b={k === pl.length - 1 ? D.total + 0.1 : S(k + 1)} t={t} z0={z0} z1={z1} ox={ox} oy={oy}
-        filtro={LUZ + (sep ? ' sepia(0.7) blur(2px)' : '')} />)}
+        filtro={luzDe(img) + (sep ? ' sepia(0.7) blur(2px)' : '')} />)}
       {C.libreta && t >= S(C.libreta[0]) && t < S(C.libreta[1]) && (() => {const t0 = S(C.libreta[0]), z = interpolate(t, [t0, S(C.libreta[1])], [1.0, 1.4], cl);
         const lin = [['— — ~ ~ ~', 0.2], ['• •   ///', 0.8], ['• • •  ⌒', 1.4]];
         return <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 50%'}}>
@@ -176,7 +186,7 @@ export const Traductor: React.FC<{id: string; audio?: string}> = ({id, audio = '
       <AbsoluteFill style={{background: 'rgba(11,18,32,0.6)'}} />
       {C.dilema ? <div style={{position: 'absolute', left: 60, right: 60, top: 360}}>
         <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 96, color: '#fff', textAlign: 'center', marginBottom: 50, textShadow: '0 0 30px #000'}}>¿QUÉ HACES?</div>
-        {C.dilema.map((o, k) => {const p = interpolate(t, [S(fin) + 0.25 * k, S(fin) + 0.25 * k + 0.3], [0, 1], {...cl, easing: BACK});
+        {C.dilema.map((o, k) => {const ak = (F[fin].words.find(w => nz(w.w) === (k ? 'b' : 'a'))?.a ?? S(fin)) - 0.1; const p = interpolate(t, [ak, ak + 0.3], [0, 1], {...cl, easing: BACK});
           return <div key={k} style={{display: 'flex', alignItems: 'center', gap: 30, background: 'rgba(11,18,32,0.94)', border: `3px solid ${k ? GRIS : AMAR}`, borderRadius: 18, padding: '34px 36px', marginBottom: 40, transform: `scale(${p})`}}>
             <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 130, color: k ? CLARO : AMAR, lineHeight: 1}}>{k ? 'B' : 'A'}</div>
             <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 56, color: CLARO, lineHeight: 1.15}}>{o}</div></div>;})}
