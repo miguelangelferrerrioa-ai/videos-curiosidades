@@ -1,3 +1,4 @@
+import {TrMatchCut,TrWhipPan,TrCortina,TrJCut,DUR_T,FPS_T} from './Transiciones';
 import {Still} from 'remotion';import {DocGancho,DocEscala,DocMapa,DocTiempo} from './EstiloDoc';
 import {Curiosidad, CuriosidadPortada, durCur, FPS as FPS_CUR} from './Curiosidad';
 import React from 'react';import {Composition} from 'remotion';
@@ -147,4 +148,8 @@ export const Root:React.FC=()=><>
 <Still id="DocEscala" component={DocEscala} width={2560} height={1440}/>
 <Still id="DocMapa" component={DocMapa} width={2560} height={1440}/>
 <Still id="DocTiempo" component={DocTiempo} width={2560} height={1440}/>
+<Composition id="TrMatchCut" component={TrMatchCut} durationInFrames={DUR_T} fps={FPS_T} width={2560} height={1440}/>
+<Composition id="TrWhipPan" component={TrWhipPan} durationInFrames={DUR_T} fps={FPS_T} width={2560} height={1440}/>
+<Composition id="TrCortina" component={TrCortina} durationInFrames={DUR_T} fps={FPS_T} width={2560} height={1440}/>
+<Composition id="TrJCut" component={TrJCut} durationInFrames={DUR_T} fps={FPS_T} width={2560} height={1440}/>
 </>;

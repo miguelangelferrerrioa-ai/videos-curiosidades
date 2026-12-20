@@ -15,3 +15,10 @@ Vista previa: `cd anim && npx remotion still src/index.ts DocMapa salida.png --g
 ## Cómo usarlo
 Los planos que no sean escena de Blender (datos, comparaciones, mapas, líneas de tiempo) se hacen con estas piezas. Las escenas de Blender se mantienen
 (estilo único del canal); el color de los rótulos y subtítulos encima sigue esta paleta. Primer uso: siguiente vídeo largo (el 35 ya está cerrado).
+
+## Transiciones (aprobadas para probar el 2026-12-20; código en `anim/src/Transiciones.tsx`)
+- Entre 6 y 12 frames a 24 fps (nunca más de 0,8 s). Prohibidos: fundidos a negro/blanco genéricos, giros 3D baratos y cortes secos repetitivos.
+- Orden de preferencia: 1) **match cut** (un círculo/línea conecta dos escenas, p. ej. el Sol que se convierte en el punto de la línea de tiempo) ·
+  2) **whip pan** lateral con freno `spring` (damping 200, sin rebote) y leve desenfoque · 3) **cortina de dato** (banda ámbar en diagonal con el número y título del bloque) ·
+  4) **J-cut** (el audio del bloque siguiente entra 12 frames antes que la imagen).
+- Vista previa: `npx remotion render src/index.ts TrMatchCut|TrWhipPan|TrCortina|TrJCut salida.mp4 --scale=0.5`.
