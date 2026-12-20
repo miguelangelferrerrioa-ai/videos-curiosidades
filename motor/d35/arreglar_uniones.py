@@ -24,8 +24,10 @@ for i in range(len(C) - 1):
     runs = [r for r in runs if r[1] - r[0] >= 4]
     if not runs: print(f'  ¡sin silencio cerca de {c1["t"] + c1["d"]:.2f}!'); continue
     r = min(runs, key=lambda r: abs((r[0] + r[1]) / 2 - cut * 100) - min(r[1] - r[0], 30) * 0.2)   # el silencio más cercano
-    nuevo = round((r[0] + r[1]) / 200, 3); dl = round(nuevo - cut, 3)
-    if e[int(cut * 100)] < U and abs(dl) < 0.03: continue
+    # la unión, 90 ms antes de que vuelva la voz: el fundido de entrada del trozo (2 fotogramas) acaba antes de la palabra
+    # (con la unión pegada a la palabra se comía la «p» de «pósits» y sonaba trabado)
+    nuevo = round(max(r[0] - 5, r[1] - 9) / 100, 3); dl = round(nuevo - cut, 3)
+    if abs(dl) < 0.02: continue
     c1['d'] = round(c1['d'] + dl, 3); c2['src'] = nuevo; c2['t'] = round(c2['t'] + dl, 3); c2['d'] = round(c2['d'] - dl, 3); hechos += 1
     print(f'  unión en {c1["t"] + c1["d"] - dl:.2f} s del largo: {dl:+.2f} s → silencio de {(r[1] - r[0]) * 10} ms')
 json.dump(P, open('anim/src/largo35.json', 'w', encoding='utf-8'), ensure_ascii=False)
