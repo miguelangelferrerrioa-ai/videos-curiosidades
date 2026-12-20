@@ -160,7 +160,7 @@ export const Edicion35: React.FC<{fondo?: boolean; sinBadge?: boolean; vozHasta?
         return m.v * env * corta(x, musHasta - 1.2, 1.2) * entra(x);}} /></Sequence>;})}
     {/* efectos */}
     {P.sfx.map((s, k) => <Sequence key={'s' + k} from={Math.max(0, Math.round(s.t * FPS))} durationInFrames={Math.round((MAXSFX[s.n] || 1.5) * FPS)}>
-      <Audio src={staticFile(`datos20/sfx/${s.n}.wav`)} volume={(fr) => (s.t < desde - 0.02 ? 0 : 1) * sfxVol * s.v * interpolate(fr / FPS, [(MAXSFX[s.n] || 1.5) - 0.4, MAXSFX[s.n] || 1.5], [1, 0], cl) * corta(s.t + fr / FPS, vozHasta)} /></Sequence>)}
+      <Audio src={staticFile(`datos20/sfx/${s.n}.wav`)} volume={(fr) => (s.t < desde - 0.02 ? 0 : 1) * (sfxVol === 1 ? 1 : sfxVol * (s.vs ?? 1)) * s.v * interpolate(fr / FPS, [(MAXSFX[s.n] || 1.5) - 0.4, MAXSFX[s.n] || 1.5], [1, 0], cl) * corta(s.t + fr / FPS, vozHasta)} /></Sequence>)}
     </>}
     <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, opacity: 0.04, mixBlendMode: 'overlay'}}><filter id="gp"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 50} /></filter><rect width="1920" height="1080" filter="url(#gp)" /></svg>
   </AbsoluteFill>;
