@@ -89,6 +89,72 @@
  "anim_sfx": {
   "transiciones": [],
   "golpes": [],
-  "eventos": []
+  "eventos": [
+   [
+    2,
+    "regla",
+    "impacts/impact-medium-soft",
+    0.4
+   ],
+   [
+    3,
+    "regla",
+    "impacts/impact-medium-soft",
+    0.4
+   ],
+   [
+    7,
+    "nombre",
+    "impacts/impact-medium-soft",
+    0.5
+   ]
+  ]
+ },
+ "sonido": {
+  "base": "casa",
+  "fx": [
+   [
+    "cruje",
+    0,
+    "casa",
+    null
+   ],
+   [
+    "latido",
+    4,
+    "escuchas",
+    7
+   ],
+   [
+    "cruje",
+    5,
+    "crujido",
+    null
+   ],
+   [
+    "golpe",
+    5,
+    "golpes",
+    null
+   ],
+   [
+    "pasos",
+    5,
+    "pasos",
+    3
+   ],
+   [
+    "golpe",
+    9,
+    "golpea",
+    null
+   ],
+   [
+    "latido",
+    7,
+    "nombre",
+    12
+   ]
+  ]
  }
 }
