@@ -1,5 +1,7 @@
 # Estilo de los vídeos largos: documental moderno y dinámico (aprobado por el dueño el 2026-12-20)
 
+> **Solo para vídeos largos.** Cada tipo de vídeo sigue el estilo de su nicho: las series POV tienen el suyo (no usar esto) y las curiosidades cortas solo toman lo que encaje.
+
 - **Tono:** cercano, ágil, inteligente y con ritmo de documental actual. Nada de sonar a enciclopedia ni a «top 20» genérico.
 - **Ritmo y retención:** micro-ganchos cada ~45–60 s; alternar momentos ágiles con pausas de tensión; cerrar cada bloque con una conclusión o un giro claro.
 - **Formato:** Remotion 2560×1440 a 24 fps.
