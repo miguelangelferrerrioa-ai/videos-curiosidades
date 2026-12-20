@@ -59,3 +59,9 @@ Los vídeos anteriores del canal NO se analizan nunca (ni /yt-audit, ni /yt-vira
 - Un solo concepto por vídeo, subtítulos grandes sobre fondo oscuro.
 - Actualidad del espacio: Starship, telescopio Nancy Grace Roman, actividad solar.
 | 51 | El diferencial del coche (Pecqueur 1827, bloqueo) | 2026-12-27 |
+| 45 | Reactor nuclear secreto de Kodak (Rochester) | 2026-12-21 |
+| 46 | Kongō Gumi, empresa de 1.428 años | 2026-12-22 |
+| 47 | Burger King de Mattoon (marca registrada) | 2026-12-23 |
+| 48 | James Howells, 8.000 bitcoins en el vertedero | 2026-12-24 |
+| 49 | Hotel Ryugyong, 105 plantas sin huéspedes | 2026-12-25 |
+| 50 | Balloonfest 86 de Cleveland | 2026-12-26 |

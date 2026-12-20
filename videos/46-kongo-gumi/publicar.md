@@ -17,3 +17,5 @@ Fuentes: https://en.wikipedia.org/wiki/Kong%C5%8D_Gumi, https://www.amusingplane
 **TikTok:** Kongō Gumi: la empresa que duró 1.428 años 🏯 #kongogumi #curiosidades #japon #empresas #historia
 
 ⚠️ Al subir: **no está creado para niños**, y marcar **contenido alterado o sintético (IA)** (voz ElevenLabs).
+
+Fotos (Wikimedia Commons): Pufacz, CC0
