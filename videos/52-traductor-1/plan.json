@@ -1,0 +1,94 @@
+{
+ "nombre": "traductor1",
+ "titulo": "El traductor de casas · Parte 1",
+ "serie": {
+  "nombre": "El traductor de casas",
+  "parte": 1
+ },
+ "modo": "anim",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [],
+ "frases": [
+  {
+   "say": "Tres de la madrugada. Te llaman de una casa que lleva tres noches diciendo lo mismo.",
+   "show": "Tres de la madrugada. Te llaman de una casa que lleva tres noches diciendo lo mismo.",
+   "clave": "tres",
+   "color": "amarillo"
+  },
+  {
+   "say": "Las casas hablan: crujidos, tuberías, pasos en el techo. Y tú eres su traductor nocturno.",
+   "show": "Las casas hablan: crujidos, tuberías, pasos en el techo. Y tú eres su traductor nocturno.",
+   "clave": "hablan|traductor",
+   "color": "amarillo"
+  },
+  {
+   "say": "Regla uno del oficio: nunca contestes a una casa con su mismo ruido.",
+   "show": "Regla uno del oficio: nunca contestes a una casa con su mismo ruido.",
+   "clave": "contestes",
+   "color": "amarillo"
+  },
+  {
+   "say": "Regla dos: si una casa repite algo tres noches, ya no es un mensaje. Es una cita.",
+   "show": "Regla dos: si una casa repite algo tres noches, ya no es un mensaje. Es una cita.",
+   "clave": "cita",
+   "color": "amarillo"
+  },
+  {
+   "say": "Te sientas en el pasillo y escuchas.",
+   "show": "Te sientas en el pasillo y escuchas.",
+   "clave": "escuchas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Un crujido largo. Dos golpes en la tubería. Tres pasos encima de ti.",
+   "show": "Un crujido largo. Dos golpes en la tubería. Tres pasos encima de ti.",
+   "clave": "crujido|golpes|pasos",
+   "color": "amarillo"
+  },
+  {
+   "say": "Lo apuntas en tu libreta… y se te cae el bolígrafo.",
+   "show": "Lo apuntas en tu libreta… y se te cae el bolígrafo.",
+   "clave": "bolígrafo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Es tu nombre. Y tu dirección.",
+   "show": "Es tu nombre. Y tu dirección.",
+   "clave": "nombre|dirección",
+   "color": "amarillo"
+  },
+  {
+   "say": "La dueña te mira: «¿Qué dice?».",
+   "show": "La dueña te mira: «¿Qué dice?».",
+   "clave": "dice",
+   "color": "amarillo"
+  },
+  {
+   "say": "Arriba, algo golpea otra vez. Espera respuesta.",
+   "show": "Arriba, algo golpea otra vez. Espera respuesta.",
+   "clave": "respuesta",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Qué haces? A: le contestas a la casa. B: le mientes a la dueña y te vas.",
+   "show": "¿Qué haces? A: le contestas a la casa. B: le mientes a la dueña y te vas.",
+   "clave": "A|B",
+   "color": "amarillo"
+  },
+  {
+   "say": "Comenta A o B.",
+   "show": "Comenta A o B.",
+   "clave": "comenta",
+   "color": "amarillo"
+  }
+ ],
+ "anim_sfx": {
+  "transiciones": [],
+  "golpes": [],
+  "eventos": []
+ }
+}
