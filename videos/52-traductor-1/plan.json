@@ -154,6 +154,24 @@
     7,
     "nombre",
     12
+   ],
+   [
+    "pasos",
+    8,
+    null,
+    1.4
+   ],
+   [
+    "cruje",
+    8,
+    "dice?».",
+    null
+   ],
+   [
+    "cruje",
+    9,
+    "respuesta.",
+    null
    ]
   ]
  }

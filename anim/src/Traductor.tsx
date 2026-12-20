@@ -70,7 +70,7 @@ const Grande: React.FC<{t: number; a: number; b: number; txt: React.ReactNode; y
 };
 const LUZ = 'contrast(1.08) brightness(1.75) saturate(0.8)';
 // brillo por plano (los fijos de Blender salen lineales y oscuros)
-const BRILLO: Record<string, number> = {pasillo: 1.25, hombro: 1.3, tuberia: 1.2, libreta: 1.2, duena: 1.25, duena2: 1.25, techo: 2.0, 'boli.mp4': 1.4, 'golpe.mp4': 1.2};
+const BRILLO: Record<string, number> = {pasillo: 1.25, hombro: 1.3, tuberia: 1.2, libreta: 1.2, duena: 1.25, duena2: 1.25, techo: 2.0, 'boli.mp4': 1.4, 'golpe.mp4': 1.2, 'escena.mp4': 1.3, 'sombra.mp4': 1.15, pared: 1.5};
 const luzDe = (k: string) => `contrast(1.08) brightness(${BRILLO[k] ?? 1.75}) saturate(0.85)`;
 const Fija: React.FC<{src: string; a: number; b: number; t: number; z0?: number; z1?: number; ox?: number; oy?: number; filtro?: string}> = ({src, a, b, t, z0 = 1.03, z1 = 1.12, ox = 50, oy = 50, filtro = LUZ}) => {
   if (t < a || t > b + 0.05) return null;
@@ -120,6 +120,29 @@ const Nombre: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) => {
   </AbsoluteFill>;
 };
 
+// tu nombre y tu dirección aparecen rayados en la pared, letra a letra
+const Pared: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) => {
+  if (t < a - 0.6 || t > b) return null;
+  const lineas: [string, number, number][] = [['TU NOMBRE', a, 118], ['TU DIRECCIÓN', a + 0.75, 84]];
+  const dt = 0.06;
+  let tem = 0;
+  const filas = lineas.map(([txt, a0, sz], i) => <div key={i} style={{display: 'flex', justifyContent: 'center', marginTop: i ? 40 : 0, transform: `rotate(${i ? 2 : -3}deg)`}}>{txt.split('').map((c, k) => {
+    const ak = a0 + k * dt; const p = interpolate(t, [ak, ak + 0.09], [0, 1], cl);
+    if (t >= ak && t < ak + 0.08) tem = 1;
+    const j = Math.sin(k * 12.9 + i * 7) * 4;
+    return <span key={k} style={{display: 'inline-block', whiteSpace: 'pre', fontFamily: SANS, fontWeight: 300, fontSize: sz, letterSpacing: 2, color: 'rgba(22,12,6,0.85)',
+      WebkitTextStroke: '1px rgba(20,10,4,0.6)', textShadow: '2px 3px 0 rgba(255,226,180,0.6), -3px 1px 0 rgba(28,16,8,0.45), 4px -2px 0 rgba(28,16,8,0.3)',
+      transform: `translateY(${j}px) rotate(${j * 0.8}deg) skewX(-8deg)`, clipPath: `inset(0 ${(1 - p) * 100}% 0 0)`}}>{c}</span>;})}</div>);
+  const z = interpolate(t, [a - 0.6, b], [1.0, 1.12], cl);
+  const sx = tem ? Math.sin(t * 90) * 5 : 0, sy = tem ? Math.cos(t * 70) * 4 : 0;
+  return <AbsoluteFill style={{overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `scale(${z}) translate(${sx}px, ${sy}px)`}}>
+      <Img src={staticFile('traductor/pared.jpg')} style={{width: W, height: H, filter: luzDe('pared')}} />
+      <AbsoluteFill style={{justifyContent: 'center', top: 60}}>{filas}</AbsoluteFill>\n      <svg width={W} height={H} style={{position: 'absolute'}}>{[[150, 760, 420, 742, a + 0.3], [640, 1090, 930, 1120, a + 1.2], [200, 1180, 330, 1160, a + 1.4]].map(([x1, y1, x2, y2, ak], k) => {const p = interpolate(t, [ak, ak + 0.15], [0, 1], cl); return <line key={k} x1={x1} y1={y1} x2={x1 + (x2 - x1) * p} y2={y1 + (y2 - y1) * p} stroke="rgba(28,16,8,0.65)" strokeWidth={3} strokeLinecap="round" />;})}</svg>
+    </AbsoluteFill>
+  </AbsoluteFill>;
+};
+
 const Clip: React.FC<{t: number; src: string; a: number; b: number}> = ({t, src, a, b}) => {
   if (t < a || t > b) return null;
   return <Sequence from={Math.round(a * FPS)} layout="none"><AbsoluteFill style={{filter: luzDe(src)}}><OffthreadVideo src={staticFile('traductor/' + src)} muted style={{width: W, height: H}} /></AbsoluteFill></Sequence>;
@@ -142,9 +165,9 @@ export const CFG: Record<string, Cfg> = {
       <Manual t={t} a={kw(F, 2, 'regla')} b={S(3) - 0.05} n="REGLA 1" txt="Nunca contestes a una casa con su mismo ruido." />
       <Manual t={t} a={kw(F, 3, 'regla')} b={S(4) - 0.05} n="REGLA 2" txt="Tres noches repitiendo lo mismo: ya no es un mensaje. Es una cita." />
       <Vinetas t={t} a={S(5)} b={S(6)} ps={[['tuberia', kw(F, 5, 'crujido'), 'CRRRK'], ['pasillo', kw(F, 5, 'golpes'), 'TONK TONK'], ['techo', kw(F, 5, 'pasos'), 'TAP·TAP·TAP']]} />
-      <Nombre t={t} a={kw(F, 7, 'nombre') - 0.1} b={S(8)} />
+      <Pared t={t} a={kw(F, 7, 'nombre') - 0.1} b={S(8)} />
       <Clip t={t} src="boli.mp4" a={kw(F, 6, 'cae') - 0.15} b={S(7)} />
-      <Clip t={t} src="golpe.mp4" a={kw(F, 9, 'golpea') - 0.35} b={S(10)} />
+      <Clip t={t} src="sombra.mp4" a={S(8)} b={99} />
     </>,
     golpes: [[5, 'golpes'], [9, 'golpea']], dilema: ['LE CONTESTAS A LA CASA', 'LE MIENTES A LA DUEÑA Y TE VAS'],
     portada: ['duena', 'LA CASA DICE', 'TU NOMBRE', 'PARTE 1'], libreta: [6, 8], corte: 10},
@@ -183,7 +206,7 @@ export const Traductor: React.FC<{id: string; audio?: string}> = ({id, audio = '
     {C.txt.map((x, k) => {const a = kw(F, x.i, x.w) - (x.big ? 0.05 : 0), b = x.hasta === x.i ? kw(F, x.i, 'setenta') - 0.1 : S(x.hasta ?? x.i + 1);
       return x.cifra ? <Cifra key={k} t={t} a={a} b={b} txt={x.cifra} sub={x.sub} /> : <Grande key={k} t={t} a={a} b={b} txt={x.big} size={x.size ?? 115} y={x.y ?? 1250} />;})}
     {i >= fin && <>
-      <AbsoluteFill style={{background: 'rgba(11,18,32,0.6)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(rgba(11,18,32,0.75), rgba(11,18,32,0.15) 55%, rgba(11,18,32,0))'}} />
       {C.dilema ? <div style={{position: 'absolute', left: 60, right: 60, top: 360}}>
         <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 96, color: '#fff', textAlign: 'center', marginBottom: 50, textShadow: '0 0 30px #000'}}>¿QUÉ HACES?</div>
         {C.dilema.map((o, k) => {const ak = (F[fin].words.find(w => nz(w.w) === (k ? 'b' : 'a'))?.a ?? S(fin)) - 0.1; const p = interpolate(t, [ak, ak + 0.3], [0, 1], {...cl, easing: BACK});

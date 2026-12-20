@@ -19,7 +19,7 @@ for x in (0.25, 1.85): caja('rodapie', (x, -3.2, 0), (0.025, 2.4, 0.1), M_BLANCO
 # lámpara colgante encendida (puede balancearse)
 LAMP = vacio('lampara_piv', (1.05, -3.3, 2.59))
 cilindro('cordon', (0, 0, -0.5), 0.005, 0.5, M_POMO, padre=LAMP)
-cilindro('pantalla', (0, 0, -0.68), 0.2, 0.18, mat('pantalla', '#c9b48a', 0.6), padre=LAMP, r2=0.06)
+cilindro('pantalla', (0, 0, -0.68), 0.2, 0.18, mat_luz('pantalla', '#f0c890', 0.9), padre=LAMP, r2=0.06)
 esfera('bombilla', (0, 0, -0.62), 0.045, mat_luz('bombilla', '#ffcf8a', 8.0)).parent = LAMP
 bpy.ops.object.light_add(type='POINT', location=(0, 0, -0.62)); L_LAMP = bpy.context.object; L_LAMP.parent = LAMP; L_LAMP.data.energy = 30; L_LAMP.data.color = (1, 0.75, 0.45); L_LAMP.data.shadow_soft_size = 0.05
 caja('mancha', (1.05, -3.6, 2.585), (0.5, 0.35, 0.004), mat('mancha', '#6b5a44', 1.0))
@@ -61,6 +61,37 @@ PLANOS = dict(
     duena=dict(dur=4, cam=lambda k, t: (SENTADO + V(-0.1, 0, 0.35), V(1.05, -4.05, 1.5), 34), f=2.4, foco=1.55, mano=0.003, fija=True, niebla=0.08, bloom=0.8),
     duena2=dict(dur=4, cam=lambda k, t: (SENTADO + V(-0.1, 0, 0.35), V(1.05, -4.05, 1.55), 40), f=2.4, foco=1.55, mano=0.003, fija=True, niebla=0.08, bloom=0.8),
 )
+# ---------- molduras de techo en el pasillo y marco de la puerta lateral ----------
+for x in (0.27, 1.83): caja('moldura', (x, -3.2, 2.5), (0.06, 2.4, 0.1), M_BLANCO)
+caja('moldura_f', (1.05, -4.37, 2.5), (1.6, 0.06, 0.1), M_BLANCO)
+for c, sz in (((0.26, -3.43, 0), (0.05, 0.05, 2.1)), ((0.26, -4.27, 0), (0.05, 0.05, 2.1)), ((0.26, -3.85, 2.05), (0.05, 0.9, 0.06))): caja('marco_lado', c, sz, M_BLANCO)
+# ---------- plano animado continuo: la dueña pregunta, la casa golpea, ella reacciona ----------
+ESC_T = dict(dice=1.6, arriba=2.65, golpe=3.35, baja=4.7, mira=9.2)
+CARA = V(1.05, -4.05, 1.52); LAMPV = V(1.05, -3.3, 1.95)
+def cam_escena(k, t):
+    base = SENTADO + V(-0.1, 0, 0.35)
+    sube = sm(ESC_T['arriba'] - 0.05, ESC_T['arriba'] + 0.6, t) * (1 - sm(ESC_T['baja'], ESC_T['baja'] + 0.8, t))
+    obj = CARA.lerp(LAMPV, sube) + V(0, 0, -0.08 * sm(ESC_T['baja'], ESC_T['baja'] + 0.8, t))
+    g = max(0.0, 1 - abs(t - ESC_T['golpe'] - 0.1) / 0.5)
+    obj = obj + V(0.03 * math.sin(t * 37) * g, 0, 0.03 * math.sin(t * 29) * g)
+    lente = 30 - 8 * sube + 10 * sm(6.4, 13.5, t)
+    return (base + V(0, -0.12 * sm(6.4, 13.5, t), 0), obj, lente)
+PLANOS['escena'] = dict(dur=13.9, cam=cam_escena, f=2.0, foco=1.5, mano=0.006, niebla=0.08, bloom=0.8, tipo='anim')
+# ---------- plano POV junto a la puerta: solo se ve la sombra de la dueña ----------
+POV0 = V(0.62, -2.95, 1.15)
+def cam_sombra(k, t):
+    T_ = ESC_T
+    suelo = V(1.05, -3.95, 0.0); muro = V(1.75, -3.95, 0.85)
+    obj = suelo.lerp(muro, sm(0.6, T_['dice'], t))
+    sube = sm(T_['golpe'] - 0.05, T_['golpe'] + 0.45, t) * (1 - sm(T_['golpe'] + 1.3, T_['golpe'] + 2.1, t))
+    obj = obj.lerp(LAMPV, sube)
+    g = max(0.0, 1 - abs(t - T_['golpe'] - 0.1) / 0.5)
+    resp = V(0.004 * math.sin(t * 1.3), 0, 0.006 * math.sin(t * 1.9))
+    obj = obj + V(0.03 * math.sin(t * 37) * g, 0, 0.03 * math.sin(t * 29) * g) + resp
+    empuje = sm(6.3, 13.5, t)
+    return (POV0 + V(0.2 * empuje, -0.2 * empuje, -0.05 * empuje) + resp, obj, 15 + 3 * empuje)
+PLANOS['sombra'] = dict(dur=13.9, cam=cam_sombra, f=5.6, foco=1.4, mano=0.005, niebla=0.06, bloom=0.5, tipo='anim')
+PLANOS['pared'] = dict(dur=4, cam=lambda k, t: (V(1.2, -2.62, 1.45), V(0.24, -2.75, 1.5), 22), f=4.0, foco=0.95, mano=0.002, fija=True, niebla=0.03)
 PL = PLANOS[PLANO]
 
 def actualiza(t, k, PL_):
@@ -68,7 +99,7 @@ def actualiza(t, k, PL_):
     FIG.location = FUERA; FIG_AND.location = FUERA; LIB.location = FUERA
     for p_ in POLIS: p_.location = FUERA
     for L_ in LINTERNAS: L_.data.energy = 0
-    DUENA.location = FUERA; TRAD.location = FUERA; PUERTA.rotation_euler.z = 0; LAMP.rotation_euler = (0, 0, 0)
+    DUENA.location = FUERA; TRAD.location = FUERA; PUERTA.rotation_euler.z = 0; LAMP.rotation_euler = (0, 0, 0); L_LAMP.data.energy = 30; L_HAB.location = V(-0.9, -4.1, 1.2); L_HAB.data.energy = 70; L_MESA.data.energy = 20; PUERTA_L.rotation_euler.z = math.radians(-28)
     def foco(hacia, e): FOCO.location = LINT_O.location + V(0, 0, 0.03); FOCO.rotation_euler = (Vector(hacia) - FOCO.location).to_track_quat('-Z', 'Y').to_euler(); FOCO.data.energy = e
     foco(V(1.1, -4.4, 0.8), 35)
     if PLANO == 'tuberia': foco(V(1.82, -3.6, 0.6), 40)
@@ -88,6 +119,41 @@ def actualiza(t, k, PL_):
         DUENA.location = V(1.05, -4.05, 0); DUENA.rotation_euler.z = math.pi; foco(V(1.05, -4.0, 1.4), 45)
         cab = DUENA.pose.bones['head']; cab.rotation_mode = 'XYZ'; cab.rotation_euler.x = -0.2 if PLANO == 'duena2' else 0.0
         nk = DUENA.pose.bones['neck02']; nk.rotation_mode = 'XYZ'; nk.rotation_euler.x = -0.08 if PLANO == 'duena2' else 0.0
+    elif PLANO == 'pared':
+        FOCO.data.energy = 0; L_MESA.data.energy = 28
+        for o_ in bpy.data.objects:
+            if (o_.name.startswith('cuadro') or o_.name.startswith('lienzo')) and o_.location.x < 0.5: o_.hide_render = True
+    elif PLANO == 'sombra':
+        T_ = ESC_T
+        x = -1.35 + 1.05 * sm(0.0, 1.35, t) - 0.18 * sm(T_['golpe'] + 0.05, T_['golpe'] + 0.45, t)
+        paso = (sm(0.0, 1.35, t) - sm(1.3, 1.45, t)) if t < 1.45 else 0
+        DUENA.location = V(x, -3.85 + 0.03 * math.sin(t * 7) * paso, 0.025 * abs(math.sin(t * 7)) * paso)
+        DUENA.rotation_euler.z = -math.pi / 2 + 0.12 * sm(T_['dice'] - 0.2, T_['dice'] + 0.3, t) * (1 - sm(T_['golpe'], T_['golpe'] + 0.3, t))
+        b_ = DUENA.pose.bones
+        for nm in ('head', 'neck02'): b_[nm].rotation_mode = 'XYZ'
+        b_['head'].rotation_euler = (-0.3 * sm(T_['golpe'], T_['golpe'] + 0.35, t), 0, 0.2 * sm(T_['dice'] - 0.2, T_['dice'] + 0.3, t))
+        PUERTA_L.rotation_euler.z = math.radians(-80)
+        L_HAB.location = V(-1.6, -3.85, 1.5); L_HAB.data.energy = 200; L_HAB.data.shadow_soft_size = 0.04
+        L_MESA.data.energy = 8; FOCO.data.energy = 0
+        u = max(0.0, t - T_['golpe']); LAMP.rotation_euler.x = 0.2 * math.exp(-u * 0.6) * math.sin(u * 4.2) if t > T_['golpe'] else 0
+        parp = 1.0 if t < T_['golpe'] or t > T_['golpe'] + 1.2 else (0.25 if int(t * 14) % 3 == 0 else 1.0)
+        L_LAMP.data.energy = 18 * parp; L_HAB.data.energy *= (0.6 + 0.4 * parp)
+    elif PLANO == 'escena':
+        T_ = ESC_T; foco(V(1.05, -4.0, 1.4), 45)
+        atras = 0.25 * sm(T_['golpe'] + 0.05, T_['golpe'] + 0.5, t)
+        DUENA.location = V(1.05, -4.05 - atras, 0); DUENA.rotation_euler.z = math.pi
+        resp = math.sin(t * (1.7 + 1.3 * sm(T_['golpe'], T_['golpe'] + 1, t)))
+        arriba_c = sm(T_['golpe'], T_['golpe'] + 0.35, t) * (1 - sm(T_['mira'], T_['mira'] + 1.2, t))
+        ladea = 0.12 * sm(T_['dice'] - 0.2, T_['dice'] + 0.3, t) * (1 - sm(T_['arriba'], T_['arriba'] + 0.4, t))
+        b_ = DUENA.pose.bones
+        for nm in ('head', 'neck02', 'spine03', 'spine05'): b_[nm].rotation_mode = 'XYZ'
+        b_['head'].rotation_euler = (-0.32 * arriba_c + 0.015 * resp, 0, ladea)
+        b_['neck02'].rotation_euler = (-0.12 * arriba_c, 0, 0)
+        b_['spine03'].rotation_euler = (0.012 * resp - 0.06 * sm(T_['golpe'], T_['golpe'] + 0.3, t) * (1 - sm(T_['golpe'] + 0.3, T_['golpe'] + 1.5, t)), 0, 0)
+        b_['spine05'].rotation_euler = (0.008 * resp, 0, 0)
+        u = max(0.0, t - T_['golpe']); LAMP.rotation_euler.x = 0.2 * math.exp(-u * 0.6) * math.sin(u * 4.2) if t > T_['golpe'] else 0
+        parp = 1.0 if t < T_['golpe'] or t > T_['golpe'] + 1.2 else (0.25 if int(t * 14) % 3 == 0 else 1.0)
+        L_LAMP.data.energy = 30 * parp
     elif PLANO == 'pasillo': DUENA.location = V(1.2, -4.15, 0); DUENA.rotation_euler.z = math.pi + 0.15
 
 renderizar(PLANOS, actualiza)
