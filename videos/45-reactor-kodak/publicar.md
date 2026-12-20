@@ -3,7 +3,7 @@
 Un solo vídeo para YouTube y TikTok (misma fecha, a las 15:00).
 
 **Título:** Kodak tuvo un REACTOR NUCLEAR escondido en un sótano ☢️
-**Texto de portada:** KODAK TENÍA UN / REACTOR NUCLEAR
+**Texto de portada:** 1,5 KG URANIO
 
 **Descripción:**
 Kodak, la empresa de las cámaras y los carretes, tuvo desde 1975 hasta 2007 un pequeño reactor (un multiplicador de neutrones de californio) en un búnker de hormigón bajo el edificio 82 de Kodak Park, en Rochester (Nueva York). Dentro había unos 1,6 kg de uranio enriquecido apto para armas. Lo usaban para buscar impurezas en sus productos químicos y para hacer radiografías con neutrones. Tenía licencia y lo vigilaba el regulador nuclear de EE. UU., pero el público no se enteró hasta 2012, por un periódico local.

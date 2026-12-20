@@ -3,7 +3,7 @@
 Un solo vídeo para YouTube y TikTok (misma fecha, a las 15:00).
 
 **Título:** Mattoon: el pueblo donde Burger King NO puede abrir 🍔
-**Texto de portada:** BURGER KING TIENE / PROHIBIDO ABRIR AQUÍ
+**Texto de portada:** 32 KM PROHIBIDO
 
 **Descripción:**
 En Mattoon (Illinois, EE. UU.), el matrimonio Hoots abrió un restaurante llamado Burger King y registró el nombre en su estado antes que la famosa cadena de Florida. En 1968 se vieron en un juicio: la cadena se quedó la marca en todo el país, salvo en un radio de unos 32 km (20 millas) alrededor del local de los Hoots. La cadena les ofreció 10.000 dólares para poder abrir allí y dijeron que no. El local original sigue abierto y el Burger King de la cadena más cercano está a unos 40 km.

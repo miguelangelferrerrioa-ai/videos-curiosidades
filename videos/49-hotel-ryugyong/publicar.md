@@ -3,7 +3,7 @@
 Un solo vídeo para YouTube y TikTok (misma fecha, a las 15:00).
 
 **Título:** Hotel Ryugyong: 105 plantas y NINGÚN huésped 🏢 (Corea del Norte)
-**Texto de portada:** 105 PLANTAS / NINGÚN HUÉSPED
+**Texto de portada:** 0 HUÉSPEDES
 
 **Descripción:**
 El hotel Ryugyong, en Pionyang (Corea del Norte), es una pirámide de unos 330 metros y 105 plantas. Empezaron a construirlo en 1987 para que fuera el hotel más alto del mundo, pero la obra se paró y durante años fue un esqueleto de hormigón; una revista lo llamó «el peor edificio de la historia de la humanidad». En 2008 lo cubrieron de cristal por fuera y hoy su fachada se usa para espectáculos de luces de propaganda, pero nunca se ha inaugurado ni ha tenido un solo huésped.

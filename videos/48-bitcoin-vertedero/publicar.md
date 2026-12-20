@@ -3,7 +3,7 @@
 Un solo vídeo para YouTube y TikTok (misma fecha, a las 15:00).
 
 **Título:** James Howells: 8.000 bitcoins enterrados en un vertedero 💾
-**Texto de portada:** 8.000 BITCOINS / EN LA BASURA
+**Texto de portada:** 8.000 BITCOINS
 
 **Descripción:**
 James Howells, de Gales, minó unos 8.000 bitcoins en 2009, cuando no valían casi nada. En 2013 el disco duro con la clave acabó por error en el vertedero de Newport. Hoy valen cientos de millones. Ofreció al ayuntamiento pagar la búsqueda con robots y perros y darle una parte, pero se negaron; en 2025 los tribunales cerraron el caso porque había tardado demasiado en reclamar. El ayuntamiento planea sellar el vertedero y poner placas solares encima.

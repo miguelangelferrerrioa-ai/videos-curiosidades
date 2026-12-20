@@ -3,7 +3,7 @@
 Un solo vídeo para YouTube y TikTok (misma fecha, a las 15:00).
 
 **Título:** Balloonfest 86: soltaron 1,5 millones de globos… y salió fatal 🎈
-**Texto de portada:** 1,5 MILLONES DE GLOBOS / Y SALIÓ FATAL
+**Texto de portada:** 1,5 M GLOBOS
 
 **Descripción:**
 Balloonfest '86: el 27 de septiembre de 1986, en Cleveland (EE. UU.), una organización benéfica soltó casi 1,5 millones de globos para batir un récord mundial, y lo batió. Unos 2.500 voluntarios los inflaron durante horas bajo una red gigante. Pero llegó una tormenta, la lluvia los hizo bajar y miles cayeron sobre la ciudad y el lago Erie; un aeropuerto tuvo que cerrar una pista. Ese día dos pescadores habían desaparecido en el lago y la Guardia Costera buscaba entre miles de globos; aparecieron muertos días después y las familias demandaron.

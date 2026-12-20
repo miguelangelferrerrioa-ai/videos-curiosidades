@@ -3,7 +3,7 @@
 Un solo vídeo para YouTube y TikTok (misma fecha, a las 15:00).
 
 **Título:** Kongō Gumi: la empresa que duró 1.428 años 🏯 (y cómo se hundió)
-**Texto de portada:** DURÓ 1.428 AÑOS / Y LA HUNDIÓ UNA DÉCADA
+**Texto de portada:** 1.428 AÑOS
 
 **Descripción:**
 Kongō Gumi nació en Japón en el año 578, cuando el príncipe Shōtoku trajo carpinteros de Corea para levantar el templo Shitennō-ji. La misma familia construyó y reparó templos durante unas 40 generaciones; en la Segunda Guerra Mundial, sin encargos, fabricó ataúdes. En los años 80 se endeudó para comprar terrenos, la burbuja estalló y en 2006 la empresa más antigua del mundo dejó de ser independiente: hoy sigue con su nombre dentro del grupo Takamatsu.
