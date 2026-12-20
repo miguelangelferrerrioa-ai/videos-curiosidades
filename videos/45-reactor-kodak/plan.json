@@ -1,0 +1,153 @@
+{
+ "nombre": "kodak",
+ "titulo": "El reactor nuclear secreto de Kodak",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental",
+ "imagenes": [],
+ "musica": {
+  "prompt": "Pixabay: suspense_doc",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Californium_neutron_flux_multiplier",
+  "https://boingboing.net/2012/05/16/more-detail-on-what-kodak-was.html",
+  "https://hardware.slashdot.org/story/12/05/14/2033219/kodak-basement-lab-housed-small-nuclear-reactor",
+  "https://www.nrc.gov/docs/ml0816/ML081690374.pdf"
+ ],
+ "frases": [
+  {
+   "say": "Kodak, la de las fotos, tuvo un reactor nuclear escondido en un sótano.",
+   "show": "Kodak, la de las fotos, tuvo un reactor nuclear escondido en un sótano.",
+   "clave": "reactor",
+   "color": "amarillo"
+  },
+  {
+   "say": "Estaba en Rochester, Nueva York, en un búnker de hormigón bajo el edificio ochenta y dos.",
+   "show": "Estaba en Rochester, Nueva York, en un búnker de hormigón bajo el edificio 82.",
+   "clave": "búnker",
+   "color": "amarillo"
+  },
+  {
+   "say": "Dentro había kilo y medio de uranio enriquecido… del que sirve para fabricar bombas.",
+   "show": "Dentro había kilo y medio de uranio enriquecido… del que sirve para fabricar bombas.",
+   "clave": "uranio",
+   "color": "amarillo"
+  },
+  {
+   "say": "Lo instalaron en mil novecientos setenta y cinco.",
+   "show": "Lo instalaron en 1975.",
+   "clave": "1975",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Para qué? Para buscar impurezas en sus productos químicos y hacer radiografías con neutrones.",
+   "show": "¿Para qué? Para buscar impurezas en sus productos químicos y hacer radiografías con neutrones.",
+   "clave": "impurezas",
+   "color": "amarillo"
+  },
+  {
+   "say": "Funcionó más de treinta años… y fuera de la empresa casi nadie lo sabía.",
+   "show": "Funcionó más de treinta años… y fuera de la empresa casi nadie lo sabía.",
+   "clave": "nadie",
+   "color": "amarillo"
+  },
+  {
+   "say": "Lo desmontaron en dos mil siete.",
+   "show": "Lo desmontaron en 2007.",
+   "clave": "2007",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y el mundo se enteró en dos mil doce, por un periódico local.",
+   "show": "Y el mundo se enteró en 2012, por un periódico local.",
+   "clave": "2012",
+   "color": "amarillo"
+  },
+  {
+   "say": "Kodak dijo que siempre fue legal, y que el Gobierno lo vigilaba.",
+   "show": "Kodak dijo que siempre fue legal, y que el Gobierno lo vigilaba.",
+   "clave": "legal",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Qué más crees que esconden las empresas en sus sótanos?",
+   "show": "¿Qué más crees que esconden las empresas en sus sótanos?",
+   "clave": "sótanos",
+   "color": "amarillo"
+  }
+ ],
+ "planos": {
+  "gancho": [
+   0,
+   0
+  ],
+  "rochester": [
+   1,
+   1
+  ],
+  "uranio": [
+   2,
+   2
+  ],
+  "bunker": [
+   3,
+   3
+  ],
+  "laboratorio": [
+   4,
+   4
+  ],
+  "fabrica": [
+   5,
+   5
+  ],
+  "desmontaje": [
+   6,
+   6
+  ],
+  "periodico": [
+   7,
+   7
+  ],
+  "puerta": [
+   8,
+   8
+  ],
+  "final": [
+   9,
+   9
+  ]
+ },
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "reactor"
+   ],
+   [
+    3,
+    "1975"
+   ],
+   [
+    6,
+    "2007"
+   ],
+   [
+    7,
+    "2012"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "búnker"
+   ]
+  ],
+  "musica": 0.28,
+  "duck": 0.2
+ },
+ "anim": [
+  "bunker",
+  "uranio"
+ ]
+}

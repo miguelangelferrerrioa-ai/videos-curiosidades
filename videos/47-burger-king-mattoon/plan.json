@@ -1,0 +1,135 @@
+{
+ "nombre": "mattoon",
+ "titulo": "Mattoon: el pueblo donde Burger King no puede abrir",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental",
+ "imagenes": [],
+ "musica": {
+  "prompt": "Pixabay: detective_doc",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Burger_King_(Mattoon,_Illinois)",
+  "https://www.atlasobscura.com/places/illinois-original-burger-king",
+  "https://www.marketplace.org/2007/11/27/business/theres-only-one-burger-king-town",
+  "https://www.quimbee.com/cases/burger-king-of-florida-inc-v-hoots"
+ ],
+ "frases": [
+  {
+   "say": "Hay un pueblo donde Burger King tiene prohibido abrir.",
+   "show": "Hay un pueblo donde Burger King tiene prohibido abrir.",
+   "clave": "prohibido",
+   "color": "amarillo"
+  },
+  {
+   "say": "Mattoon, en Illinois. Allí, un matrimonio abrió un restaurante llamado Burger King en los años cincuenta.",
+   "show": "Mattoon, en Illinois. Allí, un matrimonio abrió un restaurante llamado Burger King en los años cincuenta.",
+   "clave": "Mattoon",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y registraron el nombre en su estado… antes que la famosa cadena de Florida.",
+   "show": "Y registraron el nombre en su estado… antes que la famosa cadena de Florida.",
+   "clave": "registraron",
+   "color": "amarillo"
+  },
+  {
+   "say": "Cuando la cadena llegó a la zona, en mil novecientos sesenta y ocho, acabaron en un juicio.",
+   "show": "Cuando la cadena llegó a la zona, en 1968, acabaron en un juicio.",
+   "clave": "juicio",
+   "color": "amarillo"
+  },
+  {
+   "say": "El juez dio una victoria a medias: la cadena se quedaba el nombre en todo el país…",
+   "show": "El juez dio una victoria a medias: la cadena se quedaba el nombre en todo el país…",
+   "clave": "medias",
+   "color": "amarillo"
+  },
+  {
+   "say": "…menos en treinta y dos kilómetros alrededor del pequeño local.",
+   "show": "…menos en 32 kilómetros alrededor del pequeño local.",
+   "clave": "32 kilómetros",
+   "color": "amarillo"
+  },
+  {
+   "say": "La cadena les ofreció diez mil dólares para poder abrir allí. Dijeron que no.",
+   "show": "La cadena les ofreció 10.000 dólares para poder abrir allí. Dijeron que no.",
+   "clave": "no",
+   "color": "amarillo"
+  },
+  {
+   "say": "Hoy el local original sigue abierto. El Burger King de la cadena más cercano está a unos cuarenta kilómetros.",
+   "show": "Hoy el local original sigue abierto. El Burger King de la cadena más cercano está a unos 40 kilómetros.",
+   "clave": "abierto",
+   "color": "amarillo"
+  },
+  {
+   "say": "Un bar familiar contra un gigante. ¿Tú habrías aceptado el dinero?",
+   "show": "Un bar familiar contra un gigante. ¿Tú habrías aceptado el dinero?",
+   "clave": "dinero",
+   "color": "amarillo"
+  }
+ ],
+ "planos": {
+  "gancho": [
+   0,
+   0
+  ],
+  "mattoon": [
+   1,
+   1
+  ],
+  "registro": [
+   2,
+   2
+  ],
+  "llegada": [
+   3,
+   3
+  ],
+  "juicio": [
+   4,
+   4
+  ],
+  "mapa": [
+   5,
+   5
+  ],
+  "oferta": [
+   6,
+   6
+  ],
+  "hoy": [
+   7,
+   7
+  ],
+  "final": [
+   8,
+   8
+  ]
+ },
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "prohibido"
+   ],
+   [
+    5,
+    "32 kilómetros"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "Mattoon"
+   ]
+  ],
+  "musica": 0.28,
+  "duck": 0.2
+ },
+ "anim": [
+  "juicio",
+  "mapa"
+ ]
+}

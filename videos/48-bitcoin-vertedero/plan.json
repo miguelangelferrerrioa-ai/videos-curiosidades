@@ -1,0 +1,135 @@
+{
+ "nombre": "bitcoin",
+ "titulo": "Los 8.000 bitcoins enterrados en un vertedero de Gales",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental",
+ "imagenes": [],
+ "musica": {
+  "prompt": "Pixabay: dark_doc",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://www.itv.com/news/wales/2025-01-09/bitcoin-miners-bid-to-recover-600m-hard-drive-thrown-out",
+  "https://fortune.com/2025/01/10/uk-bitcoin-hard-drive-landfill-ruling",
+  "https://cointelegraph.com/news/uk-man-who-lost-bitcoin-landfill-loses-uk-appeal-case",
+  "https://www.cityam.com/?p=2315009"
+ ],
+ "frases": [
+  {
+   "say": "Este hombre tiró a la basura ocho mil bitcoins.",
+   "show": "Este hombre tiró a la basura 8.000 bitcoins.",
+   "clave": "8.000",
+   "color": "amarillo"
+  },
+  {
+   "say": "James Howells, en Gales. En dos mil trece, un disco duro viejo acabó en la basura por error.",
+   "show": "James Howells, en Gales. En 2013, un disco duro viejo acabó en la basura por error.",
+   "clave": "disco",
+   "color": "amarillo"
+  },
+  {
+   "say": "Dentro estaba la clave de los bitcoins que había minado en dos mil nueve… cuando no valían casi nada.",
+   "show": "Dentro estaba la clave de los bitcoins que había minado en 2009… cuando no valían casi nada.",
+   "clave": "clave",
+   "color": "amarillo"
+  },
+  {
+   "say": "Hoy valen cientos de millones de euros.",
+   "show": "Hoy valen cientos de millones de euros.",
+   "clave": "millones",
+   "color": "amarillo"
+  },
+  {
+   "say": "El disco está enterrado en el vertedero de Newport, bajo toneladas y toneladas de basura.",
+   "show": "El disco está enterrado en el vertedero de Newport, bajo toneladas y toneladas de basura.",
+   "clave": "Newport",
+   "color": "amarillo"
+  },
+  {
+   "say": "Ofreció pagar la búsqueda con robots y perros, y dar una parte al ayuntamiento. Le dijeron que no.",
+   "show": "Ofreció pagar la búsqueda con robots y perros, y dar una parte al ayuntamiento. Le dijeron que no.",
+   "clave": "no",
+   "color": "amarillo"
+  },
+  {
+   "say": "Fue a juicio. En dos mil veinticinco, el juez cerró el caso: había tardado demasiado en reclamar.",
+   "show": "Fue a juicio. En 2025, el juez cerró el caso: había tardado demasiado en reclamar.",
+   "clave": "2025",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y el ayuntamiento quiere sellar el vertedero… y poner encima placas solares.",
+   "show": "Y el ayuntamiento quiere sellar el vertedero… y poner encima placas solares.",
+   "clave": "placas solares",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Tú seguirías buscando… o lo darías por perdido?",
+   "show": "¿Tú seguirías buscando… o lo darías por perdido?",
+   "clave": "perdido",
+   "color": "amarillo"
+  }
+ ],
+ "planos": {
+  "gancho": [
+   0,
+   0
+  ],
+  "casa": [
+   1,
+   1
+  ],
+  "ordenador": [
+   2,
+   2
+  ],
+  "cifra": [
+   3,
+   3
+  ],
+  "vertedero": [
+   4,
+   4
+  ],
+  "excavadora": [
+   5,
+   5
+  ],
+  "juicio": [
+   6,
+   6
+  ],
+  "solar": [
+   7,
+   7
+  ],
+  "final": [
+   8,
+   8
+  ]
+ },
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "8.000"
+   ],
+   [
+    6,
+    "2025"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "disco"
+   ]
+  ],
+  "musica": 0.28,
+  "duck": 0.2
+ },
+ "anim": [
+  "excavadora",
+  "gancho"
+ ]
+}

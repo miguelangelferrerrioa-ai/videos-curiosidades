@@ -1,0 +1,135 @@
+{
+ "nombre": "balloonfest",
+ "titulo": "Balloonfest 86: 1,5 millones de globos y un desastre",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental",
+ "imagenes": [],
+ "musica": {
+  "prompt": "Pixabay: cinematic_doc",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Balloonfest_%2786",
+  "https://case.edu/ech/articles/b/balloonfest",
+  "https://www.mentalfloss.com/cleveland-balloonfest",
+  "https://rarehistoricalphotos.com/cleveland-balloons-1986/"
+ ],
+ "frases": [
+  {
+   "say": "Una ciudad soltó un millón y medio de globos a la vez… y salió fatal.",
+   "show": "Una ciudad soltó 1,5 millones de globos a la vez… y salió fatal.",
+   "clave": "1,5 millones",
+   "color": "amarillo"
+  },
+  {
+   "say": "Cleveland, Estados Unidos, mil novecientos ochenta y seis. Una organización benéfica quería un récord mundial.",
+   "show": "Cleveland, Estados Unidos, 1986. Una organización benéfica quería un récord mundial.",
+   "clave": "récord",
+   "color": "amarillo"
+  },
+  {
+   "say": "Dos mil quinientos voluntarios los inflaron durante horas, bajo una red gigante.",
+   "show": "2.500 voluntarios los inflaron durante horas, bajo una red gigante.",
+   "clave": "2.500",
+   "color": "amarillo"
+  },
+  {
+   "say": "Los soltaron… y por un momento, fue precioso.",
+   "show": "Los soltaron… y por un momento, fue precioso.",
+   "clave": "precioso",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero llegó una tormenta, y la lluvia los hizo bajar. Miles cayeron sobre la ciudad… y sobre el lago Erie.",
+   "show": "Pero llegó una tormenta, y la lluvia los hizo bajar. Miles cayeron sobre la ciudad… y sobre el lago Erie.",
+   "clave": "lago Erie",
+   "color": "amarillo"
+  },
+  {
+   "say": "Un aeropuerto tuvo que cerrar una pista.",
+   "show": "Un aeropuerto tuvo que cerrar una pista.",
+   "clave": "pista",
+   "color": "amarillo"
+  },
+  {
+   "say": "Y ese día, dos pescadores habían desaparecido en el lago. Los guardacostas buscaban entre miles de globos.",
+   "show": "Y ese día, dos pescadores habían desaparecido en el lago. Los guardacostas buscaban entre miles de globos.",
+   "clave": "pescadores",
+   "color": "amarillo"
+  },
+  {
+   "say": "Los encontraron muertos días después. Las familias demandaron.",
+   "show": "Los encontraron muertos días después. Las familias demandaron.",
+   "clave": "demandaron",
+   "color": "amarillo"
+  },
+  {
+   "say": "Récord mundial conseguido. ¿Mereció la pena?",
+   "show": "Récord mundial conseguido. ¿Mereció la pena?",
+   "clave": "pena",
+   "color": "amarillo"
+  }
+ ],
+ "planos": {
+  "gancho": [
+   0,
+   0
+  ],
+  "cleveland": [
+   1,
+   1
+  ],
+  "red": [
+   2,
+   2
+  ],
+  "suelta": [
+   3,
+   3
+  ],
+  "tormenta": [
+   4,
+   4
+  ],
+  "aeropuerto": [
+   5,
+   5
+  ],
+  "lago": [
+   6,
+   6
+  ],
+  "costa": [
+   7,
+   7
+  ],
+  "final": [
+   8,
+   8
+  ]
+ },
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "1,5 millones"
+   ],
+   [
+    2,
+    "2.500"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "récord"
+   ]
+  ],
+  "musica": 0.28,
+  "duck": 0.2
+ },
+ "anim": [
+  "suelta",
+  "lago"
+ ]
+}

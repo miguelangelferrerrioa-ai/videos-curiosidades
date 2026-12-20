@@ -1,0 +1,131 @@
+{
+ "nombre": "ryugyong",
+ "titulo": "Hotel Ryugyong: 105 plantas y ningún huésped",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental",
+ "imagenes": [],
+ "musica": {
+  "prompt": "Pixabay: dark_doc",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Ryugyong_Hotel",
+  "https://www.cnn.com/style/article/ryugyong-hotel-architecture-origins",
+  "https://www.atlasobscura.com/places/ryugyong-hotel",
+  "https://grunge.com/163238/the-untold-truth-of-north-koreas-hotel-of-doom"
+ ],
+ "frases": [
+  {
+   "say": "Este rascacielos de ciento cinco plantas nunca ha tenido ni un solo huésped.",
+   "show": "Este rascacielos de 105 plantas nunca ha tenido ni un solo huésped.",
+   "clave": "105",
+   "color": "amarillo"
+  },
+  {
+   "say": "Es el hotel Ryugyong, en Pionyang, Corea del Norte. Una pirámide de trescientos treinta metros.",
+   "show": "Es el hotel Ryugyong, en Pionyang, Corea del Norte. Una pirámide de 330 metros.",
+   "clave": "Ryugyong",
+   "color": "amarillo"
+  },
+  {
+   "say": "Empezaron a construirlo en mil novecientos ochenta y siete… para que fuera el hotel más alto del mundo.",
+   "show": "Empezaron a construirlo en 1987… para que fuera el hotel más alto del mundo.",
+   "clave": "más alto",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero el país se quedó sin dinero, y la obra se paró. Durante años fue un esqueleto de hormigón gris.",
+   "show": "Pero el país se quedó sin dinero, y la obra se paró. Durante años fue un esqueleto de hormigón gris.",
+   "clave": "esqueleto",
+   "color": "amarillo"
+  },
+  {
+   "say": "Una revista lo llamó el peor edificio de la historia de la humanidad.",
+   "show": "Una revista lo llamó el peor edificio de la historia de la humanidad.",
+   "clave": "peor",
+   "color": "amarillo"
+  },
+  {
+   "say": "En dos mil ocho lo cubrieron de cristal… solo por fuera.",
+   "show": "En 2008 lo cubrieron de cristal… solo por fuera.",
+   "clave": "cristal",
+   "color": "amarillo"
+  },
+  {
+   "say": "Hoy, de noche, su fachada se ilumina con espectáculos de propaganda.",
+   "show": "Hoy, de noche, su fachada se ilumina con espectáculos de propaganda.",
+   "clave": "propaganda",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero por dentro, casi cuarenta años después… sigue vacío.",
+   "show": "Pero por dentro, casi cuarenta años después… sigue vacío.",
+   "clave": "vacío",
+   "color": "amarillo"
+  },
+  {
+   "say": "¿Te atreverías a ser su primer huésped?",
+   "show": "¿Te atreverías a ser su primer huésped?",
+   "clave": "primer",
+   "color": "amarillo"
+  }
+ ],
+ "planos": {
+  "gancho": [
+   0,
+   0
+  ],
+  "pionyang": [
+   1,
+   1
+  ],
+  "obra": [
+   2,
+   2
+  ],
+  "esqueleto": [
+   3,
+   3
+  ],
+  "revista": [
+   4,
+   4
+  ],
+  "cristal": [
+   5,
+   5
+  ],
+  "luces": [
+   6,
+   6
+  ],
+  "pasillo": [
+   7,
+   7
+  ],
+  "final": [
+   8,
+   8
+  ]
+ },
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "105"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "Ryugyong"
+   ]
+  ],
+  "musica": 0.28,
+  "duck": 0.2
+ },
+ "anim": [
+  "gancho",
+  "luces"
+ ]
+}

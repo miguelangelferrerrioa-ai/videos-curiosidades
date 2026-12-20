@@ -1,0 +1,139 @@
+{
+ "nombre": "kongo",
+ "titulo": "Kongō Gumi: la empresa que duró 1.428 años",
+ "modo": "anim",
+ "estilo": "Blender cine, cámara documental",
+ "imagenes": [],
+ "musica": {
+  "prompt": "Pixabay: atmosphere_doc",
+  "elegida": "m_0"
+ },
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Kong%C5%8D_Gumi",
+  "https://www.amusingplanet.com/2019/11/kongo-gumi-1400-year-old-company.html",
+  "https://www.xataka.com/magnet/empresa-antigua-mundo-kongo-gumi-esta-japon-lleva-1400-anos-funcionando",
+  "https://www.ancient-origins.net/history/kongo-gumi-oldest-continuously-operating-company-survives-1400-years-crash-003765"
+ ],
+ "frases": [
+  {
+   "say": "Esta empresa duró mil cuatrocientos veintiocho años… y la hundió una sola década.",
+   "show": "Esta empresa duró 1.428 años… y la hundió una sola década.",
+   "clave": "1.428",
+   "color": "amarillo"
+  },
+  {
+   "say": "Se llamaba Kongō Gumi, y nació en Japón en el año quinientos setenta y ocho.",
+   "show": "Se llamaba Kongō Gumi, y nació en Japón en el año 578.",
+   "clave": "Kongō",
+   "color": "amarillo"
+  },
+  {
+   "say": "Un príncipe trajo carpinteros de Corea para levantar un templo. Uno de ellos se quedó… y fundó la empresa.",
+   "show": "Un príncipe trajo carpinteros de Corea para levantar un templo. Uno de ellos se quedó… y fundó la empresa.",
+   "clave": "templo",
+   "color": "amarillo"
+  },
+  {
+   "say": "Durante unas cuarenta generaciones, la misma familia construyó y reparó templos.",
+   "show": "Durante unas 40 generaciones, la misma familia construyó y reparó templos.",
+   "clave": "40",
+   "color": "amarillo"
+  },
+  {
+   "say": "Sobrevivió a guerras e incendios. En la Segunda Guerra Mundial, sin templos que hacer, fabricó ataúdes.",
+   "show": "Sobrevivió a guerras e incendios. En la Segunda Guerra Mundial, sin templos que hacer, fabricó ataúdes.",
+   "clave": "ataúdes",
+   "color": "amarillo"
+  },
+  {
+   "say": "Pero en los años ochenta pidió préstamos para comprar terrenos… y la burbuja estalló.",
+   "show": "Pero en los años ochenta pidió préstamos para comprar terrenos… y la burbuja estalló.",
+   "clave": "burbuja",
+   "color": "amarillo"
+  },
+  {
+   "say": "En dos mil seis, ahogada por las deudas, la empresa más antigua del mundo dejó de ser independiente.",
+   "show": "En 2006, ahogada por las deudas, la empresa más antigua del mundo dejó de ser independiente.",
+   "clave": "2006",
+   "color": "amarillo"
+  },
+  {
+   "say": "Hoy su nombre sigue vivo… pero dentro de otra constructora.",
+   "show": "Hoy su nombre sigue vivo… pero dentro de otra constructora.",
+   "clave": "otra",
+   "color": "amarillo"
+  },
+  {
+   "say": "Catorce siglos de historia. ¿Qué crees que la mató: la avaricia o la mala suerte?",
+   "show": "Catorce siglos de historia. ¿Qué crees que la mató: la avaricia o la mala suerte?",
+   "clave": "avaricia",
+   "color": "amarillo"
+  }
+ ],
+ "planos": {
+  "gancho": [
+   0,
+   0
+  ],
+  "japon": [
+   1,
+   1
+  ],
+  "templo": [
+   2,
+   2
+  ],
+  "familia": [
+   3,
+   3
+  ],
+  "ataudes": [
+   4,
+   4
+  ],
+  "burbuja": [
+   5,
+   5
+  ],
+  "cierre": [
+   6,
+   6
+  ],
+  "hoy": [
+   7,
+   7
+  ],
+  "final": [
+   8,
+   8
+  ]
+ },
+ "anim_sfx": {
+  "golpes": [
+   [
+    0,
+    "1.428"
+   ],
+   [
+    3,
+    "40"
+   ],
+   [
+    6,
+    "2006"
+   ]
+  ],
+  "etiquetas": [
+   [
+    1,
+    "Kongō"
+   ]
+  ],
+  "musica": 0.28,
+  "duck": 0.2
+ },
+ "anim": [
+  "templo",
+  "burbuja"
+ ]
+}
