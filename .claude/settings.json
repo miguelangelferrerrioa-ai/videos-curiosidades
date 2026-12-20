@@ -1,12 +1,1 @@
-{
-  "permissions": {
-    "deny": [
-      "Read(./videos/*/blender*/**)",
-      "Read(./videos/*/pruebas*/**)",
-      "Read(./videos/*/*.mp4)",
-      "Read(./anim/public/**)",
-      "Read(./**/node_modules/**)",
-      "Read(./package-lock.json)"
-    ]
-  }
-}
+
