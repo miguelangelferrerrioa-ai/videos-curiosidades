@@ -1,3 +1,4 @@
+import {PortadaFinal,PortadaPovFinal,FINALES,PortadaRyuB,PortadaGlobosB,PortadaPovB,PortadaRyu,PortadaGlobos,PortadaPov,PortadaRyuGuia,PortadaPovGuia} from './PortadasPrueba';
 import {TipoActual,TipoCine,TipoTech,TipoPropia,TipoEditorial} from './Tipos';
 import {OjoReel,OJO_DUR} from './OjoDemo';
 import {TrMatchCut,TrWhipPan,TrCortina,TrJCut,DocReel,REEL,DUR_T,FPS_T} from './Transiciones';
@@ -179,4 +180,14 @@ export const Root:React.FC=()=><>
 <Still id="TipoTech" component={TipoTech} width={1920} height={1080}/>
 <Still id="TipoPropia" component={TipoPropia} width={1920} height={1080}/>
 <Still id="TipoEditorial" component={TipoEditorial} width={1920} height={1080}/>
+<Still id="PortadaRyu" component={PortadaRyu} width={1080} height={1920}/>
+<Still id="PortadaGlobos" component={PortadaGlobos} width={1080} height={1920}/>
+<Still id="PortadaPov" component={PortadaPov} width={1080} height={1920}/>
+<Still id="PortadaRyuGuia" component={PortadaRyuGuia} width={1080} height={1920}/>
+<Still id="PortadaPovGuia" component={PortadaPovGuia} width={1080} height={1920}/>
+<Still id="PortadaRyuB" component={PortadaRyuB} width={1080} height={1920}/>
+<Still id="PortadaGlobosB" component={PortadaGlobosB} width={1080} height={1920}/>
+<Still id="PortadaPovB" component={PortadaPovB} width={1080} height={1920}/>
+{Object.keys(FINALES).map(k => <Still key={k} id={'PF-'+k.replace('_', '-')} component={() => <PortadaFinal id={k}/>} width={1080} height={1920}/>)}
+<Still id="PF-52-traductor" component={PortadaPovFinal} width={1080} height={1920}/>
 </>;

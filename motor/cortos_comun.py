@@ -39,3 +39,55 @@ def tope(o):
     bpy.context.view_layer.update()
     zs = [(h.matrix_world @ Vector(v)).z for h in [o] + list(o.children_recursive) if h.type == 'MESH' for v in h.bound_box]
     return max(zs) if zs else 0.0
+
+# ---------- portadas (2026-12-20): fondo profundo #0B1220, niebla controlada, luz de recorte ámbar/cian ----------
+AMBAR, CIAN, FONDO = '#F59E0B', '#38BDF8', '#0B1220'
+def luz_area(pos, apunta, color, energia, tam=2.0):
+    bpy.ops.object.light_add(type='AREA', location=pos); l = bpy.context.object; l.data.energy = energia; l.data.size = tam
+    l.data.color = hx(color); l.rotation_euler = (Vector(apunta) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler(); return l
+def luz_punto(pos, color, energia, r=0.1):
+    bpy.ops.object.light_add(type='POINT', location=pos); l = bpy.context.object; l.data.energy = energia; l.data.color = hx(color); l.data.shadow_soft_size = r; return l
+def sol_recorte(desde, color, energia, angulo=1.5):
+    """Sol de contraluz: llega DESDE la dirección `desde` (vector), dibuja el borde de la silueta."""
+    bpy.ops.object.light_add(type='SUN'); l = bpy.context.object; l.data.energy = energia; l.data.color = hx(color)
+    l.data.angle = math.radians(angulo); l.rotation_euler = (-Vector(desde)).to_track_quat('-Z', 'Y').to_euler(); return l
+
+# ---------- el ojo del canal integrado en la escena (calco con transparencia: motor/ojo_calco.png) ----------
+OJO_IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ojo_calco.png')
+def mat_ojo(nombre, tinte='#ffffff', emision=0.0, base=None, proy_objeto=False, escala=1.0, rough=0.5):
+    """Material con el ojo: sobre transparente (calco) o sobre un color base (p. ej. un globo). emision>0: brilla con el tinte."""
+    m = bpy.data.materials.new(nombre); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
+    out = N['Material Output']; bs = N['Principled BSDF']; bs.inputs['Roughness'].default_value = rough
+    im = N.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(OJO_IMG, check_existing=True); im.extension = 'CLIP'
+    if proy_objeto:   # proyección frontal (eje -Y del objeto) para pintarlo sobre una esfera
+        tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); cb = N.new('ShaderNodeCombineXYZ'); L.new(tc.outputs['Object'], sp.inputs[0])
+        mx = N.new('ShaderNodeMath'); mx.operation = 'MULTIPLY_ADD'; mx.inputs[1].default_value = 0.5 / escala; mx.inputs[2].default_value = 0.5
+        mz = N.new('ShaderNodeMath'); mz.operation = 'MULTIPLY_ADD'; mz.inputs[1].default_value = 0.5 / escala; mz.inputs[2].default_value = 0.5
+        L.new(sp.outputs['X'], mx.inputs[0]); L.new(sp.outputs['Z'], mz.inputs[0]); L.new(mx.outputs[0], cb.inputs['X']); L.new(mz.outputs[0], cb.inputs['Y'])
+        L.new(cb.outputs[0], im.inputs['Vector'])
+    ti = N.new('ShaderNodeMixRGB'); ti.blend_type = 'MULTIPLY'; ti.inputs['Fac'].default_value = 1.0; ti.inputs['Color2'].default_value = (*hx(tinte), 1)
+    L.new(im.outputs['Color'], ti.inputs['Color1'])
+    if base is not None:
+        mb = N.new('ShaderNodeMixRGB'); mb.inputs['Color1'].default_value = (*hx(base), 1); L.new(im.outputs['Alpha'], mb.inputs['Fac']); L.new(ti.outputs[0], mb.inputs['Color2'])
+        L.new(mb.outputs[0], bs.inputs['Base Color'])
+    else:
+        L.new(ti.outputs[0], bs.inputs['Base Color']); L.new(im.outputs['Alpha'], bs.inputs['Alpha'])
+    if emision > 0:
+        L.new(ti.outputs[0], bs.inputs['Emission Color']); fm = N.new('ShaderNodeMath'); fm.operation = 'MULTIPLY'; fm.inputs[1].default_value = emision
+        L.new(im.outputs['Alpha'], fm.inputs[0]); L.new(fm.outputs[0], bs.inputs['Emission Strength'])
+    return m
+def calco_ojo(c, tam, normal, m):
+    """Plano cuadrado con el ojo, en c, mirando hacia `normal`."""
+    bpy.ops.mesh.primitive_plane_add(size=tam, location=c); o = bpy.context.object; o.name = 'ojo_calco'
+    o.rotation_euler = Vector(normal).to_track_quat('Z', 'Y').to_euler(); o.data.materials.append(m); o['asentar'] = 0; return o
+def en_superficie(desde, hacia):
+    """Primer punto de la escena entre `desde` y `hacia` (posición, normal), para pegar un calco en una fachada o pared."""
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); d = (Vector(hacia) - Vector(desde)).normalized()
+    o_ = Vector(desde)
+    for _ in range(6):   # salta la caja de niebla y los calcos/vidrios
+        ok, loc, nor, i_, ob, *_ = sc.ray_cast(dg, o_, d)
+        if not ok: return (None, None)
+        if ob.name.startswith(('niebla', 'ojo_calco')) or 'cristal' in ob.name: o_ = loc + d * 0.01; continue
+        if nor.dot(d) > 0: nor = -nor
+        return (loc, nor)
+    return (None, None)

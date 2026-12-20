@@ -91,6 +91,8 @@ def cam_sombra(k, t):
     empuje = sm(6.3, 13.5, t)
     return (POV0 + V(0.2 * empuje, -0.2 * empuje, -0.05 * empuje) + resp, obj, 15 + 3 * empuje)
 PLANOS['sombra'] = dict(dur=13.9, cam=cam_sombra, f=5.6, foco=1.4, mano=0.005, niebla=0.06, bloom=0.5, tipo='anim')
+# ---------- portada POV: la silueta de la dueña en el marco de la puerta, a contraluz ----------
+PLANOS['portada'] = dict(dur=1, cam=lambda k, t: (V(0.75, -2.3, 1.6), V(1.85, -3.95, 1.05), 18), f=5.6, foco=1.6, mano=0.0, fija=True, niebla=0.10, niebla_color='#1a2238', bloom=0.9)
 PLANOS['pared'] = dict(dur=4, cam=lambda k, t: (V(1.2, -2.62, 1.45), V(0.24, -2.75, 1.5), 22), f=4.0, foco=0.95, mano=0.002, fija=True, niebla=0.03)
 # ---------- los tres sonidos, cada uno en su objeto: tabla que cruje, tubería que vibra, pasos en el techo ----------
 TABLA = vacio('tabla_piv', (1.25, -3.0, 0.0))
@@ -185,5 +187,18 @@ def actualiza(t, k, PL_):
         parp = 1.0 if t < T_['golpe'] or t > T_['golpe'] + 1.2 else (0.25 if int(t * 14) % 3 == 0 else 1.0)
         L_LAMP.data.energy = 30 * parp
     elif PLANO == 'pasillo': FOCO.data.energy = 0
+    elif PLANO == 'portada':   # silueta en la puerta: el cuarto de al lado muy iluminado detrás, el pasillo casi a oscuras
+        DUENA.location = V(0.55, -3.85, 0); DUENA.rotation_euler.z = -math.pi / 2   # no se ve: solo su sombra, proyectada en la pared del pasillo
+        for o_ in [DUENA] + list(DUENA.children_recursive): o_.visible_camera = False; o_.visible_glossy = False
+        for o_ in bpy.data.objects:
+            if o_.name.startswith(('cuadro', 'lienzo')) and o_.location.y < -3.4: o_.location.z = -50
+        PUERTA_L.rotation_euler.z = math.radians(-95)
+        L_HAB.location = V(-1.5, -3.85, 1.6); L_HAB.data.energy = 900; L_HAB.data.color = (1, 0.62, 0.22); L_HAB.data.shadow_soft_size = 0.03
+        L_LAMP.data.energy = 2; L_MESA.data.energy = 0; FOCO.data.energy = 0
 
+if PLANO == 'portada':   # recortes ámbar por detrás de la silueta y un relleno frío muy suave que dibuja el marco de la puerta
+    from cortos_comun import luz_area, AMBAR, CIAN
+    luz_area((0.6, -2.4, 2.4), (1.85, -3.3, 1.9), CIAN, 4, 0.6)
+    from cortos_comun import calco_ojo, mat_ojo   # el ojo arañado en la pared, junto a la puerta
+    calco_ojo((1.838, -3.3, 1.72), 0.28, (-1, 0, 0), mat_ojo('ojo_aranado', '#d8c8b0', rough=0.9))
 renderizar(PLANOS, actualiza)

@@ -8,8 +8,8 @@ random.seed(49); rnd = random.Random(49)
 NOCHE = PLANO in ('luces', 'final')
 GRIS = PLANO in ('obra', 'esqueleto', 'portada')
 if PLANO == 'portada':   # noche profunda, niebla azul oscura, contraluz ámbar y una luz cálida abajo
-    hdri('lakeside_night', 0.25, rot=0.6, fondo=FONDO, fondo_fuerza=1.0); niebla(0.0022, '#1a2a48')
-    sol_recorte((0.25, 1.0, 0.35), AMBAR, 5.0); luz_area((60, 120, 260), (0, 60, 160), AMBAR, 4.0e7, 120)
+    hdri('lakeside_night', 0.35, rot=0.6, fondo='#1c2c50', fondo_fuerza=1.6); niebla(0.003, '#2a3c60')
+    sol_recorte((1.0, 0.55, 0.22), AMBAR, 9.0); sol_recorte((-0.8, -0.6, 0.5), '#9fc4ff', 1.8); luz_area((60, 120, 260), (0, 60, 160), AMBAR, 4.0e7, 120)
 elif PLANO == 'pasillo': hdri('abandoned_workshop', 0.5, rot=1.0); niebla(0.03, '#3a3a3a', ancho=60)
 elif PLANO == 'revista': hdri('cabin', 0.5, rot=1.0); niebla(0.02, '#2a2620', ancho=40)
 elif NOCHE: hdri('lakeside_night', 1.4, rot=0.6); niebla(0.004, '#1a2030')
@@ -99,7 +99,7 @@ PLANOS = {
     'luces':     dict(dur=5.0, cam=lambda k, t: (V(-80, -180, 1.7).lerp(V(-60, -160, 1.7), k), V(0, 60, 150), 28), sol_rel=None, f=0),
     'pasillo':   dict(dur=4.0, cam=lambda k, t: (V(PX, -18, 1.6), V(PX, 10, 1.4), 24), sol_rel=None, f=2.4, fija=1),
     'final':     dict(dur=4.0, cam=lambda k, t: (V(150, -330, 8), V(0, 60, 150), 30), sol_rel=None, f=0, fija=1),
-    'portada':   dict(dur=1.0, cam=lambda k, t: (V(-38, -42, 1.2), V(0, 60, 175), 17), sol_rel=None, f=0, fija=1, bloom=0.9),
+    'portada':   dict(dur=1.0, cam=lambda k, t: (V(-38, -42, 1.2), V(0, 60, 118), 17), sol_rel=None, f=0, fija=1, bloom=0.9),
 }
 def actualiza(t, k, PL):
     p = PLANO
@@ -108,6 +108,8 @@ def actualiza(t, k, PL):
 if PLANO in ('gancho', 'obra', 'cristal'): delante(PLANOS[PLANO], 'street_lamp_02', dist=3.0, lado=-0.45)
 if PLANO == 'esqueleto': delante(PLANOS[PLANO], 'dead_tree_trunk', dist=4.0, lado=0.5)
 if PLANO == 'portada':   # farola encendida en primer término: el único punto cálido en la oscuridad
-    FAR = delante(PLANOS[PLANO], 'street_lamp_02', dist=5.0, lado=0.42); bpy.context.view_layer.update()
-    luz_punto((FAR.location.x, FAR.location.y, tope(FAR) - 0.35), '#ffb060', 1500, 0.12)
+    FAR = delante(PLANOS[PLANO], 'street_lamp_02', dist=7.0, lado=0.28); bpy.context.view_layer.update()
+    luz_punto((FAR.location.x, FAR.location.y, tope(FAR) - 0.35), '#ffb060', 3500, 0.12)
+    P_, N_ = en_superficie((-38, -42, 1.2), (9, 55, 92))   # el ojo proyectado en luz cian sobre la fachada
+    if P_ is not None: calco_ojo(P_ + N_ * 0.6, 52, N_, mat_ojo('ojo_fachada', CIAN, emision=6.0))
 renderizar(PLANOS, actualiza)

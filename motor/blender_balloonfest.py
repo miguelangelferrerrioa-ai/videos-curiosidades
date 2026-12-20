@@ -8,7 +8,10 @@ from cortos_comun import *
 random.seed(50); rnd = random.Random(50)
 LAGO = PLANO in ('lago', 'costa')
 TORM = PLANO in ('tormenta', 'aeropuerto', 'lago', 'costa')
-if TORM: hdri('rural_winter_roadside', 0.7, rot=1.0, sol=(30, 160, 0.6, (0.85, 0.9, 1.0))); niebla(0.006, '#6a7078')
+if PLANO == 'portada':   # ciudad oscura al atardecer azul, globos nítidos en primer término con luz de frente y recorte cian
+    hdri('lakeside_night', 0.3, rot=0.8, fondo=FONDO, fondo_fuerza=1.0); niebla(0.004, '#14223c')
+    sol_recorte((0.0, 1.0, 0.45), CIAN, 4.0); luz_area((6, -40, 10), (0, -12, 9), '#fff2e0', 9000, 14)
+elif TORM: hdri('rural_winter_roadside', 0.7, rot=1.0, sol=(30, 160, 0.6, (0.85, 0.9, 1.0))); niebla(0.006, '#6a7078')
 else: hdri('cedar_bridge_sunset_1' if PLANO == 'final' else 'cambridge', 1.1, rot=0.8, sol=(32, 150, 3.4, (1.0, 0.93, 0.82))); niebla(0.003, '#b8c4d0')
 
 M_ASF = pbr('asphalt_02', 6, respaldo='#3a3a3a'); M_PLAZA = pbr('checkered_pavement_tiles', 3, respaldo='#9a948a'); M_HIERBA = pbr('leafy_grass', 6, respaldo='#5a7040')
@@ -86,19 +89,29 @@ PLANOS = {
     'lago':       dict(dur=6.0, cam=lambda k, t: (V(LX - 20 + 6 * k, -30, 1.4), V(LX + 4, 60, 0), 30), sol_rel=None, f=2.8),
     'costa':      dict(dur=4.0, cam=lambda k, t: (V(LX - 6, -126, 2.2), V(LX + 6, -60, 0), 30), sol_rel=None, f=2.4, fija=1),
     'final':      dict(dur=4.0, cam=lambda k, t: (V(10, -80, 1.6), V(0, 40, 70), 26), sol_rel=150, f=0, fija=1),
+    'portada':    dict(dur=1.0, cam=lambda k, t: (V(2, -40, 3.0), V(0, 75, 46), 24), sol_rel=None, f=0, fija=1, bloom=0.7),
 }
 def actualiza(t, k, PL):
     p = PLANO
     for (o, x, y, z, v, f) in NUBE:
         if p in ('red', 'cleveland'): o.location = (x, y, z)
         elif p == 'suelta': u = max(0.0, t - 0.4); o.location = (x + 3 * math.sin(f + u) * u * 0.3, y + 2 * u * v, z + u * u * 2.4 * v + u * 3 * v)
+        elif p == 'portada':   # nube densa de globos llenando el plano: cerca de la cámara grandes, al fondo contra la torre
+            u = (f / 6.3); yy = -34 + u * 70; ww = 1.5 + (yy + 34) * 0.42
+            o.location = (x / 23 * ww, yy, 3.0 + (z - 4) / 13.8 * (ww * 1.9) + (yy + 34) * 0.55)
         elif p in ('gancho', 'final'): o.location = (x * 4 + 6 * math.sin(f), y * 2 + 30, 25 + z * 5 * v + 8 * math.sin(f * 3))
         else: o.location = (0, 0, -9999)
     RED.location.z = 18 if p in ('red', 'cleveland') else -9999
+    ESTR.location.z = -9999 if p == 'portada' else 0
     for o in SUELO_G: o.location.z = 0.17 if p == 'tormenta' else -9999
-    for o in GENTE: o.location.z = 0 if p in ('cleveland', 'suelta', 'gancho') else -9999
+    for o in GENTE: o.location.z = 0 if p in ('cleveland', 'suelta', 'gancho', 'portada') else -9999
     for o in VOLUNT: o.location.z = 0 if p == 'red' else -9999
     for (o, x, y, f) in LAGO_G: o.location = (LX + x + 0.3 * math.sin(t * 0.8 + f), y, 0.08 + 0.05 * math.sin(t * 2 + f))
 if PLANO in ('cleveland', 'gancho'): delante(PLANOS[PLANO], 'street_lamp_01', dist=3.0, lado=-0.45)
 if PLANO == 'costa': delante(PLANOS[PLANO], 'rock_07', dist=2.0, lado=0.5)
+if PLANO == 'portada':   # un globo grande en primer término con el ojo pintado, mirando a cámara
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=0.95, location=(2.9, -34.0, 4.0)); GO = bpy.context.object; GO.name = 'globo_ojo'
+    for v in GO.data.vertices: v.co.z *= 1.18 if v.co.z > 0 else 1.0
+    suave(GO); GO['asentar'] = 0; GO.data.materials.append(mat_ojo('globo_ojo', '#ffffff', base='#0f1a2e', proy_objeto=True, escala=0.95, rough=0.25))
+    GO.rotation_euler = (Vector((2, -40, 3.0)) - GO.location).to_track_quat('-Y', 'Z').to_euler()
 renderizar(PLANOS, actualiza)

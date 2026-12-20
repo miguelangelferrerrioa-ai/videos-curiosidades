@@ -546,9 +546,43 @@ def clasificar(PL, paso, n=7, parallax=0.03, giro=2.0, mueve=0.02):
     if mov > mueve: return 'anim', f'objetos se mueven {mov:.2f} m'
     return 'fija', f'estático (desplazamiento {desp * 100:.1f} %, giro {ang:.1f}°, zoom de lente {lente:.0f} mm → zoom 2D)'
 
+def _modo_portada(PL):
+    """PORTADA=1 (2026-12-20): el plano base en versión portada. Noche #0B1220 con niebla azul (PORTADA_NOCHE=0 en interiores),
+    contraluz del color del nicho (PORTADA_COLOR, cian en Shorts) y el ojo del canal pegado en la superficie que hay hacia
+    OJO=dx,dy (fracción de la distancia a la derecha/arriba del objetivo), tamaño OJO_TAM (fracción de la distancia)."""
+    import cortos_comun as cc
+    PL = dict(PL); PL['fija'] = 1; PL['mano'] = 0.0; PL['bloom'] = 0.9
+    if os.environ.get('PORTADA_CAM'):
+        a, b, l = os.environ['PORTADA_CAM'].split(';'); a = V(*map(float, a.split(','))); b = V(*map(float, b.split(','))); PL['cam'] = lambda k, t: (a, b, float(l))
+    col = os.environ.get('PORTADA_COLOR', cc.CIAN)
+    r0 = PL['cam'](0.0, 0.0); c0, o0 = Vector(r0[0]), Vector(r0[1]); d = o0 - c0; dist = d.length
+    if os.environ.get('PORTADA_NOCHE', '1') == '1':
+        for o in [o for o in sc.objects if o.type == 'LIGHT' and o.data.type == 'SUN']: bpy.data.objects.remove(o)
+        global SOL; SOL = None
+        hdri('lakeside_night', 0.35, rot=0.6, fondo='#1c2c50', fondo_fuerza=1.6)
+        PL['niebla_color'] = '#22324f'; PL['niebla'] = float(os.environ.get('PORTADA_NIEBLA', '0.006'))
+        dd = d.normalized(); cc.sol_recorte(V(dd.x, dd.y, 0.35), col, float(os.environ.get('PORTADA_RIM', '6')))
+        cc.sol_recorte(V(-dd.x, -dd.y, 0.6), '#9fc4ff', 1.2)
+    PL['contorno'] = float(os.environ.get('PORTADA_CONTORNO', '3')); PL['contorno_color'] = cc.hx(col); PL['contorno_dist'] = 0.25 * dist; PL['contorno_alto'] = 0.15 * dist
+    def colocar(k, tc):   # tras colocar la escena en el fotograma de la portada (las piezas animadas ya están en su sitio)
+        oj = os.environ.get('OJO', '0.3,0.15')
+        if oj == 'no': return
+        r = PL['cam'](k, tc); c1, o1 = Vector(r[0]), Vector(r[1]); d1 = o1 - c1; ds = d1.length
+        dx, dy = map(float, oj.split(',')); dh = d1.copy(); dh.z = 0; dh.normalize(); der = Vector((dh.y, -dh.x, 0))
+        meta_ = o1 + der * dx * ds + Vector((0, 0, dy * ds))
+        P_, N_ = cc.en_superficie(c1, meta_)
+        if P_ is None or (P_ - c1).length > 3 * ds:   # sin pared cerca: el ojo como proyección de luz detrás del objeto
+            u = (meta_ - c1).normalized(); P_ = c1 + u * 1.6 * ds; N_ = -u
+        print('OJO_EN', P_, N_)
+        if P_ is not None:
+            cc.calco_ojo(P_ + N_ * 0.004 * ds, float(os.environ.get('OJO_TAM', '0.3')) * ds, N_, cc.mat_ojo('ojo_portada', col, emision=float(os.environ.get('OJO_BRILLO', '4'))))
+    PL['_ojo'] = colocar
+    return PL
+
 def renderizar(PLANOS, actualiza, mano=0.05):
     """PLANOS[nombre] = dict(dur=s, cam=lambda k, t: (pos, objetivo, lente[, giro])). actualiza(t, k, PL) mueve la escena."""
     PL = PLANOS[PLANO]
+    if os.environ.get('PORTADA') == '1': PL = _modo_portada(PL)
     # luz de cine: el sol se coloca respecto a la cámara (no respecto al mundo) para que el sujeto tenga volumen:
     # sol_rel ≈ 50–70° = luz de 3/4 (modela); 120–160° = contraluz con borde de luz. Se mantiene la elevación de la escena.
     if SOL is not None and PL.get('sol_rel', 55) is not None:
@@ -613,6 +647,7 @@ def renderizar(PLANOS, actualiza, mano=0.05):
         if tipo == 'fija':   # descriptivo/estático: UN fotograma en calidad final; Remotion le da el movimiento de cámara 2D
             if os.environ.get('HIBRIDO', '1') == '1': usar_cycles(); meta['motor'] = 'CYCLES'
             tf = PL.get('t_fija', PL['dur'] * 0.5); f = int(round(tf * FPS)); sc.frame_set(f); paso(f)
+            if PL.get('_ojo'): PL['_ojo'](sm(0, PL['dur'], f / FPS), f / FPS); PL['_ojo'] = None
             sc.render.filepath = os.path.join(SALIDA, 'fija.png'); bpy.ops.render.render(write_still=True); meta['fotogramas'] = 1
         else:                # movimiento 3D: 12 fotogramas reales por segundo (frame_step 2 sobre 24 fps)
             sc.frame_step = PL.get('paso', 2); sc.render.filepath = os.path.join(SALIDA, '')
