@@ -58,3 +58,4 @@ Los vídeos anteriores del canal NO se analizan nunca (ni /yt-audit, ni /yt-vira
 - Comparaciones de escala y "¿qué pasaría si…?" (exoplanetas, nube de Oort, Betelgeuse).
 - Un solo concepto por vídeo, subtítulos grandes sobre fondo oscuro.
 - Actualidad del espacio: Starship, telescopio Nancy Grace Roman, actividad solar.
+| 51 | El diferencial del coche (Pecqueur 1827, bloqueo) | 2026-12-27 |

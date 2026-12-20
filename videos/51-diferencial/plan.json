@@ -115,7 +115,11 @@
   "duck": 0.2
  },
  "anim": [
-  "curva",
-  "hielo"
+  "gancho",
+  "eje",
+  "engranajes",
+  "hielo",
+  "bloqueo",
+  "final"
  ]
 }

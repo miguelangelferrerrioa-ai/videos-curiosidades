@@ -1,0 +1,7 @@
+{"curva": {"tipo": "fija"}, "relojero": {"tipo": "fija"},
+ "gancho": {"tipo": "anim", "paso": 1, "dur_anim": 4.86},
+ "engranajes": {"tipo": "anim", "paso": 1, "dur_anim": 6.8},
+ "bloqueo": {"tipo": "anim", "paso": 1, "dur_anim": 4.96},
+ "hielo": {"tipo": "anim", "paso": 2, "dur_anim": 7.6},
+ "final": {"tipo": "anim", "paso": 2, "dur_anim": 5.34},
+ "eje": {"tipo": "anim", "paso": 2, "dur_anim": 4.68}}
