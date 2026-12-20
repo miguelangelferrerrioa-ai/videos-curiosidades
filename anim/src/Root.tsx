@@ -1,3 +1,4 @@
+import {TipoActual,TipoCine,TipoTech,TipoPropia,TipoEditorial} from './Tipos';
 import {OjoReel,OJO_DUR} from './OjoDemo';
 import {TrMatchCut,TrWhipPan,TrCortina,TrJCut,DocReel,REEL,DUR_T,FPS_T} from './Transiciones';
 import {Still} from 'remotion';import {DocGancho,DocEscala,DocMapa,DocTiempo} from './EstiloDoc';
@@ -173,4 +174,9 @@ export const Root:React.FC=()=><>
 <Composition id="TrJCut" component={TrJCut} durationInFrames={DUR_T} fps={FPS_T} width={2560} height={1440}/>
 <Composition id="DocReel" component={DocReel} durationInFrames={REEL} fps={FPS_T} width={2560} height={1440}/>
 <Composition id="OjoReel" component={OjoReel} durationInFrames={OJO_DUR} fps={24} width={2560} height={1440}/>
+<Still id="TipoActual" component={TipoActual} width={1920} height={1080}/>
+<Still id="TipoCine" component={TipoCine} width={1920} height={1080}/>
+<Still id="TipoTech" component={TipoTech} width={1920} height={1080}/>
+<Still id="TipoPropia" component={TipoPropia} width={1920} height={1080}/>
+<Still id="TipoEditorial" component={TipoEditorial} width={1920} height={1080}/>
 </>;

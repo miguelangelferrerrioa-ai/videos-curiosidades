@@ -2,15 +2,26 @@
 // Piezas ANIMADAS: cada una arranca en su frame 0 (envolver en <Sequence from=…>). En un <Still> se ven en su estado final.
 // `sub` puede ser texto con la palabra clave entre asteriscos: "Para cruzar el Sol harían falta *109 Tierras* en fila".
 import React from 'react';
-import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Easing, getInputProps} from 'remotion';
 import {geoNaturalEarth1, geoPath, geoGraticule10} from 'd3-geo';
 import {feature} from 'topojson-client';
 import TOPO from 'world-atlas/countries-110m.json';
 import '@fontsource/montserrat/600.css';
 import '@fontsource/montserrat/800.css';
+import '@fontsource/bebas-neue/400.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/800.css';
 
 export const C = {bg: '#0B1220', txt: '#F8FAFC', sec: '#94A3B8', amb: '#F59E0B', cel: '#38BDF8', card: '#111B2E', line: '#1E2A44'};
-export const F = 'Montserrat, sans-serif';
+/** Letra del canal. 'cine' = Bebas Neue (titulares y cifras, mayúsculas) + Inter; aprobada por él el 2026-12-20 pero
+ *  PENDIENTE: no se activa para los demás chats hasta que él lo diga. Probar con --props='{"letra":"cine"}' (o LETRA=cine node hoja.mjs …) o poniendo 'cine' aquí. */
+export const LETRA: 'montserrat' | 'cine' = ((getInputProps() as {letra?: string}).letra === 'cine') ? 'cine' : 'montserrat';
+const CINE = LETRA === 'cine';
+export const F = CINE ? 'Inter, sans-serif' : 'Montserrat, sans-serif';
+export const FT = CINE ? "'Bebas Neue', sans-serif" : 'Montserrat, sans-serif';
+const TIT: React.CSSProperties = CINE ? {fontFamily: FT, fontWeight: 400, letterSpacing: 4, textTransform: 'uppercase'} : {fontWeight: 800};
+/** Escala de los titulares: Bebas es estrecha y necesita ~1,3× para pesar lo mismo. */
+export const KT = CINE ? 1.3 : 1;
 export const W = 2560, H = 1440, FPS = 24, DUR = 108;
 
 const rnd = (i: number) => {const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x);};
@@ -69,9 +80,9 @@ export const Gancho: React.FC<{kicker: string; cifra: string; frase: string; sub
   return (
     <Marco kicker={kicker} sub={sub} progreso={progreso} dur={dur}>
       <div style={{position: 'absolute', left: 120, top: 230, width: 2300}}>
-        <div style={{overflow: 'hidden', paddingBottom: 12}}><div style={{fontSize: 330, fontWeight: 800, lineHeight: 0.95, color: C.amb, transform: `translateY(${(1 - up) * 105}%) scale(${1.12 - 0.12 * up})`, transformOrigin: 'left bottom'}}>{cif}</div></div>
+        <div style={{overflow: 'hidden', paddingBottom: 12}}><div style={{...TIT, fontSize: 330 * KT, lineHeight: 0.92, color: C.amb, transform: `translateY(${(1 - up) * 105}%) scale(${1.12 - 0.12 * up})`, transformOrigin: 'left bottom'}}>{cif}</div></div>
         <div style={{height: 14, width: ap(f, 12, 16) * 900, background: C.amb, borderRadius: 7, margin: '14px 0 34px'}}/>
-        {frase.split('\n').map((l, i) => {const a = sp(f, 15 + i * 5); return <div key={i} style={{overflow: 'hidden'}}><div style={{fontSize: 150, fontWeight: 800, lineHeight: 1.06, transform: `translateY(${(1 - a) * 105}%)`}}>{l}</div></div>;})}
+        {frase.split('\n').map((l, i) => {const a = sp(f, 15 + i * 5); return <div key={i} style={{overflow: 'hidden'}}><div style={{...TIT, fontSize: 150 * KT, lineHeight: 1.02, transform: `translateY(${(1 - a) * 105}%)`}}>{l}</div></div>;})}
       </div>
     </Marco>
   );
@@ -90,7 +101,7 @@ export const Escala: React.FC<{kicker: string; n: number; grande: string; pequen
         {Array.from({length: n}).map((_, i) => {const a = sp(f, t0 + i * step); return <div key={i} style={{width: 14, height: 14, borderRadius: '50%', background: i === 0 ? C.cel : '#3B82A8', transform: `scale(${a * (1 + 0.6 * Math.sin(Math.PI * a))})`, opacity: a, boxShadow: i === 0 ? `0 0 24px ${C.cel}` : 'none'}}/>;})}
       </div>
       <div style={{position: 'absolute', left: 120, top: 1050, height: 3, width: (W - 240) * ap(f, t0, n * step), background: C.sec, opacity: 0.6}}/>
-      <div style={{position: 'absolute', right: 120, top: 860, fontSize: 120, fontWeight: 800, color: C.amb, opacity: ap(f, t0, 6)}}>×{cuenta}</div>
+      <div style={{position: 'absolute', right: 120, top: 830, ...TIT, fontSize: 120 * KT, color: C.amb, opacity: ap(f, t0, 6)}}>×{cuenta}</div>
       <div style={{position: 'absolute', left: 120, top: 1075, fontSize: 36, fontWeight: 600, color: C.cel, opacity: ap(f, t0, 10)}}>● {pequeno}</div>
       <div style={{position: 'absolute', right: 120, top: 1075, fontSize: 36, fontWeight: 600, color: C.sec, opacity: ap(f, t0 + n * step, 10)}}>{grande}</div>
     </Marco>
@@ -121,7 +132,7 @@ export const Mapa: React.FC<{kicker: string; puntos: Punto[]; zoom?: number; sub
             <circle cx={x} cy={y} r={34} fill={C.amb} opacity={0.18 * a}/><circle cx={x} cy={y} r={13} fill={C.amb} opacity={a}/>
             <line x1={x} y1={y0} x2={ex} y2={ey} stroke={C.amb} strokeWidth={3} strokeDasharray={len} strokeDashoffset={len * (1 - dl)}/>
             <g opacity={tx} transform={`translate(${(1 - tx) * (left ? 30 : -30)} 0)`}>
-              <text x={left ? ex - 15 : ex + 15} y={ey - 6} textAnchor={left ? 'end' : 'start'} fontSize={54} fontWeight={800} fill={C.txt} fontFamily={F}>{t.n}</text>
+              <text x={left ? ex - 15 : ex + 15} y={ey - 6} textAnchor={left ? 'end' : 'start'} fontSize={54 * KT} fontWeight={CINE ? 400 : 800} letterSpacing={CINE ? 3 : 0} fill={C.txt} fontFamily={FT}>{CINE ? t.n.toUpperCase() : t.n}</text>
               {t.y !== undefined && <text x={left ? ex - 15 : ex + 15} y={ey + 40} textAnchor={left ? 'end' : 'start'} fontSize={36} fontWeight={600} fill={C.sec} fontFamily={F}>{t.y}</text>}
             </g>
           </g>;
@@ -147,8 +158,8 @@ export const Tiempo: React.FC<{kicker: string; eventos: {y: string | number; t: 
           <div style={{position: 'absolute', left: x - 22, top: 700, width: 44, height: 44, borderRadius: '50%', background: C.amb, border: `8px solid ${C.bg}`, boxShadow: `0 0 0 4px ${C.amb}`, transform: `scale(${nodo * (1 + 0.35 * Math.sin(Math.PI * nodo))})`}}/>
           <div style={{position: 'absolute', left: x - 2, top: arriba ? 520 + 180 * (1 - ap(f, di, 10)) : 750, width: 4, height: 180 * ap(f, di, 10), background: C.sec, opacity: 0.5}}/>
           <div style={{position: 'absolute', left: x - 290, top: arriba ? 250 : 930, width: 580, padding: '28px 32px', background: C.card, border: `3px solid ${C.line}`, borderRadius: 24, textAlign: 'center', opacity: card, transform: `translateY(${(1 - card) * (arriba ? -70 : 70)}px)`}}>
-            <div style={{fontSize: 92, fontWeight: 800, color: C.cel, lineHeight: 1}}>{yr}</div>
-            <div style={{fontSize: 54, fontWeight: 800, marginTop: 10}}>{e.t}</div>
+            <div style={{...TIT, fontSize: 92 * KT, color: C.cel, lineHeight: 0.95}}>{yr}</div>
+            <div style={{...TIT, fontSize: 54 * KT, marginTop: 8}}>{e.t}</div>
             <div style={{fontSize: 34, fontWeight: 600, color: C.sec, marginTop: 8}}>{e.d}</div>
           </div>
         </React.Fragment>;

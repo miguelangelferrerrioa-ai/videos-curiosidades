@@ -1,7 +1,7 @@
 // Transiciones del estilo documental (24 fps, 2560x1440) y un clip seguido con las 4 escenas. Guía: canal/estilo_largos.md
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, spring, useCurrentFrame, Easing} from 'remotion';
-import {C, F, W, H, DUR, EO, camEscala, TIEMPO_X0, TIEMPO_X1, TIEMPO_T0, TIEMPO_PASO} from './lib/doc';
+import {C, F, FT, KT, W, H, DUR, EO, camEscala, TIEMPO_X0, TIEMPO_X1, TIEMPO_T0, TIEMPO_PASO} from './lib/doc';
 import {DocGancho, DocEscala, DocMapa, DocTiempo} from './EstiloDoc';
 import jcut from './trans/jcut.wav';
 
@@ -40,9 +40,9 @@ const Cortina: React.FC<{f: number; corte: number; num: string; titulo: string}>
     <AbsoluteFill style={{background: C.cel, clipPath: banda(L - 520, lead - 520)}}/>
     <AbsoluteFill style={{background: C.bg, clipPath: banda(L - 300, lead - 300)}}/>
     <AbsoluteFill style={{background: C.amb, clipPath: banda(L, lead)}}/>
-    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity: txt, fontFamily: F, color: C.bg, transform: `translateX(${(0.5 - p) * 260}px)`}}>
-      <div style={{fontSize: 330, fontWeight: 800, lineHeight: 1}}>{num}</div>
-      <div style={{fontSize: 96, fontWeight: 800, letterSpacing: 6}}>{titulo}</div>
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity: txt, fontFamily: FT, color: C.bg, letterSpacing: KT > 1 ? 6 : 0, fontWeight: KT > 1 ? 400 : 800, transform: `translateX(${(0.5 - p) * 260}px)`}}>
+      <div style={{fontSize: 330 * KT, lineHeight: 0.95}}>{num}</div>
+      <div style={{fontSize: 96 * KT}}>{titulo}</div>
     </AbsoluteFill>
   </>;
 };
