@@ -16,7 +16,7 @@ PC Windows con RTX 2060: Blender y Remotion aquí; música en Colab y voz en Ele
 1. Tema (4 opciones con AskUserQuestion) → 2. Guion (`canal/plantilla_guion.md`, ~170 palabras, `plan.json` + `NN-tema_voz.txt`)
 → 3. Voz y tiempos (`motor/alinear_whisper.py`) → 4. Escena en Blender + montaje en Remotion (`anim/`)
 → 5. Música (Colab, `motor/celdas.py`) → 6. Mezcla (`motor/anim_audio.py`) → 7. Render y portada → 8. Entregar, `canal/temas.md`, commit + push.
-Vídeos largos: modo híbrido (`motor/presupuesto.py`, `motor/render_hibrido.py`). Pruebas en borrador; final solo tras su sí.
+Vídeos largos: modo híbrido (`motor/presupuesto.py`, `motor/render_hibrido.py`) y estilo documental en `canal/estilo_largos.md` (piezas en `anim/src/lib/doc.tsx`). Pruebas en borrador; final solo tras su sí.
 
 ## Skills (`.claude/skills`)
 `short-form-video-script` (guion), `youtube-seo` (título/descripción), `portada-youtube-3d` (portada), `elevenlabs-remotion-sync`

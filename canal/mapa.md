@@ -11,6 +11,7 @@ Actualizado 2026-12-20. Detalle de cada vídeo: `canal/temas.md` (tabla «Hechos
 | ver estado/fecha de cada vídeo | panel (`canal/panel.md`, tabla `videos` con `db_get`) |
 | publicar (horas, textos) | `canal/publicacion.md` · `videos/NN-tema/publicar.md` |
 | métricas | `canal/metricas.md` (YouTube y TikTok, las pasa el chat jefe) |
+| estilo visual de los largos (paleta, piezas) | `canal/estilo_largos.md` · `anim/src/lib/doc.tsx` |
 | reglas de los largos | memoria «Largos: edición fija» · `motor/d35/edicion.py` |
 | comentarios de YouTube | `motor/yt_comentarios.py` (`pendientes`, `responder`) |
 

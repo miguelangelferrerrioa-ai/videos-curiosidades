@@ -1,3 +1,4 @@
+import {Still} from 'remotion';import {DocGancho,DocEscala,DocMapa,DocTiempo} from './EstiloDoc';
 import {Curiosidad, CuriosidadPortada, durCur, FPS as FPS_CUR} from './Curiosidad';
 import React from 'react';import {Composition} from 'remotion';
 import {SinDormir} from './SinDormir';import D from './sin-dormir.json';
@@ -142,4 +143,8 @@ export const Root:React.FC=()=><>
 <Composition id="Demo4Animales" component={Demo4Animales} durationInFrames={720} fps={30} width={1080} height={1920}/>
 <Composition id="Demo3QuePasaria" component={Demo3QuePasaria} durationInFrames={720} fps={30} width={1080} height={1920}/>
 <Composition id="Demo2Espacio" component={Demo2Espacio} durationInFrames={720} fps={30} width={1080} height={1920}/>
+<Still id="DocGancho" component={DocGancho} width={2560} height={1440}/>
+<Still id="DocEscala" component={DocEscala} width={2560} height={1440}/>
+<Still id="DocMapa" component={DocMapa} width={2560} height={1440}/>
+<Still id="DocTiempo" component={DocTiempo} width={2560} height={1440}/>
 </>;
