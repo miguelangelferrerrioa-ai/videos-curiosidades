@@ -14,7 +14,7 @@ Lee primero `CLAUDE.md` y `canal/plantilla_guion.md`. Resumen de lo que no está
   en formación, avión de carga que abre la rampa, cámara que vuela, ciudad de bloques de noche, subtítulos palabra a palabra arriba).
   Hacerlo con Three.js dentro de Remotion (`@remotion/three`), con InstancedMesh, niebla y cielo en degradado, y renderizarlo en ESTE PC
   con la GPU (`npx remotion render … --gl=angle`). Empezar con una prueba de 10 s. Nada de copiar ese vídeo: escenas propias de cada tema.
-- **Skills:** las de la carpeta `skills/` del repositorio (tendencias, viral-hooks, viral-captions-and-ctas) se copian a `~/.claude/skills/`.
+- **Skills:** las de la carpeta `canal/archivo/skills_globales/` (tendencias, viral-hooks, viral-captions-and-ctas) se copian a `~/.claude/skills/`.
   `setup.sh` es para Linux: en Windows, instalar solo lo necesario (`cd anim && npm install`).
 - Audios, música y vídeos no están en git (los tiene el dueño en Descargas o hay que regenerarlos).
 - Rama de trabajo: `ccr-9f029fcc-bx6tti`. Hacer commit y push al terminar.
