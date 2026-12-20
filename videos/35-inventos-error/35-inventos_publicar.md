@@ -1,6 +1,6 @@
 # Vídeo 35 · 16 inventos descubiertos por error — publicar
 
-## YouTube (vídeo largo, 16:9, 4K, 10:25)
+## YouTube (vídeo largo, 16:9, 4K, 10:22)
 **Título:** 16 inventos que se descubrieron por error (el nº 1 empezó con unas palomas)
 **Título B:** Errores que cambiaron el mundo: 16 inventos que nadie buscaba
 **Portada:** «16 INVENTOS POR ERROR» + microondas (portada.jpg)
@@ -14,19 +14,19 @@ Capítulos:
 1:11 #15 Los copos que salieron de un descuido
 1:44 #14 El limpiador que acabó en juguete
 2:15 #13 El cristal que no se deshace
-2:47 #12 Las manos sin lavar más dulces
-3:14 #11 El gas que se volvió sartén
-3:42 #10 El color que buscaba una medicina
-4:12 #9 El pegamento que nadie quería
-4:51 #8 Los cardos que inventaron el velcro
-5:31 #7 La estufa que hizo los neumáticos
-6:12 #6 El pegamento que no pegaba
-6:53 #5 La chocolatina derretida
-7:33 #4 La luz que atravesaba la piel
-8:16 #3 La pieza equivocada que salva vidas
-8:48 #2 El moho de las vacaciones
-9:20 #1 Las palomas y el Big Bang
-9:52 ¿Cuál te ha sorprendido más?
+2:46 #12 Las manos sin lavar más dulces
+3:13 #11 El gas que se volvió sartén
+3:41 #10 El color que buscaba una medicina
+4:11 #9 El pegamento que nadie quería
+4:50 #8 Los cardos que inventaron el velcro
+5:30 #7 La estufa que hizo los neumáticos
+6:11 #6 El pegamento que no pegaba
+6:51 #5 La chocolatina derretida
+7:31 #4 La luz que atravesaba la piel
+8:15 #3 La pieza equivocada que salva vidas
+8:46 #2 El moho de las vacaciones
+9:18 #1 Las palomas y el Big Bang
+9:50 ¿Cuál te ha sorprendido más?
 
 Fuentes:
 - Slinky: Wikipedia «Slinky» y «Richard T. James»; PBS American Experience «Slinky»; TIME (2015).
