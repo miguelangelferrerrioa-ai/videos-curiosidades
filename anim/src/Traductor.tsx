@@ -43,9 +43,9 @@ const Subtitulo: React.FC<{t: number; D: any}> = ({t, D}) => {
   if (!vis.length) return null;
   const a0 = fr.words[tr[n][0]].a - 0.04, p = interpolate(t, [a0, a0 + 0.12], [0.85, 1], {...cl, easing: BACK});
   return <div style={{position: 'absolute', left: 0, right: 0, top: 170, display: 'flex', justifyContent: 'center'}}>
-    <div style={{transform: `scale(${p})`, background: 'rgba(11,18,32,0.9)', borderRadius: 12, padding: '14px 26px 10px'}}>
-      <span style={{fontFamily: MONO, fontWeight: 800, fontSize: 82, lineHeight: 1.05, color: '#fff', textTransform: 'uppercase', whiteSpace: 'nowrap'}}>
-        {vis.map((j, k) => <span key={j} style={{color: esClave(i, fr.words[j].w) ? AMAR : '#fff', marginLeft: k ? 26 : 0, opacity: t >= fr.words[j].a - 0.04 ? 1 : 0.35}}>{fr.words[j].w.replace(/[«»"¿?]/g, '')}</span>)}
+    <div style={{transform: `scale(${p})`, background: 'rgba(11,18,32,0.9)', borderRadius: 12, padding: '14px 28px 12px', maxWidth: 960, textAlign: 'center'}}>
+      <span style={{fontFamily: MONO, fontWeight: 800, fontSize: Math.min(76, Math.floor(1250 / Math.max(8, vis.map(j => fr.words[j].w).join(' ').length))), lineHeight: 1.12, color: '#fff', textTransform: 'uppercase', textWrap: 'balance' as any, display: 'inline-block'}}>
+        {vis.map((j, k) => <span key={j} style={{color: esClave(i, fr.words[j].w) ? AMAR : '#fff', marginLeft: k ? 22 : 0, display: 'inline-block', opacity: t >= fr.words[j].a - 0.04 ? 1 : 0.35}}>{fr.words[j].w.replace(/[«»"¿?]/g, '')}</span>)}
       </span>
     </div>
   </div>;
@@ -117,7 +117,7 @@ const Vinetas: React.FC<{t: number; a: number; b: number; ps: [string, number, s
         {img.endsWith('.mp4') ? <Sequence from={Math.round(ap * FPS)} layout="none"><OffthreadVideo src={staticFile('traductor/' + img)} muted style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: luzDe(img)}} /></Sequence>
           : <Img src={staticFile('traductor/' + img + '.jpg')} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 45%', filter: 'grayscale(0.5) contrast(1.4) brightness(2.8)'}} />}
         <div style={{position: 'absolute', inset: 0, background: TRAMA, mixBlendMode: 'multiply', opacity: 0.35}} />
-        {v && <div style={{position: 'absolute', right: 30, bottom: 20, fontFamily: SANS, fontWeight: 800, fontSize: 96, color: AMAR, WebkitTextStroke: '5px #0B1220', paintOrder: 'stroke', transform: 'rotate(-6deg)'}}>{son}</div>}
+        {v && <div style={{position: 'absolute', right: 34, bottom: 26, fontFamily: SANS, fontWeight: 800, fontSize: 78, color: AMAR, WebkitTextStroke: '5px #0B1220', paintOrder: 'stroke', transform: 'rotate(-6deg)'}}>{son}</div>}
       </div>;})}
   </AbsoluteFill>;
 };
@@ -174,7 +174,7 @@ export const CFG: Record<string, Cfg> = {
       <Onomato t={t} a={kw(F, 1, 'crujidos')} txt="CRRRK" x={90} y={1150} />
       <Onomato t={t} a={kw(F, 1, 'tuberias')} txt="TONK" x={560} y={1320} rot={7} color={CIAN} />
       <Onomato t={t} a={kw(F, 1, 'pasos')} txt="TAP TAP" x={170} y={1500} rot={-4} color={CLARO} />
-      <Cuaderno t={t} a={S(2)} b={S(4)} rs={[['Regla 1 · Nunca contestes a una casa con su mismo ruido.', S(2) + 0.2, S(3) - 0.3, 360], ['Regla 2 · Tres noches repitiendo lo mismo: ya no es un mensaje. Es una cita.', S(3) + 0.2, S(4) - 0.3, 1043]]} />
+      <Cuaderno t={t} a={S(2)} b={S(4)} rs={[['Regla 1 · Nunca contestes a una casa con su mismo ruido.', S(2) + 0.2, S(3) - 0.3, 430], ['Regla 2 · Tres noches repitiendo lo mismo: ya no es un mensaje. Es una cita.', S(3) + 0.2, S(4) - 0.3, 1113]]} />
       <Vinetas t={t} a={S(5)} b={S(6)} ps={[['tabla.mp4', kw(F, 5, 'crujido') - 0.2, 'CRRRK'], ['tubo.mp4', kw(F, 5, 'golpes') - 0.2, 'TONK TONK'], ['pisadas.mp4', kw(F, 5, 'pasos') - 0.15, 'TAP·TAP·TAP']]} />
       <Clip t={t} src="fachada.mp4" a={0} b={S(1)} />
       <Pared t={t} a={kw(F, 7, 'nombre') - 0.1} b={S(8)} />
