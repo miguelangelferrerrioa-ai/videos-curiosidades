@@ -92,6 +92,23 @@ def cam_sombra(k, t):
     return (POV0 + V(0.2 * empuje, -0.2 * empuje, -0.05 * empuje) + resp, obj, 15 + 3 * empuje)
 PLANOS['sombra'] = dict(dur=13.9, cam=cam_sombra, f=5.6, foco=1.4, mano=0.005, niebla=0.06, bloom=0.5, tipo='anim')
 PLANOS['pared'] = dict(dur=4, cam=lambda k, t: (V(1.2, -2.62, 1.45), V(0.24, -2.75, 1.5), 22), f=4.0, foco=0.95, mano=0.002, fija=True, niebla=0.03)
+# ---------- los tres sonidos, cada uno en su objeto: tabla que cruje, tubería que vibra, pasos en el techo ----------
+TABLA = vacio('tabla_piv', (1.25, -3.0, 0.0))
+caja('tabla', (0, -0.5, 0.0), (0.14, 1.0, 0.012), M_SUELO, padre=TABLA)
+M_POLVO = mat_luz('polvo', '#d9cdb4', 0.15)
+POLVO = [esfera('polvo', FUERA, 0.0018 + 0.0012 * (i % 3), M_POLVO, 2) for i in range(36)]
+TUBOS = [o for o in bpy.data.objects if o.name.startswith(('tubo', 'abrazadera'))]
+TUBO0 = {o.name: o.location.copy() for o in TUBOS}
+def polvo(base, t0, t, sube=False, ancho=0.12, n=12, off=0):
+    for i in range(n):
+        p_ = POLVO[off + i]; u = t - t0 - (i % 4) * 0.03
+        if u < 0 or u > 2.2: continue
+        a_ = i * 2.39; r_ = ancho * (0.3 + (i * 37 % 10) / 14)
+        dz = (0.05 + 0.18 * min(u, 1.2)) if sube else -(0.6 * u + 1.2 * u * u)
+        p_.location = base + V(math.cos(a_) * r_ * min(1, u * 3), math.sin(a_) * r_ * min(1, u * 3), dz)
+PLANOS['tabla'] = dict(dur=5.4, cam=lambda k, t: (V(1.62, -2.6, 0.32), V(1.25, -3.45, 0.0), 30), f=2.8, foco=0.75, mano=0.003, niebla=0.05, tipo='anim')
+PLANOS['tubo'] = dict(dur=4.4, cam=lambda k, t: (V(1.35, -2.75, 0.62), V(1.8, -3.25, 0.25), 32), f=2.8, foco=0.75, mano=0.003, niebla=0.05, tipo='anim')
+PLANOS['pisadas'] = dict(dur=2.8, cam=lambda k, t: (V(1.1, -2.6, 1.0), V(1.2, -3.6, 2.6), 22), f=2.8, foco=1.6, mano=0.004, niebla=0.06, tipo='anim')
 PL = PLANOS[PLANO]
 
 def actualiza(t, k, PL_):
@@ -99,6 +116,7 @@ def actualiza(t, k, PL_):
     FIG.location = FUERA; FIG_AND.location = FUERA; LIB.location = FUERA
     for p_ in POLIS: p_.location = FUERA
     for L_ in LINTERNAS: L_.data.energy = 0
+    for p_ in POLVO: p_.location = FUERA
     DUENA.location = FUERA; TRAD.location = FUERA; PUERTA.rotation_euler.z = 0; LAMP.rotation_euler = (0, 0, 0); L_LAMP.data.energy = 30; L_HAB.location = V(-0.9, -4.1, 1.2); L_HAB.data.energy = 70; L_MESA.data.energy = 20; PUERTA_L.rotation_euler.z = math.radians(-28)
     def foco(hacia, e): FOCO.location = LINT_O.location + V(0, 0, 0.03); FOCO.rotation_euler = (Vector(hacia) - FOCO.location).to_track_quat('-Z', 'Y').to_euler(); FOCO.data.energy = e
     foco(V(1.1, -4.4, 0.8), 35)
@@ -113,8 +131,7 @@ def actualiza(t, k, PL_):
     elif PLANO == 'golpe':  # la casa golpea: la lámpara se balancea
         u = max(0.0, t - 0.3); LAMP.rotation_euler.x = 0.22 * math.exp(-u * 0.7) * math.sin(u * 4.2)
     elif PLANO == 'hombro':
-        TRAD.location = V(1.0, -2.55, 0); TRAD.rotation_euler.z = 0.1
-        DUENA.location = V(0.95, -4.1, 0); DUENA.rotation_euler.z = math.pi
+        TRAD.location = V(1.0, -2.55, 0); TRAD.rotation_euler.z = 0.1; FOCO.data.energy = 0
     elif PLANO in ('duena', 'duena2'):
         DUENA.location = V(1.05, -4.05, 0); DUENA.rotation_euler.z = math.pi; foco(V(1.05, -4.0, 1.4), 45)
         cab = DUENA.pose.bones['head']; cab.rotation_mode = 'XYZ'; cab.rotation_euler.x = -0.2 if PLANO == 'duena2' else 0.0
@@ -123,6 +140,19 @@ def actualiza(t, k, PL_):
         FOCO.data.energy = 0; L_MESA.data.energy = 28
         for o_ in bpy.data.objects:
             if (o_.name.startswith('cuadro') or o_.name.startswith('lienzo')) and o_.location.x < 0.5: o_.hide_render = True
+    elif PLANO == 'tabla':   # un crujido largo: la tabla se hunde y suelta polvo
+        FOCO.data.energy = 0
+        u = max(0.0, t - 0.25); TABLA.rotation_euler.x = -0.035 * math.sin(min(u, 1.2) / 1.2 * math.pi) * (1 + 0.15 * math.sin(u * 40))
+        polvo(V(1.25, -3.5, 0.01), 0.3, t, sube=True, n=14)
+    elif PLANO == 'tubo':    # dos golpes: la tubería vibra y caen motas de las abrazaderas
+        FOCO.location = V(1.3, -2.7, 0.9); FOCO.rotation_euler = (V(1.8, -3.25, 0.25) - FOCO.location).to_track_quat('-Z', 'Y').to_euler(); FOCO.data.energy = 25
+        v_ = sum(math.exp(-(t - g_) * 6) * math.sin((t - g_) * 70) for g_ in (0.25, 0.6) if t > g_)
+        for o_ in TUBOS: o_.location = TUBO0[o_.name] + V(0.006 * v_, 0, 0.003 * v_)
+        polvo(V(1.8, -3.0, 0.3), 0.25, t, n=8); polvo(V(1.8, -3.6, 0.3), 0.6, t, n=8, off=8)
+    elif PLANO == 'pisadas': # tres pasos encima: cae polvo del techo y la lámpara tiembla
+        FOCO.data.energy = 0
+        for j_, g_ in enumerate((0.2, 0.55, 0.9)): polvo(V(1.2, -3.4 - 0.35 * j_, 2.58), g_, t, n=10, off=10 * j_, ancho=0.2)
+        v_ = sum(math.exp(-(t - g_) * 4) * math.sin((t - g_) * 25) for g_ in (0.2, 0.55, 0.9) if t > g_); LAMP.rotation_euler.x = 0.03 * v_
     elif PLANO == 'sombra':
         T_ = ESC_T
         x = -1.35 + 1.05 * sm(0.0, 1.35, t) - 0.18 * sm(T_['golpe'] + 0.05, T_['golpe'] + 0.45, t)
@@ -154,6 +184,6 @@ def actualiza(t, k, PL_):
         u = max(0.0, t - T_['golpe']); LAMP.rotation_euler.x = 0.2 * math.exp(-u * 0.6) * math.sin(u * 4.2) if t > T_['golpe'] else 0
         parp = 1.0 if t < T_['golpe'] or t > T_['golpe'] + 1.2 else (0.25 if int(t * 14) % 3 == 0 else 1.0)
         L_LAMP.data.energy = 30 * parp
-    elif PLANO == 'pasillo': DUENA.location = V(1.2, -4.15, 0); DUENA.rotation_euler.z = math.pi + 0.15
+    elif PLANO == 'pasillo': FOCO.data.energy = 0
 
 renderizar(PLANOS, actualiza)

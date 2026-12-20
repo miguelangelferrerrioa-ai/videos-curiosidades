@@ -70,7 +70,7 @@ const Grande: React.FC<{t: number; a: number; b: number; txt: React.ReactNode; y
 };
 const LUZ = 'contrast(1.08) brightness(1.75) saturate(0.8)';
 // brillo por plano (los fijos de Blender salen lineales y oscuros)
-const BRILLO: Record<string, number> = {pasillo: 1.25, hombro: 1.3, tuberia: 1.2, libreta: 1.2, duena: 1.25, duena2: 1.25, techo: 2.0, 'boli.mp4': 1.4, 'golpe.mp4': 1.2, 'escena.mp4': 1.3, 'sombra.mp4': 1.15, pared: 1.5};
+const BRILLO: Record<string, number> = {pasillo: 1.25, hombro: 1.3, tuberia: 1.2, libreta: 1.2, duena: 1.25, duena2: 1.25, techo: 2.0, 'boli.mp4': 1.4, 'golpe.mp4': 1.2, 'escena.mp4': 1.3, 'sombra.mp4': 1.15, pared: 1.5, cuaderno: 1.0, 'fachada.mp4': 1.0, 'tabla.mp4': 1.4, 'tubo.mp4': 1.4, 'pisadas.mp4': 1.4};
 const luzDe = (k: string) => `contrast(1.08) brightness(${BRILLO[k] ?? 1.75}) saturate(0.85)`;
 const Fija: React.FC<{src: string; a: number; b: number; t: number; z0?: number; z1?: number; ox?: number; oy?: number; filtro?: string}> = ({src, a, b, t, z0 = 1.03, z1 = 1.12, ox = 50, oy = 50, filtro = LUZ}) => {
   if (t < a || t > b + 0.05) return null;
@@ -98,13 +98,25 @@ const Manual: React.FC<{t: number; a: number; b: number; n: string; txt: string}
     <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 54, color: FONDO, lineHeight: 1.15, marginTop: 14, minHeight: 130}}>{txt.slice(0, letras)}</div>
   </div>;
 };
+// las reglas se escriben a mano en el cuaderno del traductor
+const Cuaderno: React.FC<{t: number; a: number; b: number; rs: [string, number, number, number][]}> = ({t, a, b, rs}) => {
+  if (t < a || t > b) return null;
+  const z = interpolate(t, [a, b], [1.0, 1.07], cl), o = interpolate(t, [a, a + 0.25], [0, 1], cl);
+  return <AbsoluteFill style={{opacity: o, overflow: 'hidden'}}><AbsoluteFill style={{transform: `scale(${z}) rotate(${interpolate(t, [a, b], [-0.6, 0.4], cl)}deg)`}}>
+    <Img src={staticFile('traductor/cuaderno.jpg')} style={{width: W, height: H, filter: luzDe('cuaderno')}} />
+    {rs.map(([txt, a0, b0, top], i) => {const n = interpolate(t, [a0, b0], [0, txt.length], cl);
+      return <div key={i} style={{position: 'absolute', left: 235, right: 95, top, fontFamily: "'Segoe Script', cursive", fontSize: 60, lineHeight: '70px', color: i ? '#1d2b4f' : '#1d2b4f', transform: 'rotate(-1deg)'}}>
+        {txt.split('').map((c, k) => <span key={k} style={{opacity: k < n ? 0.9 : 0, color: c === '·' ? '#b8402e' : undefined}}>{c}</span>)}</div>;})}
+  </AbsoluteFill></AbsoluteFill>;
+};
 const Vinetas: React.FC<{t: number; a: number; b: number; ps: [string, number, string][]}> = ({t, a, b, ps}) => {
   if (t < a || t > b) return null;
   return <AbsoluteFill style={{background: FONDO, padding: 34, display: 'flex', flexDirection: 'column', gap: 26}}>
     {ps.map(([img, ap, son], k) => {const v = t >= ap; const p = interpolate(t, [ap, ap + 0.18], [1.15, 1], {...cl, easing: BACK});
       return <div key={k} style={{flex: 1, position: 'relative', overflow: 'hidden', border: `6px solid ${CLARO}`, borderRadius: 6, transform: `rotate(${[-1.2, 0.8, -0.6][k]}deg) scale(${v ? p : 1})`, opacity: v ? 1 : 0.12}}>
-        <Img src={staticFile('traductor/' + img + '.jpg')} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 45%', filter: 'grayscale(0.5) contrast(1.4) brightness(2.8)'}} />
-        <div style={{position: 'absolute', inset: 0, background: TRAMA, mixBlendMode: 'multiply'}} />
+        {img.endsWith('.mp4') ? <Sequence from={Math.round(ap * FPS)} layout="none"><OffthreadVideo src={staticFile('traductor/' + img)} muted style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: luzDe(img)}} /></Sequence>
+          : <Img src={staticFile('traductor/' + img + '.jpg')} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 45%', filter: 'grayscale(0.5) contrast(1.4) brightness(2.8)'}} />}
+        <div style={{position: 'absolute', inset: 0, background: TRAMA, mixBlendMode: 'multiply', opacity: 0.35}} />
         {v && <div style={{position: 'absolute', right: 30, bottom: 20, fontFamily: SANS, fontWeight: 800, fontSize: 96, color: AMAR, WebkitTextStroke: '5px #0B1220', paintOrder: 'stroke', transform: 'rotate(-6deg)'}}>{son}</div>}
       </div>;})}
   </AbsoluteFill>;
@@ -162,15 +174,15 @@ export const CFG: Record<string, Cfg> = {
       <Onomato t={t} a={kw(F, 1, 'crujidos')} txt="CRRRK" x={90} y={1150} />
       <Onomato t={t} a={kw(F, 1, 'tuberias')} txt="TONK" x={560} y={1320} rot={7} color={CIAN} />
       <Onomato t={t} a={kw(F, 1, 'pasos')} txt="TAP TAP" x={170} y={1500} rot={-4} color={CLARO} />
-      <Manual t={t} a={kw(F, 2, 'regla')} b={S(3) - 0.05} n="REGLA 1" txt="Nunca contestes a una casa con su mismo ruido." />
-      <Manual t={t} a={kw(F, 3, 'regla')} b={S(4) - 0.05} n="REGLA 2" txt="Tres noches repitiendo lo mismo: ya no es un mensaje. Es una cita." />
-      <Vinetas t={t} a={S(5)} b={S(6)} ps={[['tuberia', kw(F, 5, 'crujido'), 'CRRRK'], ['pasillo', kw(F, 5, 'golpes'), 'TONK TONK'], ['techo', kw(F, 5, 'pasos'), 'TAP·TAP·TAP']]} />
+      <Cuaderno t={t} a={S(2)} b={S(4)} rs={[['Regla 1 · Nunca contestes a una casa con su mismo ruido.', S(2) + 0.2, S(3) - 0.3, 400], ['Regla 2 · Tres noches repitiendo lo mismo: ya no es un mensaje. Es una cita.', S(3) + 0.2, S(4) - 0.3, 1130]]} />
+      <Vinetas t={t} a={S(5)} b={S(6)} ps={[['tabla.mp4', kw(F, 5, 'crujido') - 0.2, 'CRRRK'], ['tubo.mp4', kw(F, 5, 'golpes') - 0.2, 'TONK TONK'], ['pisadas.mp4', kw(F, 5, 'pasos') - 0.15, 'TAP·TAP·TAP']]} />
+      <Clip t={t} src="fachada.mp4" a={0} b={S(1)} />
       <Pared t={t} a={kw(F, 7, 'nombre') - 0.1} b={S(8)} />
       <Clip t={t} src="boli.mp4" a={kw(F, 6, 'cae') - 0.15} b={S(7)} />
       <Clip t={t} src="sombra.mp4" a={S(8)} b={99} />
     </>,
     golpes: [[5, 'golpes'], [9, 'golpea']], dilema: ['LE CONTESTAS A LA CASA', 'LE MIENTES A LA DUEÑA Y TE VAS'],
-    portada: ['duena', 'LA CASA DICE', 'TU NOMBRE', 'PARTE 1'], libreta: [6, 8], corte: 10},
+    portada: ['fachada', 'LA CASA DICE', 'TU NOMBRE', 'PARTE 1'], libreta: [6, 8], corte: 10},
 };
 export const durTrad = (id: string) => {const C = CFG[id], F = C.D.frases; return Math.ceil((C.corte != null ? F[C.corte].words[F[C.corte].words.length - 1].b + 0.9 : C.D.total) * FPST);};
 
@@ -226,7 +238,7 @@ export const Traductor: React.FC<{id: string; audio?: string}> = ({id, audio = '
 };
 
 export const TraductorPortada: React.FC<{id: string}> = ({id}) => {const [img, l1, l2, eti] = CFG[id].portada; return <AbsoluteFill style={{background: '#000'}}>
-  <AbsoluteFill style={{filter: 'contrast(1.1) brightness(2.6) saturate(0.9)'}}><Img src={staticFile('traductor/' + img + '.jpg')} style={{width: W, height: H, transform: 'scale(1.2)'}} /></AbsoluteFill>
+  <AbsoluteFill style={{filter: 'contrast(1.15) brightness(1.05) saturate(0.95)'}}><Img src={staticFile('traductor/' + img + '.jpg')} style={{width: W, height: H, transform: 'scale(1.2)'}} /></AbsoluteFill>
   <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)'}} />
   <div style={{position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center'}}>
     {[l1, l2].map((l, k) => <div key={k} style={{fontFamily: SANS, fontWeight: 800, fontSize: 132, lineHeight: 1.02, color: k ? AMAR : '#fff', textShadow: '0 0 40px #000, 0 10px 0 rgba(0,0,0,0.7)'}}>{l}</div>)}
