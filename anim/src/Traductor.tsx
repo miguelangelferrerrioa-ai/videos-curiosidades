@@ -12,14 +12,14 @@ import J1 from './traductor1.json';
 
 export const FPST = 24;
 const FPS = FPST, W = 1080, H = 1920;
-const AMAR = '#FFD23F', ROJO = '#ff3b30', AZUL = '#2f6bff';
+const AMAR = '#F59E0B', CIAN = '#38BDF8', ROJO = '#ef4444', AZUL = '#2f6bff', FONDO = '#0B1220', CLARO = '#F8FAFC', GRIS = '#94A3B8';
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const BACK = Easing.bezier(0.34, 1.6, 0.64, 1);
 const hash = (a: number, b = 0) => {const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x);};
 const nz = (s: string) => s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '');
 const kw = (F: any, i: number, w: string) => F[i].words.find(p => nz(p.w).includes(nz(w)))?.a ?? F[i].words[0].a;
 
-const MONO = 'JetBrains Mono', SANS = 'Montserrat';
+const SANS = 'Montserrat', MONO = SANS;   // identidad del canal: todo en Montserrat
 
 const trozos = (D: any) => D.frases.map(f => {
   const tramos = []; let cur = [];
@@ -43,7 +43,7 @@ const Subtitulo: React.FC<{t: number; D: any}> = ({t, D}) => {
   if (!vis.length) return null;
   const a0 = fr.words[tr[n][0]].a - 0.04, p = interpolate(t, [a0, a0 + 0.12], [0.85, 1], {...cl, easing: BACK});
   return <div style={{position: 'absolute', left: 0, right: 0, top: 170, display: 'flex', justifyContent: 'center'}}>
-    <div style={{transform: `scale(${p})`, background: 'rgba(0,0,0,0.88)', padding: '14px 26px 10px'}}>
+    <div style={{transform: `scale(${p})`, background: 'rgba(11,18,32,0.9)', borderRadius: 12, padding: '14px 26px 10px'}}>
       <span style={{fontFamily: MONO, fontWeight: 800, fontSize: 82, lineHeight: 1.05, color: '#fff', textTransform: 'uppercase', whiteSpace: 'nowrap'}}>
         {vis.map((j, k) => <span key={j} style={{color: esClave(i, fr.words[j].w) ? AMAR : '#fff', marginLeft: k ? 26 : 0}}>{fr.words[j].w.replace(/[«»"¿?]/g, '')}</span>)}
       </span>
@@ -76,17 +76,66 @@ const Fija: React.FC<{src: string; a: number; b: number; t: number; z0?: number;
 };
 
 
+// ---- recursos 2D que se mezclan con el 3D ----
+const TRAMA = 'radial-gradient(rgba(0,0,0,0.35) 28%, transparent 30%) 0 0 / 14px 14px';
+const Onomato: React.FC<{t: number; a: number; txt: string; x: number; y: number; rot?: number; color?: string; size?: number}> = ({t, a, txt, x, y, rot = -8, color = AMAR, size = 130}) => {
+  if (t < a || t > a + 1.4) return null;
+  const p = interpolate(t, [a, a + 0.15], [2.2, 1], {...cl, easing: BACK}), o = interpolate(t, [a + 1.0, a + 1.4], [1, 0], cl);
+  return <div style={{position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg) scale(${p})`, opacity: o, fontFamily: SANS, fontWeight: 800, fontSize: size, color,
+    WebkitTextStroke: '6px #0B1220', paintOrder: 'stroke', letterSpacing: -2, textShadow: '8px 8px 0 #0B1220'}}>{txt}</div>;
+};
+const Manual: React.FC<{t: number; a: number; b: number; n: string; txt: string}> = ({t, a, b, n, txt}) => {
+  if (t < a || t > b) return null;
+  const y = interpolate(t, [a, a + 0.3], [500, 0], {...cl, easing: Easing.out(Easing.cubic)}), o = interpolate(t, [b - 0.25, b], [1, 0], cl);
+  const letras = Math.floor(interpolate(t, [a + 0.3, a + 1.6], [0, txt.length], cl));
+  return <div style={{position: 'absolute', left: 90, right: 90, top: 1050, transform: `translateY(${y}px) rotate(-2deg)`, opacity: o, background: CLARO, borderRadius: 10,
+    padding: '36px 44px', boxShadow: '0 30px 60px rgba(0,0,0,0.6)'}}>
+    <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 34, color: GRIS, letterSpacing: 4}}>MANUAL DEL TRADUCTOR NOCTURNO</div>
+    <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 88, color: AMAR, lineHeight: 1.1, marginTop: 8}}>{n}</div>
+    <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 54, color: FONDO, lineHeight: 1.15, marginTop: 14, minHeight: 130}}>{txt.slice(0, letras)}</div>
+  </div>;
+};
+const Vinetas: React.FC<{t: number; a: number; b: number; ps: [string, number, string][]}> = ({t, a, b, ps}) => {
+  if (t < a || t > b) return null;
+  return <AbsoluteFill style={{background: FONDO, padding: 34, display: 'flex', flexDirection: 'column', gap: 26}}>
+    {ps.map(([img, ap, son], k) => {const v = t >= ap; const p = interpolate(t, [ap, ap + 0.18], [1.15, 1], {...cl, easing: BACK});
+      return <div key={k} style={{flex: 1, position: 'relative', overflow: 'hidden', border: `6px solid ${CLARO}`, borderRadius: 6, transform: `rotate(${[-1.2, 0.8, -0.6][k]}deg) scale(${v ? p : 1})`, opacity: v ? 1 : 0.12}}>
+        <Img src={staticFile('traductor/' + img + '.jpg')} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 45%', filter: 'grayscale(0.5) contrast(1.4) brightness(2.8)'}} />
+        <div style={{position: 'absolute', inset: 0, background: TRAMA, mixBlendMode: 'multiply'}} />
+        {v && <div style={{position: 'absolute', right: 30, bottom: 20, fontFamily: SANS, fontWeight: 800, fontSize: 96, color: AMAR, WebkitTextStroke: '5px #0B1220', paintOrder: 'stroke', transform: 'rotate(-6deg)'}}>{son}</div>}
+      </div>;})}
+  </AbsoluteFill>;
+};
+const Nombre: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) => {
+  if (t < a || t > b) return null;
+  const L = 'TU NOMBRE'.split(''), L2 = 'TU DIRECCIÓN'.split('');
+  const fila = (ls: string[], a0: number, col: string, sz: number) => <div style={{display: 'flex', justifyContent: 'center'}}>{ls.map((c, k) => {const ak = a0 + k * 0.045;
+    return <span key={k} style={{fontFamily: SANS, fontWeight: 800, fontSize: sz, color: col, opacity: t >= ak ? 1 : 0, transform: `translateY(${interpolate(t, [ak, ak + 0.12], [-60, 0], cl)}px)`, display: 'inline-block', whiteSpace: 'pre'}}>{c}</span>;})}</div>;
+  return <AbsoluteFill style={{background: FONDO, justifyContent: 'center'}}>
+    <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 44, color: GRIS, textAlign: 'center', letterSpacing: 6, marginBottom: 30}}>TRADUCCIÓN</div>
+    {fila(L, a, CLARO, 150)}{fila(L2, a + 0.6, AMAR, 120)}
+  </AbsoluteFill>;
+};
+
 // ---- config de cada parte: plano por frase [img, z0, z1, ox, oy, sepia], textos grandes y final ----
 type Txt = {i: number; w: string; hasta?: number; cifra?: string; sub?: string; big?: React.ReactNode; color?: string; y?: number; size?: number};
-type Cfg = {D: any; hook: [string, string, string]; planos: any[]; txt: Txt[]; golpes: [number, string][]; dilema?: [string, string]; pregunta?: React.ReactNode; portada: [string, string, string, string]; libreta?: [number, number]};
+type Cfg = {D: any; hook: [string, string, string]; planos: any[]; txt: Txt[]; golpes: [number, string][]; dilema?: [string, string]; pregunta?: React.ReactNode; portada: [string, string, string, string]; libreta?: [number, number]; extra?: (t: number, F: any, S: (k: number) => number) => React.ReactNode};
 const P = (img: string, z0 = 1.0, z1 = 1.15, ox = 50, oy = 50, sep = 0) => [img, z0, z1, ox, oy, sep];
 const DIL_P = ['SUBES POR LA TRAMPILLA', 'TE QUEDAS QUIETO, EN SILENCIO'] as [string, string];
 export const CFG: Record<string, Cfg> = {
   '1': {D: J1, hook: ['PARTE 1 · EL TRADUCTOR DE CASAS', 'UNA CASA DICE', 'TU NOMBRE'],
     planos: [P('pasillo', 1.0, 1.2, 50, 45), P('tuberia', 1.0, 1.15), P('techo', 1.0, 1.2), P('pasillo', 1.1, 1.25, 50, 40), P('pasillo', 1.2, 1.35, 50, 40), P('tuberia', 1.1, 1.3),
       P('libreta', 1.0, 1.15), P('libreta', 1.15, 1.4), P('duena', 1.0, 1.15, 55, 55), P('techo', 1.1, 1.3), P('duena', 1.1, 1.2, 55, 55), P('duena', 1.2, 1.25, 55, 55)],
-    txt: [{i: 2, w: 'regla', hasta: 3, cifra: 'REGLA 1', sub: 'nunca contestes con su mismo ruido'}, {i: 3, w: 'regla', hasta: 4, cifra: 'REGLA 2', sub: 'tres noches = una cita'},
-      {i: 7, w: 'nombre', hasta: 8, big: <>TU NOMBRE<br /><span style={{color: ROJO}}>Y TU DIRECCIÓN</span></>, size: 110, y: 1480}],
+    txt: [],
+    extra: (t, F, S) => <>
+      <Onomato t={t} a={kw(F, 1, 'crujidos')} txt="CRRRK" x={90} y={1150} />
+      <Onomato t={t} a={kw(F, 1, 'tuberias')} txt="TONK" x={560} y={1320} rot={7} color={CIAN} />
+      <Onomato t={t} a={kw(F, 1, 'pasos')} txt="TAP TAP" x={170} y={1500} rot={-4} color={CLARO} />
+      <Manual t={t} a={kw(F, 2, 'regla')} b={S(3) - 0.05} n="REGLA 1" txt="Nunca contestes a una casa con su mismo ruido." />
+      <Manual t={t} a={kw(F, 3, 'regla')} b={S(4) - 0.05} n="REGLA 2" txt="Tres noches repitiendo lo mismo: ya no es un mensaje. Es una cita." />
+      <Vinetas t={t} a={S(5)} b={S(6)} ps={[['tuberia', kw(F, 5, 'crujido'), 'CRRRK'], ['pasillo', kw(F, 5, 'golpes'), 'TONK TONK'], ['techo', kw(F, 5, 'pasos'), 'TAP·TAP·TAP']]} />
+      <Nombre t={t} a={kw(F, 7, 'nombre') - 0.1} b={S(8)} />
+    </>,
     golpes: [[5, 'golpes'], [9, 'golpea']], dilema: ['LE CONTESTAS A LA CASA', 'LE MIENTES A LA DUEÑA Y TE VAS'],
     portada: ['duena', 'LA CASA DICE', 'TU NOMBRE', 'PARTE 1'], libreta: [6, 8]},
 };
@@ -120,16 +169,17 @@ export const Traductor: React.FC<{id: string; audio?: string}> = ({id, audio = '
       {C.hook.slice(1).map((l, k) => <div key={k} style={{fontFamily: SANS, fontWeight: 800, fontSize: 108, lineHeight: 1.04, color: k === 1 ? AMAR : '#fff',
         textShadow: '0 0 40px rgba(0,0,0,0.95), 0 8px 0 rgba(0,0,0,0.7)', transform: `translateX(${(hash(f, k) - 0.5) * 6}px)`}}>{l}</div>)}
     </div>}
+    {C.extra && C.extra(t, F, S)}
     {C.txt.map((x, k) => {const a = kw(F, x.i, x.w) - (x.big ? 0.05 : 0), b = x.hasta === x.i ? kw(F, x.i, 'setenta') - 0.1 : S(x.hasta ?? x.i + 1);
       return x.cifra ? <Cifra key={k} t={t} a={a} b={b} txt={x.cifra} sub={x.sub} /> : <Grande key={k} t={t} a={a} b={b} txt={x.big} size={x.size ?? 115} y={x.y ?? 1250} />;})}
     {i >= fin && <>
-      <AbsoluteFill style={{background: 'rgba(0,0,0,0.45)'}} />
+      <AbsoluteFill style={{background: 'rgba(11,18,32,0.6)'}} />
       {C.dilema ? <div style={{position: 'absolute', left: 60, right: 60, top: 360}}>
         <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 96, color: '#fff', textAlign: 'center', marginBottom: 50, textShadow: '0 0 30px #000'}}>¿QUÉ HACES?</div>
         {C.dilema.map((o, k) => {const p = interpolate(t, [S(fin) + 0.25 * k, S(fin) + 0.25 * k + 0.3], [0, 1], {...cl, easing: BACK});
-          return <div key={k} style={{display: 'flex', alignItems: 'center', gap: 30, background: k ? 'rgba(255,255,255,0.95)' : AMAR, padding: '34px 36px', marginBottom: 40, transform: `scale(${p})`}}>
-            <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 130, color: '#111', lineHeight: 1}}>{k ? 'B' : 'A'}</div>
-            <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 58, color: '#111', lineHeight: 1.1}}>{o}</div></div>;})}
+          return <div key={k} style={{display: 'flex', alignItems: 'center', gap: 30, background: 'rgba(11,18,32,0.94)', border: `3px solid ${k ? GRIS : AMAR}`, borderRadius: 18, padding: '34px 36px', marginBottom: 40, transform: `scale(${p})`}}>
+            <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 130, color: k ? CLARO : AMAR, lineHeight: 1}}>{k ? 'B' : 'A'}</div>
+            <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 56, color: CLARO, lineHeight: 1.15}}>{o}</div></div>;})}
         <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 50, color: '#fff', textAlign: 'center', marginTop: 30, textShadow: '0 0 12px #000'}}>COMENTA A o B ▼</div>
       </div> : <div style={{position: 'absolute', left: 50, right: 50, top: 600, textAlign: 'center', transform: `scale(${interpolate(t, [S(fin), S(fin) + 0.3], [0.6, 1], {...cl, easing: BACK})})`}}>
         <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 112, lineHeight: 1.05, color: '#fff', textShadow: '0 0 40px #000, 0 8px 0 rgba(0,0,0,0.7)'}}>{C.pregunta}</div>
