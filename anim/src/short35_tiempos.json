@@ -1,0 +1,58 @@
+{
+ "5": {
+  "a": 414.8,
+  "b": 444.23,
+  "primera": "1945.",
+  "ultima": "trenes.",
+  "sig": "Y",
+  "sig_a": 444.48
+ },
+ "2": {
+  "a": 530.23,
+  "b": 557.76,
+  "primera": "Londres,",
+  "ultima": "vacaciones.",
+  "sig": null,
+  "sig_a": null
+ },
+ "4": {
+  "a": 455.05,
+  "b": 493.79,
+  "primera": "Alemania,",
+  "ultima": "historia.",
+  "sig": null,
+  "sig_a": null
+ },
+ "9": {
+  "a": 253.3,
+  "b": 285.46,
+  "primera": "1942,",
+  "ultima": "hospital.",
+  "sig": "Y",
+  "sig_a": 285.68
+ },
+ "1": {
+  "a": 562.21,
+  "b": 591.49,
+  "primera": "Nueva",
+  "ultima": "Nobel.",
+  "sig": null,
+  "sig_a": null
+ },
+ "8": {
+  "a": 293.2,
+  "b": 328.25,
+  "primera": "Suiza,",
+  "ultima": "naves.",
+  "sig": null,
+  "sig_a": null
+ },
+ "6": {
+  "a": 374.0,
+  "b": 410.51,
+  "primera": "1968.",
+  "ultima": "más.",
+  "sig": null,
+  "sig_a": null
+ }
+}

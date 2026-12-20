@@ -128,22 +128,26 @@ const Carta: React.FC<{c: any; t: number}> = ({c, t}) => {
   return null;
 };
 
-export const Edicion35: React.FC = () => {
+// Props para los Shorts (Short35.tsx): fondo = solo imagen (copia desenfocada, sin audio ni rótulos); sinBadge; vozHasta / musHasta (s) = silenciar voz y efectos / música a partir de ahí.
+export const Edicion35: React.FC<{fondo?: boolean; sinBadge?: boolean; vozHasta?: number; musHasta?: number; desde?: number; sfxVol?: number}> = ({fondo = false, sinBadge = false, vozHasta = 1e9, musHasta = 1e9, desde = -1, sfxVol = 1}) => {
   const f = useCurrentFrame(), t = f / FPS;
+  const corta = (x: number, h: number, fade = 0.08) => interpolate(x, [h, h + fade], [1, 0], cl);   // h = fin medido de la voz: el fundido empieza ahí, no antes
+  const entra = (x: number, fade = 0.35) => desde < 0 ? 1 : interpolate(x, [desde, desde + fade], [0, 1], cl);
   const enSilencio = (x: number) => P.silencios.some(s => x >= s.t && x < s.t + s.d);
   return <AbsoluteFill style={{background: '#000'}}>
     <AbsoluteFill style={{filter: 'contrast(1.06) saturate(1.06)'}}>{P.shots.map((s, k) => s.k === 'vid' ? <Sequence key={k} from={Math.round(s.t * FPS)} durationInFrames={Math.max(1, Math.round(s.d * FPS))}><VidPlano s={s} /></Sequence> : <Plano key={k} s={s} t={t} />)}</AbsoluteFill>
+    {!fondo && <>
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
     {P.cifras.map((c, k) => <Cifra key={k} c={c} t={t} />)}
     {P.textos.map((x, k) => <Texto key={k} x={x} t={t} />)}
     {P.notas.map((n, k) => <Nota key={k} n={n} t={t} />)}
     {P.pops.map((x, k) => <Pop key={k} x={x} t={t} />)}
     {P.etiquetas.map((x, k) => <Etiqueta key={k} x={x} t={t} />)}
-    {P.badges.map((x, k) => <Badge key={k} x={x} t={t} />)}
+    {!sinBadge && P.badges.map((x, k) => <Badge key={k} x={x} t={t} />)}
     {P.cartas.map((c, k) => <Carta key={k} c={c} t={t} />)}
     {/* voz */}
     {P.clips.map((c, k) => <Sequence key={'v' + k} from={Math.round(c.t * FPS)} durationInFrames={Math.round(c.d * FPS)}>
-      <Audio src={staticFile(`datos20/v35/voz_b${c.b}.wav`)} startFrom={Math.round(c.src * FPS)} volume={(fr) => interpolate(fr, [0, 2, Math.round(c.d * FPS) - 2, Math.round(c.d * FPS)], [0, 1, 1, 0], cl)} /></Sequence>)}
+      <Audio src={staticFile(`datos20/v35/voz_b${c.b}.wav`)} startFrom={Math.round(c.src * FPS)} volume={(fr) => interpolate(fr, [0, 2, Math.round(c.d * FPS) - 2, Math.round(c.d * FPS)], [0, 1, 1, 0], cl) * corta(c.t + fr / FPS, vozHasta)} /></Sequence>)}
     {/* música: una pista por tramo, según el tono; baja con la voz y se calla antes de cada revelación */}
     {/* sin silencios muertos: cada pista sigue (más baja) bajo el cartel del minigancho y se funde con la siguiente;
         la última llega hasta el final; la pausa antes de una revelación es solo de voz (música y un efecto suave siguen) */}
@@ -153,10 +157,11 @@ export const Edicion35: React.FC = () => {
         const sube = (a: number[]) => a.map((v, i) => i ? Math.max(v, a[i - 1] + 0.01 * i) : v);   // si la siguiente entra pronto, los puntos no se cruzan
         const env = sig ? interpolate(x, sube([m.t - 0.3, m.t + 0.2, Math.min(m.t + m.d, sig.t - 1.0), Math.min(m.t + m.d + 0.4, sig.t - 0.8), Math.min(m.t + m.d + 1.2, sig.t - 0.4), sig.t - 0.3, fin]), [0, 1, 1, 2.6, 2.6, 1.6, 0], cl)
                         : interpolate(x, sube([m.t - 0.3, m.t + 0.2, m.t + m.d, m.t + m.d + 0.8, fin - 2.5, fin]), [0, 1, 1, 2.2, 2.2, 0], cl);
-        return m.v * env;}} /></Sequence>;})}
+        return m.v * env * corta(x, musHasta - 1.2, 1.2) * entra(x);}} /></Sequence>;})}
     {/* efectos */}
     {P.sfx.map((s, k) => <Sequence key={'s' + k} from={Math.max(0, Math.round(s.t * FPS))} durationInFrames={Math.round((MAXSFX[s.n] || 1.5) * FPS)}>
-      <Audio src={staticFile(`datos20/sfx/${s.n}.wav`)} volume={(fr) => s.v * interpolate(fr / FPS, [(MAXSFX[s.n] || 1.5) - 0.4, MAXSFX[s.n] || 1.5], [1, 0], cl)} /></Sequence>)}
+      <Audio src={staticFile(`datos20/sfx/${s.n}.wav`)} volume={(fr) => (s.t < desde - 0.02 ? 0 : 1) * sfxVol * s.v * interpolate(fr / FPS, [(MAXSFX[s.n] || 1.5) - 0.4, MAXSFX[s.n] || 1.5], [1, 0], cl) * corta(s.t + fr / FPS, vozHasta)} /></Sequence>)}
+    </>}
     <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, opacity: 0.04, mixBlendMode: 'overlay'}}><filter id="gp"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 50} /></filter><rect width="1920" height="1080" filter="url(#gp)" /></svg>
   </AbsoluteFill>;
 };
