@@ -67,3 +67,4 @@ Todo vídeo largo (horizontal, >10 min) se monta con el motor `motor/d35/edicion
 - Nunca recortar `durationInFrames` de una `<Sequence>` por debajo de la duración real de la pista de audio (sumando el adelanto si hay J-cut).
 - Evitar solapes accidentales o silencios añadidos por código al mover escenas; indicar siempre `from` y `durationInFrames` en fotogramas a 24 fps.
 - Al editar audio, tocar solo el componente afectado y verificar primero en un fragmento corto antes de tocar el resto del montaje.
+- **Pausas y pistas que empiezan antes (2026-12-20, «pósits»):** si en la unión no hay un silencio real o va tras un artículo, NO se mete pausa: se quita y se adelanta todo lo demás (`arreglar_uniones.py`). En un Short sacado del largo, toda pista (voz, música) que empieza antes del fotograma 0 se recorta para que empiece en 0: Remotion cuenta el `fr` del volumen desde que suena y los fundidos/cortes caían 1–2 s tarde.

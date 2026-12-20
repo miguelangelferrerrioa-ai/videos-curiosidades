@@ -146,14 +146,19 @@ export const Edicion35: React.FC<{fondo?: boolean; sinBadge?: boolean; vozHasta?
     {!sinBadge && P.badges.map((x, k) => <Badge key={k} x={x} t={t} />)}
     {P.cartas.map((c, k) => <Carta key={k} c={c} t={t} />)}
     {/* voz */}
-    {P.clips.map((c, k) => <Sequence key={'v' + k} from={Math.round(c.t * FPS)} durationInFrames={Math.round(c.d * FPS)}>
-      <Audio src={staticFile(`datos20/v35/voz_b${c.b}.wav`)} startFrom={Math.round(c.src * FPS)} volume={(fr) => interpolate(fr, [0, 2, Math.round(c.d * FPS) - 2, Math.round(c.d * FPS)], [0, 1, 1, 0], cl) * corta(c.t + fr / FPS, vozHasta)} /></Sequence>)}
+    {/* En un Short (desde > 0) cada pista que empezaba antes se recorta para que empiece en «desde»: si la Sequence empieza
+        antes del fotograma 0, Remotion cuenta el «fr» del volumen desde que suena, no desde la Sequence, y los fundidos y
+        el corte de la voz caían 1–2 s tarde (se colaba «Y el siguiente…»). */}
+    {P.clips.map((c0, k) => {const o = Math.max(0, desde - c0.t); const c = {...c0, t: c0.t + o, src: c0.src + o, d: c0.d - o}; if (c.d <= 0.05) return null;
+      return <Sequence key={'v' + k} from={Math.round(c.t * FPS)} durationInFrames={Math.round(c.d * FPS)}>
+      <Audio src={staticFile(`datos20/v35/voz_b${c.b}.wav`)} startFrom={Math.round(c.src * FPS)} volume={(fr) => interpolate(fr, [0, 2, Math.round(c.d * FPS) - 2, Math.round(c.d * FPS)], [0, 1, 1, 0], cl) * corta(c.t + fr / FPS, vozHasta)} /></Sequence>;})}
     {/* música: una pista por tramo, según el tono; baja con la voz y se calla antes de cada revelación */}
     {/* sin silencios muertos: cada pista sigue (más baja) bajo el cartel del minigancho y se funde con la siguiente;
         la última llega hasta el final; la pausa antes de una revelación es solo de voz (música y un efecto suave siguen) */}
     {P.musica.map((m, k) => {const sig = P.musica[k + 1]; const fin = sig ? sig.t + 0.6 : P.total; const L = fin - (m.t - 0.3);
-      return <Sequence key={'m' + k} from={Math.max(0, Math.round((m.t - 0.3) * FPS))} durationInFrames={Math.round(L * FPS)}>
-      <Audio src={staticFile(`datos20/v35/mus/${m.n}.wav`)} startFrom={Math.round(m.from * FPS)} volume={(fr) => {const x = m.t - 0.3 + fr / FPS;
+      const t0 = Math.max(m.t - 0.3, desde, 0), o = t0 - (m.t - 0.3); if (L - o <= 0.05) return null;
+      return <Sequence key={'m' + k} from={Math.round(t0 * FPS)} durationInFrames={Math.round((L - o) * FPS)}>
+      <Audio src={staticFile(`datos20/v35/mus/${m.n}.wav`)} startFrom={Math.round((m.from + o) * FPS)} volume={(fr) => {const x = t0 + fr / FPS;
         const sube = (a: number[]) => a.map((v, i) => i ? Math.max(v, a[i - 1] + 0.01 * i) : v);   // si la siguiente entra pronto, los puntos no se cruzan
         const env = sig ? interpolate(x, sube([m.t - 0.3, m.t + 0.2, Math.min(m.t + m.d, sig.t - 1.0), Math.min(m.t + m.d + 0.4, sig.t - 0.8), Math.min(m.t + m.d + 1.2, sig.t - 0.4), sig.t - 0.3, fin]), [0, 1, 1, 2.6, 2.6, 1.6, 0], cl)
                         : interpolate(x, sube([m.t - 0.3, m.t + 0.2, m.t + m.d, m.t + m.d + 0.8, fin - 2.5, fin]), [0, 1, 1, 2.2, 2.2, 0], cl);
