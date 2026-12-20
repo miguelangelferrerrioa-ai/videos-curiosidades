@@ -27,3 +27,11 @@ Los planos que no sean escena de Blender (datos, comparaciones, mapas, líneas d
   2) **whip pan** lateral con freno `spring` (damping 200, sin rebote) y leve desenfoque · 3) **cortina de dato** (banda ámbar en diagonal con el número y título del bloque) ·
   4) **J-cut** (el audio del bloque siguiente entra 12 frames antes que la imagen).
 - Vista previa: `npx remotion render src/index.ts TrMatchCut|TrWhipPan|TrCortina|TrJCut salida.mp4 --scale=0.5`.
+
+## Avatar del canal: el ojo (aprobado el 2026-12-20; `anim/src/lib/ojo.tsx`, prueba `OjoReel` en `anim/src/OjoDemo.tsx`)
+- Ojo metálico con iris en espiral, sacado de la foto de perfil (capas en `anim/src/ojo/`: `perfil.png`, `iris.png`, `nucleo.png`).
+- **Puntual, nunca fijo:** 2–4 s en micro-ganchos, preguntas clave y transiciones (entrar por el iris a la escena siguiente).
+- Animación: nace de una línea de luz y se abre (8 frames), parpadeos de 5 frames, espiral que gira con el ritmo de la voz (`ritmoVoz`; cambiar por la
+  envolvente del audio real), brillo interno **cian `#38BDF8`** para datos/ciencia y **ámbar `#F59E0B`** para giros/sorpresas.
+- Uso: `<Ojo f={frame} size={1000} color={OJO_CYAN} entra={4} sale={64} parpadeos={[36]}/>`.
+- Por nicho: **largos sí**; curiosidades cortas solo si encaja (un micro-gancho); **series POV no**.

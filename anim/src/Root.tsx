@@ -1,3 +1,4 @@
+import {OjoReel,OJO_DUR} from './OjoDemo';
 import {TrMatchCut,TrWhipPan,TrCortina,TrJCut,DocReel,REEL,DUR_T,FPS_T} from './Transiciones';
 import {Still} from 'remotion';import {DocGancho,DocEscala,DocMapa,DocTiempo} from './EstiloDoc';
 import {Curiosidad, CuriosidadPortada, durCur, FPS as FPS_CUR} from './Curiosidad';
@@ -153,4 +154,5 @@ export const Root:React.FC=()=><>
 <Composition id="TrCortina" component={TrCortina} durationInFrames={DUR_T} fps={FPS_T} width={2560} height={1440}/>
 <Composition id="TrJCut" component={TrJCut} durationInFrames={DUR_T} fps={FPS_T} width={2560} height={1440}/>
 <Composition id="DocReel" component={DocReel} durationInFrames={REEL} fps={FPS_T} width={2560} height={1440}/>
+<Composition id="OjoReel" component={OjoReel} durationInFrames={OJO_DUR} fps={24} width={2560} height={1440}/>
 </>;
