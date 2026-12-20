@@ -39,13 +39,13 @@ const Subtitulo: React.FC<{t: number; D: any}> = ({t, D}) => {
   const fr = F[i], tr = TROZOS[i];
   if (t > fr.words[fr.words.length - 1].b + 0.7 && i < F.length - 1) return null;
   let n = 0; for (let k = 0; k < tr.length; k++) if (t >= fr.words[tr[k][0]].a - 0.04) n = k;
-  const vis = tr[n].filter(j => t >= fr.words[j].a - 0.04);
+  const vis = tr[n];
   if (!vis.length) return null;
   const a0 = fr.words[tr[n][0]].a - 0.04, p = interpolate(t, [a0, a0 + 0.12], [0.85, 1], {...cl, easing: BACK});
   return <div style={{position: 'absolute', left: 0, right: 0, top: 170, display: 'flex', justifyContent: 'center'}}>
     <div style={{transform: `scale(${p})`, background: 'rgba(11,18,32,0.9)', borderRadius: 12, padding: '14px 26px 10px'}}>
       <span style={{fontFamily: MONO, fontWeight: 800, fontSize: 82, lineHeight: 1.05, color: '#fff', textTransform: 'uppercase', whiteSpace: 'nowrap'}}>
-        {vis.map((j, k) => <span key={j} style={{color: esClave(i, fr.words[j].w) ? AMAR : '#fff', marginLeft: k ? 26 : 0}}>{fr.words[j].w.replace(/[«»"¿?]/g, '')}</span>)}
+        {vis.map((j, k) => <span key={j} style={{color: esClave(i, fr.words[j].w) ? AMAR : '#fff', marginLeft: k ? 26 : 0, opacity: t >= fr.words[j].a - 0.04 ? 1 : 0.35}}>{fr.words[j].w.replace(/[«»"¿?]/g, '')}</span>)}
       </span>
     </div>
   </div>;
@@ -105,7 +105,7 @@ const Cuaderno: React.FC<{t: number; a: number; b: number; rs: [string, number, 
   return <AbsoluteFill style={{opacity: o, overflow: 'hidden'}}><AbsoluteFill style={{transform: `scale(${z}) rotate(${interpolate(t, [a, b], [-0.6, 0.4], cl)}deg)`}}>
     <Img src={staticFile('traductor/cuaderno.jpg')} style={{width: W, height: H, filter: luzDe('cuaderno')}} />
     {rs.map(([txt, a0, b0, top], i) => {const n = interpolate(t, [a0, b0], [0, txt.length], cl);
-      return <div key={i} style={{position: 'absolute', left: 235, right: 95, top, fontFamily: "'Segoe Script', cursive", fontSize: 60, lineHeight: '70px', color: i ? '#1d2b4f' : '#1d2b4f', transform: 'rotate(-1deg)'}}>
+      return <div key={i} style={{position: 'absolute', left: 235, right: 95, top, fontFamily: "'Segoe Script', cursive", fontSize: 56, lineHeight: '70.4px', color: i ? '#1d2b4f' : '#1d2b4f', transform: 'rotate(-0.3deg)'}}>
         {txt.split('').map((c, k) => <span key={k} style={{opacity: k < n ? 0.9 : 0, color: c === '·' ? '#b8402e' : undefined}}>{c}</span>)}</div>;})}
   </AbsoluteFill></AbsoluteFill>;
 };
@@ -174,7 +174,7 @@ export const CFG: Record<string, Cfg> = {
       <Onomato t={t} a={kw(F, 1, 'crujidos')} txt="CRRRK" x={90} y={1150} />
       <Onomato t={t} a={kw(F, 1, 'tuberias')} txt="TONK" x={560} y={1320} rot={7} color={CIAN} />
       <Onomato t={t} a={kw(F, 1, 'pasos')} txt="TAP TAP" x={170} y={1500} rot={-4} color={CLARO} />
-      <Cuaderno t={t} a={S(2)} b={S(4)} rs={[['Regla 1 · Nunca contestes a una casa con su mismo ruido.', S(2) + 0.2, S(3) - 0.3, 400], ['Regla 2 · Tres noches repitiendo lo mismo: ya no es un mensaje. Es una cita.', S(3) + 0.2, S(4) - 0.3, 1130]]} />
+      <Cuaderno t={t} a={S(2)} b={S(4)} rs={[['Regla 1 · Nunca contestes a una casa con su mismo ruido.', S(2) + 0.2, S(3) - 0.3, 360], ['Regla 2 · Tres noches repitiendo lo mismo: ya no es un mensaje. Es una cita.', S(3) + 0.2, S(4) - 0.3, 1043]]} />
       <Vinetas t={t} a={S(5)} b={S(6)} ps={[['tabla.mp4', kw(F, 5, 'crujido') - 0.2, 'CRRRK'], ['tubo.mp4', kw(F, 5, 'golpes') - 0.2, 'TONK TONK'], ['pisadas.mp4', kw(F, 5, 'pasos') - 0.15, 'TAP·TAP·TAP']]} />
       <Clip t={t} src="fachada.mp4" a={0} b={S(1)} />
       <Pared t={t} a={kw(F, 7, 'nombre') - 0.1} b={S(8)} />
@@ -224,7 +224,7 @@ export const Traductor: React.FC<{id: string; audio?: string}> = ({id, audio = '
         {C.dilema.map((o, k) => {const ak = (F[fin].words.find(w => nz(w.w) === (k ? 'b' : 'a'))?.a ?? S(fin)) - 0.1; const p = interpolate(t, [ak, ak + 0.3], [0, 1], {...cl, easing: BACK});
           return <div key={k} style={{display: 'flex', alignItems: 'center', gap: 30, background: 'rgba(11,18,32,0.94)', border: `3px solid ${k ? GRIS : AMAR}`, borderRadius: 18, padding: '34px 36px', marginBottom: 40, transform: `scale(${p})`}}>
             <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 130, color: k ? CLARO : AMAR, lineHeight: 1}}>{k ? 'B' : 'A'}</div>
-            <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 56, color: CLARO, lineHeight: 1.15}}>{o}</div></div>;})}
+            <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 56, color: CLARO, lineHeight: 1.15, textWrap: 'balance' as any}}>{o}</div></div>;})}
         <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 50, color: '#fff', textAlign: 'center', marginTop: 30, textShadow: '0 0 12px #000'}}>COMENTA A o B ▼</div>
       </div> : <div style={{position: 'absolute', left: 50, right: 50, top: 600, textAlign: 'center', transform: `scale(${interpolate(t, [S(fin), S(fin) + 0.3], [0.6, 1], {...cl, easing: BACK})})`}}>
         <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 112, lineHeight: 1.05, color: '#fff', textShadow: '0 0 40px #000, 0 8px 0 rgba(0,0,0,0.7)'}}>{C.pregunta}</div>
