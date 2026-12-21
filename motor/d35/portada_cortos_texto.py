@@ -8,13 +8,14 @@ E = 'videos/35-inventos-error/shorts_entregar'
 F = 'canal/fuentes/Montserrat-ExtraBold.ttf'; W, H = 1080, 1920; BG = (11, 18, 32); CIAN = (56, 189, 248)
 SEG = dict(top=260, bottom=480, right=160, left=60)
 # n.º del Short: (dato de motor/d35, archivo, cifra, palabra, arriba del bloque de texto)
-CORTOS = {1: ('05', '35-01_microondas-chocolatina', '1945', 'CHOCOLATINA', 1090),
-          2: ('02', '35-02_penicilina-por-descuido', '1928', 'DESCUIDO', 1090),
-          3: ('04', '35-03_rayos-x-por-error', '1895', 'ERROR', 1090),
-          4: ('09', '35-04_super-glue-fracaso', '1942', 'FRACASO', 1090),
-          5: ('01', '35-05_palomas-big-bang', '1964', 'BIG BANG', 1090),
-          6: ('08', '35-06_velcro-perro-cardos', '1941', 'CARDOS', 1090),
-          7: ('06', '35-07_posit-pegamento-fallido', '1968', 'FALLIDO', 1090)}
+# la cifra va del color del ojo de cada escena (v2, 2026-12-21)
+CORTOS = {1: ('05', '35-01_microondas-chocolatina', '1945', 'CHOCOLATINA', 1090, (245, 158, 11)),
+          2: ('02', '35-02_penicilina-por-descuido', '1928', 'DESCUIDO', 290, (124, 227, 90)),
+          3: ('04', '35-03_rayos-x-por-error', '1895', 'ERROR', 1090, (122, 255, 154)),
+          4: ('09', '35-04_super-glue-fracaso', '1942', 'FRACASO', 1090, (56, 189, 248)),
+          5: ('01', '35-05_palomas-big-bang', '1964', 'BIG BANG', 1090, (167, 139, 250)),
+          6: ('08', '35-06_velcro-perro-cardos', '1941', 'CARDOS', 1090, (255, 138, 91)),
+          7: ('06', '35-07_posit-pegamento-fallido', '1968', 'FALLIDO', 290, (255, 225, 74))}
 
 def fuente(t, tam, ancho):
     while True:
@@ -23,11 +24,13 @@ def fuente(t, tam, ancho):
         tam -= 4
 
 def portada(n, guia=False):
-    d, nom, cifra, palabra, top = CORTOS[n]
+    d, nom, cifra, palabra, top, CIAN = CORTOS[n]
     im = Image.open(os.path.join(R, f'{d}_portada_v.jpg')).convert('RGB').resize((W, H), Image.LANCZOS)
     g = Image.new('L', (W, H), 0); dg = ImageDraw.Draw(g)   # degradado: transparente hasta el 45 %, 0xAA al 70 %, 0xE6 abajo
     for y in range(H):
-        p = y / H; a = 0 if p < 0.45 else (0xAA * (p - 0.45) / 0.25 if p < 0.7 else 0xAA + (0xE6 - 0xAA) * (p - 0.7) / 0.3)
+        p = y / H
+        if top < 900: a = 0xE0 - (0xE0 - 0x99) * p / 0.3 if p < 0.3 else (0x99 * (0.52 - p) / 0.22 if p < 0.52 else 0)   # texto arriba
+        else: a = 0 if p < 0.45 else (0xAA * (p - 0.45) / 0.25 if p < 0.7 else 0xAA + (0xE6 - 0xAA) * (p - 0.7) / 0.3)
         dg.line([(0, y), (W, y)], fill=int(a))
     im = Image.composite(Image.new('RGB', (W, H), BG), im, g)
     x = SEG['left'] + 20; ancho = W - x - SEG['right']

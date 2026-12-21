@@ -11,26 +11,36 @@ CIAN, FRIO = '#38BDF8', '#9fc4ff'
 OJO_IMG = os.path.join(os.path.dirname(AQUI), 'ojo_calco.png')
 # cam/mira/lente vertical; ojo = (x, y) en el encuadre (-0.5…0.5, y arriba) → se pega en la superficie que hay ahí,
 # o ojo_p = (punto, normal) explícito; tam = lado del calco en m; pared = y de una pared oscura detrás (interiores).
-P = {
-    '05': dict(cam=(40.55, -1.25, 1.25), mira=(40.0, 0.1, 1.0), lens=30, ojo=(0.0, 0.3), tam=0.5, pared=0.55, rim=(0.9, 1.4)),
-    '02': dict(cam=(0.03, -0.15, 1.04), mira=(0.0, 0.0, 0.865), lens=40, ojo=(0.0, 0.3), tam=0.11, pared=0.42, rim=(0.3, 0.5), dof=4.0, sin_tapa=True),
-    '04': dict(cam=(0.05, -0.8, 1.1), mira=(-0.3, 0.0, 1.05), lens=30, ojo=(0.0, 0.3), tam=0.4, pared=0.5, rim=(0.8, 1.4),
-               extra=[('POINT', (-0.4, -0.05, 1.05), 30, '#60ff90')]),
-    '09': dict(cam=(0.45, -0.6, 1.25), mira=(-0.05, 0.12, 0.9), lens=26, ojo=(0.0, 0.3), tam=0.5, pared=0.6, rim=(0.9, 1.5)),
-    '01': dict(cam=(7.0, 25.0, 1.2), mira=(0.0, 8.0, 7.0), lens=22, ojo=(-0.05, 0.1), tam=5.0, pared=None, rim=(14, 16), rim_k=0.0, sol=2.0, mundo=0.12, exterior=True),
-    '08': dict(cam=(0.02, -0.3, 0.19), mira=(-0.05, -0.07, 0.045), lens=40, ojo_p=((-0.07, -0.1, 0.0405), (0, 0, 1)), tam=0.08, pared=None, rim=(0.3, 0.3), exterior=True),
-    '06': dict(cam=(40.85, -0.75, 1.25), mira=(40.0, 0.44, 1.55), lens=28, ojo_p=((40.0, 0.437, 1.75), (0, -1, 0)), tam=0.55, pared=None, rim=(0.8, 1.2),
-               limpia=0.32, luces=0.03, relleno=0.3, mundo=0.04),
+P = {   # el ojo en un sitio con sentido en cada escena, y de un color propio (col); ojo_tinta = sin brillo (dibujado)
+    '05': dict(cam=(40.3, -1.2, 1.15), mira=(39.92, 0.0, 1.03), lens=30, ojo_p=((39.85, -0.289, 1.07), (0, -1, 0)), tam=0.25, pared=0.55, rim=(0.9, 1.4),
+               col='#F59E0B', ojo_brillo=6.0, extra=[('POINT', (39.85, -0.45, 1.0), 4, '#ff8a20')]),                     # mirando desde dentro del microondas
+    '02': dict(cam=(0.03, -0.15, 1.04), mira=(0.0, 0.0, 0.865), lens=40, ojo_p=((-0.005, 0.003, 0.8575), (0, 0, 1)), tam=0.045, pared=0.42,
+               rim=(0.3, 0.5), dof=4.0, sin_tapa=True, quita=('moho',), col='#7CE35A', ojo_brillo=3.5),     # el ojo ES el moho, con su círculo limpio
+    '04': dict(cam=(1.0, -0.8, 1.15), mira=(0.32, 0.0, 1.0), lens=24, ojo_p=((0.55, 0.038, 1.0), (0, -1, 0)), tam=0.26, pared=0.5, rim=(0.8, 1.4),
+               dof=4.0, col='#0d2a16', ojo_tinta=True, extra=[('POINT', (-0.4, -0.05, 1.05), 30, '#60ff90')]),            # su sombra en la pantalla fluorescente (como la mano de Röntgen)
+    '09': dict(cam=(-0.13, -0.36, 0.98), mira=(-0.24, -0.2, 0.86), lens=40, ojo_p=((-0.235, -0.2, 0.8605), (0, 0, 1)), tam=0.05, pared=0.6,
+               rim=(0.4, 0.6), col='#38BDF8', ojo_brillo=3.0),                                                # atrapado entre las dos placas pegadas
+    '01': dict(cam=(7.0, 25.0, 1.2), mira=(0.0, 8.0, 7.0), lens=22, ojo=(-0.05, 0.1), tam=5.5, pared=None, rim=(14, 16), rim_k=0.0, sol=2.0,
+               mundo=0.12, exterior=True, col='#A78BFA', ojo_brillo=5.0),                                     # dentro de la boca de la antena
+    '08': dict(cam=(0.02, -0.3, 0.19), mira=(-0.05, -0.07, 0.045), lens=40, ojo_p=((-0.07, -0.1, 0.0405), (0, 0, 1)), tam=0.08, pared=None,
+               rim=(0.3, 0.3), exterior=True, col='#FF8A5B'),                                                 # bordado en la lana, junto a los cardos
+    '06': dict(cam=(40.13, 0.2, 1.63), mira=(40.0, 0.437, 1.6), lens=40, ojo_p=((40.0, 0.4355, 1.6), (0, -1, 0)), tam=0.065, pared=None,
+               rim=(0.4, 0.6), limpia=0.09, luces=0.06, relleno=0.5, mundo=0.06, col='#1d2f6b', ojo_tinta=True,
+               postit=((40.0, 0.4375, 1.6), 0.076)),                                                          # dibujado a boli en un pósit
 }
 
-def mat_ojo(emision=4.0):
+def mat_ojo(col, emision=4.0, tinta=False):
     m = bpy.data.materials.new('ojo_portada'); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
     bs = N['Principled BSDF']; bs.inputs['Roughness'].default_value = 0.5
     im = N.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(OJO_IMG, check_existing=True); im.extension = 'CLIP'
-    ti = N.new('ShaderNodeMixRGB'); ti.blend_type = 'MULTIPLY'; ti.inputs['Fac'].default_value = 1.0; ti.inputs['Color2'].default_value = (*lib.hx(CIAN), 1)
-    L.new(im.outputs['Color'], ti.inputs['Color1']); L.new(ti.outputs[0], bs.inputs['Base Color']); L.new(im.outputs['Alpha'], bs.inputs['Alpha'])
-    L.new(ti.outputs[0], bs.inputs['Emission Color']); fm = N.new('ShaderNodeMath'); fm.operation = 'MULTIPLY'; fm.inputs[1].default_value = emision
-    L.new(im.outputs['Alpha'], fm.inputs[0]); L.new(fm.outputs[0], bs.inputs['Emission Strength'])
+    ti = N.new('ShaderNodeMixRGB'); ti.blend_type = 'MULTIPLY'; ti.inputs['Fac'].default_value = 1.0; ti.inputs['Color2'].default_value = (*lib.hx(col), 1)
+    L.new(im.outputs['Color'], ti.inputs['Color1'])
+    if tinta: bs.inputs['Base Color'].default_value = (*lib.hx(col), 1); bs.inputs['Roughness'].default_value = 0.35
+    else: L.new(ti.outputs[0], bs.inputs['Base Color'])
+    L.new(im.outputs['Alpha'], bs.inputs['Alpha'])
+    if not tinta:
+        L.new(ti.outputs[0], bs.inputs['Emission Color']); fm = N.new('ShaderNodeMath'); fm.operation = 'MULTIPLY'; fm.inputs[1].default_value = emision
+        L.new(im.outputs['Alpha'], fm.inputs[0]); L.new(fm.outputs[0], bs.inputs['Emission Strength'])
     try: m.blend_method = 'HASHED'
     except Exception: pass
     return m
@@ -63,6 +73,11 @@ def portada(d, salida, esc):
     v = N.new('ShaderNodeVolumePrincipled'); m.node_tree.links.new(v.outputs[0], N['Material Output'].inputs['Volume'])
     v.inputs['Density'].default_value = 0.05 / max(0.5, dist) ** 0.7; v.inputs['Color'].default_value = (*lib.hx('#22324f'), 1); v.inputs['Anisotropy'].default_value = 0.6
     nb.data.materials.append(m)
+    for q in cfg.get('quita', ()):   # piezas que el ojo sustituye
+        for o in list(sc.objects):
+            if o.type == 'MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name == q: bpy.data.objects.remove(o)
+    if cfg.get('postit'):
+        (px, py, pz), lp = cfg['postit']; lib.caja((px, py, pz), (lp, 0.002, lp), lib.mat('pi#ffe14a', '#ffe14a', 0.8), nombre='postit_ojo')
     if cfg.get('sin_tapa'):   # la placa de Petri abierta: sin la tapa de vidrio que refleja y tapa el moho
         for o in list(sc.objects):
             if o.type == 'MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name == 'vidrio' and o.location.xy.length < 0.06: bpy.data.objects.remove(o)
@@ -91,10 +106,10 @@ def portada(d, salida, esc):
         if pt is None or (pt - cam_p).length > 3 * dist: pt = cam_p + dd * 1.6 * dist; nr = -dd
     if cfg.get('limpia'):   # quita lo que tapa el ojo (p. ej. pósits encima)
         for o in list(sc.objects):
-            if o.type == 'MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith('pi#') and (o.location - pt).length < cfg['limpia']:
+            if o.type == 'MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith('pi#') and not o.name.startswith('postit_ojo') and (o.location - pt).length < cfg['limpia']:
                 bpy.data.objects.remove(o)
     print('OJO_EN', d, tuple(round(a, 3) for a in pt), tuple(round(a, 2) for a in nr), flush=True)
-    calco(pt + nr * 0.003 * dist, cfg['tam'], nr, mat_ojo(cfg.get('ojo_brillo', 4.0)))
+    calco(pt + nr * 0.003 * dist, cfg['tam'], nr, mat_ojo(cfg.get('col', CIAN), cfg.get('ojo_brillo', 4.0), cfg.get('ojo_tinta', False)))
     sc.render.filepath = os.path.join(salida, f'{d}_portada_v.jpg'); bpy.ops.render.render(write_still=True)
 
 args = sys.argv[sys.argv.index('--') + 1:]
