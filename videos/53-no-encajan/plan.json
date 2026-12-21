@@ -1,0 +1,1133 @@
+{
+ "fps": 24,
+ "frames": 14400,
+ "ancho": 2560,
+ "alto": 1440,
+ "tramos": [
+  {
+   "bloque": "Apertura fría",
+   "golpe": "Choque",
+   "voz": "En mitad del mar Caspio hay una ciudad. Ha tenido calles, hoteles, bloques de hasta nueve plantas y su propia fábrica de pan. Lo que nunca ha tenido es suelo.",
+   "f0": 0,
+   "f1": 315,
+   "frames": 315,
+   "planos": [
+    [
+     "M",
+     "Vuelo rasante sobre el mar de noche: aparecen pasarelas y bloques iluminados sobre pilotes"
+    ],
+    [
+     "S",
+     "Calle de acero con farolas; por la barandilla solo se ve agua"
+    ]
+   ],
+   "grafico": "Frame 0: «UNA CIUDAD SIN SUELO»",
+   "trans": "Voz antes de 0,3 s; oleaje grave",
+   "ojo": "—",
+   "fp": [
+    158,
+    157
+   ]
+  },
+  {
+   "bloque": "Apertura fría",
+   "golpe": "Cifra",
+   "voz": "La costa queda a unos cuarenta kilómetros. Debajo de esas calles solo hay agua. Y barcos. Barcos hundidos a propósito.",
+   "f0": 315,
+   "f1": 539,
+   "frames": 224,
+   "planos": [
+    [
+     "G",
+     "Mapa del Caspio con regla costa–ciudad"
+    ],
+    [
+     "M",
+     "La cámara cruza la superficie y encuentra un casco hundido"
+    ]
+   ],
+   "grafico": "«≈ 40 KM» contando",
+   "trans": "Match cut: punto del mapa → farola bajo el agua",
+   "ojo": "—",
+   "fp": [
+    112,
+    112
+   ]
+  },
+  {
+   "bloque": "Apertura fría",
+   "golpe": "Pregunta",
+   "voz": "¿Quién hunde un barco para poner una calle encima?",
+   "f0": 539,
+   "f1": 653,
+   "frames": 114,
+   "planos": [
+    [
+     "S",
+     "Ojo de buey del casco, a oscuras"
+    ]
+   ],
+   "grafico": "—",
+   "trans": "Golpe grave; la música sigue",
+   "ojo": "ÁMBAR 3 s: se enciende dentro del ojo de buey",
+   "fp": [
+    114
+   ]
+  },
+  {
+   "bloque": "Apertura fría",
+   "golpe": "Promesa",
+   "voz": "Y no es el único sitio que parece un error. Hay un puente enorme que se quedó sin río. Unas oficinas en las que no trabaja ni un solo oficinista. Una montaña que no es una montaña. Todos son reales. Y todos tienen sentido… en cuanto encuentras la pieza que falta.",
+   "f0": 653,
+   "f1": 1200,
+   "frames": 547,
+   "planos": [
+    [
+     "S",
+     "Puente sobre tierra seca"
+    ],
+    [
+     "S",
+     "Edificio sin ventanas"
+    ],
+    [
+     "S",
+     "Colina con cúpulas blancas"
+    ],
+    [
+     "G",
+     "Título del vídeo: puzle con un hueco"
+    ]
+   ],
+   "grafico": "Tres palabras clave, una por plano",
+   "trans": "Whip pan entre los tres sitios",
+   "ojo": "—",
+   "fp": [
+    137,
+    137,
+    136,
+    137
+   ]
+  },
+  {
+   "bloque": "Acto 1 · Caso 1: la montaña que no estaba (Teufelsberg, Berlín)",
+   "golpe": "Choque",
+   "voz": "Empezamos en un bosque de Berlín. Entre los árboles asoman unas cúpulas blancas, medio desgarradas. Es una estación de espionaje: desde aquí, durante la Guerra Fría, estadounidenses y británicos escuchaban lo que se decía al otro lado del Muro.",
+   "f0": 1200,
+   "f1": 1551,
+   "frames": 351,
+   "planos": [
+    [
+     "M",
+     "Subida entre pinos hasta descubrir las cúpulas"
+    ],
+    [
+     "S",
+     "Sala de escucha con radios encendidas"
+    ],
+    [
+     "R",
+     "Clip o foto real de la estación"
+    ]
+   ],
+   "grafico": "Rótulo «TEUFELSBERG · Berlín»",
+   "trans": "J-cut 12 f: interferencia de radio",
+   "ojo": "—",
+   "fp": [
+    146,
+    145,
+    60
+   ]
+  },
+  {
+   "bloque": "Acto 1 · Caso 1: la montaña que no estaba (Teufelsberg, Berlín)",
+   "golpe": "Cifra",
+   "voz": "Para escuchar lejos hace falta altura. Y tenían una colina perfecta: unos ochenta metros por encima de una ciudad casi plana. Qué suerte, ¿no? Pues no. Esa colina no existía.",
+   "f0": 1551,
+   "f1": 1835,
+   "frames": 284,
+   "planos": [
+    [
+     "G",
+     "Perfil de Berlín plano y la colina creciendo"
+    ],
+    [
+     "S",
+     "Colina a contraluz"
+    ]
+   ],
+   "grafico": "«80 M» + escala con un edificio de 25 plantas",
+   "trans": "Corte seco en «no existía»",
+   "ojo": "—",
+   "fp": [
+    142,
+    142
+   ]
+  },
+  {
+   "bloque": "Acto 1 · Caso 1: la montaña que no estaba (Teufelsberg, Berlín)",
+   "golpe": "Giro",
+   "voz": "Esa colina es Berlín. El de antes de la guerra. Veintiséis millones de metros cúbicos de casas bombardeadas: ladrillos, azulejos, cocinas enteras. Unos seiscientos camiones al día, hasta formar una montaña.",
+   "f0": 1835,
+   "f1": 2125,
+   "frames": 290,
+   "planos": [
+    [
+     "R",
+     "Archivo: ruinas de Berlín y escombros, 1945–50"
+    ],
+    [
+     "S",
+     "Fila de camiones subiendo la colina"
+    ],
+    [
+     "M",
+     "Corte de la colina: la cámara entra y todo es ladrillo"
+    ]
+   ],
+   "grafico": "«26.000.000 m³» · «600 camiones al día»",
+   "trans": "Match cut: hierba → ladrillo",
+   "ojo": "—",
+   "fp": [
+    60,
+    115,
+    115
+   ]
+  },
+  {
+   "bloque": "Acto 1 · Caso 1: la montaña que no estaba (Teufelsberg, Berlín)",
+   "golpe": "Giro 2",
+   "voz": "¿Y por qué justo ahí? Porque debajo había algo que nadie conseguía quitar: una escuela militar nazi a medio construir. Intentaron volarla. Aguantó. Así que hicieron lo más fácil: enterrarla bajo la ciudad que aquella guerra había destruido. Encima, los espías. Y cuentan que un día notaron algo raro: en ciertas fechas, la señal llegaba mejor. Era por la noria de una feria cercana.",
+   "f0": 2125,
+   "f1": 2713,
+   "frames": 588,
+   "planos": [
+    [
+     "S",
+     "Mole de hormigón en el fondo de la colina"
+    ],
+    [
+     "S",
+     "Explosión que no la tumba"
+    ],
+    [
+     "S",
+     "Los escombros la tapan"
+    ],
+    [
+     "S",
+     "Noria iluminada tras las cúpulas"
+    ]
+   ],
+   "grafico": "«INTENTARON VOLARLA»",
+   "trans": "Silencio de voz 0,45 s antes de «Aguantó»",
+   "ojo": "ÁMBAR 2,5 s: grabado en el hormigón, lo tapa el escombro",
+   "fp": [
+    147,
+    147,
+    147,
+    147
+   ]
+  },
+  {
+   "bloque": "Acto 1 · Caso 1: la montaña que no estaba (Teufelsberg, Berlín)",
+   "golpe": "Gancho",
+   "voz": "En Berlín sobraba una montaña. En Honduras pasó lo contrario: un día, lo que faltaba era el río.",
+   "f0": 2713,
+   "f1": 2880,
+   "frames": 167,
+   "planos": [
+    [
+     "S",
+     "Última capa de escombro"
+    ],
+    [
+     "S",
+     "Cauce seco"
+    ]
+   ],
+   "grafico": "—",
+   "trans": "Whip pan",
+   "ojo": "—",
+   "fp": [
+    84,
+    83
+   ]
+  },
+  {
+   "bloque": "Acto 1 · Caso 2: el puente que perdió su río (Choluteca, Honduras)",
+   "golpe": "Choque",
+   "voz": "Este puente es moderno, es sólido y está casi intacto. Y no lleva a ninguna parte. No hay carretera al llegar. No hay carretera al salir. Y debajo, en vez de agua, tierra.",
+   "f0": 2880,
+   "f1": 3179,
+   "frames": 299,
+   "planos": [
+    [
+     "M",
+     "Órbita alrededor del puente aislado"
+    ],
+    [
+     "S",
+     "El asfalto termina en el aire"
+    ]
+   ],
+   "grafico": "Rótulo «CHOLUTECA · Honduras, 1998»",
+   "trans": "J-cut 12 f: viento",
+   "ojo": "—",
+   "fp": [
+    150,
+    149
+   ]
+  },
+  {
+   "bloque": "Acto 1 · Caso 2: el puente que perdió su río (Choluteca, Honduras)",
+   "golpe": "Cifra",
+   "voz": "Son cuatrocientos ochenta y cuatro metros de puente. Podrías pensar que alguien leyó el plano al revés. Pero no: cuando lo terminaron, en mil novecientos noventa y ocho, el río pasaba justo por debajo.",
+   "f0": 3179,
+   "f1": 3497,
+   "frames": 318,
+   "planos": [
+    [
+     "G",
+     "Escala: 484 m frente a cuatro campos y medio de fútbol"
+    ],
+    [
+     "S",
+     "El mismo puente, con río"
+    ]
+   ],
+   "grafico": "«484 M»",
+   "trans": "Match cut: línea de la escala → tablero",
+   "ojo": "—",
+   "fp": [
+    159,
+    159
+   ]
+  },
+  {
+   "bloque": "Acto 1 · Caso 2: el puente que perdió su río (Choluteca, Honduras)",
+   "golpe": "Giro",
+   "voz": "Pocos meses después llegó el huracán Mitch. En cuatro días cayó la lluvia de medio año. Murieron miles de personas, y muchos puentes del país quedaron destrozados. Este apenas se movió.",
+   "f0": 3497,
+   "f1": 3789,
+   "frames": 292,
+   "planos": [
+    [
+     "R",
+     "Imagen de satélite del huracán"
+    ],
+    [
+     "R",
+     "Foto de daños de 1998"
+    ],
+    [
+     "M",
+     "Crecida nocturna golpeando los pilares"
+    ]
+   ],
+   "grafico": "«4 DÍAS = 6 MESES DE LLUVIA»",
+   "trans": "La lluvia sube y se corta en «Este apenas se movió»",
+   "ojo": "—",
+   "fp": [
+    60,
+    60,
+    172
+   ]
+  },
+  {
+   "bloque": "Acto 1 · Caso 2: el puente que perdió su río (Choluteca, Honduras)",
+   "golpe": "Giro 2",
+   "voz": "Lo que no aguantó fue todo lo demás. El agua se llevó las carreteras de los dos extremos. Y el río, de más de cien metros de ancho, se abrió un cauce nuevo… al lado. El puente hizo su trabajo. Fue el río el que se marchó.",
+   "f0": 3789,
+   "f1": 4229,
+   "frames": 440,
+   "planos": [
+    [
+     "S",
+     "Asfalto arrancado por el agua"
+    ],
+    [
+     "G",
+     "Mapa cenital: el cauce se desplaza"
+    ],
+    [
+     "S",
+     "Puente y río, uno al lado del otro"
+    ]
+   ],
+   "grafico": "Flecha del cauce antiguo al nuevo",
+   "trans": "Pausa antes de «al lado»",
+   "ojo": "CIAN 2,5 s: remolino del río en el mapa",
+   "fp": [
+    147,
+    146,
+    147
+   ]
+  },
+  {
+   "bloque": "Acto 1 · Caso 2: el puente que perdió su río (Choluteca, Honduras)",
+   "golpe": "Gancho",
+   "voz": "No volvió a estar unido a la carretera hasta dos mil tres. Puedes calcularlo todo bien y que se te mueva el mundo. ¿Y si construyes donde no hay mundo? Volvemos al Caspio. A los barcos.",
+   "f0": 4229,
+   "f1": 4560,
+   "frames": 331,
+   "planos": [
+    [
+     "R",
+     "Imagen real del puente"
+    ],
+    [
+     "G",
+     "Línea de tiempo: la carretera vuelve a unirse"
+    ],
+    [
+     "S",
+     "Mar negro con una sola luz"
+    ]
+   ],
+   "grafico": "«1998 → 2003»",
+   "trans": "Whip pan",
+   "ojo": "—",
+   "fp": [
+    60,
+    136,
+    135
+   ]
+  },
+  {
+   "bloque": "Acto 2 · Caso 3: la ciudad sobre barcos hundidos (Neft Daşları, Azerbaiyán)",
+   "golpe": "Choque",
+   "voz": "Mil novecientos cuarenta y nueve. La Unión Soviética busca petróleo en alta mar, y solo tiene unas rocas que apenas asoman del agua. El siete de noviembre, a unos mil metros de profundidad, lo encuentra.",
+   "f0": 4560,
+   "f1": 4906,
+   "frames": 346,
+   "planos": [
+    [
+     "S",
+     "Rocas, oleaje y una torre de madera"
+    ],
+    [
+     "M",
+     "Descenso por el pozo hasta el petróleo"
+    ]
+   ],
+   "grafico": "Rótulo «NEFT DAŞLARI · 1949» + «1.000 M»",
+   "trans": "J-cut 12 f: sirena de barco",
+   "ojo": "—",
+   "fp": [
+    173,
+    173
+   ]
+  },
+  {
+   "bloque": "Acto 2 · Caso 3: la ciudad sobre barcos hundidos (Neft Daşları, Azerbaiyán)",
+   "golpe": "Problema",
+   "voz": "Hay un problema: los obreros no tienen dónde dormir. Ni siquiera dónde pisar. Así que traen siete barcos viejos… y los hunden allí mismo. Al principio, la gente vivía en los camarotes.",
+   "f0": 4906,
+   "f1": 5234,
+   "frames": 328,
+   "planos": [
+    [
+     "S",
+     "Siete cascos en fila"
+    ],
+    [
+     "M",
+     "Un barco se asienta en el fondo y la cubierta queda fuera"
+    ],
+    [
+     "S",
+     "Camarote con luz cálida"
+    ]
+   ],
+   "grafico": "«7 BARCOS»",
+   "trans": "Golpe metálico al tocar fondo",
+   "ojo": "—",
+   "fp": [
+    109,
+    110,
+    109
+   ]
+  },
+  {
+   "bloque": "Acto 2 · Caso 3: la ciudad sobre barcos hundidos (Neft Daşları, Azerbaiyán)",
+   "golpe": "Giro",
+   "voz": "Y uno de ellos no era un barco cualquiera. Era el Zoroaster, el primer vapor construido para llevar petróleo a granel, un encargo de Ludwig Nobel. Sí, el hermano de Alfred, el de los premios. El primer petrolero acabó siendo el suelo de una ciudad petrolera.",
+   "f0": 5234,
+   "f1": 5703,
+   "frames": 469,
+   "planos": [
+    [
+     "R",
+     "Grabado o foto antigua del Zoroaster"
+    ],
+    [
+     "S",
+     "La bodega con sus tanques de hierro"
+    ],
+    [
+     "S",
+     "El casco del Zoroaster bajo una calle"
+    ]
+   ],
+   "grafico": "«ZOROASTER · 1877»",
+   "trans": "Pausa antes de la última frase",
+   "ojo": "ÁMBAR 3 s: en el ojo de buey de la apertura (cierra el bucle)",
+   "fp": [
+    60,
+    204,
+    205
+   ]
+  },
+  {
+   "bloque": "Acto 2 · Caso 3: la ciudad sobre barcos hundidos (Neft Daşları, Azerbaiyán)",
+   "golpe": "Escala",
+   "voz": "Encima crecieron islas. Y entre las islas, más de doscientos kilómetros de pasarelas de acero. Llegaron a trabajar allí cinco mil personas. Hoy sigue sacando petróleo, pero el mar se está cobrando la deuda: parte de aquellas calles ya se ha hundido.",
+   "f0": 5703,
+   "f1": 6128,
+   "frames": 425,
+   "planos": [
+    [
+     "G",
+     "La red de calles se dibuja sobre el mapa"
+    ],
+    [
+     "M",
+     "Zoom-out gigante desde una farola hasta la ciudad entera"
+    ],
+    [
+     "S",
+     "Pasarela rota que acaba en el agua"
+    ]
+   ],
+   "grafico": "«+200 KM» · «5.000 personas»",
+   "trans": "La música abre en el zoom-out",
+   "ojo": "—",
+   "fp": [
+    142,
+    141,
+    142
+   ]
+  },
+  {
+   "bloque": "Acto 2 · Caso 3: la ciudad sobre barcos hundidos (Neft Daşları, Azerbaiyán)",
+   "golpe": "Gancho",
+   "voz": "Miles de personas viviendo encima de la nada. Ahora, al revés: una ciudad entera que casi no piensa en lo que tiene debajo.",
+   "f0": 6128,
+   "f1": 6360,
+   "frames": 232,
+   "planos": [
+    [
+     "S",
+     "La cámara se hunde bajo la ciudad del mar"
+    ],
+    [
+     "S",
+     "Asfalto mojado de otra ciudad"
+    ]
+   ],
+   "grafico": "—",
+   "trans": "Match cut: tapa de mar → tapa de alcantarilla",
+   "ojo": "—",
+   "fp": [
+    116,
+    116
+   ]
+  },
+  {
+   "bloque": "Acto 2 · Caso 4: las carreteras de debajo (mina de sal de Detroit)",
+   "golpe": "Choque",
+   "voz": "Esto es Detroit. Una calle, un semáforo, un camión que pasa. Ahora baja conmigo. Más. Más. Trescientos cuarenta metros más abajo. Aquí también hay calles. Y también pasan camiones.",
+   "f0": 6360,
+   "f1": 6667,
+   "frames": 307,
+   "planos": [
+    [
+     "R",
+     "Clip de una calle de noche"
+    ],
+    [
+     "M",
+     "Descenso continuo: asfalto, tierra, roca"
+    ],
+    [
+     "S",
+     "Galería de sal con los faros de un camión"
+    ]
+   ],
+   "grafico": "Contador «0 → 340 M»",
+   "trans": "J-cut 12 f: eco de motor",
+   "ojo": "—",
+   "fp": [
+    60,
+    124,
+    123
+   ]
+  },
+  {
+   "bloque": "Acto 2 · Caso 4: las carreteras de debajo (mina de sal de Detroit)",
+   "golpe": "Cifra",
+   "voz": "Son unos ciento sesenta kilómetros de carreteras a oscuras, bajo una superficie de más de ochocientos campos de fútbol. Y las paredes brillan, porque son de sal. Hace unos cuatrocientos millones de años, esto era un mar.",
+   "f0": 6667,
+   "f1": 7054,
+   "frames": 387,
+   "planos": [
+    [
+     "G",
+     "Plano de galerías bajo la ciudad"
+    ],
+    [
+     "S",
+     "Pared de sal a contraluz"
+    ],
+    [
+     "S",
+     "El mar antiguo evaporándose"
+    ]
+   ],
+   "grafico": "«160 KM» · «400 millones de años»",
+   "trans": "Match cut: brillo de sal → ola",
+   "ojo": "—",
+   "fp": [
+    129,
+    129,
+    129
+   ]
+  },
+  {
+   "bloque": "Acto 2 · Caso 4: las carreteras de debajo (mina de sal de Detroit)",
+   "golpe": "Giro",
+   "voz": "Pero lo raro de verdad no es el agujero. Es el camión. Porque el pozo de bajada es más estrecho que él. Entonces, ¿cómo ha llegado hasta aquí? Por piezas. Lo cortan arriba, lo bajan trozo a trozo y lo vuelven a montar abajo.",
+   "f0": 7054,
+   "f1": 7514,
+   "frames": 460,
+   "planos": [
+    [
+     "S",
+     "Camión enorme en la galería"
+    ],
+    [
+     "G",
+     "Camión frente al hueco del pozo, a escala"
+    ],
+    [
+     "M",
+     "Piezas que bajan por el pozo y se ensamblan"
+    ]
+   ],
+   "grafico": "«¿CÓMO HA LLEGADO?»",
+   "trans": "Pausa antes de «Por piezas»",
+   "ojo": "CIAN 2,5 s: reflejado en el faro del camión",
+   "fp": [
+    153,
+    154,
+    153
+   ]
+  },
+  {
+   "bloque": "Acto 2 · Caso 4: las carreteras de debajo (mina de sal de Detroit)",
+   "golpe": "Giro 2",
+   "voz": "Y no vuelven a subir. Cuando uno se muere, sirve de recambio para los demás. ¿Y sabes para qué quieren tanta sal? Para echarla en invierno en las carreteras de arriba. Así que hay una carretera secreta trabajando para que la otra no se hiele.",
+   "f0": 7514,
+   "f1": 7982,
+   "frames": 468,
+   "planos": [
+    [
+     "S",
+     "Cementerio de camiones entre sal"
+    ],
+    [
+     "R",
+     "Camión esparciendo sal en la nieve"
+    ],
+    [
+     "G",
+     "Corte: carretera de arriba y de abajo"
+    ]
+   ],
+   "grafico": "«NUNCA VUELVEN A SUBIR»",
+   "trans": "Match cut: sal cayendo → nieve",
+   "ojo": "—",
+   "fp": [
+    204,
+    60,
+    204
+   ]
+  },
+  {
+   "bloque": "Acto 2 · Caso 4: las carreteras de debajo (mina de sal de Detroit)",
+   "golpe": "Gancho",
+   "voz": "Hasta aquí, problemas de ingeniería. El siguiente es más incómodo: un faro construido en el país equivocado.",
+   "f0": 7982,
+   "f1": 8160,
+   "frames": 178,
+   "planos": [
+    [
+     "S",
+     "Un copo se convierte en la luz de un faro"
+    ]
+   ],
+   "grafico": "—",
+   "trans": "Whip pan",
+   "ojo": "—",
+   "fp": [
+    178
+   ]
+  },
+  {
+   "bloque": "Acto 3 · Caso 5: la frontera en forma de S (isla de Märket)",
+   "golpe": "Choque",
+   "voz": "Entre Suecia y Finlandia hay una roca de trescientos cincuenta metros de largo. No tiene ni un árbol. Y aun así la cruza una frontera internacional… con forma de ese.",
+   "f0": 8160,
+   "f1": 8456,
+   "frames": 296,
+   "planos": [
+    [
+     "M",
+     "Órbita alrededor de la isla con el faro encendido"
+    ],
+    [
+     "G",
+     "La línea en S se dibuja encima"
+    ]
+   ],
+   "grafico": "Rótulo «MÄRKET · mar Báltico» + «350 M»",
+   "trans": "J-cut 12 f: viento y gaviotas",
+   "ojo": "—",
+   "fp": [
+    148,
+    148
+   ]
+  },
+  {
+   "bloque": "Acto 3 · Caso 5: la frontera en forma de S (isla de Märket)",
+   "golpe": "Contexto",
+   "voz": "La primera raya se trazó en mil ochocientos nueve, recta, por el medio. Total, era una piedra. Pero en mil ochocientos ochenta y cinco, Finlandia, que entonces era del Imperio ruso, levanta un faro en el punto más alto. ¿El problema? El punto más alto estaba en Suecia.",
+   "f0": 8456,
+   "f1": 8928,
+   "frames": 472,
+   "planos": [
+    [
+     "G",
+     "Línea de tiempo 1809 → 1885"
+    ],
+    [
+     "S",
+     "Obreros levantando el faro"
+    ],
+    [
+     "G",
+     "La raya recta deja el faro en el lado sueco"
+    ]
+   ],
+   "grafico": "«1809» · «1885»",
+   "trans": "Pausa antes de «El punto más alto»",
+   "ojo": "—",
+   "fp": [
+    157,
+    158,
+    157
+   ]
+  },
+  {
+   "bloque": "Acto 3 · Caso 5: la frontera en forma de S (isla de Märket)",
+   "golpe": "Tensión",
+   "voz": "Tardaron alrededor de un siglo en arreglarlo. Y no era fácil. No podían mover el faro. Ningún país quería perder terreno. Y si tocaban la costa, tocaban los derechos de pesca.",
+   "f0": 8928,
+   "f1": 9230,
+   "frames": 302,
+   "planos": [
+    [
+     "R",
+     "Clip de mar batiendo en rocas"
+    ],
+    [
+     "S",
+     "La linterna del faro de cerca"
+    ],
+    [
+     "G",
+     "Tres candados: FARO, TERRENO, COSTA"
+    ]
+   ],
+   "grafico": "Los tres candados, de uno en uno",
+   "trans": "Un golpe por candado",
+   "ojo": "CIAN 2,5 s: en la linterna del faro, gira con el haz",
+   "fp": [
+    60,
+    121,
+    121
+   ]
+  },
+  {
+   "bloque": "Acto 3 · Caso 5: la frontera en forma de S (isla de Märket)",
+   "golpe": "Giro",
+   "voz": "¿La solución? Doblar la frontera. La raya se tuerce, rodea el faro y se lo da a Finlandia. Luego se tuerce hacia el otro lado y le devuelve a Suecia el mismo terreno. Nadie gana. Nadie pierde. Y como el hielo arrancaría cualquier poste, la marcaron con agujeros en la roca.",
+   "f0": 9230,
+   "f1": 9726,
+   "frames": 496,
+   "planos": [
+    [
+     "G",
+     "La recta se dobla hasta ser una S; dos áreas iguales"
+    ],
+    [
+     "S",
+     "Isla desde arriba con la S iluminada"
+    ],
+    [
+     "S",
+     "Agujero taladrado en la roca con hielo"
+    ]
+   ],
+   "grafico": "«+ 0 m² / − 0 m²»",
+   "trans": "La línea suena como una cuerda tensada",
+   "ojo": "—",
+   "fp": [
+    165,
+    166,
+    165
+   ]
+  },
+  {
+   "bloque": "Acto 3 · Caso 5: la frontera en forma de S (isla de Märket)",
+   "golpe": "Gancho",
+   "voz": "Allí retorcieron una frontera para que todo quedara claro. En Los Ángeles hicieron lo contrario: algo gigante, a la vista de todos, y disfrazado.",
+   "f0": 9726,
+   "f1": 9960,
+   "frames": 234,
+   "planos": [
+    [
+     "S",
+     "El haz del faro barre la niebla"
+    ],
+    [
+     "S",
+     "Faros de coche en una avenida"
+    ]
+   ],
+   "grafico": "—",
+   "trans": "Match cut: haz → faros de coche",
+   "ojo": "—",
+   "fp": [
+    117,
+    117
+   ]
+  },
+  {
+   "bloque": "Acto 3 · Caso 6: las oficinas sin techo (Packard, Los Ángeles)",
+   "golpe": "Choque",
+   "voz": "Bulevar Pico, Los Ángeles. Un edificio de oficinas de lo más aburrido. Podrías pasar por delante mil veces sin mirarlo. Pues míralo. No tiene ventanas. Y visto desde arriba… tampoco tiene techo.",
+   "f0": 9960,
+   "f1": 10276,
+   "frames": 316,
+   "planos": [
+    [
+     "R",
+     "Clip de tráfico en Los Ángeles"
+    ],
+    [
+     "S",
+     "Fachada lisa a pie de calle"
+    ],
+    [
+     "M",
+     "La cámara sube por la fachada y se asoma dentro"
+    ]
+   ],
+   "grafico": "Rótulo «PICO BOULEVARD · Los Ángeles»",
+   "trans": "J-cut 12 f: maquinaria apagada tras la pared",
+   "ojo": "—",
+   "fp": [
+    60,
+    128,
+    128
+   ]
+  },
+  {
+   "bloque": "Acto 3 · Caso 6: las oficinas sin techo (Packard, Los Ángeles)",
+   "golpe": "Cifra",
+   "voz": "Dentro no hay mesas ni ascensores. Hay más de cincuenta pozos de petróleo y gas, y una torre de perforación que se desplaza sobre raíles de uno a otro. Es una fábrica con traje y corbata.",
+   "f0": 10276,
+   "f1": 10626,
+   "frames": 350,
+   "planos": [
+    [
+     "M",
+     "Interior: la torre avanza por los raíles"
+    ],
+    [
+     "G",
+     "Planta con los pozos encendiéndose"
+    ]
+   ],
+   "grafico": "«+50 POZOS»",
+   "trans": "La maquinaria entra a todo volumen y baja con la voz",
+   "ojo": "ÁMBAR 2,5 s: en el fondo de una boca de pozo",
+   "fp": [
+    175,
+    175
+   ]
+  },
+  {
+   "bloque": "Acto 3 · Caso 6: las oficinas sin techo (Packard, Los Ángeles)",
+   "golpe": "Giro",
+   "voz": "Porque Los Ángeles creció encima del petróleo. Hace un siglo las torres estaban a la vista de cualquiera. Pero en los años sesenta el problema ya no era sacarlo: era que lo vieran los vecinos. ¿Quién quiere una torre de perforación delante de la ventana? Solución: ponerle una fachada.",
+   "f0": 10626,
+   "f1": 11099,
+   "frames": 473,
+   "planos": [
+    [
+     "R",
+     "Archivo: bosque de torres de petróleo en Los Ángeles"
+    ],
+    [
+     "S",
+     "Ventana de una casa con la torre enfrente"
+    ],
+    [
+     "S",
+     "Cuatro paredes que se cierran sobre la torre"
+    ]
+   ],
+   "grafico": "«AÑOS 60»",
+   "trans": "Match cut: torre de archivo → torre de Blender",
+   "ojo": "—",
+   "fp": [
+    60,
+    206,
+    207
+   ]
+  },
+  {
+   "bloque": "Acto 3 · Caso 6: las oficinas sin techo (Packard, Los Ángeles)",
+   "golpe": "Giro 2",
+   "voz": "Y no es el único. En ese mismo bulevar, otra torre se disfrazó para parecer una sinagoga. Y frente a Long Beach hay islas petroleras con palmeras, diseñadas por un paisajista que había trabajado para Disneyland. En dos mil veinticuatro, los vecinos lograron un acuerdo para cerrar la falsa sinagoga. El disfraz tapaba la vista. No el problema.",
+   "f0": 11099,
+   "f1": 11659,
+   "frames": 560,
+   "planos": [
+    [
+     "S",
+     "Torre alta sin ventanas en un barrio de casas"
+    ],
+    [
+     "R",
+     "Imagen real de las islas de Long Beach"
+    ],
+    [
+     "S",
+     "Palmeras y torre camuflada sobre el agua"
+    ],
+    [
+     "G",
+     "Mapa con los tres disfraces"
+    ]
+   ],
+   "grafico": "«2024: ACUERDO DE CIERRE»",
+   "trans": "Whip pan entre disfraces",
+   "ojo": "—",
+   "fp": [
+    167,
+    60,
+    166,
+    167
+   ]
+  },
+  {
+   "bloque": "Acto 3 · Caso 6: las oficinas sin techo (Packard, Los Ángeles)",
+   "golpe": "Gancho",
+   "voz": "Seis lugares. Seis disparates. Y debajo, exactamente el mismo truco.",
+   "f0": 11659,
+   "f1": 11760,
+   "frames": 101,
+   "planos": [
+    [
+     "G",
+     "Las seis siluetas se alinean"
+    ]
+   ],
+   "grafico": "Seis siluetas, sin números",
+   "trans": "Whip pan",
+   "ojo": "—",
+   "fp": [
+    101
+   ]
+  },
+  {
+   "bloque": "Cierre",
+   "golpe": "Repaso",
+   "voz": "Vuelve a mirarlos. Una montaña en una ciudad plana. Un puente sin río. Una ciudad sin suelo. Una carretera debajo de otra. Una frontera torcida. Unas oficinas sin techo. De lejos, todos parecen un fallo. Como si alguien se hubiera equivocado y nadie se hubiera atrevido a decirlo.",
+   "f0": 11760,
+   "f1": 12268,
+   "frames": 508,
+   "planos": [
+    [
+     "S",
+     "Plano nuevo: colina"
+    ],
+    [
+     "S",
+     "Plano nuevo: puente"
+    ],
+    [
+     "S",
+     "Plano nuevo: ciudad del mar"
+    ],
+    [
+     "S",
+     "Plano nuevo: mina"
+    ],
+    [
+     "S",
+     "Plano nuevo: faro"
+    ],
+    [
+     "S",
+     "Plano nuevo: fachada"
+    ]
+   ],
+   "grafico": "Una palabra clave por plano",
+   "trans": "Cortes al ritmo de la voz",
+   "ojo": "—",
+   "fp": [
+    85,
+    84,
+    85,
+    85,
+    84,
+    85
+   ]
+  },
+  {
+   "bloque": "Cierre",
+   "golpe": "Tesis",
+   "voz": "Pero detrás de casi todos hay alguien con un problema que no se podía mover. Una escuela que no se dejaba volar. Petróleo a cuarenta kilómetros de la costa. Un camión que no cabía. Un faro ya construido. Y cuando no puedes mover el problema… mueves todo lo demás. Entierras la escuela. Hundes los barcos. Desmontas el camión. Doblas la frontera. Le pones paredes al pozo.",
+   "f0": 12268,
+   "f1": 12960,
+   "frames": 692,
+   "planos": [
+    [
+     "G",
+     "PROBLEMA: escuela y petróleo"
+    ],
+    [
+     "G",
+     "PROBLEMA: camión y faro"
+    ],
+    [
+     "S",
+     "Escuela enterrada"
+    ],
+    [
+     "S",
+     "Barco hundido"
+    ],
+    [
+     "S",
+     "Camión desmontado"
+    ],
+    [
+     "S",
+     "Frontera doblada y pozo con paredes"
+    ]
+   ],
+   "grafico": "Parejas problema → solución, una cada vez",
+   "trans": "Match cut por pareja; un golpe por verbo",
+   "ojo": "ÁMBAR 3 s: antes de «mueves todo lo demás»",
+   "fp": [
+    115,
+    116,
+    115,
+    115,
+    116,
+    115
+   ]
+  },
+  {
+   "bloque": "Cierre",
+   "golpe": "Excepción",
+   "voz": "Todos, menos uno. En Choluteca nadie hizo nada raro. El puente estaba bien pensado, bien construido, y aguantó. Y aun así fue el que se quedó más fuera de sitio. Porque allí nadie movió nada. Se movió el mundo. Y eso, por muy bueno que seas, no viene en los planos.",
+   "f0": 12960,
+   "f1": 13504,
+   "frames": 544,
+   "planos": [
+    [
+     "M",
+     "Órbita lenta final del puente al amanecer frío"
+    ],
+    [
+     "S",
+     "Pilar intacto con hierba seca"
+    ],
+    [
+     "S",
+     "El río pasa de largo"
+    ]
+   ],
+   "grafico": "«TODOS, MENOS UNO»",
+   "trans": "La música se queda en una sola nota",
+   "ojo": "—",
+   "fp": [
+    181,
+    182,
+    181
+   ]
+  },
+  {
+   "bloque": "Cierre",
+   "golpe": "Remate",
+   "voz": "Así que la próxima vez que veas una puerta que da al vacío, o una escalera que no sube a ningún sitio, no te rías tan rápido. Pregunta qué había antes. Quizá nadie se equivocó. Quizá es la respuesta correcta a una pregunta que ya no está. El lugar sigue en su sitio. Lo que se ha ido… es el motivo.",
+   "f0": 13504,
+   "f1": 14160,
+   "frames": 656,
+   "planos": [
+    [
+     "S",
+     "Puerta en un tercer piso que da al vacío"
+    ],
+    [
+     "S",
+     "Escalera sola en un descampado"
+    ],
+    [
+     "G",
+     "«UNA PREGUNTA QUE YA NO ESTÁ»"
+    ],
+    [
+     "M",
+     "Zoom-out: la escalera queda sola en la niebla"
+    ]
+   ],
+   "grafico": "Última frase en blanco, «motivo» en ámbar",
+   "trans": "Todo se apaga menos la última nota",
+   "ojo": "ÁMBAR 3 s: última imagen, se cierra con «motivo»",
+   "fp": [
+    164,
+    164,
+    164,
+    164
+   ]
+  },
+  {
+   "bloque": "Cierre",
+   "golpe": "Pantalla final",
+   "voz": "",
+   "f0": 14160,
+   "f1": 14400,
+   "frames": 240,
+   "planos": [
+    [
+     "G",
+     "Fondo #0B1220 con hueco para dos vídeos"
+    ]
+   ],
+   "grafico": "«¿Qué hay en tu ciudad que no encaje?»",
+   "trans": "La música sigue y se funde",
+   "ojo": "—",
+   "fp": [
+    240
+   ]
+  }
+ ]
+}

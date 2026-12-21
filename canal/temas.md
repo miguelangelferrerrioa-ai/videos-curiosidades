@@ -65,3 +65,4 @@ Los vídeos anteriores del canal NO se analizan nunca (ni /yt-audit, ni /yt-vira
 | 48 | James Howells, 8.000 bitcoins en el vertedero | 2026-12-24 |
 | 49 | Hotel Ryugyong, 105 plantas sin huéspedes | 2026-12-25 |
 | 50 | Balloonfest 86 de Cleveland | 2026-12-26 |
+| 53 | Lugares que no encajan (largo 10 min: Teufelsberg, puente de Choluteca, Neft Daşları, mina de sal de Detroit, isla de Märket, pozos camuflados de Los Ángeles) | guion 2026-12-21, sin producir |
