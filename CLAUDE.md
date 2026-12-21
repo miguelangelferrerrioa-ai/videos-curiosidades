@@ -10,6 +10,7 @@ PC Windows con RTX 2060: Blender y Remotion aquí; música en Colab y voz en Ele
 - **Canal anónimo:** nunca vincular teléfono, contactos ni nada que lo identifique. Nunca escribir contraseñas ni claves: las pone él.
 - **Estilo único:** 3D realista y oscuro en Blender (cámara documental), sin preguntar estilo. Render 1080p vertical (largos: 2K).
 - **Entregado = programado:** al mandar vídeo + portada + `publicar.md` ya está subido; él publica y programa. Cada Short, 3 tarjetas (`NN_tema`).
+- **Portadas:** fondo #0B1220, contraluz y el ojo del canal integrado donde tenga sentido en la escena (nunca al azar ni en una esquina). Acento fijo por categoría (ojo, contraluz y cifra): largos y sus Shorts morado #A78BFA · POV naranja #F59E0B · curiosidades cortas cian #38BDF8.
 - Leer `canal/mapa.md` primero (dónde está cada cosa) y `canal/aprendizajes.md` (retención) antes de escribir un guion.
 
 ## Flujo de un vídeo (detalle en `canal/flujo.md`, leer solo al hacerlo)

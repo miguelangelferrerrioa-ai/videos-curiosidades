@@ -36,3 +36,12 @@ Los planos que no sean escena de Blender (datos, comparaciones, mapas, líneas d
   envolvente del audio real), brillo interno **cian `#38BDF8`** para datos/ciencia y **ámbar `#F59E0B`** para giros/sorpresas.
 - Uso: `<Ojo f={frame} size={1000} color={OJO_CYAN} entra={4} sale={64} parpadeos={[36]}/>`.
 - Por nicho: **largos sí**; curiosidades cortas solo si encaja (un micro-gancho); **series POV no**.
+
+
+## Acento de portada por categoría (regla del dueño, 2026-12-21)
+El acento colorea el ojo del canal, el contraluz y la cifra o palabra clave.
+- Largos y los Shorts sacados de ellos: morado #A78BFA.
+- POV: naranja #F59E0B.
+- Curiosidades cortas: cian #38BDF8.
+
+El ojo va integrado en un sitio con sentido dentro de la escena (en la ventana del microondas, como moho en la placa de Petri…), nunca al azar ni en una esquina.
