@@ -43,6 +43,7 @@ def coords(base):
 
 # ================= mapas (altura, color, brillo) en el espacio UV de la cara =================
 RES = 4096; FUERZA = .56
+AJ = dict(manchas=110, ojeras=1.0, labio=(.50, .33, .30), k_labio=.55, rojez=1.0, venas=1.0, bulto=1.0, satura=.78, tinte=(1.00, .965, .93), brillo=0.0, moteado=1.0, ceja=0.0, barba=0.0, cuero=0.0, tono=(.03, .02, .015), iris_rel=False, pecas=0, tonos=0.0, poros=1.0, fino=1.0, celda=1.0, rel_labio=0.0, forma_labio=None, cj=(.0118, .0038, .0034))   # lo que cambia de una persona a otra (motor/reparto.py); estos valores son la dueña
 def rasteriza(base, co, zmin):
     uv = base.data.uv_layers.active.data; g = base.vertex_groups['body'].index
     cuerpo_v = np.zeros(len(co), bool)
@@ -130,37 +131,53 @@ def mapas(base, L):
     surco([(-.013, L['ment_z'] + .0165), (0, L['ment_z'] + .0205), (.012, L['ment_z'] + .0170)], .0016, .0008)
     for i in range(5): z = L['ment_z'] - .014 - .0125 * i + j(.002); surco([(-.050, z + .010 + j(.002)), (-.02, z + j(.002)), (.015, z + j(.002)), (.050, z + .010 + j(.002))], .0009, .0008)
     cara = delante & (Z > L['ment_z'] - .01)
-    h += (tem[0] * .00010 + tem[1] * .00022 + tem[2] * .00028) * (0.5 + 0.5 * cara)
-    barb = np.exp(-(((X / .014) ** 2 + ((Z - L['ment_z'] - .010) / .010) ** 2))) * delante; h += barb * tem[0] * .0006
+    h += AJ['bulto'] * (tem[0] * .00010 + tem[1] * .00022 + tem[2] * .00028) * (0.5 + 0.5 * cara)
+    barb = np.exp(-(((X / .014) ** 2 + ((Z - L['ment_z'] - .010) / .010) ** 2))) * delante; h += AJ['bulto'] * barb * tem[0] * .0006
     print('TALLADO', round(time.time() - t_, 1))
     # color
-    im = bpy.data.images.load(L['tex'])
-    w = im.size[0]; a = np.empty(w * w * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(w, w, 4)[..., :3]; r = RES // w; c = np.repeat(np.repeat(a, r, 0), r, 1); c = borroso(c[y0:y1, x0:x1], 1)
-    lum = c @ np.array([.3, .59, .11], np.float32); pelo = sm(.62, .50, borroso(lum, 26)) * (~(delante & (Z < ez + .045) & (np.abs(X) < .05))); piel_m = np.median(c[H_ & cara & (pelo < .05)], 0)
+    def lee(ruta): im = bpy.data.images.load(ruta); w = im.size[0]; a = np.empty(w * w * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(w, w, 4)[..., :3]; r = RES // w; return a, r, borroso(np.repeat(np.repeat(a, r, 0), r, 1)[y0:y1, x0:x1], 1)
+    a, r, c = lee(L['tex'])
+    lum = (lee(L['tex_pelo'])[2] if L.get('tex_pelo') else c) @ np.array([.3, .59, .11], np.float32);   # tex_pelo: piel de la que sale la zona de pelo (todas comparten UV)
+    pelo = sm(.62, .50, borroso(lum, 26)) * (~(delante & (Z < ez + .045) & (np.abs(X) < .05))); piel_m = np.median(c[H_ & cara & (pelo < .05)], 0)
     np.save(fs[3], dict(m=pelo[::4, ::4].astype(np.float32), y0=y0, x0=x0), allow_pickle=True)
-    liso = piel_m[None, None] * (1 + .10 * tem[2][..., None] + .05 * tem[1][..., None]); c = c * (1 - pelo[..., None]) + liso * .96 * pelo[..., None]
-    g = (c @ np.array([.3, .59, .11], np.float32))[..., None]; c = g + (c - g) * .78; c *= np.array([1.00, .965, .93], np.float32)
+    liso = piel_m[None, None] * (1 + AJ['moteado'] * (.10 * tem[2][..., None] + .05 * tem[1][..., None])); c = c * (1 - pelo[..., None]) + liso * .96 * pelo[..., None]
+    g = (c @ np.array([.3, .59, .11], np.float32))[..., None]; c = g + (c - g) * AJ['satura']; c *= np.array(AJ['tinte'], np.float32)
     dist = lambda x, z, sx, sz: np.exp(-(((np.abs(X) - x) / sx) ** 2 + ((Z - z) / sz) ** 2)) * delante
-    roj = .55 * dist(0, nz_ + .004, .012, .010) + .35 * dist(.034, ez - .030, .016, .013) + .30 * dist(0, L['ment_z'] + .008, .014, .009) + .5 * dist(ex, ez - .006, .017, .0045); c *= 1 - roj[..., None] * np.array([.02, .20, .20], np.float32)
-    ojer = .75 * dist(ex - .003, ez - .012, .017, .008) + .55 * dist(ex, ez + .008, .017, .007) + .45 * dist(ex - .014, ez + .001, .006, .008); c *= 1 - ojer[..., None] * np.array([.34, .38, .26], np.float32)
-    ven = np.abs(tem[1] + .4 * tem[0]); ven = np.exp(-(ven / .012) ** 2) * (dist(.032, ez - .028, .016, .014) + dist(0, nz_ + .004, .012, .009)); c *= 1 - .22 * ven[..., None] * np.array([.1, 1, .9], np.float32)
-    for q in range(110):                                         # manchas de la edad
+    roj = .55 * dist(0, nz_ + .004, .012, .010) + .35 * dist(.034, ez - .030, .016, .013) + .30 * dist(0, L['ment_z'] + .008, .014, .009) + .5 * dist(ex, ez - .006, .017, .0045); c *= 1 - AJ['rojez'] * roj[..., None] * np.array([.02, .20, .20], np.float32)
+    ojer = .75 * dist(ex - .003, ez - .012, .017, .008) + .55 * dist(ex, ez + .008, .017, .007) + .45 * dist(ex - .014, ez + .001, .006, .008); c *= 1 - AJ['ojeras'] * ojer[..., None] * np.array([.34, .38, .26], np.float32)
+    ven = np.abs(tem[1] + .4 * tem[0]); ven = np.exp(-(ven / .012) ** 2) * (dist(.032, ez - .028, .016, .014) + dist(0, nz_ + .004, .012, .009)); c *= 1 - AJ['venas'] * .22 * ven[..., None] * np.array([.1, 1, .9], np.float32)
+    for q in range(AJ['manchas']):                                         # manchas de la edad
         lado = rng.choice((-1, 1)); x, z = rng.uniform(.004, .066) * lado, rng.choice((rng.uniform(ez + .03, ez + .085), rng.uniform(mz - .02, ez - .015), rng.uniform(ez - .03, ez + .04)))
         if abs(x) < .024 and z < ez + .03: continue
         ra = .0007 + .0028 * rng.random() ** 3; W = zona(x - ra * 3, x + ra * 3, z - ra * 3, z + ra * 3)
         if W is None: continue
         Xw, Zw = X[W], Z[W]; m = delante[W] & (np.abs(Xw - x) < ra * 3) & (np.abs(Zw - z) < ra * 3); cw = c[W]
         if m.any(): d = np.hypot(Xw[m] - x, (Zw[m] - z) * rng.uniform(.8, 1.3)) / ra + 1.1 * tem[0][W][m] + .8 * tem[1][W][m]; k = sm(1.15, .75, d) * rng.uniform(.10, .38); cw[m] *= 1 - k[:, None] * np.array([.30, .46, .58], np.float32)
-    labio = np.exp(-((X / (mx * .95)) ** 6)) * np.exp(-(((Z - mz + .0005) / .0062) ** 4)) * delante; c = c * (1 - .55 * labio[..., None]) + np.array([.50, .33, .30], np.float32) * .55 * labio[..., None]
-    cav = np.clip(-h / .0011, 0, 1); c *= 1 - cav[..., None] * np.array([.28, .40, .42], np.float32); c *= 1 + .10 * np.clip(h / .0006, 0, 1)[..., None]; c *= (1 + .10 * tem[0] + .08 * tem[2])[..., None]
+    for q in range(AJ['pecas']):                                 # pecas: muchas, pequeñas y casi todas en nariz y pómulos
+        x, z = rng.normal(0, .026), rng.normal(ez - .022, .015); ra = rng.uniform(.0003, .0009); W = zona(x - ra * 3, x + ra * 3, z - ra * 3, z + ra * 3)
+        if W is None: continue
+        Xw, Zw = X[W], Z[W]; m = delante[W] & (np.abs(Xw - x) < ra * 3) & (np.abs(Zw - z) < ra * 3)
+        if m.any(): d = np.hypot(Xw[m] - x, Zw[m] - z) / ra + .7 * tem[0][W][m]; cw = c[W]; cw[m] *= 1 - (sm(1.2, .3, d) * rng.uniform(.08, .34))[:, None] * np.array([.30, .52, .62], np.float32)
+    if AJ['tonos']:   # la piel nunca es de un solo color: manchas rojizas, amarillas y pálidas a varias escalas
+        t1, t2, t3 = (borroso(ruido2(RES, e_, rng)[y0:y1, x0:x1] - .5, 2) for e_ in (46, 110, 260)); a1 = (t1 * .7 + t2 + t3 * .8)[..., None] * AJ['tonos']; c *= 1 + a1 * np.array([.10, -.22, -.26], np.float32); c *= 1 + AJ['tonos'] * (.16 * tem[0] + .10 * tem[1])[..., None]
+    labio = np.exp(-((X / (mx * .95)) ** 6)) * np.exp(-(((Z - mz + .0005) / .0062) ** 4)) * delante
+    if AJ['forma_labio']:   # forma de labio de verdad: (ancho, alto de arriba, alto de abajo) en metros, con el arco de Cupido y afinando hacia las comisuras
+        ax, au, ad = AJ['forma_labio']; u_ = np.clip(1 - (X / ax) ** 2, 0, 1); al_ = np.where(Z > mz, au * u_ ** .75 * (1 - .20 * np.exp(-(X / .0032) ** 2)), ad * u_ ** .60) + .0009 * tem[2]; labio = sm(1.12, .80, np.abs(Z - mz) / (al_ + 1e-5)) * sm(0, .12, u_) * delante
+    c = c * (1 - AJ['k_labio'] * labio[..., None]) + np.array(AJ['labio'], np.float32) * AJ['k_labio'] * labio[..., None]
+    if AJ['rel_labio']: lin = ruido2(RES, 9, rng)[y0:y1, x0:x1]; est = np.abs(np.sin(X * 2600 + 5 * tem[2] + 3 * tem[1])) ** .5; h -= AJ['rel_labio'] * labio * (1 - est) * .00032; c *= 1 - AJ['rel_labio'] * (labio * (.30 * (1 - est) + .14 * lin))[..., None]   # estrías de los labios
+    cav = np.clip(-h / .0011, 0, 1); c *= 1 - cav[..., None] * np.array([.28, .40, .42], np.float32); c *= 1 + .10 * np.clip(h / .0006, 0, 1)[..., None]; c *= (1 + AJ['moteado'] * (.10 * tem[0] + .08 * tem[2]))[..., None]
+    if AJ['ceja'] or AJ['barba'] or AJ['cuero']:   # sombra del pelo en la piel: lo que hay debajo de cejas, barba y cuero cabelludo
+        K = (ez - L['ment_z']) / .1089; u = np.clip((np.abs(X) / K - .0105) / .036, -.3, 1.3); zc = ez + K * (AJ['cj'][0] + AJ['cj'][1] * np.sin(np.pi / 2 * np.clip(u / .66, 0, 1)) - AJ['cj'][2] * np.clip((u - .66) / .34, 0, 2) ** 2); ce = np.exp(-((Z - zc) / (.0042 * K * (1.1 - .5 * np.clip(u, 0, 1)))) ** 2) * sm(-.10, .10, u) * sm(1.12, .75, u) * delante
+        a_ = np.abs(X) / K; techo = mz + K * (-.004 + .034 * sm(.036, .066, a_)); ba = sm(.006, -.006, Z - techo) * sm(L['ment_z'] - .035 * K, L['ment_z'] - .010 * K, Z) * (Y < L['oreja_y'] + .004) + sm(.029, .022, a_) * sm(mz + .004 * K, mz + .009 * K, Z) * sm(nz_ - .001, nz_ - .008, Z) * delante; ba = np.clip(borroso(ba.astype(np.float32), 24), 0, 1) * (1 - labio)
+        for k_, q_ in ((AJ['ceja'], ce), (AJ['barba'], ba), (AJ['cuero'], np.clip(borroso(pelo.astype(np.float32), 30), 0, 1))): q_ = (k_ * q_ * (1 + .5 * tem[0]))[..., None]; c = c * (1 - q_) + np.array(AJ['tono'], np.float32) * q_
     print('COLOR', round(time.time() - t_, 1))
     # datos: R = brillo (rugosidad), G = tamaño de poro, B = pelo
-    rug = .47 - .13 * dist(0, ez + .045, .035, .02) - .15 * dist(0, nz_ + .006, .011, .016) - .10 * dist(.036, ez - .022, .013, .009) - .16 * labio - .10 * dist(ex, ez - .004, .016, .005) + .10 * cav + .12 * tem[1]
-    poro = .35 + .65 * (dist(0, nz_ + .006, .017, .018) + dist(.025, ez - .028, .015, .014)) + .4 * barb
+    rug = .47 + AJ['brillo'] - .13 * dist(0, ez + .045, .035, .02) - .15 * dist(0, nz_ + .006, .011, .016) - .10 * dist(.036, ez - .022, .013, .009) - .16 * labio - .10 * dist(ex, ez - .004, .016, .005) + .10 * cav + .12 * tem[1]
+    poro = .35 + .65 * (dist(0, nz_ + .006, .017, .018) + dist(.025, ez - .028, .015, .014)) + .4 * barb; poro = poro * AJ['poros']
     def guarda(ruta, datos, flot=False, color=True):
         im2 = bpy.data.images.new(os.path.basename(ruta), RES, RES, alpha=False, float_buffer=flot); im2.colorspace_settings.name = 'sRGB' if color else 'Non-Color'; full = np.ones((RES, RES, 4), np.float32); full[..., :3] = datos; im2.pixels.foreach_set(full.ravel()); im2.filepath_raw = ruta; im2.file_format = 'OPEN_EXR' if flot else 'PNG'; im2.save(); bpy.data.images.remove(im2)
     todo = np.zeros((RES, RES, 3), np.float32); todo[y0:y1, x0:x1] = np.where(H_, h, 0)[..., None] / .002 * .5 + .5; todo[~hay] = .5; guarda(fs[0], todo, True, False)
-    base_c = np.repeat(np.repeat(a, r, 0), r, 1); g = (base_c @ np.array([.3, .59, .11], np.float32))[..., None]; base_c = (g + (base_c - g) * .78) * np.array([1.0, .965, .93], np.float32); base_c[y0:y1, x0:x1] = np.where(H_[..., None], c, base_c[y0:y1, x0:x1]); guarda(fs[1], np.clip(base_c, 0, 1))
+    base_c = np.repeat(np.repeat(a, r, 0), r, 1); g = (base_c @ np.array([.3, .59, .11], np.float32))[..., None]; base_c = (g + (base_c - g) * AJ['satura']) * np.array(AJ['tinte'], np.float32); base_c[y0:y1, x0:x1] = np.where(H_[..., None], c, base_c[y0:y1, x0:x1]); guarda(fs[1], np.clip(base_c, 0, 1))
     todo[:] = (.47, .35, 0); todo[y0:y1, x0:x1] = np.where(H_[..., None], np.stack([rug, poro, pelo], -1), todo[y0:y1, x0:x1]); guarda(fs[2], np.clip(todo, 0, 1), color=False)
     print('MAPAS', round(time.time() - t_, 1)); return fs
 
@@ -188,13 +205,13 @@ def mat_piel(fs):
             if hasattr(x, 'links'): L.new(x, n.inputs[i])
             else: n.inputs[i].default_value = x
         return n.outputs[0]
-    por = vor(620, 'F1'); por = mate('SMOOTH_MIN' if False else 'MULTIPLY', mate('SUBTRACT', 1.0, mate('MINIMUM', mate('MULTIPLY', por.outputs['Distance'], 2.6), 1.0)), sep.outputs['Green'])
-    cel = mate('MINIMUM', mate('MULTIPLY', vor(480, 'DISTANCE_TO_EDGE').outputs['Distance'], 5.0), 1.0); cel2 = mate('MINIMUM', mate('MULTIPLY', vor(1250, 'DISTANCE_TO_EDGE').outputs['Distance'], 5.0), 1.0)
-    micro = mate('ADD', mate('MULTIPLY', cel, .000060), mate('ADD', mate('MULTIPLY', cel2, .000028), mate('MULTIPLY', por, -.00016))); micro = mate('ADD', micro, mate('MULTIPLY', nz.outputs[0], .00006))
+    por = vor(620 * AJ['fino'], 'F1'); por = mate('SMOOTH_MIN' if False else 'MULTIPLY', mate('SUBTRACT', 1.0, mate('MINIMUM', mate('MULTIPLY', por.outputs['Distance'], 2.6), 1.0)), sep.outputs['Green'])
+    cel = mate('MINIMUM', mate('MULTIPLY', vor(480 * AJ['fino'], 'DISTANCE_TO_EDGE').outputs['Distance'], 5.0), 1.0); cel2 = mate('MINIMUM', mate('MULTIPLY', vor(1250 * AJ['fino'], 'DISTANCE_TO_EDGE').outputs['Distance'], 5.0), 1.0)
+    micro = mate('ADD', mate('MULTIPLY', cel, .000060 * AJ['celda']), mate('ADD', mate('MULTIPLY', cel2, .000028), mate('MULTIPLY', por, -.00016))); micro = mate('ADD', micro, mate('MULTIPLY', nz.outputs[0], .00006))
     b1 = nodo(N, 'ShaderNodeBump'); b1.inputs['Strength'].default_value = 1; b1.inputs['Distance'].default_value = 1.0; L.new(micro, b1.inputs['Height'])
     b2 = nodo(N, 'ShaderNodeBump'); b2.inputs['Strength'].default_value = .75; b2.inputs['Distance'].default_value = 1.0; L.new(mate('MULTIPLY', mate('SUBTRACT', alt.outputs[0], .5), .004), b2.inputs['Height']); L.new(b1.outputs[0], b2.inputs['Normal'])
     L.new(b2.outputs[0], b.inputs['Normal'])
-    mc = nodo(N, 'ShaderNodeMixRGB', blend_type='MULTIPLY'); mc.inputs[0].default_value = .35; L.new(col.outputs[0], mc.inputs[1]); cr = N.new('ShaderNodeCombineColor'); q = mate('ADD', mate('MULTIPLY', cel, .35), .65); L.new(q, cr.inputs[0]); L.new(mate('ADD', mate('MULTIPLY', cel, .5), .5), cr.inputs[1]); L.new(mate('ADD', mate('MULTIPLY', cel, .5), .5), cr.inputs[2]); L.new(cr.outputs[0], mc.inputs[2])
+    mc = nodo(N, 'ShaderNodeMixRGB', blend_type='MULTIPLY'); mc.inputs[0].default_value = .35 * AJ['celda']; L.new(col.outputs[0], mc.inputs[1]); cr = N.new('ShaderNodeCombineColor'); q = mate('ADD', mate('MULTIPLY', cel, .35), .65); L.new(q, cr.inputs[0]); L.new(mate('ADD', mate('MULTIPLY', cel, .5), .5), cr.inputs[1]); L.new(mate('ADD', mate('MULTIPLY', cel, .5), .5), cr.inputs[2]); L.new(cr.outputs[0], mc.inputs[2])
     at = nodo(N, 'ShaderNodeAttribute', attribute_name='dentro'); osc = nodo(N, 'ShaderNodeMixRGB'); osc.inputs[2].default_value = (.11, .028, .024, 1); L.new(at.outputs['Fac'], osc.inputs[0]); L.new(mc.outputs[0], osc.inputs[1])   # interior de la boca: carne oscura
     am = nodo(N, 'ShaderNodeAttribute', attribute_name='mano'); mu = am.outputs['Fac']
     def rui(esc, det=3, dis_=0.0): n = nodo(N, 'ShaderNodeTexNoise'); n.inputs['Scale'].default_value = esc; n.inputs['Detail'].default_value = det; n.inputs['Distortion'].default_value = dis_; L.new(uv.outputs[0], n.inputs['Vector']); return n.outputs[0]
@@ -268,7 +285,7 @@ class Duena:
         m, N, L, b = nuevo('duena_cornea'); b.inputs['Transmission Weight'].default_value = 1; b.inputs['IOR'].default_value = 1.34; b.inputs['Roughness'].default_value = .015; b.inputs['Base Color'].default_value = (1, 1, 1, 1); tr = N.new('ShaderNodeBsdfTransparent'); lp = N.new('ShaderNodeLightPath'); mi = N.new('ShaderNodeMixShader'); L.new(mate2(N, L, lp.outputs['Is Shadow Ray'], lp.outputs['Is Diffuse Ray']), mi.inputs[0]); L.new(b.outputs[0], mi.inputs[1]); L.new(tr.outputs[0], mi.inputs[2]); L.new(mi.outputs[0], next(n for n in N if n.type == 'OUTPUT_MATERIAL').inputs[0]); m_cor = m
         nb = nodo(N, 'ShaderNodeTexNoise'); nb.inputs['Scale'].default_value = 420; bu = nodo(N, 'ShaderNodeBump'); bu.inputs['Distance'].default_value = .00004; L.new(nb.outputs[0], bu.inputs['Height']); L.new(bu.outputs[0], b.inputs['Normal'])
         for l, sg in (('L', 1), ('R', -1)):
-            w = v[v[:, 0] * sg > 0]; lo, hi = w.min(0), w.max(0); c = Vector(((lo[0] + hi[0]) / 2, (hi[1] + lo[1]) / 2, (lo[2] + hi[2]) / 2)); R = float((hi[0] - lo[0] + hi[2] - lo[2]) / 4); c.y = float(lo[1]) + R + .0009; ctrl = bpy.data.objects.new(f'ojo_{l}', None); bpy.context.scene.collection.objects.link(ctrl); ctrl.location = c; s.hueso(ctrl, 'head'); s.ojo[l] = ctrl; print('OJO', l, c[:], 'R', R, 'dy', hi[1] - lo[1])
+            w = v[v[:, 0] * sg > 0]; lo, hi = w.min(0), w.max(0); c = Vector(((lo[0] + hi[0]) / 2, (hi[1] + lo[1]) / 2, (lo[2] + hi[2]) / 2)); R = float((hi[0] - lo[0] + hi[2] - lo[2]) / 4); c.y = float(lo[1]) + R + .0009; ctrl = bpy.data.objects.new(f'ojo_{l}', None); bpy.context.scene.collection.objects.link(ctrl); ctrl.location = c; s.hueso(ctrl, 'head'); s.ojo[l] = ctrl; ke = R / .014365 if AJ['iris_rel'] else 1.; R /= ke; ctrl.scale = (ke,) * 3; print('OJO', l, c[:], 'R', R, 'dy', hi[1] - lo[1])
             for tipo, mm in (('globo', m_globo), ('cornea', m_cor)):
                 bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=64, radius=1.0)
                 for q in bm.verts:

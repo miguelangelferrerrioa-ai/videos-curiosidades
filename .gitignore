@@ -43,3 +43,7 @@ videos/*/_zipmus/
 videos/*/*.mp4
 videos/*/estilos.jpg
 videos/*/duena/
+
+# personajes del reparto: pesan mucho; se rehacen con motor/reparto.py
+personajes/*.blend
+personajes/_cache/
