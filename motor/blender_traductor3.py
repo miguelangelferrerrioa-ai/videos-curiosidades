@@ -7,6 +7,7 @@ bpy.ops.preferences.addon_enable(module='bl_ext.user_default.mpfb')
 from manos_pov import Manos, base as base_mano
 from personas import persona
 from duena import Duena
+from ojo_canal import OjoCanal, OjoPared
 import time
 rnd = random.Random(52); T0_ = time.time(); VX, VY, VZ = V(1, 0, 0), V(0, 1, 0), V(0, 0, 1); FIN = 53.0; CICLOS = os.environ.get('MOTOR') == 'cycles'
 E = dict(nombre=-9, direc=-9)
@@ -97,13 +98,10 @@ for ch, w in zip('TU NOMBRE', (.066, .080, .042, .080, .086, .100, .072, .072, .
     _y -= w * .86
 SUBR = raya(YN + .27, ZN - .065, YN - .31, ZN - .058, .0035, M_MIO, 3)
 L_MIO = luz('SPOT', (.35, YN - .1, 1.75), 0, (1, .55, .32), .03, spot_size=math.radians(42), spot_blend=.9); apunta(L_MIO, (.35, YN - .1, 1.75), (1, YN, ZN))
-# el ojo del canal: tallado en el yeso, sobre los nombres; se abre cuando llegas al tuyo
-OJO = vacio('ojo', (XP - .004, YN, 1.915)); OJO.rotation_euler.z = -math.pi / 2; IRIS = vacio('iris', (0, 0, 0)); IRIS.parent = OJO; M_IR1 = mat_luz('iris1', '#E07800', .38); M_IR2 = mat_luz('iris2', '#6a3201', .12)
-for n_, r_, y_, m_, r0_ in (('fondo', .098, -.0005, M_NEGRO, 0), ('iris_b', .072, -.002, M_IR2, 0), ('iris_a', .072, -.003, M_IR1, .060), ('iris_c', .044, -.003, M_IR1, .035), ('pupila', .032, -.004, M_NEGRO, 0)): _disco(n_, r_, y_, m_, r0_).parent = IRIS if n_ != 'fondo' else OJO
-for i_ in range(26): a_ = i_ * 2 * math.pi / 26; o_ = _disco('fibra', .0018, -.003, M_IR1, 0, 8); o_.parent = IRIS; o_.scale = (1, 1, 6); o_.rotation_euler.y = math.pi / 2 - a_; o_.location = (.052 * math.cos(a_), 0, .052 * math.sin(a_))
-_g = _disco('brillo', .009, -.005, mat_luz('brillo_o', '#fff4dc', 4), 0, 20); _g.parent = IRIS; _g.location = (.020, 0, .023)
-for i_ in range(16):   # rayos arañados alrededor
-    a_ = i_ * 2 * math.pi / 16; raya(YN - .118 * math.cos(a_), 1.915 + .118 * math.sin(a_), YN - (.150 + .02 * (i_ % 2)) * math.cos(a_), 1.915 + (.150 + .02 * (i_ % 2)) * math.sin(a_), .0024, M_CARB, 90 + i_)
+# el ojo del canal (el de la foto de perfil), hecho con la propia pared; despierta cuando llegas a tu nombre
+BOCETO = os.environ.get('OJO_BOCETO'); OJOS = {e_: OjoPared(e_, XP - .003, YN, 1.915, M_YESOV) for e_ in (BOCETO.split(',') if BOCETO else [os.environ.get('OJO', 'relieve')])}; OJ = list(OJOS.values())[0]; GR_OJO = []
+for i_, a_ in enumerate((.35, .95, 1.75, 2.45, 2.95, 3.75, 4.35, 5.2, 5.85)):   # grietas que abre al empujar
+    (x0_, z0_), (x1_, z1_) = OJ.contorno(a_, 1.02), OJ.contorno(a_ + .10 * (-1) ** i_, 1.22 + .10 * (i_ % 3)); GR_OJO.append(raya(YN - x0_, 1.915 + z0_, YN - x1_, 1.915 + z1_, .0011, M_TAJO, 90 + i_, x=XP - .0032))
 # tiras de papel: malla que se recalcula; el dibujo del papel va pegado a la posición original
 M_TIRA = M_PAPEL.copy(); M_TIRA.name = 'papel_tira'; N_, L_ = M_TIRA.node_tree.nodes, M_TIRA.node_tree.links; at_ = N_.new('ShaderNodeAttribute'); at_.attribute_name = 'pos0'
 for l_ in list(L_):
@@ -200,7 +198,9 @@ def poner(t):
     for g in RESPUESTA: polvo(V(0, 4.2, ZP - .03), g, t, 30, r=.4, g=2.0, vida=2.0)
     polvo(V(XP - .1, 5, 2.1), 29.7, t, 60, r=.9, g=1.9, vida=3.4, ax=V(.15, 1, .3)); polvo(V(0, .4, 2.3), PORTAZO, t, 50, r=.6, g=2.2, vida=2.0)
     for g_ in GRIE: g_.data.bevel_factor_end = max(.001, sm(CRUJ, CRUJ + .35, t)); g_.location.x = 0 if CRUJ <= t < (29.3 if g_ in GRIE[4:] else 99) else -99
-    tiras(t); ab = sm(38.15, 38.5, t) * (1 - .96 * puls(t, 39.9, .07, .09)) * (1 - .96 * puls(t, 47.6, .07, .09)); OJO.scale = (1, 1, max(.02, .30 + .70 * ab) if t > 38.1 else .02); IRIS.location = (0, 0, -.018 * ab); IRIS.scale = (1, 1, 1) if t > 38.15 else (.001,) * 3
+    tiras(t); ab = sm(38.15, 38.5, t) * (1 - .96 * puls(t, 39.9, .07, .09)) * (1 - .96 * puls(t, 47.6, .07, .09)); emp = sm(38.12, 38.80, t) * (1 + .05 * math.sin(t * 2.6) * sm(38.8, 39.4, t)); [o_.poner(t, emp, sm(38.35, 38.95, t) * (.25 + .75 * ab)) for o_ in OJOS.values()]
+    for i_, g_ in enumerate(GR_OJO): g_.data.bevel_factor_end = max(.001, sm(38.2 + .03 * i_, 38.6 + .03 * i_, t)); g_.location.x = 0 if t > 38.2 else 9
+    polvo(V(XP - .03, YN, 1.88), 38.2, t, 45, r=.13, g=1.7, vida=1.5)
     borra = [sm(45.75 + .14 * i, 45.95 + .14 * i, t) * (1 - sm(48.3, 48.5, t)) if t > 45 else 1 - sm(37.22 + .105 * i, 37.30 + .105 * i, t) for i in range(len(MIO))]; SUBR.data.bevel_factor_end = max(.001, sm(38.2, 38.48, t))   # tu nombre se escribe solo cuando la voz dice «el tuyo»
     for o, k_ in zip(MIO, borra): o.location.x = XP - .0050 + .02 * (k_ > .5)
     for j, (k_, _) in enumerate(PISADAS): _.value = .5; K_PASO[j].value = .5; k_.hide_render = False
@@ -272,6 +272,15 @@ print('ESCENA', round(time.time() - T0_, 1), 's', len(bpy.data.objects), 'objeto
 os.makedirs(SALIDA, exist_ok=True)
 if ':' in QUE: a, b, *r = QUE.split(':'); FR = list(range(int(round(float(a) * FPS)), int(round(float(b) * FPS)), int(r[0]) if r else 1))
 else: FR = [int(round(float(x) * FPS)) for x in QUE.split(',')]
+if os.environ.get('SOLO_OJO'):   # rehacer solo los fotogramas en los que el ojo (o sus rayos) entra en cuadro
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    def se_ve(f):
+        p, m, l, g = camara(f / FPS); mira(p, m, g); cam_d.lens = l; bpy.context.view_layer.update()
+        q = [w2c(sc, cam, V(XP, YN + a * .035, 1.915 + b * .035)) for a in range(-6, 7) for b in range(-6, 7)]
+        return any(c.z > 0 and -.08 < c.x < 1.08 and -.05 < c.y < 1.05 for c in q)
+    FR = [f for f in FR if se_ve(f)]
+    print('CON OJO', len(FR), 'fotogramas:', FR, flush=True)
+    if not FR: sys.exit()
 if os.environ.get('BLUR', '1') == '1' and ':' in QUE:
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .45
     try: sc.eevee.motion_blur_steps = 1
@@ -282,6 +291,11 @@ if os.environ.get('BLUR', '1') == '1' and ':' in QUE:
         if q0 and q.dot(q0) < 0: q.negate()
         q0 = q; cam.location = M4.translation; cam.rotation_quaternion = q; cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_quaternion', frame=f); cam_d.lens = l; cam_d.keyframe_insert('lens', frame=f)
 sc.render.image_settings.file_format = 'JPEG' if os.environ.get('JPG') else 'PNG'; sc.render.image_settings.quality = 95
+if BOCETO:
+    for f in FR:
+        sc.frame_set(f); poner(f / FPS)
+        for e_ in OJOS: [o_.ver(n_ == e_) for n_, o_ in OJOS.items()]; sc.render.filepath = os.path.join(SALIDA, f'{e_}_{f:05d}.jpg'); bpy.ops.render.render(write_still=True); print('FOT', e_, f, flush=True)
+    sys.exit()
 for f in FR:
     dst = os.path.join(SALIDA, f'f_{f:05d}' + ('.jpg' if os.environ.get('JPG') else '.png'))
     if ':' in QUE and os.path.exists(dst): continue

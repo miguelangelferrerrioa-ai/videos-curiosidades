@@ -15,6 +15,7 @@ Actualizado 2026-12-20. Detalle de cada vídeo: `canal/temas.md` (tabla «Hechos
 | reglas de los largos | memoria «Largos: edición fija» · `motor/d35/edicion.py` |
 | comentarios de YouTube | `motor/yt_comentarios.py` (`pendientes`, `responder`) |
 | efectos de sonido sin créditos | `python motor/openverse_sonidos.py "whoosh" <carpeta> [n] [max_seg]` (solo CC0/dominio público, nunca CC-BY) |
+| el ojo del canal en 3D (nunca uno genérico) | `motor/ojo_canal.py` · en Remotion `anim/src/lib/ojo.tsx` |
 | crear y «escuchar» sonidos | `earshot make "a fast cinematic whoosh" -o x.wav` (MIT, sin créditos) · `earshot describe x.wav` / `earshot timeline mezcla.mp3` para revisar el audio |
 
 ## Anatomía de `videos/NN-tema/`

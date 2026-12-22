@@ -51,6 +51,10 @@ for k in range(12): arana(33.9 + .055 * k, .13, .22, rng.uniform(-.5, .5))
 for i in range(8): arana(37.2 + .105 * i, .11, .42, -.2 + .05 * i); pon('writing-and-drawing/writing-pencil-tick', 37.24 + .105 * i, .25, 0, .1, .7)
 arana(38.18, .32, .5, .1)
 pon('reverse-whooshes/reverse-whoosh-medium-soft', 37.4, .4, 0, .3); pon('booms-and-bass/boom-hit-strong', 38.33, .9, 0, .5); pon('cinematic-hits/cinematic-slam-big', 38.33, .30, 0, .5)
+# la pared se abomba y toma la forma del ojo: yeso que cruje, piedra que roza y gravilla que cae
+_r = np.random.default_rng(38); L = int(.9 * SR); q = np.arange(L) / L; roce = f_('band', [120, 900], _r.standard_normal(L)) * (.35 + _r.random(L // 700 + 1).repeat(700)[:L]) * np.sin(np.pi * q) ** .7; pon(roce / np.abs(roce).max(), 38.1, .42, 0, .35)
+for a_, g_, v_ in ((38.2, .5, .6), (38.42, .38, .85), (38.66, .3, .7)): pon('salto', a_, g_, 0, .35, v_); pon('cruje4', a_, g_ * .55, 0, .35, v_ * .75, dur=.3)
+L = int(1.7 * SR); q = np.arange(L) / SR; im = (_r.random(L) < .0022 * np.exp(-q * .9)) * _r.random(L) ** 2; grav = fftconvolve(im, f_('band', [1400, 6500], _r.standard_normal(700)) * np.exp(-np.arange(700) / 90))[:L]; pon(grav / np.abs(grav).max(), 38.45, .55, .05, .3)
 # ---------- 8: portazo y lápiz ----------
 pon('puerta2', PORT - .45, .35, .2, .5, 1.1, dur=.45); pon('portazo', PORT, 1.15, 0, .55, .85, ataque=True); pon('cinematic-hits/cinematic-slam-big', PORT, .8, 0, .5, ataque=True)
 L = int(1.6 * SR); q = np.arange(L) / SR; rod = f_('band', [500, 3200], rng.standard_normal(L)) * (np.abs(np.sin(2 * np.pi * (11 * q - 2.6 * q * q))) ** 6) * (.4 + .6 * q / 1.6); pon(rod / np.abs(rod).max(), 41.15, .55, 0, .45); pon('writing-and-drawing/writing-pencil-tick', 42.76, .8, 0, .3); pon('foley/foley-wood-touch', 42.76, .35, 0, .3, 1.6)

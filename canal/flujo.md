@@ -48,14 +48,31 @@ se puede renderizar la escena en Blender sin ventana (`blender -b -P script.py -
 (OptiX) y montar subtítulos/sonido en Remotion. EEVEE ≈ 1 s/fotograma, Cycles 64 muestras ≈ 5 s; usar vista «Standard» (AgX lava los colores).
 Herramientas del PC: Python 3.12 (winget; `~/bin/python3` para Git Bash), ffmpeg en `anim/node_modules/@remotion/compositor-win32-x64-msvc/`.
 
-## Tope de tiempo (él, 2026-12-22: «no podemos tardar tanto en hacer un vídeo»)
-Medido en el vídeo 54 (53 s, plano secuencia): ~5 h 15 de guion a entrega, de ellas ~3 h 25 de render final
-(Cycles 1080p, 328 fotogramas: 123 min; EEVEE 1080p, ~1000 fotogramas: 83 min, 21 de ellos por repetir el reloj).
-**Objetivo: 2 h desde que llega la voz, con el render final por debajo de 1 h.** Cómo (estimado, sin medir aún: cronometrar en el siguiente):
-1. **Calcular antes de animar:** fotogramas × s/fotograma de cada tramo. Si pasa de 60 min, recortar el plan, no esperar.
-2. **Cycles solo en primeros planos de cara, máximo 5 s por vídeo** (120 fotogramas). El resto, EEVEE.
-3. **Cycles a escala 0.6667 (720p) y ampliado a 1080p.** Probar un fotograma y mirar la cara antes de lanzar el tramo.
-4. **Tramos tranquilos a 12 fps interpolados a 24** (leer, escuchar, pared). Nunca en manos rápidas, giros ni cortes: deja fantasmas.
-5. **Un solo borrador (0.5) y todas las correcciones juntas** antes del final; no tocar la escena con el final en marcha.
-6. **Reutilizar:** casa, manos, dueña, sonido y montaje de la parte anterior; por vídeo, un solo elemento nuevo que modelar.
-7. **Un solo Blender a la vez** entre todos los chats (dos llenan la VRAM y van 5–10 veces más lentos).
+## Tope de tiempo: UNA HORA por vídeo (él, 2026-12-22: «hay que bajarlo a una hora»)
+Desde que llega la voz hasta entregar. Aún sin cumplir en un vídeo entero: cronometrar el siguiente y corregir esta tabla.
+El vídeo 54 (plano secuencia de 53 s, todo a 1080p) costó ~5 h 15, ~3 h 25 de ellas de render final.
+
+**Medido en la escena del 54 (RTX 2060, un solo Blender):**
+| Ajuste | s/fotograma |
+|---|---|
+| EEVEE 1080p, pasillo | ~4,5 |
+| EEVEE 720p (0.6667), pasillo | 3,6 |
+| Cycles 1080p, 32 muestras, dueña | 19–28 |
+| **Cycles 720p, 16 muestras, dueña, ampliado a 1080p** | **8,3 y casi igual a la vista** |
+| EEVEE con la dueña | 10,7 y queda mal (pelo y ojos rotos): no usar |
+
+**Presupuesto (~40 min de render, en paralelo al montaje):**
+- Cara de un personaje: 5 s como máximo, Cycles 720p a 16 muestras → ~17 min.
+- Movimiento 3D: ~30 s a 12 fps interpolados a 24 → ~360 fotogramas, ~22 min. Manos rápidas, giros y golpes a 24 fps, restando de ahí.
+- El resto (~15–18 s): imagen fija de Blender con movimiento de cámara en Remotion.
+**Reparto:** 10 min tiempos y plan · 15 min escena sobre lo que ya existe · 5 min hoja de imágenes fijas y correcciones, todas juntas ·
+render por tramos en cuanto cada uno esté bien, y mientras sonido, subtítulos, portada y texto · 5 min unión y revisión.
+**Reglas:** calcular fotogramas × segundos antes de animar y recortar si no cabe · un solo elemento nuevo que modelar por vídeo, el resto
+reutilizado (casa, manos, `motor/duena.py`, `motor/ojo_canal.py`, sonido, montaje) · un solo Blender a la vez entre todos los chats ·
+en correcciones, rehacer solo los fotogramas afectados (ejemplo: `SOLO_OJO=1` en `motor/blender_traductor3.py`).
+
+## El ojo, siempre el del canal (él, 2026-12-22)
+Si en un vídeo o portada sale un ojo del canal, es el de la foto de perfil (almendra de metal, iris trenzado y espiral), nunca uno genérico.
+En Blender: `motor/ojo_canal.py` (`OjoCanal(ancho, color)`, `.poner(t, abre)`), con el acento de la categoría. En Remotion: `anim/src/lib/ojo.tsx`.
+**Hecho con la materia de la escena, nunca pegado encima** (él lo vio «sobrepuesto» en metal limpio y eligió que la pared tome su forma):
+`OjoPared('relieve' | 'carbon' | 'enterrado', …)` en `motor/ojo_canal.py`; aparece con una acción (se abomba, se dibuja), con grietas, polvo y sonido propios.
