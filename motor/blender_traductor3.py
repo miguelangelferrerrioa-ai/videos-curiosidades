@@ -56,6 +56,17 @@ me = bpy.data.meshes.new('gotas'); bm.to_mesh(me); bm.free(); M_GOTA = mat_luz('
 for o in GOTAS: o.visible_shadow = False
 RELOJ.rotation_euler.z = .12; caja('caja_pe', (-.70, 8.475, .52), (.27, .02, .78), M_NEGRO); [caja('marco_pe', (-.70 + dx, 8.468, z_), (w_, .03, h_), M_OSC) for dx, z_, w_, h_ in ((-.145, .50, .03, .82), (.145, .50, .03, .82), (0, .50, .29, .03), (0, 1.29, .29, .03))]
 PEND = vacio('pendulo', (-.70, 8.455, 1.27)); cilindro('pe_v', (0, 0, -.52), .006, .52, M_LATON, 10, padre=PEND); _p = cilindro('pe_d', (0, 0, 0), .070, .012, M_LATON, 40, padre=PEND); _p.rotation_euler.x = math.pi / 2; _p.location = (0, 0, -.55)
+# esfera de marfil con números romanos y agujas clavadas a las tres (el cristal sucio del modelo la tapaba)
+DIAL = bpy.data.objects.new('dial', None); sc.collection.objects.link(DIAL); DIAL.location = (-.685, 8.452, 1.75); DIAL.scale = (1.12,) * 3; DIAL.rotation_euler = (0, 0, .0)
+def _dial(nombre, r0, r1, ancho, ang, y, m):
+    bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object; o.name = nombre; o.parent = DIAL; o.scale = (ancho, .0025, r1 - r0); k_ = (r0 + r1) / 2; o.location = (k_ * math.sin(ang), y, k_ * math.cos(ang)); o.rotation_euler = (0, ang, 0); o.data.materials.append(m); return o
+for r_, y_, m_ in ((.128, .004, mat('dial_oro', '#7a5a22', .35)), (.119, .0, mat('dial_marfil', '#cbbd98', .6))):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=r_, depth=.006); o_ = bpy.context.object; o_.name = 'dial_disco'; o_.parent = DIAL; o_.location = (0, y_, 0); o_.rotation_euler = (math.pi / 2, 0, 0); o_.data.materials.append(m_)
+M_AGU = mat('dial_aguja', '#0c0a08', .5)
+for i_ in range(60): _dial('dial_marca', .108 if i_ % 5 else .104, .114, .0012 if i_ % 5 else .003, i_ * math.pi / 30, -.004, M_AGU)
+for i_, n_ in enumerate('XII I II III IIII V VI VII VIII IX X XI'.split()):
+    cu_ = bpy.data.curves.new('dial_num', 'FONT'); cu_.body = n_; cu_.size = .027; cu_.align_x = 'CENTER'; cu_.align_y = 'CENTER'; cu_.font = bpy.data.fonts.load('C:/Windows/Fonts/timesbd.ttf', check_existing=True); cu_.materials.append(M_AGU); a_ = i_ * math.pi / 6; o_ = bpy.data.objects.new('dial_num', cu_); sc.collection.objects.link(o_); o_.parent = DIAL; o_.location = (.088 * math.sin(a_), -.0045, .088 * math.cos(a_)); o_.rotation_euler = (math.pi / 2, a_, 0)
+_dial('dial_hora', -.012, .058, .0075, math.pi / 2 + .02, -.007, M_AGU); _dial('dial_min', -.018, .098, .0048, .06, -.010, M_AGU)
 L_RELOJ = luz('SPOT', (.45, 6.6, 1.9), 0, (1, .8, .55), .05, spot_size=math.radians(34), spot_blend=.8); apunta(L_RELOJ, (.45, 6.6, 1.9), (-.68, 8.5, 1.0)); L_RELOJ.data.volume_factor = 0.0
 # ---------- pared derecha: yeso con decenas de nombres tachados bajo el papel, que se despega a tiras ----------
 NY0, NY1, NZ0, NZ1 = 3.93, 6.02, .97, 2.27; M_YESOV = pbr('damaged_plaster', 1.5, nombre='yeso_v', tinte='#b7ab96', bump=1.0); caja('yeso_n', (XP - .001, (NY0 + NY1) / 2, NZ0), (.004, NY1 - NY0, NZ1 - NZ0), M_YESOV)
@@ -171,7 +182,7 @@ def poner(t):
     kl = (1.0 if not mudo else .80) * titila(t, .55, .75) * titila(t, .98, 1.2, 2) * titila(t, 20.0, 20.45, 3) * (0 if 20.45 <= t < 20.86 else 1) * titila(t, 20.86, 21.1, 5) * titila(t, CRUJ, CRUJ + .5, 7) * titila(t, 38.3, 38.7, 4) * titila(t, PORTAZO, PORTAZO + .5, 6) * titila(t, 51.4, 51.8, 9) * fin
     cerca = sm(20.3, 20.6, t) * (1 - sm(29.2, 29.6, t)); b_fin = sm(48.2, 48.9, t)
     L_LAMP.data.energy = 95 * kl * (1 - .82 * cerca) * (1 - .78 * b_fin) * (1 - .35 * sm(37.6, 38.4, t) * (1 - sm(40.6, 40.8, t))) * (1 + 1.1 * sm(41.3, 41.7, t) * (1 - sm(43.2, 43.7, t))); EM_TUL.default_value = 1.4 * kl * (1 - .6 * cerca); EM_BOMB.default_value = 8 * kl; L_MESA.data.energy = 22 * kl * (1 - .8 * cerca); EM_PANT.default_value = 1.2 * kl; L_SAL.data.energy = kl * (14 * (8 < t < 10.3) + 34 * (40.6 < t < 41.9)); L_CUAD.data.energy = 0; L_FIG.data.energy = 0; L_HAB.data.energy = 0
-    NIEBLA_IN.default_value = .040 - .026 * sm(8.1, 8.6, t) * (1 - sm(11.6, 12.3, t)) ; EM_CIELO.default_value = .55; L_VF.data.energy = 900; L_RELOJ.data.energy = 70 * (10.1 < t < 11.7)
+    NIEBLA_IN.default_value = .040 - .026 * sm(8.1, 8.6, t) * (1 - sm(11.6, 12.3, t)) ; EM_CIELO.default_value = .55; L_VF.data.energy = 900; L_RELOJ.data.energy = 95 * (10.1 < t < 11.7)
     LAMP.rotation_euler = (.05 * math.sin(tc * 1.9), .02 * math.sin(tc * 1.4), 0)
     L_CONTRA.location = (-.55, 2.9, 2.25) if t < 40 else (-.2, 7.0, 2.1); apunta(L_CONTRA, L_CONTRA.location, (.05, 4.2, 1.45) if t < 40 else (.8, 5.8, 1.4)); L_CONTRA.data.energy = (22 * cerca + 7 * b_fin) * (fin if t > 40 else 1)
     apunta(L_CARA, (.62, 5.05, 1.02) if t < 40 else (-.1, 5.0, 1.1), (.05, 4.3, 1.42) if t < 40 else (.8, 5.7, 1.42)); L_CARA.data.energy = 1.35 * sm(20.5, 20.9, t) * (1 - sm(29.2, 29.5, t)) + 1.9 * b_fin * fin

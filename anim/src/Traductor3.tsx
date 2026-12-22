@@ -18,7 +18,7 @@ const CLAVE = ['mismo|ruido|romper', 'golpes|calla|pasos', 'calla|pensando', 're
 const GR = FR.flatMap((f, i) => {
   const r: {ws: W[]; i: number}[] = []; let c: W[] = [];
   const largo = (x: W[]) => x.map(w => w.w).join(' ').length;
-  f.words.forEach((w, k) => {if (c.length && largo([...c, w]) > 22) {r.push({ws: c, i}); c = [];} c.push(w); if (/[.:;…?!»,]$/.test(w.w) && (largo(c) > 7 || k === f.words.length - 1)) {r.push({ws: c, i}); c = [];}});
+  f.words.forEach((w, k) => {if (c.length && largo([...c, w]) > 22) {r.push({ws: c, i}); c = [];} c.push(w); if (/[.:;…?!»,]$/.test(w.w) && (largo(c) > 7 || (/[.…?!]$/.test(w.w) && largo(c) > 3) || k === f.words.length - 1)) {r.push({ws: c, i}); c = [];}});
   if (c.length) r.push({ws: c, i});
   return r;
 }).filter(g => g.i < 9);
@@ -67,6 +67,7 @@ export const Traductor3: React.FC = () => {
     <AbsoluteFill style={{filter: 'brightness(1.22) contrast(1.05) saturate(1.04)'}}><OffthreadVideo src={staticFile(v)} muted style={{width: 1080, height: 1920}} /></AbsoluteFill>
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 75% 65% at 50% 48%, transparent 45%, rgba(4,7,14,0.55) 100%)'}} />
     <Grano f={f} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(4,7,14,0.35) 0%, rgba(4,7,14,0.72) 18%, rgba(4,7,14,0.6) 28%, transparent 42%)', opacity: interpolate(t, [1.85, 2.15], [1, 0], cl)}} />
     <Gancho t={t} /><Subs t={t} /><Dilema t={t} />
     <Audio src={staticFile('traductor3/mezcla.wav')} />
   </AbsoluteFill>;

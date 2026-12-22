@@ -12,7 +12,7 @@ gotas = np.zeros((N, 2))
 for c in (0, 1): im = (rng.random(N) < .0011) * rng.random(N) ** 3; gotas[:, c] = fftconvolve(im, f_('band', [1500, 7000], rng.standard_normal(500)) * np.exp(-np.arange(500) / 70))[:N]
 amb = (fuerte * .014 + gotas * .17) * puerta[:, None] + sordo * (.012 + .055 * llueve + .03 * (t > PORT))[:, None]
 dron = np.sin(2 * np.pi * 43 * t) + .55 * np.sin(2 * np.pi * 64.7 * t + 1) + .35 * np.sin(2 * np.pi * 86.3 * t + np.sin(t * .7))
-viva = 1 - sm(PARA, PARA + .1, t) * (1 - sm(SIGUE, SIGUE + .05, t)); nivel = (.05 + .05 * sm(20.5, 24.6, t) + .04 * sm(30, 38.3, t)) * viva * (1 - .85 * ((t > PORT) & (t < 41.6))); amb += (dron * nivel)[:, None]; amb *= (1 - sm(APAGA + .1, APAGA + .14, t))[:, None]
+viva = 1 - sm(PARA, PARA + .1, t) * (1 - sm(SIGUE, SIGUE + .05, t)); nivel = (.05 + .05 * sm(20.5, 24.6, t) + .04 * sm(30, 38.3, t)) * viva * (1 - .85 * ((t > PORT) & (t < 41.6))); amb += (dron * nivel * .62)[:, None]; amb *= (1 - sm(APAGA + .1, APAGA + .14, t))[:, None]
 for k, s in enumerate(np.arange(.25, 10.9, .5 / .85 if False else .588)): pon('reloj', s, .16 + (.30 if s > 9.9 else 0), .1, .6, 1.0 if k % 2 else .92, dur=.35)
 pon('reloj', 10.95, .85, 0, .9, .6, dur=.5)
 for k, s in enumerate(np.arange(SIGUE + .5, 40.5, 1.0)): pon('reloj', s, .08, -.3, .8, 1.0 if k % 2 else .92, dur=.35)
