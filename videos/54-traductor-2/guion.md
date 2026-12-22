@@ -5,7 +5,7 @@ Texto de gancho en pantalla: LE HAS CONTESTADO. Voz: `54-traductor-2_voz.txt`.
 
 | # | Voz | Qué se ve | Sonido |
 |---|---|---|---|
-| 0 | Regla uno rota | Tu puño golpea la pared arañada; el papel se hunde | 2 golpes secos |
+| 0 | Contestas con su mismo ruido: regla uno rota | Tu puño repite en la pared los dos golpes de la tubería de la Parte 1; el papel se hunde | los 2 golpes de tubería y, encima, los tuyos con el mismo ritmo |
 | 1 | Todo se calla | Gotas de lluvia paradas en la puerta, péndulo quieto, polvo suspendido | corte a silencio casi total, solo tu respiración |
 | 2 | Regla tres | La escribes en la libreta; el lápiz no suena | nada del lápiz |
 | 3 | Desde detrás de ti | La cámara se gira muy despacio | 2 golpes a la espalda |
