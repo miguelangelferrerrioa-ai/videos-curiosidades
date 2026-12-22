@@ -31,8 +31,8 @@ const Subs: React.FC<{t: number}> = ({t}) => {
   const g = GR[k], a = g.ws[0].a - 0.06;
   return <div style={{position: 'absolute', left: 60, right: 160, top: 1290, height: 150, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
     opacity: interpolate(t, [a, a + 0.1], [0, 1], cl), transform: `translateY(${interpolate(t, [a, a + 0.18], [16, 0], {...cl, easing: OUT})}px)`}}>
-    <div style={{fontFamily: F, fontWeight: 800, fontSize: 66, lineHeight: 1.12, color: TXT, textShadow: SOMBRA, textWrap: 'balance' as any}}>
-      {g.ws.map((w, j) => {const on = t >= w.a - 0.04, cv = CLAVE[g.i].includes(nz(w.w)); return <span key={j} style={{color: cv ? AMB : TXT, opacity: on ? 1 : 0.38}}>{w.w}{j < g.ws.length - 1 ? ' ' : ''}</span>;})}
+    <div style={{fontFamily: F, fontWeight: 800, fontSize: 66, lineHeight: 1.12, color: TXT, textShadow: SOMBRA, textWrap: 'balance' as any, background: 'rgba(11,18,32,0.62)', borderRadius: 18, padding: '10px 28px 14px'}}>
+      {g.ws.map((w, j) => {const on = t >= w.a - 0.04, cv = CLAVE[g.i].includes(nz(w.w)); return <span key={j} style={{color: cv ? AMB : TXT, opacity: on ? 1 : 0.5}}>{w.w}{j < g.ws.length - 1 ? ' ' : ''}</span>;})}
     </div>
   </div>;
 };

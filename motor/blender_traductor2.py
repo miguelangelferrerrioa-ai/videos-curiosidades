@@ -533,7 +533,7 @@ def poner(t):
     escribe = (12.2 < t < 23.75) or (31.35 < t < 33.55); saca = 0.55 * (sm(12.0, 12.35, t) * (1 - sm(23.7, 24.3, t)) + sm(31.15, 31.45, t) * (1 - sm(33.5, 33.95, t)) + sm(43.7, 44.3, t) * (1 - sm(46.7, 47.2, t)))
     pl = rel(0.105, 0.36, -0.185 - saca + bob * 0.4); obj_l = m + V(ruido(t, 1.7, 21), ruido(t, 1.3, 22), ruido(t, 1.5, 23)) * 0.02 * (m - p).length; dl = (obj_l - pl).normalized()
     LINT.location = pl; LINT.rotation_quaternion = dl.to_track_quat('Z', 'Y'); luzl = (1 - sm(12.0, 12.4, t) + sm(24.4, 24.6, t)) * final
-    en_reg = sm(31.2, 31.6, t) * (1 - sm(33.5, 33.8, t)); en_man = sm(43.8, 44.2, t) * (1 - sm(46.6, 47.1, t))
+    en_reg = sm(31.2, 31.6, t) * (1 - sm(33.79, 34.09, t)); en_man = sm(43.8, 44.2, t) * (1 - sm(46.6, 47.1, t))
     fpos, fobj = (pl + dl * 0.14), obj_l
     if en_reg > 0.5: fpos, fobj = p + V(-0.28, 0.05, 0.22), V(0.5, 4.64, 0.45)
     if en_man > 0.5: fpos, fobj = p + V(0.15, -0.1, 0.18), V(-1, 5.45, 1.4)
