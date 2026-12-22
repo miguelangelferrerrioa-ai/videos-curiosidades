@@ -21,7 +21,7 @@ def lerp(a, b, k): return a + (b - a) * k
 
 # ================= malla base =================
 def cuerpo(brazos=1.0):
-    info = HumanService._create_default_human_info_dict(); info['phenotype'].update(gender=0.0, age=0.93, weight=0.34, muscle=0.3, height=0.42)
+    info = HumanService._create_default_human_info_dict(); info['phenotype'].update(gender=0.0, age=0.93, weight=0.34, muscle=0.3, height=0.42, cupsize=0.12, firmness=0.3)
     info['targets'] = [dict(target=k, value=v) for k, v in RASGOS.items()]
     info['eyes'] = 'high-poly.mhclo'; info['eyelashes'] = 'eyelashes01.mhclo'; info['teeth'] = 'teeth_base.mhclo'; info['tongue'] = 'tongue01.mhclo'
     info['skin_mhmat'] = 'old_caucasian_female.mhmat'; info['skin_material_type'] = 'ENHANCED_SSS'; info['eyes_material_type'] = 'PROCEDURAL_EYES'; info['eyes_material_settings'] = {}
@@ -219,7 +219,7 @@ def curvas(nombre, H, radio, m, padre=None, punta=.15):
     at = c.attributes.get('radius') or c.attributes.new('radius', 'FLOAT', 'POINT'); at.data.foreach_set('value', ra); c.materials.append(m); o = bpy.data.objects.new(nombre, c); bpy.context.scene.collection.objects.link(o); o['persona'] = 'duena'; return o
 
 class Duena:
-    def __init__(s, ropa=True, vello=True):
+    def __init__(s, ropa=True, vello=True, chal=True):
         s.rig, s.base, s.P = cuerpo(); rb = s.rig.data.bones; co = coords(s.base); s.co = co
         g = s.base.vertex_groups['body'].index; s.enc = np.array([any(q.group == g for q in v.groups) for v in s.base.data.vertices]); cab = s.enc & (co[:, 2] > rb['jaw'].tail_local.z - .02)
         s.L = L = dict(esc=1.0, ojo=tuple(rb['eye.L'].head_local), boca_z=(rb['oris05'].tail_local.z + rb['oris05'].head_local.z) / 2 - .0005, nariz_z=rb['levator06.L'].head_local.z + .002, ment_z=rb['jaw'].tail_local.z, oreja_y=rb['jaw'].head_local.y + .0)
@@ -235,6 +235,7 @@ class Duena:
         if vello: s._vello()
         s._pendientes()
         if ropa: s._ropa()
+        if ropa and chal: s._chal()
     # ---------- subdivisión y relieve reales de la cara ----------
     def _malla(s):
         b = s.base; me = b.data; su = next(m for m in b.modifiers if m.type == 'SUBSURF'); su.levels = 0; su.render_levels = 4
@@ -388,6 +389,60 @@ class Duena:
         cm.from_pydata([tuple(q) for q in vs], [], [(i * nr + k, ((i + 1) % na) * nr + k, ((i + 1) % na) * nr + k + 1, i * nr + k + 1) for i in range(na) for k in range(nr - 1)]); cm.materials.append(m)
         for q in cm.polygons: q.use_smooth = True
         cu = bpy.data.objects.new('duena_cuello', cm); bpy.context.scene.collection.objects.link(cu); cu['persona'] = 'duena'; so = cu.modifiers.new('g', 'SOLIDIFY'); so.thickness = .004; so.offset = 0; su = cu.modifiers.new('s', 'SUBSURF'); su.levels = 0; su.render_levels = 1; s.hueso(cu, 'spine01')
+    # ---------- falda larga y chal de lana, ajustados al cuerpo ya posado ----------
+    def _chal(s):
+        bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); bv = BVHTree.FromObject(s.rebeca, dg); ye = -.02; cz = s.L['ment_z']; na = 180; ax = [2 * math.pi * i / na for i in range(na)]
+        def perfil(zs, holgura, vuelo):
+            R = np.zeros((len(zs), na))
+            for j, z in enumerate(zs):
+                for i, a in enumerate(ax):
+                    d = V(math.sin(a), -math.cos(a), 0); h = bv.ray_cast(V(0, ye, z) + d * .6, -d, .6); R[j, i] = .6 - h[3] if h[0] else 0
+                k = R[j].copy()
+                for q in range(-9, 10): k = np.maximum(k, np.roll(R[j], q) * math.cos(abs(q) * math.pi / na * 1.2))   # tela tensa: no se mete en los huecos
+                for _ in range(14): k = (np.roll(k, 1) + 2 * k + np.roll(k, -1)) / 4
+                R[j] = k + holgura
+                if j: R[j] = np.maximum(R[j], R[j - 1] + vuelo * (zs[j - 1] - z))
+            return R
+        def malla(nombre, zs, R, pl, amp, m, grosor, cae=None):
+            vs = []; fs = []; n = len(zs)
+            for j, z in enumerate(zs):
+                u = j / (n - 1)
+                for i, a in enumerate(ax): f = amp * u ** 1.3 * (math.sin(a * pl + 2.2 * math.sin(a * 2 + 1)) + .6 * noise.noise(V(math.sin(a) * 3, math.cos(a) * 3, z * 2.2))); r_ = R[j, i] + f + amp * .6 * u; vs.append((math.sin(a) * r_, ye - math.cos(a) * r_, z + (cae(a, u) if cae else 0)))
+            for j in range(n - 1): fs += [(j * na + i, j * na + (i + 1) % na, (j + 1) * na + (i + 1) % na, (j + 1) * na + i) for i in range(na)]
+            me = bpy.data.meshes.new(nombre); me.from_pydata(vs, [], fs); me.materials.append(m); o = bpy.data.objects.new(nombre, me); bpy.context.scene.collection.objects.link(o); o['persona'] = 'duena'
+            for q in me.polygons: q.use_smooth = True
+            so = o.modifiers.new('g', 'SOLIDIFY'); so.thickness = grosor; so.offset = 1; su = o.modifiers.new('s', 'SUBSURF'); su.levels = 0; su.render_levels = 1; return o
+        def tela(nombre, c1, c2, esc, prof, urdimbre=True):
+            m, N, L, b = nuevo(nombre); tc = N.new('ShaderNodeTexCoord'); wa = nodo(N, 'ShaderNodeTexNoise'); wa.inputs['Scale'].default_value = esc; wa.inputs['Detail'].default_value = 6; L.new(tc.outputs['Object'], wa.inputs[0]); w2 = nodo(N, 'ShaderNodeTexWave', bands_direction='DIAGONAL'); w2.inputs['Scale'].default_value = esc * .28; w2.inputs['Distortion'].default_value = 2.5; L.new(tc.outputs['Object'], w2.inputs[0]); mu = mate2(N, L, wa.outputs[0], w2.outputs['Fac'], 'MULTIPLY')
+            r_ = N.new('ShaderNodeValToRGB'); r_.color_ramp.elements[0].color = (*c1, 1); r_.color_ramp.elements[1].color = (*c2, 1); r_.color_ramp.elements[1].position = .6; L.new(mu, r_.inputs[0]); L.new(r_.outputs[0], b.inputs['Base Color']); bu = nodo(N, 'ShaderNodeBump'); bu.inputs['Distance'].default_value = prof; L.new(mu, bu.inputs['Height']); L.new(bu.outputs[0], b.inputs['Normal']); b.inputs['Roughness'].default_value = .95; b.inputs['Sheen Weight'].default_value = .4; return m
+        z1 = [cz - .315 - .035 * j for j in range(27)]; el = np.array([1 / math.hypot(math.sin(a) / .205, math.cos(a) / .165) for a in ax]); Rf = np.minimum(perfil(z1, .012, .02), el[None]) + np.linspace(0, .055, len(z1))[:, None]; fa = malla('duena_falda', z1, Rf, 13, .022, tela('duena_tela', (.012, .011, .012), (.045, .040, .040), 900, .0004), .003); s.hueso(fa, 'spine05')
+        z2 = [cz - .125 - .018 * j for j in range(17)]; R = perfil(z2, .010, .0); e2 = np.array([1 / math.hypot(math.sin(a) / .186, math.cos(a) / .180) for a in ax]); R = np.minimum(R, e2[None] + np.linspace(0, .045, len(z2))[:, None])   # hombros caídos de anciana: los brazos no ensanchan el chal
+        for o_ in (s.base, s.rebeca):   # lo que quedaría fuera (brazos y mangas, siempre tapados) no se dibuja
+            ap = [m_ for m_ in o_.modifiers if m_.type != 'ARMATURE' and m_.show_viewport]; [setattr(m_, 'show_viewport', False) for m_ in ap]; bpy.context.view_layer.update(); d2 = bpy.context.evaluated_depsgraph_get(); ev = o_.evaluated_get(d2).to_mesh(); P_ = np.array([tuple(o_.matrix_world @ v.co) for v in ev.vertices]); vale = len(P_) == len(o_.data.vertices); [setattr(m_, 'show_viewport', True) for m_ in ap]; print('CHAL', o_.name, len(P_), len(o_.data.vertices), vale, flush=True)
+            if not vale: continue
+            an = np.arctan2(P_[:, 0], -(P_[:, 1] - ye)); ix = np.round((an % (2 * math.pi)) / (2 * math.pi) * na).astype(int) % na; jz = np.clip(((cz - .125 - P_[:, 2]) / .018), 0, len(z2) - 1).astype(int); fuera = (np.hypot(P_[:, 0], P_[:, 1] - ye) > R[jz, ix] - .006) & (P_[:, 2] < cz - .06); g = o_.vertex_groups.new(name='oculta'); g.add(np.nonzero(fuera)[0].tolist(), 1, 'REPLACE'); mk = o_.modifiers.new('oculta', 'MASK'); mk.vertex_group = 'oculta'; mk.invert_vertex_group = True; o_.modifiers.move(len(o_.modifiers) - 1, 0); print('  ocultos', int(fuera.sum()), flush=True)
+        mc = tela('duena_lana', (.050, .040, .033), (.17, .138, .11), 900, .0008); pico = lambda a, u: -.09 * u * math.cos(a) ** 4 - .012 * math.sin(a * 5) * u
+        ch = malla('duena_chal', z2, R, 9, .016, mc, .005, pico); me = ch.data; ns = 12; nb = len(z2) * na      # hombros: la lana se apoya sobre el jersey desde el cuello
+        cu = np.zeros((ns, na, 3)); piel = BVHTree.FromObject(s.base, dg)
+        for k in range(ns):
+            u = k / ns
+            for i, a in enumerate(ax):
+                rk = lerp(.090 - .028 * math.cos(a) * (math.cos(a) > 0), R[0, i], u ** .8); x, y = math.sin(a) * rk, ye - .012 - math.cos(a) * rk + .012 * u; h = bv.ray_cast(V(x, y, cz + .02), V(0, 0, -1), .5); cu[k, i] = (x, y, max(h[0].z if h[0] else -9, z2[0]) + .013)
+        zc = cu[:, :, 2]; alto = zc.copy()
+        for q in range(-7, 8): alto = np.maximum(alto, np.roll(zc, q, 1) - .0010 * abs(q))
+        zc = alto; zc[:-1] = np.maximum(zc[:-1], zc[1:]); zc[2:] = np.maximum(zc[2:], .5 * (zc[1:-1] + zc[2:]))
+        for _ in range(12): zc = (np.roll(zc, 1, 1) + 2 * zc + np.roll(zc, -1, 1)) / 4; zc[1:-1] = (zc[:-2] + 2 * zc[1:-1] + zc[2:]) / 4
+        cu[:, :, 2] = zc + .004 * np.sin(np.array(ax) * 7 + 1)[None] * np.linspace(.3, 1, ns)[:, None]; abajo = np.array([tuple(q.co) for q in me.vertices]).reshape(len(z2), na, 3); T = np.concatenate([cu, abajo])
+        for _ in range(3): T[ns - 3:ns + 3] = (T[ns - 4:ns + 2] + 2 * T[ns - 3:ns + 3] + T[ns - 2:ns + 4]) / 4
+        T[:ns, :, 2] += .004
+        nf = len(T); m2 = bpy.data.meshes.new('chal'); m2.from_pydata([tuple(map(float, q)) for q in T.reshape(-1, 3)], [], [(j * na + i, j * na + (i + 1) % na, (j + 1) * na + (i + 1) % na, (j + 1) * na + i) for j in range(nf - 1) for i in range(na)]); m2.materials.append(mc); ch.data = m2
+        for q in m2.polygons: q.use_smooth = True
+        s.hueso(ch, 'spine02'); z2 = list(range(nf))
+        rng = np.random.default_rng(9); F = []; n = len(z2) - 1; k = 260                                      # flecos
+        for i in range(k):
+            a = 2 * math.pi * i / k; j = int(a / (2 * math.pi) * na) % na; q = np.array(ch.data.vertices[n * na + j].co)
+            for _ in range(5): w = rng.normal(0, .0022, 3); l = rng.uniform(.045, .065); F.append(np.array([q + w * (.3 + u * 1.5) + np.array([0, 0, -l * u]) for u in np.linspace(0, 1, 6)]))
+        fm, N, L, b = nuevo('duena_fleco'); b.inputs['Base Color'].default_value = (.11, .09, .072, 1); b.inputs['Roughness'].default_value = .95; s.hueso(curvas('duena_flecos', F, .0007, fm, punta=.6), 'spine02')
     # ---------- gestos ----------
     def pose(s, hueso, x=0, y=0, z=0): s.rig.pose.bones[hueso].rotation_euler = (math.radians(x), math.radians(y), math.radians(z))
     def mirar(s, lado=0, arriba=0):
