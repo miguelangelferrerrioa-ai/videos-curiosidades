@@ -1,0 +1,83 @@
+{
+ "nombre": "traductor2",
+ "titulo": "El traductor de casas · Parte 2",
+ "serie": {
+  "nombre": "El traductor de casas",
+  "parte": 2
+ },
+ "modo": "anim",
+ "imagenes": [],
+ "musica": {
+  "prompt": "(sin música: fondo sintetizado)",
+  "elegida": "m_0"
+ },
+ "fuentes": [],
+ "frases": [
+  {
+   "say": "Le contestas a la casa con su mismo ruido. Acabas de romper la regla uno.",
+   "show": "Le contestas a la casa con su mismo ruido. Acabas de romper la regla uno.",
+   "clave": "mismo|ruido",
+   "color": "amarillo"
+  },
+  {
+   "say": "Dos golpes, iguales a los suyos. Y todo se calla. La lluvia, el reloj… hasta tus pasos.",
+   "show": "Dos golpes, iguales a los suyos. Y todo se calla. La lluvia, el reloj… hasta tus pasos.",
+   "clave": "calla",
+   "color": "amarillo"
+  },
+  {
+   "say": "Regla tres: si una casa se calla, es que está pensando.",
+   "show": "Regla tres: si una casa se calla, es que está pensando.",
+   "clave": "pensando",
+   "color": "amarillo"
+  },
+  {
+   "say": "Entonces responde. Pero no desde el techo. Desde detrás de ti.",
+   "show": "Entonces responde. Pero no desde el techo. Desde detrás de ti.",
+   "clave": "detrás",
+   "color": "amarillo"
+  },
+  {
+   "say": "La dueña abre la boca… y no sale una voz. Sale un crujido.",
+   "show": "La dueña abre la boca… y no sale una voz. Sale un crujido.",
+   "clave": "crujido",
+   "color": "amarillo"
+  },
+  {
+   "say": "Lo traduces sin querer: «Por fin. El siguiente».",
+   "show": "Lo traduces sin querer: «Por fin. El siguiente».",
+   "clave": "siguiente",
+   "color": "amarillo"
+  },
+  {
+   "say": "El papel de la pared se despega solo. Debajo hay nombres. Decenas. Todos tachados.",
+   "show": "El papel de la pared se despega solo. Debajo hay nombres. Decenas. Todos tachados.",
+   "clave": "nombres|tachados",
+   "color": "amarillo"
+  },
+  {
+   "say": "Todos eran traductores. Y el último es el tuyo… sin tachar.",
+   "show": "Todos eran traductores. Y el último es el tuyo… sin tachar.",
+   "clave": "tuyo",
+   "color": "amarillo"
+  },
+  {
+   "say": "La puerta se cierra. El lápiz rueda hasta tu pie.",
+   "show": "La puerta se cierra. El lápiz rueda hasta tu pie.",
+   "clave": "lápiz",
+   "color": "amarillo"
+  },
+  {
+   "say": "La casa te deja elegir. A: borras tu nombre y escribes el de otra persona. B: te quedas a escucharla para siempre.",
+   "show": "La casa te deja elegir. A: borras tu nombre y escribes el de otra persona. B: te quedas a escucharla para siempre.",
+   "clave": "A|B",
+   "color": "amarillo"
+  },
+  {
+   "say": "Comenta A o B.",
+   "show": "Comenta A o B.",
+   "clave": "A|B",
+   "color": "amarillo"
+  }
+ ]
+}
