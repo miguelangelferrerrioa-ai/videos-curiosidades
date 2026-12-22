@@ -240,7 +240,7 @@ class trae:
     def __init__(s, nombre, sitio=(0, 0, 0), giro=0):
         import json
         with bpy.data.libraries.load(os.path.join(CASA, f'{nombre}.blend'), link=False) as (de, a): a.collections = [c for c in de.collections if c.startswith('REPARTO_')]
-        s.col = a.collections[0]; bpy.context.scene.collection.children.link(s.col); s.nombre = nombre; [s.col.objects.unlink(o) for o in list(s.col.objects) if 'fibra_tela' in o.name]; s.objetos = list(s.col.objects); s.rig = next(o for o in s.objetos if o.type == 'ARMATURE'); f = json.loads(s.rig['ficha']); s.K, s.L, s.base_ = f['K'], f['L'], f['base']; s.ojo = {l: next(o for o in s.objetos if o.type == 'EMPTY' and f'ojo_{l}' in o.name) for l in 'LR'}; s.ojo_y = {l: s.ojo[l].location.y for l in 'LR'}; s.pon(sitio, giro)
+        s.col = a.collections[0]; bpy.context.scene.collection.children.link(s.col); s.nombre = nombre; [s.col.objects.unlink(o) for o in list(s.col.objects) if 'fibra_tela' in o.name]; s.objetos = list(s.col.objects); s.rig = next(o for o in s.objetos if o.type == 'ARMATURE'); f = json.loads(s.rig['ficha']); s.K, s.L, s.base_ = f['K'], f['L'], f['base']; s.ojo = {l: next(o for o in s.objetos if o.type == 'EMPTY' and f'ojo_{l}' in o.name) for l in 'LR'}; s.ojo_y = {l: s.ojo[l].location.y for l in 'LR'}; s.pon(sitio, giro); s.mirar()   # de serie, mirada al frente
     def pon(s, sitio, giro=0): s.rig.location = (*sitio, 0)[:3]; s.rig.rotation_euler = (0, 0, math.radians(giro))
     def pose(s, hueso, x=0, y=0, z=0): b = s.base_[hueso]; s.rig.pose.bones[hueso].rotation_euler = [q + math.radians(d) for q, d in zip(b, (x, y, z))]
     def cabeza(s, x=0, y=0, z=0): s.pose('neck02', x * .35, y * .35, z * .35); s.pose('head', x * .65, y * .65, z * .65)   # asiente, gira, ladea
