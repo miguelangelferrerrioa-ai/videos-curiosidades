@@ -20,9 +20,10 @@ from reparto import trae
 P = trae('vecino', (1.2, 3.0), giro=180)   # sitio en el suelo (metros) y giro; sin giro mira hacia -Y
 P.mirar(10, -4)        # ojos: lado, arriba
 P.cabeza(5, 20, 3)     # asentir, girar, ladear
-P.parpado(1)           # PENDIENTE: con 1 aún no cierra del todo (subir `cierra` en la clase trae)
+P.parpado(1)           # 0 abierto, 1 cerrado
 P.boca(8)              # grados
-P.pose('upperarm01.R', 0, 0, 45)   # cualquier hueso; se suma a su postura natural
+P.brazo('R', 25, 85)   # levanta hacia delante, dobla el codo y (tercer valor) abre hacia fuera
+P.pose('foot.L', 5, 0, 0)          # cualquier otro hueso; se suma a su postura natural
 P.anima(24)            # guarda la postura en ese fotograma
 ```
 - **Solo Cycles** (EEVEE rompe el pelo y los ojos). Planos de cara de 5 s como máximo, 720p a 16 muestras y ampliar.
@@ -33,6 +34,9 @@ P.anima(24)            # guarda la postura en ese fotograma
 - Verlo: `blender -b -P motor/ficha_persona.py -- vecino <carpeta> <cara|busto|cuerpo> "0,35" 0.7` · con `GUARDA=1` lo guarda en `personajes/`; con `HECHO=1` usa el ya guardado.
 - Lo que hizo creíbles las caras: `nuevo=True` (blanco del ojo apagado, pestañas propias, línea de labios medida en la malla), algo de asimetría, `parpado_inf` negativo (sube el párpado de abajo; sin eso miran con susto) y `tonos` por debajo de .2.
 
-## Pendiente
-- Parpadeo: probado en `joven`, `vecino` y `nina`, `parpado(1)` no cierra los ojos; ajustar los grados de `trae.cierra` en `motor/reparto.py`.
-- Comprobar que la dueña (`motor/duena.py`) sale igual tras los ajustes `AJ` (sus valores por defecto no cambian, pero no se ha vuelto a renderizar).
+## Tiempo de render (medido, plano medio a 720p, 16 muestras, RTX 2060)
+- Pelo corto: unos 5 s por fotograma (5 s de vídeo ≈ 10 min). Melena (`joven`, `nina`): unos 9 s (≈ 18 min).
+
+## Pelo y ropa
+- Pelo: `_peinado` agrupa en mechones a tres niveles y `_tinte` oscurece la raíz; solo crecen los pelos guía y el resto se interpola (`_llena`), por eso sale en segundos. Bajo la melena la oreja va pegada (`_orejas`).
+- Tela: la trama rodea tronco, mangas y piernas (`CORTE`), con pespunte, arruguitas y pelusilla (`pelusa`, solo al renderizar).
