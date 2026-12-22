@@ -48,3 +48,14 @@ se puede renderizar la escena en Blender sin ventana (`blender -b -P script.py -
 (OptiX) y montar subtítulos/sonido en Remotion. EEVEE ≈ 1 s/fotograma, Cycles 64 muestras ≈ 5 s; usar vista «Standard» (AgX lava los colores).
 Herramientas del PC: Python 3.12 (winget; `~/bin/python3` para Git Bash), ffmpeg en `anim/node_modules/@remotion/compositor-win32-x64-msvc/`.
 
+## Tope de tiempo (él, 2026-12-22: «no podemos tardar tanto en hacer un vídeo»)
+Medido en el vídeo 54 (53 s, plano secuencia): ~5 h 15 de guion a entrega, de ellas ~3 h 25 de render final
+(Cycles 1080p, 328 fotogramas: 123 min; EEVEE 1080p, ~1000 fotogramas: 83 min, 21 de ellos por repetir el reloj).
+**Objetivo: 2 h desde que llega la voz, con el render final por debajo de 1 h.** Cómo (estimado, sin medir aún: cronometrar en el siguiente):
+1. **Calcular antes de animar:** fotogramas × s/fotograma de cada tramo. Si pasa de 60 min, recortar el plan, no esperar.
+2. **Cycles solo en primeros planos de cara, máximo 5 s por vídeo** (120 fotogramas). El resto, EEVEE.
+3. **Cycles a escala 0.6667 (720p) y ampliado a 1080p.** Probar un fotograma y mirar la cara antes de lanzar el tramo.
+4. **Tramos tranquilos a 12 fps interpolados a 24** (leer, escuchar, pared). Nunca en manos rápidas, giros ni cortes: deja fantasmas.
+5. **Un solo borrador (0.5) y todas las correcciones juntas** antes del final; no tocar la escena con el final en marcha.
+6. **Reutilizar:** casa, manos, dueña, sonido y montaje de la parte anterior; por vídeo, un solo elemento nuevo que modelar.
+7. **Un solo Blender a la vez** entre todos los chats (dos llenan la VRAM y van 5–10 veces más lentos).
